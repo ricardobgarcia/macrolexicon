@@ -9,7 +9,7 @@
     { slug: 'output-gap', pt: { name: 'hiato do produto', pattern: 'hiatos?( do produto)?' }, en: { name: 'output gap', pattern: 'output gaps?' } },
     { slug: 'labor-market', pt: { name: 'mercado de trabalho', pattern: 'mercado de trabalho' }, en: { name: 'labor market', pattern: 'labou?r market' } },
     { slug: 'calibration', pt: { name: 'calibração', pattern: 'calibracao' }, en: { name: 'calibration', pattern: 'calibration' } },
-    { slug: 'global-environment', pt: { name: 'ambiente externo', pattern: 'ambiente externo' }, en: { name: 'global environment', pattern: '(global|external) environment' } },
+    { slug: 'global-environment', pt: { name: 'ambiente externo', pattern: '(ambiente|cenario|ambito) externo' }, en: { name: 'global environment', pattern: '(global|external) (environment|outlook|scenario)' } },
     { slug: 'serenity', pt: { name: 'serenidade', pattern: 'serenidade' }, en: { name: 'serenity', pattern: 'serenity' } },
     { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } }
   ];
