@@ -18,11 +18,14 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, sentences |
 | `sentences` (.json, .csv) | id, meeting, date, paragraph, sentence, unit, text_pt, text_en |
 | `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url |
-| `terms/index.json` | slug, name_pt, name_en, file |
-| `terms/<slug>.json` | timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
+| `terms/index.json` | slug, name_pt, name_en, related, file |
+| `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
+| `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
 
 Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent.
 `unit` vale `paragraph` quando as duas versões dividem as frases de modo diferente e o parágrafo fica inteiro.
+Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo.
+`changed_only_in_translation` e `changed_only_in_original` trazem só as mudanças em um idioma revisadas à mão e aprovadas em `reviewed.csv`.
 
 ## Publicar
 
@@ -33,9 +36,12 @@ Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-A
 ## Atualizar
 
 1. `python collect.py --from 200` busca os comunicados que faltam. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
-   O coletor avisa se um texto já salvo em `texts/` for diferente do original.
+   O coletor avisa se um texto já salvo em `texts/` for diferente do original. `python collect.py --reextract` refaz `texts/` a partir de `raw/`, sem rede, e lista o que mudou.
 2. Acrescente os indicadores da reunião em `context.csv`, com o valor e a data da divulgação original do IBGE. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025.
-3. `node build.mjs` gera os arquivos de `site/v1/`. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas.
+3. `node build.mjs` gera os arquivos de `site/v1/`. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
+4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
+
+Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
 
 Ao incluir anos anteriores, ajuste na página os textos que citam 2026 e mostre o ano no eixo.
 
