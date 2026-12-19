@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dados abertos e API | Macrolexicon</title>
+<meta name="description" content="Arquivos estáticos com as frases, reuniões, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.">
+<link rel="canonical" href="https://macrolexicon.org/pt/dados/">
+<link rel="alternate" hreflang="pt-BR" href="https://macrolexicon.org/pt/dados/">
+<link rel="alternate" hreflang="en" href="https://macrolexicon.org/en/data/">
+<link rel="alternate" hreflang="x-default" href="https://macrolexicon.org/pt/dados/">
+<meta property="og:title" content="Dados abertos e API | Macrolexicon">
+<meta property="og:description" content="Arquivos estáticos com as frases, reuniões, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="preload" href="../../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top wrap"><a class="brand" href="../../">Macrolexicon</a><nav class="lang" aria-label="Idioma / Language"><a href="../../pt/dados/" hreflang="pt-BR" lang="pt-BR" aria-label="Português" aria-current="page">PT</a><a href="../../en/data/" hreflang="en" lang="en" aria-label="English">EN</a></nav></header>
+<main id="main">
+<div class="head wrap col"><h1>Dados abertos e API</h1><p class="sum">O site lê os mesmos arquivos que você pode usar. São arquivos estáticos, sem chave de acesso. O caminho <code>/v1/</code> só muda se o formato mudar.</p></div>
+<section class="paper"><div class="col"><table class="api"><tbody><tr><td><a href="../../v1/meetings.json">/v1/meetings.json</a></td><td>Datas, decisões, Selic, links e situação da tradução</td></tr><tr><td><a href="../../v1/sentences.csv">/v1/sentences.csv</a></td><td>Cada frase em português e inglês, com identificador fixo</td></tr><tr><td><a href="../../v1/context.csv">/v1/context.csv</a></td><td>Indicadores, data de publicação e fonte</td></tr><tr><td><a href="../../v1/terms/index.json">/v1/terms/index.json</a></td><td>Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)</td></tr><tr><td><a href="../../v1/meta.json">/v1/meta.json</a></td><td>Data de geração, cobertura e licença</td></tr></tbody></table>
+<pre id="code">import pandas as pd
+base = "https://macrolexicon.org/v1/"
+s = pd.read_csv(base + "sentences.csv")
+s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]]</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="Copiado" data-ko="Não foi possível copiar">Copiar exemplo</button></div>
+<p>O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.</p>
+<p>Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. A base é aberta, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. Não use a logomarca do Banco Central.</p>
+<h2 id="como-ler">Como ler</h2><ul class="how"><li><b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda de um comunicado para o seguinte, começa um novo bloco na página do verbete.</li><li>Esta base começa em julho de 2016, na 200ª reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.</li><li>A versão em inglês usa a tradução oficial do Banco Central. Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo. Se houver diferença, vale o original em português.</li><li>Quando o comunicado em inglês ainda não saiu, a reunião é publicada em português e marcada como “aguardando tradução oficial”. As linhas do tempo em inglês não contam essa reunião como ausência.</li><li>Avisamos quando a formulação de um verbete mudou em só um dos idiomas apenas depois de revisar o caso contra o original.</li><li>Na página da reunião, uma frase não mudou se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é comparada com a frase mais parecida do comunicado anterior, se tiverem pelo menos metade das palavras em comum. Sem par, ela é nova.</li><li>A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”.</li><li>A lista de votantes, a tabela de projeções e suas notas ficam fora da busca e das contagens.</li><li>Os indicadores mostram só o que já estava publicado no dia de cada decisão, com o valor divulgado na época. Estar lado a lado não significa que um causou o outro.</li><li>O desemprego não tem ajuste sazonal. Ele costuma subir no começo do ano e cair no segundo semestre.</li><li>Os textos foram coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.</li></ul>
+<p>Gerado em 19 de dezembro de 2026.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.</p>
+<nav class="links" aria-label="Sobre os dados"><a href="../../pt/dados/">Dados abertos e API</a><a href="../../pt/dados/#como-ler">Como ler</a></nav>
+</div></footer>
+<script src="../../assets/copy.js"></script>
+</body>
+</html>

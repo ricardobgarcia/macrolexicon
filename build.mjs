@@ -1,6 +1,8 @@
-// Builds site/v1/ from meetings.csv, context.csv and texts/{pt,en}/<meeting>.txt
+// Builds site/v1/ from meetings.csv, context.csv and texts/{pt,en}/<meeting>.txt, then the HTML pages (pages.mjs).
+// A meeting without texts/en/<meeting>.txt is published in Portuguese, with English marked as awaiting the official translation.
 import fs from 'node:fs';
 import './site/timeline.js';
+import { buildPages } from './pages.mjs';
 const { TERMS, timeline, divergence, review } = globalThis.Timeline;
 const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
@@ -8,7 +10,9 @@ const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(
 const out = 'site/v1/', json = (f, o) => fs.writeFileSync(out + f, JSON.stringify(o, null, 1) + '\n');
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { recursive: true });
 const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', en: 'https://www.bcb.gov.br/en/monetarypolicy/copomstatements/', api: 'https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=' };
-const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: URL.en + r.bcb_id_en }));
+const hasEn = n => fs.existsSync(`texts/en/${n}.txt`);
+const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: r.bcb_id_en && hasEn(r.meeting) ? URL.en + r.bcb_id_en : null, text_en_status: hasEn(r.meeting) ? 'available' : 'pending' }));
+for (const r of meetings) if (r.text_en_status === 'available' && !r.url_en) throw Error(`Meeting ${r.meeting}: texts/en exists but meetings.csv has no bcb_id_en.`);
 const split = (lang, n) => fs.readFileSync(`texts/${lang}/${n}.txt`, 'utf8').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/));
 // alignment.csv joins paragraphs that one language splits in two (meeting,pt,en; e.g. 207,7-8,7), before the sentences are paired.
 // Each paragraph keeps the number of its first Portuguese paragraph, so ids follow texts/pt.
@@ -33,6 +37,14 @@ function align(n, pt, en) {
 }
 const whole = new Set(), sentences = [], pad = n => String(n).padStart(2, '0');
 for (const r of meetings) {
+  if (r.text_en_status === 'pending') {
+    // No English yet: Portuguese paragraphs as they are, with text_en null. alignment.csv waits for the English text.
+    console.warn(`Meeting ${r.meeting}: no English text yet; published in Portuguese, English awaiting the official translation`);
+    const pt = split('pt', r.meeting);
+    pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(i + 1)}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: i + 1, sentence: j + 1, unit: 'sentence', text_pt: t, text_en: null })));
+    r.sentences = pt.flat().length;
+    continue;
+  }
   const { nums, pt, en } = align(r.meeting, split('pt', r.meeting), split('en', r.meeting));
   if (pt.length !== en.length) throw Error(`Meeting ${r.meeting}: ${pt.length} paragraphs in Portuguese, ${en.length} in English. Fix the blank lines in texts/ or add the pair to alignment.csv.`);
   // If a paragraph has a different number of sentences in each language, keep it whole so the pair stays true.
@@ -45,7 +57,7 @@ for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting)
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.
 const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({ term: r.term, meeting: +r.meeting, status: r.status })) : [];
 for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
-const pending = [], seen = new Set();
+const pending = [], seen = new Set(), built = [];
 for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
 json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
@@ -53,9 +65,14 @@ for (const t of TERMS) {
   for (const k of Object.values(raw).flat()) seen.add(t.slug + ' ' + k);
   pending.push(...p.map(x => ({ term: t.slug, ...x })));
   json(`terms/${t.slug}.json`, { slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, ...d, timeline_pt: pt, timeline_en: en });
+  // The same timeline, one row per meeting, for spreadsheets. Wordings of one meeting are joined by " | ".
+  fs.writeFileSync(out + `terms/${t.slug}.csv`, toCsv(meetings.map((r, i) => ({ meeting: r.meeting, date: r.date, selic_rate: r.selic_rate, state_pt: pt.points[i].state, wordings_pt: pt.points[i].wordings.join(' | '), state_en: en.points[i].state, wordings_en: en.points[i].wordings.join(' | '), sentence_ids: [...new Set([...pt.points[i].occurrences, ...en.points[i].occurrences].map(o => o.sentence_id))].join(' '), url_pt: r.url_pt, url_en: r.url_en }))));
+  built.push({ t, pt, en, d });
   if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d), p.length ? 'PENDING ' + p.map(x => x.meeting + ':' + x.side).join(' ') : ''); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
 }
-json('meta.json', { version: '1', status: 'preview', generated_on: process.env.DATE || new Date().toISOString().slice(0, 10), documents: meetings.length, sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
+const generated = process.env.DATE || new Date().toISOString().slice(0, 10);
+json('meta.json', { version: '1', status: 'preview', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
+console.log(buildPages({ meetings, sentences, context, terms: built, generated }), 'pages');

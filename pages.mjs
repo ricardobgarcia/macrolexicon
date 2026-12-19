@@ -1,0 +1,444 @@
+// HTML pages of site/, from the same data as site/v1/. Called by build.mjs: the pages are never edited by hand.
+// Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
+// our own text only counts (how many, which, since when) and never interprets a change.
+import fs from 'node:fs';
+const { compare, diffWords, norm } = globalThis.Timeline;
+
+const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
+const L = (l, pt, en) => l === 'pt' ? pt : en;
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const pc = x => (x * 100).toFixed(3) + '%';
+
+// ---- Addresses. One page per language; the other language is linked with hreflang.
+const termSlug = (t, l) => l === 'pt' ? norm(t.pt.name).replace(/\s+/g, '-') : t.slug;
+const PATH = {
+  home: l => L(l, '', 'en/'),
+  term: (l, t) => L(l, `pt/verbete/${termSlug(t, 'pt')}/`, `en/term/${t.slug}/`),
+  meeting: (l, n) => L(l, `pt/reuniao/${n}/`, `en/meeting/${n}/`),
+  search: l => L(l, 'pt/busca/', 'en/search/'),
+  data: l => L(l, 'pt/dados/', 'en/data/')
+};
+const other = l => l === 'pt' ? 'en' : 'pt';
+const HTML_LANG = { pt: 'pt-BR', en: 'en' };
+
+// ---- Dates and numbers.
+const MONTHS = {
+  pt: { long: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '), short: 'jan fev mar abr mai jun jul ago set out nov dez'.split(' ') },
+  en: { long: 'January February March April May June July August September October November December'.split(' '), short: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ') }
+};
+const ym = d => [+d.slice(0, 4), +d.slice(5, 7) - 1];
+const month = (d, l) => MONTHS[l].long[ym(d)[1]];
+const monthYear = (d, l) => L(l, `${month(d, l)} de ${ym(d)[0]}`, `${month(d, l)} ${ym(d)[0]}`);
+const shortMY = (d, l) => `${MONTHS[l].short[ym(d)[1]]} ${ym(d)[0]}`;
+const fullDate = (d, l) => L(l, `${+d.slice(8)} de ${month(d, l)} de ${ym(d)[0]}`, `${month(d, l)} ${+d.slice(8)}, ${ym(d)[0]}`);
+const shortDate = (d, l) => L(l, `${+d.slice(8)} ${MONTHS.pt.short[ym(d)[1]]} ${ym(d)[0]}`, `${MONTHS.en.short[ym(d)[1]]} ${+d.slice(8)}, ${ym(d)[0]}`);
+const num = (v, c, l) => L(l, v.toFixed(c).replace('.', ','), v.toFixed(c));
+const pct = (v, l) => num(v, 2, l) + '%';
+const statements = (n, l) => L(l, n === 1 ? '1 comunicado' : `${n} comunicados`, n === 1 ? '1 statement' : `${n} statements`);
+const ordinal = (n, l) => L(l, `${n}ª`, n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'));
+const list = (xs, l) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + L(l, ' e ', ' and ') + xs.at(-1);
+// Months of a run of statements: "Junho de 2023", "Março e maio de 2023", "Dezembro de 2024 a setembro de 2026".
+function period(a, b, n, l) {
+  if (a === b || a.slice(0, 7) === b.slice(0, 7)) return cap(monthYear(a, l));
+  const and = n === 2 ? L(l, ' e ', ' and ') : L(l, ' a ', ' to ');
+  return cap(a.slice(0, 4) === b.slice(0, 4) ? month(a, l) + and + monthYear(b, l) : monthYear(a, l) + and + monthYear(b, l));
+}
+const YEARS = { pt: { 10: 'Dez', 11: 'Onze', 12: 'Doze', 13: 'Treze', 14: 'Catorze', 15: 'Quinze' }, en: { 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen' } };
+
+// ---- A term's timeline in one language, as the pages need it.
+// Statements awaiting the official English translation are skipped: they neither break nor extend a run.
+function info(tl) {
+  const P = tl.points, N = P.length, has = i => P[i].occurrences.length > 0;
+  const idx = P.map((_, i) => i).filter(i => P[i].state !== 'pending_translation'), last = idx.at(-1);
+  const segs = [];
+  P.forEach((p, i) => { if (has(i)) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); } });
+  const runStart = i => { let j = idx.indexOf(i); while (j > 0 && has(idx[j - 1])) j--; return idx[j]; };
+  const run = i => has(i) ? idx.indexOf(i) - idx.indexOf(runStart(i)) + 1 : 0;
+  const present = idx.filter(has).length;
+  let status, since = null, exit = null, len = 0;
+  if (!present) status = 'never';
+  else if (has(last)) { since = runStart(last); len = run(last); status = present === idx.length ? 'all' : idx.some(i => i < since && has(i)) ? 'back' : 'since'; }
+  else { const lp = idx.filter(has).at(-1); exit = idx[idx.indexOf(lp) + 1]; len = run(lp); status = 'left'; }
+  // Blocks: runs of statements with the same wording, absences before the first appearance ("not_yet") or after an exit ("gone").
+  const blocks = []; let cur = null;
+  P.forEach((p, i) => {
+    const type = p.state === 'pending_translation' ? 'pending' : has(i) ? 'on' : idx.some(j => j < i && has(j)) ? 'gone' : 'not_yet';
+    if (!cur || cur.type !== type || (type === 'on' && p.state !== 'same')) blocks.push(cur = { type, a: i, b: i }); else cur.b = i;
+  });
+  return { P, N, has, idx, last, segs, present, total: idx.length, status, since, exit, len, run, runStart, blocks };
+}
+
+// Where an occurrence's wording starts and ends in its sentence, and whether the sentence goes on before or after it.
+const joinW = o => [o.before, o.match, o.after].filter(Boolean).join(' ');
+function cut(s, o) {
+  let a = o.before ? o.start - o.before.length - 1 : o.start, b = o.after ? o.end + 1 + o.after.length : o.end;
+  if (o.before && s.slice(a, o.start) !== o.before + ' ') throw Error(`Wording does not match its sentence (${o.sentence_id}): ${o.before}`);
+  if (o.after && s.slice(o.end, b) !== ' ' + o.after) throw Error(`Wording does not match its sentence (${o.sentence_id}): ${o.after}`);
+  return { a, b, pre: /\S/.test(s.slice(0, a)), post: /[^\s.;:,!?)”"’]/.test(s.slice(b)) };
+}
+// The wording, with "…" where the sentence was cut and the expression highlighted.
+function quote(s, o) {
+  const c = cut(s, o);
+  return (c.pre ? '…' : '') + h(s.slice(c.a, o.start)) + `<strong class="hl">${h(s.slice(o.start, o.end))}</strong>` + h(s.slice(o.end, c.b)) + (c.post ? '…' : '');
+}
+// The words before the wording, then the wording struck through: what left the text.
+function struck(s, o) {
+  const c = cut(s, o), w = s.slice(0, c.a).trim().split(' ').filter(Boolean), k = 10;
+  return (w.length > k ? '…' : '') + h(w.slice(-k).join(' ')) + (w.length ? ' ' : '') + '<s>' + h(s.slice(c.a, c.b)) + '</s>' + (c.post ? '…' : '');
+}
+// One side of a word-level difference, with long unchanged stretches shortened to "…".
+function side(ops, keep) {
+  const K = 6, n = ops.length, d = new Array(n).fill(Infinity);
+  for (let i = 0, k = Infinity; i < n; i++) { k = ops[i].op === '=' ? k + 1 : 0; d[i] = k; }
+  for (let i = n - 1, k = Infinity; i >= 0; i--) { k = ops[i].op === '=' ? k + 1 : 0; d[i] = Math.min(d[i], k); }
+  let out = '', gap = false, open = false;
+  const close = () => { if (open) { out += keep === '-' ? '</span>' : '</strong>'; open = false; } };
+  ops.forEach((o, i) => {
+    if (o.op !== '=' && o.op !== keep) return;
+    if (o.op === '=' && d[i] > K) { close(); if (!gap) { out += ' …'; gap = true; } return; }
+    gap = false;
+    if (o.op === keep && !open) { out += ' ' + (keep === '-' ? '<span class="del">' : '<strong class="ins">'); open = true; out += h(o.w); return; }
+    if (o.op === '=') close();
+    out += ' ' + h(o.w);
+  });
+  close();
+  return out.trim().replace(/^… /, '…').replace(/ …$/, '…');
+}
+
+// ---- Shared pieces.
+function ticks(ms) {
+  const y0 = +ms[0].date.slice(0, 4); let prev = null, out = '';
+  ms.forEach((m, i) => { const y = m.date.slice(0, 4); if (y !== prev) { out += `<span${(y - y0) % 2 ? ' class="odd"' : ''} style="left:${pc(i / ms.length)}">’${y.slice(2)}</span>`; prev = y; } });
+  return `<div class="ticks" aria-hidden="true">${out}</div>`;
+}
+function strip(I, cls = '') {
+  return `<span class="strip${cls}" aria-hidden="true">${I.segs.map(s => `<span class="seg" style="left:${pc(s.a / I.N)};width:calc(${pc((s.b - s.a + 1) / I.N)} - 1px)"></span>`).join('')}${I.status === 'left' ? `<span class="exit" style="left:${pc(I.exit / I.N)}"></span>` : ''}</span>`;
+}
+function legend(I, ms, l) {
+  switch (I.status) {
+    case 'all': return L(l, `em todos os ${I.total}`, `in all ${I.total}`);
+    case 'since': return L(l, 'no texto desde ', 'in the text since ') + shortMY(ms[I.since].date, l);
+    case 'back': return L(l, 'de volta desde ', 'back since ') + shortMY(ms[I.since].date, l);
+    case 'left': return L(l, 'saiu em ', 'left in ') + shortMY(ms[I.exit].date, l);
+    default: return L(l, 'não aparece', 'not found');
+  }
+}
+const stripText = (I, ms, l) => L(l, `${I.present} de ${I.total} comunicados; `, `${I.present} of ${I.total} statements; `) + legend(I, ms, l);
+const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.', 'Serif type is always the Copom’s own words.');
+
+function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [] }) {
+  const root = '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
+  const langLink = k => { const p = k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}" aria-label="${k === 'pt' ? 'Português' : 'English'}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`; };
+  const alts = alt == null ? '' : LANGS.map(k => `<link rel="alternate" hreflang="${HTML_LANG[k]}" href="${url(k === l ? path : alt)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${url(l === 'pt' ? path : alt)}">`;
+  return `<!DOCTYPE html>
+<html lang="${HTML_LANG[l]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${h(title)}</title>
+<meta name="description" content="${h(desc)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(path)}">`}
+${alts}
+<meta property="og:title" content="${h(title)}">
+<meta property="og:description" content="${h(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="${L(l, 'pt_BR', 'en_US')}">
+<link rel="preload" href="${root}fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">${L(l, 'Pular para o conteúdo', 'Skip to content')}</a>
+<header class="top wrap"><a class="brand" href="${root + PATH.home(l) || './'}">Macrolexicon</a><nav class="lang" aria-label="Idioma / Language">${LANGS.map(langLink).join('')}</nav></header>
+<main id="main">
+${body(root)}
+</main>
+<footer class="foot"><div class="wrap">
+<p>${L(l, `Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.`,
+  `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>. Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.`)}</p>
+<nav class="links" aria-label="${L(l, 'Sobre os dados', 'About the data')}"><a href="${root + PATH.data(l)}">${L(l, 'Dados abertos e API', 'Open data and API')}</a><a href="${root + PATH.data(l)}#como-ler">${L(l, 'Como ler', 'How to read this')}</a></nav>
+</div></footer>
+${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
+</body>
+</html>
+`;
+}
+
+// ---- Pages.
+export function buildPages({ meetings, sentences, context, terms, generated }) {
+  const ms = meetings, N = ms.length, last = N - 1;
+  const byMeeting = new Map(ms.map(r => [r.meeting, []]));
+  for (const s of sentences) byMeeting.get(s.meeting).push(s);
+  const sent = new Map(sentences.map(s => [s.id, s]));
+  const has = (r, l) => l === 'pt' || r.text_en_status === 'available';
+  const text = (s, l) => s['text_' + l].normalize('NFC');
+  const cmp = {};
+  const comparison = (i, l) => (cmp[i + l] ??= i > 0 && has(ms[i], l) && has(ms[i - 1], l) ? compare(byMeeting.get(ms[i - 1].meeting), byMeeting.get(ms[i].meeting), l) : null);
+  const I = {};
+  for (const T of terms) for (const l of LANGS) I[T.t.slug + l] = info(T[l]);
+  const name = (T, l) => T.t[l].name;
+  const indicator = (r, k) => context.filter(c => c.meeting === r.meeting && c.indicator === k).sort((a, b) => a.published_on < b.published_on ? 1 : -1)[0];
+  const lastOf = l => { let i = last; while (!has(ms[i], l)) i--; return i; };
+  let count = 0;
+  const write = (path, html) => { fs.mkdirSync(SITE + path, { recursive: true }); fs.writeFileSync(SITE + path + 'index.html', html); count++; };
+  for (const d of ['pt', 'en']) fs.rmSync(SITE + d, { recursive: true, force: true });
+
+  // Selic in steps, on the same horizontal positions as the statements. Labels: first value, minimum and last.
+  function selic(l) {
+    const v = ms.map(r => r.selic_rate), lo = Math.min(...v), hi = Math.max(...v), y = x => hi === lo ? 50 : 12 + (hi - x) / (hi - lo) * 80;
+    const d = 'M0 ' + y(v[0]).toFixed(2) + v.map((x, i) => (i ? ` V${y(x).toFixed(2)}` : '') + ` H${((i + 1) / N * 100).toFixed(3)}`).join('');
+    const iMin = v.indexOf(lo), iMax = v.indexOf(hi), at = i => `${pct(v[i], l)} ${L(l, 'em', 'in')} ${monthYear(ms[i].date, l)}`;
+    const aria = L(l, 'Selic decidida: ', 'Selic rate decided: ') + list([at(0), L(l, 'mínimo de ', 'low of ') + at(iMin), L(l, 'máximo de ', 'high of ') + at(iMax), at(last)], l);
+    const x = Math.min(92, Math.max(8, (iMin + 0.5) / N * 100));
+    return `<div class="selic"><h3>${L(l, 'Selic decidida, ao ano', 'Selic rate decided, a year')}</h3><div class="chart"><svg role="img" aria-label="${h(aria)}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="v0" aria-hidden="true">${pct(v[0], l)}</span><span class="vmin" aria-hidden="true" style="left:${x.toFixed(1)}%">${pct(lo, l)}</span><span class="vlast" aria-hidden="true">${pct(v[last], l)}</span></div><span></span></div>`;
+  }
+
+  // What happened to the terms in statement i: left, entered or returned, continued.
+  function moves(i, l) {
+    const out = { left: [], entered: [], continued: [] };
+    for (const T of terms) {
+      const X = I[T.t.slug + l], p = X.P[i];
+      if (p.state === 'left') out.left.push(T); else if (p.state === 'entered' || p.state === 'returned') out.entered.push(T);
+      else if (p.state === 'same' || p.state === 'changed') out.continued.push(T);
+    }
+    return out;
+  }
+
+  // ---- Home.
+  function home(l) {
+    const iL = lastOf(l), r = ms[iL], rows = terms.map(T => ({ T, X: I[T.t.slug + l], name: name(T, l) }));
+    const g = X => X.status === 'left' ? 0 : X.status === 'never' ? 2 : 1, k = X => X.status === 'left' ? X.exit : X.since ?? 0;
+    rows.sort((a, b) => g(a.X) - g(b.X) || k(a.X) - k(b.X) || b.X.present - a.X.present || a.name.localeCompare(b.name, l));
+    // Open on the desktop: the term that entered, returned or left in the latest statement; the longest run wins.
+    const moved = rows.filter(o => ['entered', 'returned', 'left'].includes(o.X.P[iL].state)).map(o => ({ o, n: o.X.P[iL].state === 'left' ? o.X.run(o.X.idx[o.X.idx.indexOf(iL) - 1]) : o.X.run(iL) }));
+    const open = moved.sort((a, b) => b.n - a.n)[0]?.o;
+    const years = Math.round((Date.parse(ms[last].date) - Date.parse(ms[0].date)) / 3.15576e10);
+    const mv = moves(iL, l), c = comparison(iL, l), prevPending = iL !== last;
+    const changed = c ? c.sentences.filter(s => s.changed).length : 0, total = byMeeting.get(r.meeting).length;
+    const dec = { hold: L(l, 'manteve a Selic em', 'held the Selic rate at'), cut: L(l, 'reduziu a Selic para', 'cut the Selic rate to'), raise: L(l, 'elevou a Selic para', 'raised the Selic rate to') }[r.decision];
+    const clauses = [`${dec} ${pct(r.selic_rate, l)}`];
+    const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(iL) - 1]); };
+    if (mv.left.length === 1) clauses.push(L(l, `deixou de usar a expressão ${name(mv.left[0], l)}, depois de ${statements(runBefore(mv.left[0]), l)} seguidos`, `stopped using the expression ${name(mv.left[0], l)}, after ${statements(runBefore(mv.left[0]), l)} in a row`).replace(/1 (comunicado|statement)( seguidos| in a row)/, '1 $1'));
+    if (mv.left.length > 1) clauses.push(L(l, 'deixou de usar as expressões ', 'stopped using the expressions ') + list(mv.left.map(T => name(T, l)), l));
+    const ent = mv.entered.filter(T => I[T.t.slug + l].P[iL].state === 'entered'), ret = mv.entered.filter(T => I[T.t.slug + l].P[iL].state === 'returned');
+    if (ent.length) clauses.push(L(l, ent.length > 1 ? 'passou a usar as expressões ' : 'passou a usar a expressão ', ent.length > 1 ? 'started using the expressions ' : 'started using the expression ') + list(ent.map(T => name(T, l)), l));
+    if (ret.length) clauses.push(L(l, ret.length > 1 ? 'voltou a usar as expressões ' : 'voltou a usar a expressão ', ret.length > 1 ? 'used again the expressions ' : 'used again the expression ') + list(ret.map(T => name(T, l)), l));
+    const latestEn = prevPending ? 'In the latest statement with an English translation' : 'In the latest statement';
+    const headline = !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : changed ? L(l, `No comunicado mais recente, ${changed} de ${total} frases ${changed === 1 ? 'mudou' : 'mudaram'}`, `${latestEn}, ${changed} of ${total} sentences changed`) : L(l, `No comunicado mais recente, nenhuma das ${total} frases mudou`, `${latestEn}, none of the ${total} sentences changed`);
+    const pendingNote = root => prevPending && l === 'en' ? `<p>The statement of ${fullDate(ms[last].date, l)} is awaiting the official English translation. <a href="${root + PATH.meeting('pt', ms[last].meeting)}" hreflang="pt-BR">Read it in Portuguese</a>.</p>` : '';
+    const row = o => {
+      const { X } = o, href = root => root + PATH.term(l, o.T.t);
+      const line = root => `<a class="row" href="${href(root)}"><span class="name">${h(o.name)}</span>${strip(X)}<span class="leg"><span class="sr">${L(l, `${X.present} de ${X.total} comunicados; `, `${X.present} of ${X.total} statements; `)}</span>${legend(X, ms, l)}</span></a>`;
+      if (o !== open) return line;
+      // Wordings of the open term: the most recent ones, in order of first appearance.
+      const W = o.T[l].wordings.map(w => ({ ...w, ix: w.meetings.map(m => ms.findIndex(r => r.meeting === m)) }));
+      const shown = [...W].sort((a, b) => b.ix.at(-1) - a.ix.at(-1)).slice(0, 6).sort((a, b) => a.ix[0] - b.ix[0]);
+      const segsOf = ix => { const s = []; for (const i of ix) { const z = s.at(-1); if (z && z.b === i - 1) z.b = i; else s.push({ a: i, b: i }); } return s; };
+      const wr = w => `<div class="wrow"><span class="quote">${h(w.text)}</span><span class="strip" aria-hidden="true">${segsOf(w.ix).map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}</span><span class="leg">${w.ix.length > 1 ? shortMY(ms[w.ix[0]].date, l) + L(l, ' a ', ' to ') + shortMY(ms[w.ix.at(-1)].date, l) : shortMY(ms[w.ix[0]].date, l)}</span></div>`;
+      return root => `<div class="open">${line(root)}<div class="wrows" aria-label="${L(l, 'Formulações', 'Wordings')}">${shown.map(wr).join('')}</div><p class="more"><a class="btn dark" href="${href(root)}">${L(l, 'Ler as frases completas', 'Read the full sentences')}</a>${W.length > shown.length ? `<span>${L(l, `As ${shown.length} formulações mais recentes, de ${W.length}.`, `The ${shown.length} most recent wordings, of ${W.length}.`)}</span>` : ''}</p></div>`;
+    };
+    const fns = rows.map(row);
+    const terms_ = terms.map(T => ({ names: [norm(T.t.pt.name).replace(/\s+/g, '-'), T.t.slug], pt: PATH.term('pt', T.t), en: PATH.term('en', T.t) }));
+    write(PATH.home(l), layout({
+      l, path: PATH.home(l), alt: PATH.home(other(l)),
+      title: L(l, 'Macrolexicon: desde quando o Copom diz isso?', 'Macrolexicon: since when has the Copom said that?'),
+      desc: L(l, `Linha do tempo das expressões dos ${N} comunicados do Copom, de ${monthYear(ms[0].date, l)} a ${monthYear(ms[last].date, l)}, em português e inglês, com dados abertos.`, `Timeline of the expressions in the ${N} Copom statements from ${monthYear(ms[0].date, l)} to ${monthYear(ms[last].date, l)}, in Portuguese and English, with open data.`),
+      body: root => `<div class="hero wrap"><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
+<form class="search" role="search" action="${root + PATH.search(l)}" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form></div>
+<section class="map wrap" id="mapa" aria-labelledby="map-h"><div class="scroll"><div class="inner">
+<div class="axis"><h2 id="map-h">${L(l, `${YEARS.pt[years] || years} anos de palavras do Copom`, `${YEARS.en[years] || years} years of Copom words`)}</h2><p class="lead">${L(l, 'Cada faixa azul mostra os comunicados em que a expressão aparece. O traço rosa marca a saída. No topo, as que saíram primeiro; embaixo, as que estão no texto.', 'Each blue band shows the statements where the expression appears. The pink mark is its exit. At the top, those that left first; below, those still in the text.')}</p>${ticks(ms)}<span></span></div>
+${fns.map(f => f(root)).join('\n')}
+${selic(l)}
+</div></div>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}English bands count an occurrence only if the aligned Portuguese sentence has the term too: the Portuguese original prevails.</p>` : ''}</section>
+<section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
+<script type="application/json" id="old-links">${JSON.stringify({ lang: l, terms: terms_, search: { pt: PATH.search('pt'), en: PATH.search('en') } })}</script>
+<script>
+// Addresses of the first version (#pt/hiato-do-produto) lead to the term page or to the search.
+(function(){var m=/^#(pt|en)\\/(.+)$/.exec(location.hash);if(!m)return;var c=JSON.parse(document.getElementById('old-links').textContent),s='';try{s=decodeURIComponent(m[2])}catch(e){return}
+var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.indexOf(s)>=0});location.replace(root+(t?t[m[1]]:c.search[m[1]]+'?q='+encodeURIComponent(s.replace(/-/g,' '))))})();
+</script>`
+    }));
+  }
+
+  // ---- Term.
+  function termPage(T, l) {
+    const X = I[T.t.slug + l], P = X.P, nm = name(T, l), path = PATH.term(l, T.t), first = ms[0].date, end = ms[X.last].date;
+    const seguidos = n => n === 1 ? statements(1, l) : L(l, `${n} comunicados seguidos`, `${n} consecutive statements`);
+    const summary = {
+      never: L(l, `A expressão não aparece em nenhum dos ${X.total} comunicados.`, `The expression does not appear in any of the ${X.total} statements.`),
+      all: L(l, `Está em todos os ${X.total} comunicados, de ${monthYear(first, l)} a ${monthYear(end, l)}.`, `In all ${X.total} statements, from ${monthYear(first, l)} to ${monthYear(end, l)}.`),
+      left: X.exit != null && L(l, `Saiu do texto em ${monthYear(ms[X.exit].date, l)}, depois de ${seguidos(X.len)}.`, `Left the text in ${monthYear(ms[X.exit].date, l)}, after ${seguidos(X.len)}.`),
+      since: X.since != null && L(l, `No texto desde ${monthYear(ms[X.since].date, l)}, em ${seguidos(X.len)}.`, `In the text since ${monthYear(ms[X.since].date, l)}, in ${seguidos(X.len)}.`),
+      back: X.since != null && L(l, `De volta ao texto desde ${monthYear(ms[X.since].date, l)}, em ${seguidos(X.len)}.`, `Back in the text since ${monthYear(ms[X.since].date, l)}, in ${seguidos(X.len)}.`)
+    }[X.status];
+    const d = T.d, rates = (a, b) => ms.slice(a, b + 1).map(r => r.selic_rate);
+    const selicNote = (a, b) => {
+      const v = rates(a, b), A = v[0], B = v.at(-1), hi = Math.max(...v), lo = Math.min(...v), extra = [];
+      if (v.every(x => x === A)) return `Selic ${pct(A, l)}`;
+      if (hi > Math.max(A, B)) extra.push(L(l, `pico de ${pct(hi, l)}`, `a peak of ${pct(hi, l)}`));
+      if (lo < Math.min(A, B)) extra.push(L(l, `mínimo de ${pct(lo, l)}`, `a low of ${pct(lo, l)}`));
+      return L(l, `Selic de ${pct(A, l)} a ${pct(B, l)}`, `Selic from ${pct(A, l)} to ${pct(B, l)}`) + (extra.length ? L(l, ', com ', ', with ') + list(extra, l) : '');
+    };
+    const block = (k, root) => {
+      const n = k.b - k.a + 1, head = `<div class="bhead"><h3>${period(ms[k.a].date, ms[k.b].date, n, l)}</h3>${k.type === 'on' ? `<span>${statements(n, l)}</span>` : ''}</div>`;
+      if (k.type === 'pending') return `<div class="block">${head}<p>${L(l, 'Aguardando tradução oficial.', 'Awaiting the official English translation.')}</p></div>`;
+      if (k.type !== 'on') {
+        const now = k.type === 'gone' && k.b >= X.last;
+        return `<div class="block">${head}${now ? `<p class="tag">${L(l, 'Saiu do texto', 'Left the text')}</p>` : ''}<p>${L(l, `A expressão não aparece em ${statements(n, l)}.`, `The expression does not appear in ${statements(n, l)}.`)}</p><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
+      }
+      const p = P[k.a], r = ms[k.a], seen = new Set(), qs = [];
+      for (const o of p.occurrences) { const w = joinW(o); if (seen.has(norm(w))) continue; seen.add(norm(w)); qs.push(`<p class="quote">${quote(text(sent.get(o.sentence_id), l), o)}</p>`); }
+      const only = d.changed_only_in_translation.includes(r.meeting) ? L(l, 'A formulação mudou só na tradução oficial.', 'The wording changed only in the official translation.') : d.changed_only_in_original.includes(r.meeting) ? L(l, 'A formulação mudou só no original em português.', 'The wording changed only in the Portuguese original.') : '';
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0].sentence_id}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
+    };
+    const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
+    const related = T.t.related.map(s => terms.find(x => x.t.slug === s));
+    write(path, layout({
+      l, path, alt: PATH.term(other(l), T.t),
+      title: L(l, `${cap(nm)} nos comunicados do Copom | Macrolexicon`, `${cap(nm)} in Copom statements | Macrolexicon`),
+      desc: `${summary} ${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}`,
+      scripts: ['assets/copy.js'],
+      body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1><p class="sum">${summary}</p>
+<div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
+<p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
+${l === 'en' ? `<p class="meta">Official English translation. An occurrence counts only if the aligned Portuguese sentence has the term too; if the two differ, the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a> prevails.</p>` : ''}</div>
+<section class="paper"><div class="col"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro.', 'Each square is a statement with the same wording. Most recent first.')}</p>
+${[...X.blocks].reverse().map(k => block(k, root)).join('\n')}</div></section>
+<section class="use"><div class="col"><h2>${L(l, 'Usar estes dados', 'Use this data')}</h2><p>${quoteText(l)} ${L(l, 'Cada citação leva ao comunicado original.', 'Each quote links to the original statement.')}</p>
+<div class="btns"><button type="button" class="btn sky" hidden data-copy="${h(cite)}" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar citação', 'Copy citation')}</button><a class="btn line" href="${root}v1/terms/${T.t.slug}.csv" download>${L(l, 'Baixar CSV', 'Download CSV')}</a><a class="btn line" href="${root}v1/terms/${T.t.slug}.json">JSON</a></div>
+${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3><ul class="rel">${related.map(R => `<li><a href="${root + PATH.term(l, R.t)}">${h(name(R, l))}</a></li>`).join('')}</ul>` : ''}
+<p><a href="${root + PATH.home(l) || './'}#mapa">${L(l, 'Todos os verbetes', 'All entries')}</a></p></div></section>`
+    }));
+  }
+
+  // ---- Meeting.
+  function meetingPage(i, l) {
+    const r = ms[i], prev = ms[i - 1], next = ms[i + 1], path = PATH.meeting(l, r.meeting), own = has(r, l), tl = own ? l : 'pt';
+    const S = byMeeting.get(r.meeting), c = own ? comparison(i, l) : null, total = S.length, changed = c ? c.sentences.filter(s => s.changed).length : 0;
+    const dec = { hold: L(l, 'mantida em', 'held at'), cut: L(l, 'reduzida para', 'cut to'), raise: L(l, 'elevada para', 'raised to') }[r.decision];
+    const since = prev && (prev.date.slice(0, 4) === r.date.slice(0, 4) ? month(prev.date, l) : monthYear(prev.date, l));
+    const mon = d => cap(d.slice(0, 4) === r.date.slice(0, 4) || d === r.date ? month(d, l) : monthYear(d, l));
+    const ind = (k, label, fmt) => { const x = indicator(r, k); return `<div><dt>${label}</dt><dd>${x ? `${fmt(x)}. <a href="${h(x.source_url)}">${L(l, 'Publicado', 'Published')} ${L(l, 'em', 'on')} ${shortDate(x.published_on, l)}</a>` : L(l, 'sem dado', 'no data')}</dd></div>`; };
+    const paras = [...new Set(S.map(s => s.paragraph))].map(p => S.filter(s => s.paragraph === p));
+    const flag = new Map(c ? c.sentences.map(s => [s.id, s]) : []);
+    // Paragraph name: its first words, up to about 18 letters, never ending on an article, preposition or conjunction.
+    const SMALL = new Set('a o as os e de da do das dos em no na nos nas para por pelo pela com ao aos um uma que the of to and an in on for with by as at that'.split(' '));
+    const label = ss => { const w = text(ss[0], tl).replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
+    const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
+    const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
+    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}.`;
+    const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
+      : changed ? L(l, `${changed} de ${total} frases ${changed === 1 ? 'mudou' : 'mudaram'} desde ${since}`, `${changed} of ${total} sentences changed since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
+    const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
+    const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
+    const left = root => mv.left.map(T => { const X = I[T.t.slug + l], j = X.idx[X.idx.indexOf(i) - 1], n = runBefore(T), st = ms[X.runStart(j)];
+      return `<div class="item"><h2>${L(l, 'Saiu', 'Left')}: ${h(name(T, l))}</h2><p>${n === 1 ? L(l, `Estava no comunicado anterior, de ${monthYear(prev.date, l)}.`, `It was in the previous statement, of ${monthYear(prev.date, l)}.`) : L(l, `Estava em todos os ${n} comunicados desde ${monthYear(st.date, l)}.`, `It had been in all ${n} statements since ${monthYear(st.date, l)}.`)}</p>${occQuotes(T, j, struck)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
+    const entered = root => mv.entered.map(T => { const X = I[T.t.slug + l], st = X.P[i].state; let g = X.idx.indexOf(i) - 1, gone = 0; while (g >= 0 && !X.has(X.idx[g])) { g--; gone++; } const from = ms[X.idx[g + 1]];
+      return `<div class="item"><h2>${st === 'entered' ? L(l, 'Entrou', 'Entered') : L(l, 'Voltou', 'Returned')}: ${h(name(T, l))}</h2><p>${st === 'entered' ? L(l, `Primeira vez nesta base, que começa em ${monthYear(ms[0].date, l)}.`, `First time in this database, which starts in ${monthYear(ms[0].date, l)}.`) : L(l, `Estava fora do texto desde ${monthYear(from.date, l)}, por ${statements(gone, l)}.`, `It had been out of the text since ${monthYear(from.date, l)}, for ${statements(gone, l)}.`)}</p>${occQuotes(T, i, quote)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
+    const rewritten = () => {
+      if (!c) return '';
+      const nth = p => L(l, `${p}º parágrafo`, `Paragraph ${p}`), out = [];
+      for (const s of c.sentences.filter(s => s.changed)) {
+        const cur = sent.get(s.id);
+        if (s.pair) { const ops = diffWords(text(sent.get(s.pair), l), text(cur, l)); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
+        else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p><p class="quote"><strong class="ins">${h(text(cur, l).replace(/^·\s*/, ''))}</strong></p></div>`);
+      }
+      for (const id of c.removed) { const p = sent.get(id); out.push(`<div class="item"><h3>${nth(p.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p><p class="quote before"><span class="del">${h(text(p, l).replace(/^·\s*/, ''))}</span></p></div>`); }
+      return out.length ? `<h2>${L(l, 'O que foi reescrito', 'What was rewritten')}</h2>${out.join('')}` : '';
+    };
+    const continued = root => { const xs = mv.continued.map(T => ({ T, n: I[T.t.slug + l].run(i), ch: I[T.t.slug + l].P[i].state === 'changed' })).sort((a, b) => b.n - a.n || name(a.T, l).localeCompare(name(b.T, l), l));
+      return xs.length ? `<h2>${L(l, 'O que continua', 'What continues')}</h2>${xs.map(x => `<a class="cont" href="${root + PATH.term(l, x.T.t)}"><span>${h(name(x.T, l))}</span><span>${L(l, `há ${statements(x.n, l)}`, `for ${statements(x.n, l)}`)}${x.ch ? L(l, ' · formulação mudou', ' · wording changed') : ''}</span></a>`).join('')}` : ''; };
+    const full = `<h2 id="comunicado">${L(l, 'Comunicado completo', 'Full statement')}</h2>${!own ? `<p class="note">${L(l, '', 'The official English translation of this statement is not out yet. Below, the Portuguese original.')}</p>` : ''}<div class="statement"${!own ? ' lang="pt-BR"' : ''}>${paras.map(ss => `<p id="p${String(ss[0].paragraph).padStart(2, '0')}">${ss.map(s => `<span id="${s.id}">${h(text(s, tl))}</span>`).join(' ')}</p>`).join('')}</div>
+<p class="src"><a href="${h(own ? r['url_' + l] : r.url_pt)}">${L(l, 'Comunicado no site do Banco Central', 'Statement on the Banco Central website')}</a>${l === 'en' && own ? `<a href="${h(r.url_pt)}" hreflang="pt-BR">Portuguese original</a>` : ''}</p>`;
+    write(path, layout({
+      l, path, alt: PATH.meeting(other(l), r.meeting), title,
+      desc: `${head}${c ? ' ' + mapH + '.' : ''}`,
+      body: root => `<div class="head wrap col"><h1>${cap(fullDate(r.date, l))}</h1><p class="meta">${head}</p>
+<dl class="ind">${ind('ipca_12m', L(l, 'IPCA em 12 meses', '12-month IPCA inflation'), x => `${pct(x.value, l)} ${L(l, 'até', 'to')} ${shortMY(x.reference_period, l)}`)}${ind('unemployment_3m', L(l, 'Desemprego', 'Unemployment'), x => `${num(x.value, 1, l)}% ${L(l, 'no trimestre até', 'in the 3 months to')} ${shortMY(x.reference_period, l)}`)}</dl>
+<p class="note">${L(l, 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.')}</p>
+<nav class="pager" aria-label="${L(l, 'Outras reuniões', 'Other meetings')}">${prev ? `<a href="${root + PATH.meeting(l, prev.meeting)}" rel="prev">← ${shortMY(prev.date, l)}</a>` : '<span></span>'}<a href="#comunicado">${L(l, 'Comunicado completo', 'Full statement')}</a>${next ? `<a href="${root + PATH.meeting(l, next.meeting)}" rel="next">${shortMY(next.date, l)} →</a>` : '<span></span>'}</nav>
+${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
+<div class="pmap">${paras.map(ss => { const k = ss.filter(s => flag.get(s.id)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(s => `<span${flag.get(s.id)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
+${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
+<section class="paper"><div class="col">${entered(root)}${rewritten()}${continued(root)}${full}</div></section>`
+    }));
+  }
+
+  // ---- Search: runs in the browser, with the same engine. sentences.json is fetched only here.
+  function searchPage(l) {
+    const cfg = { lang: l, terms: terms.map(T => ({ name: name(T, l), href: PATH.term(l, T.t) })), meeting: PATH.meeting(l, '{n}'), home: PATH.home(l) };
+    write(PATH.search(l), layout({
+      l, path: PATH.search(l), alt: PATH.search(other(l)), noindex: true,
+      title: L(l, 'Busca | Macrolexicon', 'Search | Macrolexicon'), desc: L(l, 'Busca nas frases dos comunicados do Copom.', 'Search the sentences of Copom statements.'),
+      scripts: ['timeline.js', 'assets/search.js'],
+      body: root => `<div class="hero wrap"><h1>${L(l, 'Busca', 'Search')}</h1>
+<form class="search" role="search" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form>
+<p id="status" class="sum" aria-live="polite"><noscript>${L(l, 'A busca precisa de JavaScript. Os verbetes e as reuniões funcionam sem ele.', 'Search needs JavaScript. Entries and meetings work without it.')}</noscript></p>
+<div id="band" class="band"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
+<section class="paper" id="results-wrap" hidden><div class="col" id="results"></div></section>
+<script type="application/json" id="cfg">${JSON.stringify({ ...cfg, root })}</script>`
+    }));
+  }
+
+  // ---- Open data and how to read.
+  function dataPage(l) {
+    const files = [['meetings.json', L(l, 'Datas, decisões, Selic, links e situação da tradução', 'Dates, decisions, Selic rate, links and translation status')], ['sentences.csv', L(l, 'Cada frase em português e inglês, com identificador fixo', 'Every sentence in Portuguese and English, with a fixed identifier')], ['context.csv', L(l, 'Indicadores, data de publicação e fonte', 'Indicators, publication date and source')], ['terms/index.json', L(l, 'Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)', 'Ready-made timelines, one per entry, in both languages (also as CSV)')], ['meta.json', L(l, 'Data de geração, cobertura e licença', 'Generation date, coverage and license')]];
+    const how = L(l, [
+      '<b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda de um comunicado para o seguinte, começa um novo bloco na página do verbete.',
+      `Esta base começa em ${monthYear(ms[0].date, l)}, na ${ordinal(ms[0].meeting, l)} reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.`,
+      'A versão em inglês usa a tradução oficial do Banco Central. Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo. Se houver diferença, vale o original em português.',
+      'Quando o comunicado em inglês ainda não saiu, a reunião é publicada em português e marcada como “aguardando tradução oficial”. As linhas do tempo em inglês não contam essa reunião como ausência.',
+      'Avisamos quando a formulação de um verbete mudou em só um dos idiomas apenas depois de revisar o caso contra o original.',
+      'Na página da reunião, uma frase não mudou se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é comparada com a frase mais parecida do comunicado anterior, se tiverem pelo menos metade das palavras em comum. Sem par, ela é nova.',
+      'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”.',
+      'A lista de votantes, a tabela de projeções e suas notas ficam fora da busca e das contagens.',
+      'Os indicadores mostram só o que já estava publicado no dia de cada decisão, com o valor divulgado na época. Estar lado a lado não significa que um causou o outro.',
+      'O desemprego não tem ajuste sazonal. Ele costuma subir no começo do ano e cair no segundo semestre.',
+      'Os textos foram coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.'
+    ], [
+      'A <b>wording</b> is the expression with up to four words before and five after, without crossing punctuation. When it changes from one statement to the next, a new block starts on the entry page.',
+      `This database starts in ${monthYear(ms[0].date, l)}, at the ${ordinal(ms[0].meeting, l)} meeting. An expression in the first statement may be older.`,
+      'The English version uses the central bank’s official translation. In English, an occurrence counts only if the aligned Portuguese sentence has the term too. If the two differ, the Portuguese original prevails.',
+      'When the English statement is not out yet, the meeting is published in Portuguese and marked “awaiting the official translation”. English timelines do not count that meeting as an absence.',
+      'We flag wording that changed in only one language only after checking the case against the original.',
+      'On a meeting page, a sentence did not change if the previous statement has the same text, anywhere. A sentence that changed is compared with the most similar sentence of the previous statement, if they share at least half of their words. Without a match, it is new.',
+      'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”.',
+      'The list of voters, the projections table and its notes are not searched or counted.',
+      'Indicators show only what had been published by the day of each decision, with the value released at the time. Appearing side by side does not mean one caused the other.',
+      'Unemployment is not seasonally adjusted. It usually rises early in the year and falls in the second half.',
+      'Texts were collected from the central bank’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'
+    ]);
+    write(PATH.data(l), layout({
+      l, path: PATH.data(l), alt: PATH.data(other(l)),
+      title: L(l, 'Dados abertos e API | Macrolexicon', 'Open data and API | Macrolexicon'),
+      desc: L(l, 'Arquivos estáticos com as frases, reuniões, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, indicators and timelines of Copom statements, under the ODbL license.'),
+      scripts: ['assets/copy.js'],
+      body: root => `<div class="head wrap col"><h1>${L(l, 'Dados abertos e API', 'Open data and API')}</h1><p class="sum">${L(l, 'O site lê os mesmos arquivos que você pode usar. São arquivos estáticos, sem chave de acesso. O caminho <code>/v1/</code> só muda se o formato mudar.', 'This site reads the same files you can use. They are static files, with no access key. The <code>/v1/</code> path changes only if the format does.')}</p></div>
+<section class="paper"><div class="col"><table class="api"><tbody>${files.map(([f, t]) => `<tr><td><a href="${root}v1/${f}">/v1/${f}</a></td><td>${t}</td></tr>`).join('')}</tbody></table>
+<pre id="code">import pandas as pd
+base = "${ORIGIN}/v1/"
+s = pd.read_csv(base + "sentences.csv")
+s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]]</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
+<p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p>
+<p>${L(l, `Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. A base é aberta, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. Não use a logomarca do Banco Central.`, `Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. The database is open under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> license: use it freely, credit the source and keep open any derived database you publish. Do not use the central bank’s logo.`)}</p>
+<h2 id="como-ler">${L(l, 'Como ler', 'How to read this')}</h2><ul class="how">${how.map(x => `<li>${x}</li>`).join('')}</ul>
+<p>${L(l, `Gerado em ${fullDate(generated, l)}.`, `Generated on ${fullDate(generated, l)}.`)}</p></div></section>`
+    }));
+  }
+
+  for (const l of LANGS) {
+    home(l); searchPage(l); dataPage(l);
+    for (const T of terms) termPage(T, l);
+    ms.forEach((_, i) => meetingPage(i, l));
+  }
+  // Not found, for static hosts that serve /404.html.
+  fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
+    body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }).replace(/href="\.\/"/, 'href="/"').replaceAll('href="assets/', 'href="/assets/').replaceAll('href="fonts/', 'href="/fonts/'));
+  // Sitemap with the language pairs. The search page is left out.
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
+  fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  return count;
+}

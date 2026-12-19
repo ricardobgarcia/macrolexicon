@@ -51,6 +51,7 @@
   function find(sentences, t, lang) {
     const re = regex(t, lang), out = [];
     for (const f of sentences) {
+      if (f['text_' + lang] == null) continue; // English awaiting the official translation
       const s = f['text_' + lang].normalize('NFC'), n = norm(s); let m; re.lastIndex = 0;
       while ((m = re.exec(n))) { const b = m.index + m[0].length; out.push({ sentence_id: f.id, start: m.index, end: b, ...around(s, m.index, b, lang) }); }
     }
@@ -63,7 +64,11 @@
     const inPt = lang === 'en' && !t.free ? new Set(find(sentences, t, 'pt').map(o => o.sentence_id)) : null;
     let last = null, seen = false; const points = [];
     for (const r of meetings) {
-      const oc = find(by.get(r.meeting), t, lang).filter(o => !inPt || inPt.has(o.sentence_id)), wordings = [...new Set(oc.map(join))], key = wordings.map(norm).sort().join('|');
+      // A statement without text in this language yet (English awaiting the official translation) is not an absence:
+      // it is skipped, and the next statement is compared with the one before it.
+      const list = by.get(r.meeting);
+      if (list.length && list.every(f => f['text_' + lang] == null)) { points.push({ meeting: r.meeting, date: r.date, state: 'pending_translation', wordings: [], occurrences: [] }); continue; }
+      const oc = find(list, t, lang).filter(o => !inPt || inPt.has(o.sentence_id)), wordings = [...new Set(oc.map(join))], key = wordings.map(norm).sort().join('|');
       let state;
       if (!oc.length) state = last?.has ? 'left' : seen ? 'absent' : 'not_yet';
       else if (last === null) state = 'series_start';
@@ -105,5 +110,37 @@
     }
     return out;
   }
-  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex };
+  // Two consecutive statements, sentence by sentence, in one language. A sentence is unchanged if the previous
+  // statement has exactly the same text anywhere (the list marker "·" aside). A changed sentence is paired with the
+  // most similar previous sentence that is not unchanged, if at least half of their words are shared (Dice), or else counts as new.
+  const plain = s => s.normalize('NFC').replace(/^·\s*/, '').replace(/\s+/g, ' ').trim();
+  const tokens = s => plain(s).split(' ').filter(Boolean);
+  function dice(a, b) {
+    const m = new Map(); for (const w of a) m.set(w, (m.get(w) || 0) + 1);
+    let k = 0; for (const w of b) { const c = m.get(w); if (c) { k++; m.set(w, c - 1); } }
+    return a.length + b.length ? 2 * k / (a.length + b.length) : 0;
+  }
+  function compare(prev, cur, lang) {
+    const T = f => f['text_' + lang], same = new Map();
+    for (const f of prev) same.set(plain(T(f)), f.id);
+    const kept = new Set(), out = cur.map(f => { const id = same.get(plain(T(f))); if (id) kept.add(id); return { id: f.id, changed: !id, pair: id || null }; });
+    const free = prev.filter(f => !kept.has(f.id)), low = s => tokens(s).map(norm), cand = [];
+    for (const o of out.filter(o => o.changed)) {
+      const a = low(T(cur.find(f => f.id === o.id)));
+      for (const f of free) { const d = dice(a, low(T(f))); if (d >= 0.5) cand.push({ o, id: f.id, d }); }
+    }
+    const used = new Set();
+    for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.id)) { c.o.pair = c.id; used.add(c.id); }
+    return { sentences: out, removed: free.filter(f => !used.has(f.id)).map(f => f.id) };
+  }
+  // Word-level difference between two sentences: [{op: '=' | '-' | '+', w}], from the longest common subsequence.
+  function diffWords(a, b) {
+    const x = tokens(a), y = tokens(b), n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const out = []; let i = 0, j = 0;
+    while (i < n && j < m) { if (x[i] === y[j]) { out.push({ op: '=', w: x[i] }); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) out.push({ op: '-', w: x[i++] }); else out.push({ op: '+', w: y[j++] }); }
+    while (i < n) out.push({ op: '-', w: x[i++] }); while (j < m) out.push({ op: '+', w: y[j++] });
+    return out;
+  }
+  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, diffWords };
 })(globalThis);
