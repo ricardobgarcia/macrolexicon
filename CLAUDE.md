@@ -40,6 +40,8 @@ Licenças: código em MIT (`LICENSE`), dados em ODbL 1.0 (`LICENSE-DATA.md`).
 
 ## Tarefas, nesta ordem
 
+Estado em 19/12/2026, decisões tomadas e pendências: `docs/status.md`. Casos à espera de revisão: `docs/pending-review.md`.
+
 Meta: publicar a página da reunião na noite de 27 de janeiro de 2027, quando sai a próxima decisão.
 
 1. **Histórico.** Rode o coletor desde a reunião 200. Mostre ao Ricardo todas as linhas `CONFERIR` antes de gerar o site. O coletor só foi testado com respostas simuladas. Os oito textos de 2026 foram transcritos à mão, e a comparação com o original sai nesse passo.

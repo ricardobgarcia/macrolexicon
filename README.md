@@ -52,5 +52,5 @@ Ao incluir anos anteriores, ajuste na página os textos que citam 2026 e mostre 
 
 ## Antes de divulgar
 
-- `collect.py` foi testado só com respostas simuladas no formato da API. Rode e veja as linhas `CONFERIR`.
-- Confira uma amostra dos textos em inglês contra o site do BC.
+- `collect.py` rodou contra o site do BC em 19/12/2026. Estado, decisões e o que falta verificar: `docs/status.md`.
+- Confira uma amostra dos textos em inglês contra o site do BC (até agora, só 214, 230 e 231).
