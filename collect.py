@@ -18,6 +18,8 @@ API = "/api/servico/sitebcb/copom/"
 LISTA = {"pt": "/controleinflacao/comunicadoscopom/cronologicos", "en": "/en/monetarypolicy/copomstatements/cronologicos"}
 NUMERO = {"pt": re.compile(r"(\d{2,3})ª\s+reunião", re.I), "en": re.compile(r"(\d{2,3})(?:st|nd|rd|th)\s+Meeting", re.I)}
 PARE = re.compile(r"^\s*(Votaram|Tabela 1|Presentes|The following members|Table 1|Note:|Nota:)", re.I)
+# Cabeçalho das páginas em inglês de 2016 e 2017 (reuniões 200 a 205), removido pelo texto exato, nunca pela posição.
+CABECALHO = re.compile(r'The Copom released the following note to the public:|["“]?\d{3}(?:st|nd|rd|th) Meeting of the Monetary Policy Committee \(“Copom”\) of the Central Bank of Brazil Press Release\*?')
 DECISAO = [("hold", r"mant[ée]m|manter|manuten"), ("cut", r"redu[zç]"), ("raise", r"elev|aument")]
 CORPO_EN = "main [class^='ExternalClass']"  # contêiner do texto nas páginas em inglês
 CAMPOS = ["meeting", "date", "decision", "selic_rate", "bcb_id_pt", "bcb_id_en"]
@@ -38,6 +40,7 @@ class Blocos(html.parser.HTMLParser):
 def paragrafos(itens):
     """Parágrafos do corpo, até a lista de votantes ou a tabela. Devolve também o que sobrou depois."""
     ts = [t for t in (re.sub(r"\s+", " ", t.replace("\u200b", "")).strip() for t in itens) if t]
+    ts = [t for t in ts if not CABECALHO.fullmatch(t)]
     if ts and ts[0][0] in '"“': ts[0] = ts[0][1:].lstrip()
     corte = next((i for i, t in enumerate(ts) if PARE.match(t)), len(ts))
     resto = [t for t in ts[corte:] if not PARE.match(t) and not re.match(r"(Proje[çc]|Varia[çc]|No cenário|Inflation proj|Year-over|In the reference|\W*$)", t)]
