@@ -46,6 +46,14 @@ def paragrafos(itens):
     resto = [t for t in ts[corte:] if not PARE.match(t) and not re.match(r"(Proje[çc]|Varia[çc]|No cenário|Inflation proj|Year-over|In the reference|\W*$)", t)]
     return ts[:corte], resto
 
+def ler_en(pg, arquivo):
+    """Parágrafos da cópia em raw/en, como paragrafos(). Lê <p> e <li> na ordem da página (a lista de 242 a 252 está em <li>)."""
+    pg.set_content("<main>" + arquivo.read_text(encoding="utf8") + "</main>")
+    ps = pg.locator("main p, main li:not(:has(p, li))").all_inner_texts()
+    if any(x.replace("\u200b", "").strip() for x in ps): return paragrafos(ps)
+    # algumas páginas antigas (ex.: 207, 209) usam <div> e <br>, às vezes com um <p> vazio
+    b = Blocos(); b.feed(pg.eval_on_selector(CORPO_EN, "x => x.innerHTML")); b.close(); return paragrafos(b.out)
+
 def guardar(arquivo, dados, url):
     """Arquiva a cópia original e registra no manifesto. Nunca altera uma cópia existente."""
     arquivo.parent.mkdir(parents=True, exist_ok=True)
@@ -93,11 +101,7 @@ def coletar(desde, pausa, base=BASE, executavel=None):
                 if not brutos["en"].exists():
                     url = base + paginas["en"][n][1]; pg.goto(url); pg.wait_for_selector(f"main p, {CORPO_EN}")
                     guardar(brutos["en"], pg.eval_on_selector("main", "x => x.innerHTML").encode("utf8"), url)
-                pg.set_content("<main>" + brutos["en"].read_text(encoding="utf8") + "</main>")
-                ps = pg.locator("main p").all_inner_texts()
-                if any(x.replace("\u200b", "").strip() for x in ps): textos["en"] = paragrafos(ps)
-                else:  # algumas páginas antigas (ex.: 207, 209) usam <div> e <br>, às vezes com um <p> vazio
-                    b = Blocos(); b.feed(pg.eval_on_selector(CORPO_EN, "x => x.innerHTML")); b.close(); textos["en"] = paragrafos(b.out)
+                textos["en"] = ler_en(pg, brutos["en"])
                 for l, (_, resto) in textos.items():
                     if resto: avisos.append((n, f"texto depois dos votantes ({l}): {resto[0][:60]}"))
                 textos = {l: t[0] for l, t in textos.items()}
