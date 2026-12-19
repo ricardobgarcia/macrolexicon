@@ -10,13 +10,34 @@ fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { 
 const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', en: 'https://www.bcb.gov.br/en/monetarypolicy/copomstatements/', api: 'https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=' };
 const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: URL.en + r.bcb_id_en }));
 const split = (lang, n) => fs.readFileSync(`texts/${lang}/${n}.txt`, 'utf8').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/));
+// alignment.csv joins paragraphs that one language splits in two (meeting,pt,en; e.g. 207,7-8,7), before the sentences are paired.
+// Each paragraph keeps the number of its first Portuguese paragraph, so ids follow texts/pt.
+const alignment = fs.existsSync('alignment.csv') ? csv('alignment.csv') : [];
+const range = s => { const [a, b = a] = String(s).split('-').map(Number); if (!(a >= 1 && b >= a)) throw Error(`alignment.csv: bad range "${s}"`); return [a, b]; };
+function align(n, pt, en) {
+  const rows = alignment.filter(r => +r.meeting === n).map(r => ({ pt: range(r.pt), en: range(r.en) }));
+  const merge = (ps, lang) => {
+    const out = ps.map((s, i) => ({ n: i + 1, s }));
+    for (const r of [...rows].sort((x, y) => y[lang][0] - x[lang][0])) {
+      const [a, b] = r[lang];
+      if (b > ps.length) throw Error(`alignment.csv: meeting ${n} has no paragraph ${b} in ${lang}`);
+      out.splice(a - 1, b - a + 1, { n: a, s: ps.slice(a - 1, b).flat() });
+    }
+    return out;
+  };
+  // Position of a joined paragraph once the joins before it are applied; it must be the same in both languages.
+  const pos = (r, lang) => r[lang][0] - rows.filter(o => o[lang][0] < r[lang][0]).reduce((k, o) => k + o[lang][1] - o[lang][0], 0);
+  for (const r of rows) if (pos(r, 'pt') !== pos(r, 'en')) throw Error(`alignment.csv: meeting ${n}, pt ${r.pt.join('-')} and en ${r.en.join('-')} do not line up`);
+  const p = merge(pt, 'pt'), e = merge(en, 'en');
+  return { nums: p.map(x => x.n), pt: p.map(x => x.s), en: e.map(x => x.s) };
+}
 const whole = new Set(), sentences = [], pad = n => String(n).padStart(2, '0');
 for (const r of meetings) {
-  const pt = split('pt', r.meeting), en = split('en', r.meeting);
-  if (pt.length !== en.length) throw Error(`Meeting ${r.meeting}: ${pt.length} paragraphs in Portuguese, ${en.length} in English. Fix the blank lines in texts/.`);
+  const { nums, pt, en } = align(r.meeting, split('pt', r.meeting), split('en', r.meeting));
+  if (pt.length !== en.length) throw Error(`Meeting ${r.meeting}: ${pt.length} paragraphs in Portuguese, ${en.length} in English. Fix the blank lines in texts/ or add the pair to alignment.csv.`);
   // If a paragraph has a different number of sentences in each language, keep it whole so the pair stays true.
-  pt.forEach((p, i) => { if (p.length !== en[i].length) { console.warn(`Meeting ${r.meeting}, paragraph ${i + 1}: kept whole (${p.length} x ${en[i].length} sentences)`); pt[i] = [p.join(' ')]; en[i] = [en[i].join(' ')]; whole.add(r.meeting + '-' + i); } });
-  pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(i + 1)}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: i + 1, sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
+  pt.forEach((p, i) => { if (p.length !== en[i].length) { console.warn(`Meeting ${r.meeting}, paragraph ${nums[i]}: kept whole (${p.length} x ${en[i].length} sentences)`); pt[i] = [p.join(' ')]; en[i] = [en[i].join(' ')]; whole.add(r.meeting + '-' + i); } });
+  pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(nums[i])}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: nums[i], sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
   r.sentences = pt.flat().length;
 }
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
