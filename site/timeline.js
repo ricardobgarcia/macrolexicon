@@ -18,7 +18,7 @@
     { slug: 'stimulative', pt: { name: 'estimulativa', pattern: 'estimulativ[ao]s?' }, en: { name: 'stimulative', pattern: 'stimulative|accommodative' } },
     { slug: 'contractionary', pt: { name: 'contracionista', pattern: 'contracionistas?' }, en: { name: 'contractionary', pattern: 'contractionary|restrictive' } },
     { slug: 'reforms', pt: { name: 'reformas', pattern: 'reformas' }, en: { name: 'reforms', pattern: 'reforms?' } },
-    { slug: 'fiscal-policy', pt: { name: 'política fiscal', pattern: 'politica fiscal' }, en: { name: 'fiscal policy', pattern: 'fiscal (policy|side)' } },
+    { slug: 'fiscal-policy', pt: { name: 'política fiscal', pattern: 'politicas? fisca(l|is)' }, en: { name: 'fiscal policy', pattern: 'fiscal (polic(y|ies)|side)' } },
     { slug: 'caution', pt: { name: 'cautela', pattern: 'cautela' }, en: { name: 'caution', pattern: 'caution|cautious' } },
     { slug: 'vigilant', pt: { name: 'vigilante', pattern: 'vigilantes?' }, en: { name: 'vigilant', pattern: 'vigilant' } }
   ];
