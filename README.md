@@ -43,6 +43,14 @@ Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-A
 
 Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
 
+Duas conferências, para uma reunião ou para todas. As duas terminam com código 1 se acharem problema e com código 2 se a reunião não existir:
+
+    node tools/check-decimals.mjs [reunião]                  # números com decimal, português contra inglês
+    .venv/bin/python tools/check-raw-coverage.py [reunião]   # texto de raw/ que não chegou a texts/
+
+- `check-decimals.mjs` compara os números com decimal de cada frase alinhada ("6,25" e "6.25") em `site/v1/sentences.json`. Só aceita a diferença se o identificador da frase estiver em `docs/translation-differences.md`. Para aceitar uma diferença nova, registre-a ali.
+- `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto. As exceções são o cabeçalho em inglês de 200 a 205, pontuação, tabelas, notas iniciadas por `*` e tudo o que vem depois da lista de votantes. Um parágrafo do corpo que viesse depois dos votantes passaria sem aviso. Usa o Python de `.venv/`, porque importa `collect.py`.
+
 Ao incluir anos anteriores, ajuste na página os textos que citam 2026 e mostre o ano no eixo.
 
 ## Reuso e licença

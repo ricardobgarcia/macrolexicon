@@ -58,4 +58,11 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 - Nenhum verbete foi conferido contra o comunicado original no site do Banco Central, só contra `texts/`.
 - Do inglês de 2016 a 2025, só as páginas de 214, 230 e 231 foram abertas no site para comparação.
 - Depois da primeira coleta, o caminho do coletor com rede só foi testado refazendo uma reunião (242) a partir de `raw/`.
-- O texto de `raw/` está todo em `texts/`, salvo cabeçalho, votantes, tabelas e notas. Os números com decimal batem entre as frases alinhadas, salvo os casos registrados. As duas conferências foram feitas com scripts que não ficaram no repositório.
+- O texto de `raw/` está todo em `texts/`, salvo cabeçalho, votantes, tabelas e notas (`tools/check-raw-coverage.py`). Os números com decimal batem entre as frases alinhadas, salvo os casos registrados em `docs/translation-differences.md` (`tools/check-decimals.mjs`). As duas conferências passam nas 84 reuniões.
+
+## Conferências no texto original
+
+Em 19/12/2026, foram conferidas no texto original da API do Banco Central (`comunicados_detalhes`). A busca cobriu o texto inteiro do comunicado, com notas e tabela, e a resposta da API era idêntica, byte a byte, à cópia em `raw/pt/`:
+
+- **271:** não há "balanço de riscos" (nem "balanço dos riscos"). Na linha do tempo, o verbete sai na 271.
+- **230:** há "políticas fiscais", em "Por outro lado, políticas fiscais de resposta à pandemia…". Por isso o verbete política fiscal aceita o plural.
