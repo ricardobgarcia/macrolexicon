@@ -14,7 +14,7 @@
     { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } },
     // English patterns follow the official translation in the aligned sentences.
     { slug: 'slack', pt: { name: 'ociosidade', pattern: 'ociosidade' }, en: { name: 'slack', pattern: 'slack|idleness' } },
-    { slug: 'balance-of-risks', pt: { name: 'balanço de riscos', pattern: 'balanco de riscos' }, en: { name: 'balance of risks', pattern: 'balance of risks?' } },
+    { slug: 'balance-of-risks', pt: { name: 'balanço de riscos', pattern: 'balanco d(e|os) riscos' }, en: { name: 'balance of risks', pattern: 'balance of risks?' } },
     { slug: 'stimulative', pt: { name: 'estimulativa', pattern: 'estimulativ[ao]s?' }, en: { name: 'stimulative', pattern: 'stimulative|accommodative' } },
     { slug: 'contractionary', pt: { name: 'contracionista', pattern: 'contracionistas?' }, en: { name: 'contractionary', pattern: 'contractionary|restrictive' } },
     { slug: 'reforms', pt: { name: 'reformas', pattern: 'reformas' }, en: { name: 'reforms', pattern: 'reforms?' } },
