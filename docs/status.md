@@ -7,9 +7,16 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 1. **Histórico: feita.** O coletor rodou contra o site do Banco Central. As 84 reuniões (200 a 283) estão em `raw/` e `texts/`, e os 168 arquivos de `raw/` conferem com o SHA-256 do manifesto. Os oito textos de 2026 transcritos à mão eram idênticos ao original, nos dois idiomas. Das linhas `CONFERIR`, sobram as notas de rodapé (ficam para a tarefa 7) e a contagem de parágrafos de 207 e 211, resolvida por `alignment.csv`.
 2. **Regras no texto antigo: parcial.** As regras de formulação e os 14 verbetes estão prontos. Falta a divisão em frases de 2016 a 2019. Nesses anos, o português faz frases longas terminadas em ponto e vírgula, que o inglês divide em duas ou três. Por isso, 37 parágrafos ficam inteiros (`unit: paragraph`): 201 §3 §5, 203 §3 §6, 204 §7, 205 §6, 206 §6 §11, 207 §5 §6, 208 §5 §6, 209 §5 §6, 210 a 225 §5, 226 a 228 §12, 233 §5, 234 §16, 235 §15 e 270 §8.
 3. **Indicadores de 2016 a 2025:** não começada.
-4. **Inglês atrasado:** não começada. O build ainda para se faltar o texto em inglês.
-5. **84 reuniões na tela:** não começada. A página funciona com as 84 reuniões e não teve erro a 390 e 1100 px. Mas o eixo só mostra meses, o texto ainda diz "Prévia com os comunicados de 2026" e os 14 botões de verbete ocupam boa parte da tela no celular.
-6. a 9.: não começadas.
+4. **Inglês atrasado: feita (branch `pages`).** Sem `texts/en/<n>.txt`, o build publica o português e marca a reunião `text_en_status: pending`, com `text_en` e `url_en` vazios. A linha do tempo em inglês marca `pending_translation`, que não conta como saída. O coletor grava só o português e avisa. A próxima execução completa o inglês.
+   - Testado com um servidor local que imita o Banco Central, na 283: sem inglês, depois com inglês. O texto e a linha de `meetings.csv` saíram idênticos aos reais, e `--reextract` funciona sem o inglês.
+   - O build foi testado numa cópia sem o inglês da 283, com as duas conferências de `tools/`.
+   - Não foi testado contra o site real com uma reunião de fato sem tradução: isso só acontece na noite de uma decisão.
+5. **84 reuniões na tela: feita (branch `pages`).** O início segue `design/home-*`: mapa dos 14 verbetes, eixo com anos (no celular, um ano sim, um não), Selic em degraus e chamada para a reunião mais recente. Os textos que citavam 2026 agora saem dos dados.
+   - "Zoom" foi lido como o caminho dos modelos aprovados. Do mapa de dez anos se vai ao verbete (blocos por formulação, um quadrado por comunicado) e à reunião (frase por frase). No computador, a linha do verbete que saiu na reunião mais recente abre em branco com as formulações. Não há controle de zoom no eixo.
+6. **Páginas próprias: feita (branch `pages`).** HTML gerado por `pages.mjs`, chamado pelo `build.mjs`, com os endereços do README, `hreflang`, `canonical`, `sitemap.xml`, `robots.txt` e `404.html`. Os endereços antigos com `#` redirecionam.
+   - A página da reunião compara com a anterior: frase igual é o mesmo texto em qualquer posição; frase mudada é pareada com a mais parecida (Dice ≥ 0,5 nas palavras) ou conta como nova. A lógica está em `compare` e `diffWords`, no `timeline.js`.
+   - Na 283, dá 6 de 18 frases, como no modelo.
+7. a 9.: não começadas.
 
 ## Decisões desta sessão
 
@@ -30,7 +37,22 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 - **Notas de rodapé** ("Valor obtido pelo procedimento usual…", "No cenário de referência…", "This press release represents…") ficam para a tarefa 7.
 - **Git.** O autor está configurado só neste repositório, com o e-mail noreply do GitHub. Ricardo cuida do repositório remoto e do push. As mensagens de commit trazem a linha `Co-Authored-By: Claude`.
 
+## Decisões das tarefas 4 a 6 (branch `pages`)
+
+- **Endereços.** O início em português fica em `/`, e o resto do português em `/pt/`, com caminho em português (`verbete`, `reuniao`, `busca`, `dados`). O inglês fica em `/en/` (`term`, `meeting`, `search`, `data`). Slug do verbete: o nome sem acento em português, e o `slug` da API em inglês. Não há redirecionamento automático pela língua do navegador, porque o robô de busca seria levado para o inglês.
+- **Arquivos novos na API**, sem mudar os existentes: `terms/<slug>.csv` (botão Baixar CSV), `text_en_status` em `meetings`, `awaiting_translation` em `meta.json` e o estado `pending_translation`.
+- **Linha do tempo em inglês.** O mapa e o verbete em inglês usam a linha do tempo em inglês, como a página antiga. Por isso o ambiente externo aparece com uma saída na 207 em inglês. A página em inglês avisa que vale o original.
+- **Ordem do mapa, desempate por "mais ocorrências".** Contamos os comunicados em que o verbete aparece, não as ocorrências. Assim a ordem bate com o modelo: política fiscal, desancoragem, mercado de trabalho.
+- **Formulações.** O verbete mostra a formulação do motor, com o termo realçado e "…" onde a frase continua. Os modelos tinham trechos escritos à mão, como "em função de um hiato do produto positivo". O motor corta em "em função", então a página mostra "…hiato do produto positivo…".
+- **Sem frase sobre palavra substituta.** Não escrevemos "o Copom usava outra palavra", porque não há dado revisado sobre isso. O verbete só lista os relacionados.
+- **Na linha aberta do início**, aparecem as 6 formulações mais recentes, com aviso quando há mais.
+- **Fontes servidas pelo site** em `site/fonts/`, cópia de `design/fonts/`, com as licenças OFL. O Google Fonts saiu.
+- **O aviso de que o endereço ainda não está no ar** está na página de dados (`pages.mjs`), para a tarefa 8.
+
 ## Limitações conhecidas
+
+- **Identificador de frase com inglês atrasado.** Enquanto falta o inglês, as frases seguem só a divisão do português. Se, quando o inglês chegar, um parágrafo ficar inteiro (`unit: paragraph`) ou entrar em `alignment.csv`, os identificadores dessa reunião mudam. Desde 2020, isso só aconteceu na 270.
+- **Comparação entre reuniões é por palavra.** Uma vírgula a mais muda a palavra ("econômica," e "econômica"). Em reescritas grandes (229→230, 241→242), muitas frases ficam sem par e aparecem como novas ou retiradas.
 
 - **As regras de corte não são simétricas.**
   - Depois do termo, o português corta em "em função", "enquanto" e "na medida", e o inglês corta em "due to", "due mainly", "while", "insofar", "amid" e "will".
@@ -55,7 +77,9 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 
 ## O que não foi verificado
 
-- Nenhum verbete foi conferido contra o comunicado original no site do Banco Central, só contra `texts/`.
+- Páginas (19/12/2026): início, verbete, reunião, busca e dados abertos foram abertos nos dois idiomas a 390 e 1100 px no Chromium do Playwright. Não houve erro de console nem rolagem horizontal, havia uma só `h1` e nenhum texto abaixo de 14 px. Também foram testados sem JavaScript, com o inglês pendente e com os endereços antigos com `#`. Nenhum leitor de tela, nenhum outro navegador nem nenhum celular de verdade foi usado. O contraste não foi medido.
+- Verbete conferido no original (API do Banco Central, 19/12/2026): hiato do produto, de 281 a 283. A 281 diz "hiato do produto mais positivo", a 282 diz "hiato do produto positivo" e a 283 não tem a expressão. A página mostra o mesmo. O inglês não foi conferido no site.
+
 - Do inglês de 2016 a 2025, só as páginas de 214, 230 e 231 foram abertas no site para comparação.
 - Depois da primeira coleta, o caminho do coletor com rede só foi testado refazendo uma reunião (242) a partir de `raw/`.
 - O texto de `raw/` está todo em `texts/`, salvo cabeçalho, votantes, tabelas e notas (`tools/check-raw-coverage.py`). Os números com decimal batem entre as frases alinhadas, salvo os casos registrados em `docs/translation-differences.md` (`tools/check-decimals.mjs`). As duas conferências passam nas 84 reuniões.

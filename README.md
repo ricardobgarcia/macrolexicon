@@ -7,7 +7,17 @@ Linha do tempo das expressões usadas nos comunicados do Copom, em português e 
 
     python3 -m http.server -d site
 
-Abra http://localhost:8000. Cada verbete tem endereço próprio, como `#pt/hiato-do-produto` e `#en/output-gap`.
+Abra http://localhost:8000. As páginas são HTML estático gerado por `node build.mjs` (`pages.mjs`), nunca editado à mão:
+
+| Página | Português | Inglês |
+|---|---|---|
+| início | `/` | `/en/` |
+| verbete | `/pt/verbete/hiato-do-produto/` | `/en/term/output-gap/` |
+| reunião | `/pt/reuniao/283/` | `/en/meeting/283/` |
+| busca | `/pt/busca/?q=petróleo` | `/en/search/?q=oil` |
+| dados abertos e como ler | `/pt/dados/` | `/en/data/` |
+
+Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
 
 ## API
 
@@ -15,14 +25,17 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 
 | Arquivo | Campos |
 |---|---|
-| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, sentences |
+| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, text_en_status (available, pending), sentences |
 | `sentences` (.json, .csv) | id, meeting, date, paragraph, sentence, unit, text_pt, text_en |
 | `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url |
 | `terms/index.json` | slug, name_pt, name_en, related, file |
 | `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
+| `terms/<slug>.csv` | meeting, date, selic_rate, state_pt, wordings_pt, state_en, wordings_en, sentence_ids, url_pt, url_en (formulações de uma reunião separadas por " \| ") |
+| `meta.json` | versão, data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
 
-Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent.
+Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent e, só em inglês, pending_translation.
+**Inglês atrasado.** O Banco Central publica a tradução depois do original. Enquanto ela não sai, a reunião entra só em português: `text_en_status` vale `pending`, `url_en` e `text_en` ficam vazios (null), e a linha do tempo em inglês marca `pending_translation`, que não conta como ausência nem quebra a sequência. Quando o inglês chega, os identificadores das frases dessa reunião podem mudar, se as duas versões dividirem as frases de modo diferente (`unit: paragraph`) ou se o par entrar em `alignment.csv`.
 `unit` vale `paragraph` quando as duas versões dividem as frases de modo diferente e o parágrafo fica inteiro.
 Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo.
 `changed_only_in_translation` e `changed_only_in_original` trazem só as mudanças em um idioma revisadas à mão e aprovadas em `reviewed.csv`.
@@ -30,15 +43,15 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 ## Publicar
 
 A pasta `site/` é estática. Envie-a para Vercel, Cloudflare Pages ou GitHub Pages, sem etapa de build. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
-No lançamento, retire de `site/index.html` o aviso de que o endereço ainda não está no ar.
+No lançamento, retire de `pages.mjs` (página de dados) o aviso de que o endereço ainda não está no ar.
 Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-Allow-Origin: *`) em `/v1/`.
 
 ## Atualizar
 
-1. `python collect.py --from 200` busca os comunicados que faltam. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
+1. `python collect.py --from 200` busca os comunicados que faltam. Se o inglês ainda não saiu, grava só o português e avisa com `CONFERIR`. A próxima execução busca o inglês. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
    O coletor avisa se um texto já salvo em `texts/` for diferente do original. `python collect.py --reextract` refaz `texts/` a partir de `raw/`, sem rede, e lista o que mudou.
 2. Acrescente os indicadores da reunião em `context.csv`, com o valor e a data da divulgação original do IBGE. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025.
-3. `node build.mjs` gera os arquivos de `site/v1/`. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
+3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
 4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
 
 Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
@@ -51,7 +64,6 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
 - `check-decimals.mjs` compara os números com decimal de cada frase alinhada ("6,25" e "6.25") em `site/v1/sentences.json`. Só aceita a diferença se o identificador da frase estiver em `docs/translation-differences.md`. Para aceitar uma diferença nova, registre-a ali.
 - `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto. As exceções são o cabeçalho em inglês de 200 a 205, pontuação, tabelas, notas iniciadas por `*` e tudo o que vem depois da lista de votantes. Um parágrafo do corpo que viesse depois dos votantes passaria sem aviso. Usa o Python de `.venv/`, porque importa `collect.py`.
 
-Ao incluir anos anteriores, ajuste na página os textos que citam 2026 e mostre o ano no eixo.
 
 ## Reuso e licença
 
