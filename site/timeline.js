@@ -14,10 +14,11 @@
     { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } }
   ];
   // Wording = the term plus up to 4 words before and 5 after, without crossing punctuation or the connectives below.
+  // Before the term, the wording starts after the last "e/mas/em função" ("and/but/due to"), and loses leading articles and prepositions.
   const BEFORE = 4, AFTER = 5, CUT = /[,;:.()]/;
   const RULES = {
-    pt: { and: /\se\s/, stop: /\s(?=em função\b|enquanto\b|na medida\b)/, lead: set('e que enquanto ou'), tail: set('a o as os e ou de da do das dos em no na nos nas um uma que para por com ao') },
-    en: { and: /\sand\s/, stop: /\s(?=due to\b|while\b|insofar\b|amid\b|and\b|will\b)/, lead: set('a an the and or of to that while whereas by due in on with be is'), tail: set('a an the and or of to that in on for with by as at from its be about') }
+    pt: { and: /(?:^|\s)(?:e|mas|em função)(?=\s)/i, stop: /\s(?=em função\b|enquanto\b|na medida\b)/, lead: set('e mas que enquanto ou a o as os um uma uns umas de da do das dos em no na nos nas num numa ao aos pelo pela pelos pelas por para com sobre entre'), tail: set('a o as os e ou de da do das dos em no na nos nas um uma que para por com ao') },
+    en: { and: /(?:^|\s)(?:and|but|due to)(?=\s)/i, stop: /\s(?=due to\b|while\b|insofar\b|amid\b|and\b|will\b)/, lead: set('a an the and but or of to that while whereas by due in on with be is for at from as about into over among'), tail: set('a an the and or of to that in on for with by as at from its be about') }
   };
   const regex = (t, lang) => {
     const p = t[lang].pattern || norm(t[lang].name.trim()).split(/\s+/).map(esc).join('\\s+');
