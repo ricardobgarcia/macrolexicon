@@ -45,9 +45,11 @@
   function timeline(meetings, sentences, t, lang) {
     const by = new Map(meetings.map(r => [r.meeting, []]));
     for (const f of sentences) by.get(f.meeting)?.push(f);
+    // Portuguese is the original: in English, an occurrence counts only if the aligned Portuguese sentence has the term too.
+    const inPt = lang === 'en' && !t.free ? new Set(find(sentences, t, 'pt').map(o => o.sentence_id)) : null;
     let last = null, seen = false; const points = [];
     for (const r of meetings) {
-      const oc = find(by.get(r.meeting), t, lang), wordings = [...new Set(oc.map(join))], key = wordings.map(norm).sort().join('|');
+      const oc = find(by.get(r.meeting), t, lang).filter(o => !inPt || inPt.has(o.sentence_id)), wordings = [...new Set(oc.map(join))], key = wordings.map(norm).sort().join('|');
       let state;
       if (!oc.length) state = last?.has ? 'left' : seen ? 'absent' : 'not_yet';
       else if (last === null) state = 'series_start';
