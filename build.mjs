@@ -1,7 +1,7 @@
 // Builds site/v1/ from meetings.csv, context.csv and texts/{pt,en}/<meeting>.txt
 import fs from 'node:fs';
 import './site/timeline.js';
-const { TERMS, timeline, divergence } = globalThis.Timeline;
+const { TERMS, timeline, divergence, review } = globalThis.Timeline;
 const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
@@ -42,12 +42,20 @@ for (const r of meetings) {
 }
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
 for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
-for (const [n, l] of Object.entries({ meetings, sentences, context })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+// reviewed.csv: one-language changes checked by hand. Only approved ones are published.
+const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({ term: r.term, meeting: +r.meeting, status: r.status })) : [];
+for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
+const pending = [], seen = new Set();
+for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
 json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
-  const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), d = divergence(pt, en);
+  const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), raw = divergence(pt, en), { pending: p, ...d } = review(raw, t.slug, reviewed);
+  for (const k of Object.values(raw).flat()) seen.add(t.slug + ' ' + k);
+  pending.push(...p.map(x => ({ term: t.slug, ...x })));
   json(`terms/${t.slug}.json`, { slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, ...d, timeline_pt: pt, timeline_en: en });
-  if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d)); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
+  if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d), p.length ? 'PENDING ' + p.map(x => x.meeting + ':' + x.side).join(' ') : ''); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
 }
 json('meta.json', { version: '1', status: 'preview', generated_on: process.env.DATE || new Date().toISOString().slice(0, 10), documents: meetings.length, sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
+for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
+if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');

@@ -132,10 +132,10 @@ en:{html:'en',mon:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),g
  dec:{hold:'held at',cut:'cut to',raise:'raised to'},un:'Unemployment',nodata:'no data',q:'3 months to ',link:n=>`Statement of the ${ord(n)} meeting`,cite:'Copy citation',ok:'Copied',ko:'Could not copy',ex:'Copy example',
  src:(n,d)=>`Copom, statement of the ${ord(n)} meeting, ${d}, official translation`,seen:'Appears on ',s1:'Selic rate decided, % a year',s2:'12-month IPCA inflation known on the date, %',s3:'Unemployment known on the date, %'}};
 const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
-const {TERMS,timeline,divergence,find,norm,regex}=Timeline;
+const {TERMS,timeline,divergence,review,find,norm,regex}=Timeline;
 const store={get(){try{return localStorage.getItem('lang')}catch{}},set(v){try{localStorage.setItem('lang',v)}catch{}}};
 const slug=s=>norm(s).replace(/\s+/g,'-');
-let L='pt',t,R=[],F=[],C=[],at=TERMS[0];
+let L='pt',t,R=[],F=[],C=[],V=[],at=TERMS[0];
 const dia=d=>`${+d.slice(8)} ${t.mon[d.slice(5,7)-1]} ${d.slice(0,4)}`,mes=d=>`${t.mon[d.slice(5,7)-1]}${L==='pt'?'/':' '}${d.slice(0,4)}`,num=(v,c)=>L==='pt'?v.toFixed(c).replace('.',','):v.toFixed(c);
 const acha=s=>TERMS.find(e=>norm(e[L].name)===norm(s))||{free:1,pt:{name:s},en:{name:s}};
 const marca=(s,oc,tag)=>{let o='',p=0;for(const x of oc){o+=h(s.slice(p,x.start))+`<${tag}>`+h(s.slice(x.start,x.end))+`</${tag}>`;p=x.end}return o+h(s.slice(p))};
@@ -154,7 +154,7 @@ function faixa(nome,v,c){
 }
 const ctx=(r,i)=>C.find(c=>c.meeting===r&&c.indicator===i);
 function mostra(e){
-  at=e;const l=timeline(R,F,e,L),n=R.length,dv=e.free?null:divergence(timeline(R,F,e,'pt'),timeline(R,F,e,'en'));
+  at=e;const l=timeline(R,F,e,L),n=R.length,dv=e.free?null:review(divergence(timeline(R,F,e,'pt'),timeline(R,F,e,'en')),e.slug,V);
   $('q').value=e[L].name;$('achado').innerHTML=achado(l,e);
   document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===e.slug));
   const x=$('eixo');x.style.setProperty('--n',n);
@@ -188,7 +188,7 @@ addEventListener('hashchange',()=>{const k=doHash();if(!k||!R.length)return;if(k
 window.claude?.hot?.snapshot(()=>({lang:L,name:at[L].name}));
 async function inicia(d){
   const k=doHash(),g=store.get();idioma(k?.l||(T[d?.lang]?d.lang:T[g]?g:/^pt/i.test(navigator.language)?'pt':'en'));
-  try{const x=await Promise.all(['meetings','sentences','context'].map(n=>fetch(`v1/${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})));[R,F,C]=x;mostra(vai(k?k.s:d?.name)||at)}
+  try{const x=await Promise.all(['meetings','sentences','context','reviewed'].map(n=>fetch(`v1/${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})));[R,F,C,V]=x;mostra(vai(k?k.s:d?.name)||at)}
   catch{$('achado').textContent=t.fail}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);

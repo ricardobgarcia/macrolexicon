@@ -79,5 +79,15 @@
     });
     return out;
   }
-  g.Timeline = { TERMS, timeline, divergence, find, norm, regex };
+  // Only reviewed and approved one-language changes are shown (reviewed.csv: term,meeting,status). Others stay hidden; new ones are pending.
+  function review(d, slug, list) {
+    const st = m => list.find(r => r.term === slug && +r.meeting === m)?.status;
+    const out = { changed_only_in_translation: [], changed_only_in_original: [], pending: [] };
+    for (const k of ['changed_only_in_translation', 'changed_only_in_original']) for (const m of d[k]) {
+      const s = st(m);
+      if (s === 'approved') out[k].push(m); else if (!s) out.pending.push({ meeting: m, side: k === 'changed_only_in_translation' ? 'translation' : 'original' });
+    }
+    return out;
+  }
+  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex };
 })(globalThis);
