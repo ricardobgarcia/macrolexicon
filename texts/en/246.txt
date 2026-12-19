@@ -2,6 +2,18 @@ In its 246th meeting, the Copom unanimously decided to increase the Selic rate t
 
 The following observations provide an update of the Copom's scenario:
 
+The global environment has deteriorated further. Inflationary pressures arising from the pandemic period have intensified due to supply problems related to the new wave of Covid-19 in China and the war in Ukraine. The repricing of monetary policy in advanced countries increases uncertainty and generates additional volatility, particularly in emerging economies;
+
+Turning to the Brazilian economy, the set of indicators released since the previous Copom meeting suggests a rate of growth in line with the Committee's expectations;
+
+Consumer inflation continued to surprise negatively. These surprises occurred both in the more volatile components and on the items associated with core inflation;
+
+The various measures of underlying inflation are above the range compatible with meeting the inflation target;
+
+Inflation expectations for 2022 and 2023 collected by the Focus survey are around 7.9%, and 4.1%, respectively; and
+
+In the reference scenario, the interest rate path is extracted from the Focus survey, and the exchange rate starts at USD/BRL 4.95* and evolves according to the purchasing power parity (PPP). The Committee decided to keep the assumption that oil prices follow approximately the futures market curve until the end of 2022, ending the year at USD 100/barrel, and then start increasing 2% per year in January 2023. The energy flag is assumed to be "yellow" in December of 2022 and 2023. In this scenario, Copom's inflation projections stand at 7.3% for 2022 and 3.4% for 2023. Inflation projections for administered prices are 6.4% for 2022 and 5.7% for 2023. The Committee judges that the uncertainty in its assumptions and projections is higher than usual.
+
 The Committee emphasizes that risks to its scenarios remain in both directions. Among the upside risks for the inflationary scenario and inflation expectations, it should be emphasized (i) a greater persistence of global inflationary pressures; and (ii) an increase in the risk premium due to the uncertainty about the country's future fiscal framework, partially incorporated in inflation expectations and asset prices. Among the downside risks, it should be noted (i) a possible reversion, even if partial, of the increase in the price of international commodities measured in local currency; and (ii) a greater deceleration of economic activity than projected. The Committee assesses that the uncertain and volatile current scenario requires serenity when evaluating the risks.
 
 Taking into account the assessed scenarios, the balance of risks, and the broad array of available information, the Copom unanimously decided to increase the Selic rate by 1.00 p.p. to 12.75% p.a. The Committee judges that this decision reflects the uncertainty around its scenarios for prospective inflation, an even higher-than-usual variance in the balance of risks and is consistent with the convergence of inflation to its target throughout the relevant horizon for monetary policy, which includes 2023. Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing of economic fluctuations and fosters full employment.

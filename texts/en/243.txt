@@ -2,6 +2,18 @@ In its 243rd meeting, the Copom unanimously decided to increase the Selic rate t
 
 The following observations provide an update of the Copom's baseline scenario:
 
+Regarding the global outlook, the environment became less favorable. Some central banks in advanced economies expressed more clearly the need for caution given the increased persistence of inflation, turning the environment more challenging for emerging economies. In addition, the possibility of a winter Covid-19 wave and the emergence of the Omicron variant add uncertainty about the pace of recovery in advanced economies;
+
+Turning to the Brazilian economy, growth indicators released since the last meeting once more posted an evolution moderately below expected;
+
+Consumer inflation remains high. Price increases were higher than expected, both in the more volatile components and on the items associated with core inflation;
+
+The various measures of underlying inflation are above the range compatible with meeting the inflation target;
+
+Inflation expectations for 2021, 2022, and 2023 collected by the Focus survey are around 10.2%, 5.0%, and 3.5%, respectively; and
+
+The Copom's inflation projections in its baseline scenario, with interest rate path extracted from the Focus survey and exchange rate starting at USD/BRL 5.65* and evolving according to the purchase power parity (PPP), stand around 10.2% for 2021, 4.7% for 2022 and 3.2% for 2023. This scenario assumes a path for the Selic rate that rises to 9.25% in 2021 and to 11.75% during 2022, ending the year at 11.25%, and drops to 8.00% during 2023. In this scenario, inflation projections for administered prices are 16.7% for 2021, 3.8% for 2022, and 5.2% for 2023. The energy flag is "water scarcity" in December 2021 and is assumed to be "red level 2" in December of 2022 and 2023.
+
 The Committee emphasizes that risks to its baseline scenario remain in both directions.
 
 On the one hand, a possible reversion, even if partial, of the increase in the price of international commodities measured in local currency would produce a lower-than-projected inflation in the baseline scenario.

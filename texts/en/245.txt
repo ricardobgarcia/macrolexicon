@@ -2,6 +2,20 @@ In its 245th meeting, the Copom unanimously decided to increase the Selic rate t
 
 The following observations provide an update of the Copom's scenario:
 
+Regarding the global outlook, the environment has deteriorated significantly. The conflict between Russia and Ukraine has led to a strong tightening in financial conditions and higher uncertainty surrounding the global economic outlook. In particular, the supply shock resulting from the conflict has the potential of increasing inflationary pressures, which had already been rising both in emerging and advanced economies;
+
+Turning to the Brazilian economy, GDP growth in 2021Q4 came in higher than expected;
+
+Consumer inflation continued to surprise negatively. These surprises occurred both in the more volatile components and on the items associated with core inflation;
+
+The various measures of underlying inflation are above the range compatible with meeting the inflation target;
+
+Inflation expectations for 2022 and 2023 collected by the Focus survey are around 6.4%, and 3.7%, respectively;
+
+The Copom's inflation projections in its reference scenario, with interest rate path extracted from the Focus survey and exchange rate starting at USD/BRL 5.05* and evolving according to the purchasing power parity (PPP), stand at 7.1% for 2022 and 3.4% for 2023. This scenario assumes a path for the Selic rate that rises to 12.75% in 2022 and declines to 8.75% during 2023. In this scenario, inflation projections for administered prices are 9.5% for 2022 and 5.9% for 2023. The energy flag is assumed to be "yellow" in December of 2022 and 2023; and
+
+Given the recent volatility and the impact on its inflation projections due to the usual assumption for the oil price in USD**, the Committee has also decided to adopt, at this moment, an alternative scenario. This scenario, considered of higher probability, assumes that oil prices follow approximately the futures market curve until the end of 2022, ending the year at USD 100/barrel, and then start increasing 2% per year in January 2023. In this scenario, Copom's inflation projections stand at 6.3% for 2022 and 3.1% for 2023.
+
 The Committee emphasizes that risks to its scenarios remain in both directions.
 
 On the one hand, a possible reversion, even if partial, of the increase in the price of international commodities measured in local currency would produce a lower-than-projected inflation in its scenarios.

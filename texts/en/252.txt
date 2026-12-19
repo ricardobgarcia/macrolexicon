@@ -2,6 +2,20 @@ In its 252nd meeting, Copom decided to maintain the Selic rate at 13.75% p.a.
 
 The following observations provide an update of Copom's scenario:
 
+The global environment continues to be adverse and volatile, marked by prospects of below-potential global growth for next year, high volatility of financial assets and an inflationary environment under pressure, despite more positive signs at the margin. The process of monetary policy tightening in advanced economies and the stronger market sensitivity to fiscal fundamentals require more caution by developing economies. However, recent global activity data has shown some resilience, and the relaxation of sanitary restrictions in the Chinese economy attenuates the possibility of new global supply chain disruptions;
+
+Regarding the Brazilian economy, the recent set of indicators continues to be in line with the scenario of deceleration expected by Copom;
+
+Notwithstanding some recent moderation, consumer inflation as well as the various measures of underlying inflation are above the range compatible with meeting the inflation target;
+
+Inflation expectations for 2023 and 2024 collected by the Focus survey are around 5.7% and 3.9%, respectively;
+
+Copom's inflation projections in the reference scenario* stand at 5.6% for 2023 and 3.4% for 2024. Inflation projections for administered prices are 10.6% for 2023 and 5.0% for 2024. The Committee decided again to emphasize the six-quarter-ahead horizon, which refers to the third quarter of 2024, in which the 12-month inflation projection stands at 3.6%;
+
+In an alternative scenario, with a constant interest rate throughout the relevant horizon, inflation projections stand at 5.5%, 3.1% and 2.8% for 2023, the third quarter of 2024 and 2024, respectively; and
+
+The Committee judges that the uncertainty in its assumptions and projections is higher than usual.
+
 The Committee emphasizes that risks to its scenarios remain in both directions. Among the upside risks for the inflationary scenario and inflation expectations, it should be emphasized (i) a greater persistence of global inflationary pressures; (ii) the still heightened uncertainty about the country's future fiscal framework and fiscal stimuli that support aggregate demand, partially incorporated in inflation expectations and asset prices; and (iii) an output gap tighter than the one currently adopted by the Committee in its reference scenario, especially in the labor market. Among the downside risks, it should be noted (i) an additional reduction in the prices of international commodities measured in local currency; (ii) a greater than projected deceleration of global economic activity; and (iii) the continuity of tax cuts assumed to be reversed in 2023.
 
 The current scenario, particularly uncertain on the fiscal side and with inflation expectations drifting away from the inflation target on longer horizons, requires further attention in the conduct of monetary policy. The Committee judges that this scenario raises the cost of the disinflation that is needed to reach the targets established by the National Monetary Council. In this scenario, Copom reaffirms its commitment to set monetary policy to meet the targets.

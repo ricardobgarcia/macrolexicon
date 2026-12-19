@@ -2,6 +2,18 @@ In its 244th meeting, the Copom unanimously decided to increase the Selic rate t
 
 The following observations provide an update of the Copom's reference scenario:
 
+Regarding the global outlook, the environment remains less favorable. More persistent inflation increases the chances of faster monetary tightening in the US, turning financial conditions more challenging for emerging economies. In addition, the recent Covid-19 wave adds uncertainty about the pace of activity, and at the same time could delay the normalization of the global supply chains;
+
+Turning to the Brazilian economy, growth indicators of the Q4 posted a slightly better than expected evolution, especially in labor market data;
+
+Consumer inflation continued to surprise negatively. These surprises occurred both in the more volatile components and particularly on the items associated with core inflation;
+
+The various measures of underlying inflation are above the range compatible with meeting the inflation target;
+
+Inflation expectations for 2022 and 2023 collected by the Focus survey are around 5.4%, and 3.5%, respectively; and
+
+The Copom's inflation projections in its reference scenario, with interest rate path extracted from the Focus survey and exchange rate starting at USD/BRL 5.45* and evolving according to the purchase power parity (PPP), stand around 5.4% for 2022 and 3.2% for 2023. This scenario assumes a path for the Selic rate that rises to 12% in the first half of 2022, ends the year at 11.75%, and drops to 8.00% during 2023. In this scenario, inflation projections for administered prices are 6.6% for 2022 and 5.4% for 2023. The energy flag is assumed to be "red level 1" in December of 2022 and 2023.
+
 The Committee emphasizes that risks to its reference scenario remain in both directions.
 
 On the one hand, a possible reversion, even if partial, of the increase in the price of international commodities measured in local currency would produce a lower-than-projected inflation in the reference scenario.
