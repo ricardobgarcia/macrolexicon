@@ -5,6 +5,8 @@ O que sobra no original só pode ser: cabeçalho em inglês de 200 a 205, pontua
 iniciada por "*" ou o que vem depois da lista de votantes (votantes, notas, tabelas, contato e a
 barra lateral da página em inglês). Qualquer outra sobra é texto do corpo que se perdeu: termina com erro.
 
+Reunião sem inglês (aguardando tradução oficial) é conferida só em português, se também não houver texts/en.
+
 Uso:  .venv/bin/python tools/check-raw-coverage.py [reunião]
 Saída: 0 sem problema, 1 com problema, 2 reunião inexistente.
 """
@@ -30,6 +32,8 @@ def corpo(lang, n):
 
 def conferir(n, lang):
     """Lista de problemas de uma reunião em um idioma."""
+    if lang == "en" and not pathlib.Path(f"raw/en/{n}.html").exists():
+        return [f"texts/en/{n}.txt existe sem cópia em raw/en"] if pathlib.Path(f"texts/en/{n}.txt").exists() else []
     p = Todo(); p.feed(corpo(lang, n)); p.close()
     raw = "".join(ch for ch, _ in p.c); usado = [False] * len(raw); pos = 0; erros = []
     for i, par in enumerate(pathlib.Path(f"texts/{lang}/{n}.txt").read_text(encoding="utf8").split("\n\n")):
@@ -56,6 +60,7 @@ if __name__ == "__main__":
         if int(sys.argv[1]) not in reunioes: print(f"Reunião {sys.argv[1]} não está em raw/pt.", file=sys.stderr); sys.exit(2)
         reunioes = [int(sys.argv[1])]
     erros = [(n, e) for n in reunioes for lang in ("pt", "en") for e in conferir(n, lang)]
-    print(f"{len(reunioes)} reunião(ões) conferida(s) nos dois idiomas; {len(erros)} problema(s).")
+    so_pt = [n for n in reunioes if not pathlib.Path(f"raw/en/{n}.html").exists()]
+    print(f"{len(reunioes)} reunião(ões) conferida(s) nos dois idiomas; {len(erros)} problema(s)." + (f" Só em português, aguardando tradução oficial: {', '.join(map(str, so_pt))}." if so_pt else ""))
     for n, e in erros: print(f"CONFERIR: {n} - {e}", file=sys.stderr)
     sys.exit(1 if erros else 0)

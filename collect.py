@@ -10,6 +10,7 @@ Grava, sem sobrescrever o que já existe:
   raw/manifest.csv                                endereço, data de captura e SHA-256 de cada cópia
   texts/pt/<reunião>.txt e texts/en/<reunião>.txt texto limpo, um parágrafo por bloco
   meetings.csv                                    data, decisão, taxa e identificadores
+Se o inglês ainda não saiu, grava só o português (bcb_id_en vazio) e avisa; a próxima execução busca o inglês.
 Com --reextract, reescreve texts/ a partir das cópias em raw/ e lista o que mudou; não toca em raw/ nem em meetings.csv.
 """
 import argparse, csv, datetime, hashlib, html.parser, json, pathlib, re, sys, time, urllib.request
@@ -62,7 +63,7 @@ def extrair(pg, n):
     """Corpo e sobras dos dois idiomas a partir de raw/, e os avisos de conferência."""
     brutos = brutos_de(n); doc = json.loads(brutos["pt"].read_bytes())["conteudo"][0]
     b = Blocos(); b.feed(doc["textoComunicado"]); b.close()
-    textos = {"pt": paragrafos(b.out), "en": ler_en(pg, brutos["en"])}
+    textos = {"pt": paragrafos(b.out), "en": ler_en(pg, brutos["en"]) if brutos["en"].exists() else ([], [])}  # inglês pode não ter saído
     avisos = [f"texto depois dos votantes ({l}): {resto[0][:60]}" for l, (_, resto) in textos.items() if resto]
     textos = {l: t[0] for l, t in textos.items()}
     if all(textos.values()) and len(textos["pt"]) != len(textos["en"]): avisos.append(f"{len(textos['pt'])} parágrafos em português e {len(textos['en'])} em inglês: acerte as linhas em branco ou alignment.csv")
@@ -75,17 +76,19 @@ def gravar_texto(arquivo, paragrafos_):
 
 def reextrair(desde, so):
     """Refaz texts/ a partir de raw/, sem rede. Reescreve o que mudou e diz quais arquivos foram."""
-    numeros = sorted({int(x.stem) for x in pathlib.Path("raw/pt").glob("*.json")} & {int(x.stem) for x in pathlib.Path("raw/en").glob("*.html")})
+    numeros = sorted(int(x.stem) for x in pathlib.Path("raw/pt").glob("*.json"))
     numeros = [n for n in numeros if n in so] if so else [n for n in numeros if n >= desde]
-    for n in set(so) - set(numeros): print("CONFERIR:", n, "- sem cópia em raw/ nos dois idiomas", file=sys.stderr)
+    for n in set(so) - set(numeros): print("CONFERIR:", n, "- sem cópia em raw/pt", file=sys.stderr)
     mudou = []
     with sync_playwright() as p:
         nav = p.chromium.launch(); pg = nav.new_page()
         for n in numeros:
             _, textos, avisos = extrair(pg, n)
             for motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
-            if not all(textos.values()): print("CONFERIR:", n, "- texto não encontrado; texts/ mantido", file=sys.stderr); continue
-            for l in ("pt", "en"):
+            sem_en = not brutos_de(n)["en"].exists()
+            if not textos["pt"] or not (textos["en"] or sem_en): print("CONFERIR:", n, "- texto não encontrado; texts/ mantido", file=sys.stderr); continue
+            if sem_en: print("CONFERIR:", n, "- inglês aguardando tradução oficial; só o português foi relido", file=sys.stderr)
+            for l in ("pt", "en") if not sem_en else ("pt",):
                 arq = pathlib.Path("texts", l, f"{n}.txt"); arq.parent.mkdir(parents=True, exist_ok=True)
                 antigo, novo = gravar_texto(arq, textos[l])
                 if antigo != novo: mudou.append(arq.as_posix())
@@ -130,20 +133,23 @@ def coletar(desde, pausa, base=BASE, executavel=None):
             n = item["nro_reuniao"]; destinos = {l: pathlib.Path("texts", l, f"{n}.txt") for l in ("pt", "en")}
             brutos = brutos_de(n)
             if n < desde or (n in linhas and all(x.exists() for x in [*destinos.values(), *brutos.values()])): continue
-            if n not in paginas["en"]: avisos.append((n, "sem versão em inglês na lista")); continue
+            tem_en = n in paginas["en"]
             try:
                 time.sleep(pausa)
                 url = f"{base}{API}comunicados_detalhes?nro_reuniao={n}"
                 if not brutos["pt"].exists(): guardar(brutos["pt"], baixar(url), url)
-                if not brutos["en"].exists():
+                if not brutos["en"].exists() and tem_en:
                     url = base + paginas["en"][n][1]; pg.goto(url); pg.wait_for_selector(f"main p, {CORPO_EN}")
                     guardar(brutos["en"], pg.eval_on_selector("main", "x => x.innerHTML").encode("utf8"), url)
                 doc, textos, motivos = extrair(pg, n)
                 avisos += [(n, m) for m in motivos]
                 frase = next((f for t in textos["pt"] for f in re.split(r"(?<=\.)\s+(?=[A-Z])", t) if re.search(r"decidiu", f) and re.search(r"\d,\d+\s*%", f)), "")
                 d = decisao(item["titulo"].split(" - ", 1)[-1]) or decisao(frase)
-                if not (d and all(textos.values())): avisos.append((n, "decisão ou texto não encontrados")); continue
+                if not (d and textos["pt"] and (textos["en"] or not tem_en)): avisos.append((n, "decisão ou texto não encontrados")); continue
+                # Sem inglês na lista: publica o português, e o build marca o inglês como aguardando tradução oficial.
+                if not tem_en: avisos.append((n, "inglês aguardando tradução oficial; gravado só o português"))
                 for l, x in destinos.items():
+                    if not textos[l]: continue
                     novo = "\n\n".join(textos[l]) + "\n"
                     if not x.exists(): gravar_texto(x, textos[l])
                     elif x.read_text(encoding="utf8") != novo: avisos.append((n, f"o texto salvo em {x} difere do original"))
