@@ -61,10 +61,23 @@
     for (const p of points) for (const v of p.wordings) { const k = norm(v); if (!all.has(k)) all.set(k, { text: v, meetings: [] }); all.get(k).meetings.push(p.meeting); }
     return { points, wordings: [...all.values()] };
   }
-  // Meetings where the wording changed in only one of the two languages.
+  // Meetings where the wording changed in only one of the two languages. Only aligned sentences that have the term
+  // in both languages count, and a meeting is compared with the one just before, if that one has such sentences too.
   function divergence(pt, en) {
-    const only = (a, b) => a.points.filter((p, i) => p.state === 'changed' && b.points[i].state === 'same').map(p => p.meeting);
-    return { changed_only_in_translation: only(en, pt), changed_only_in_original: only(pt, en) };
+    const out = { changed_only_in_translation: [], changed_only_in_original: [] };
+    const key = (p, ids) => [...new Set(p.occurrences.filter(o => ids.has(o.sentence_id)).map(join))].map(norm).sort().join('|');
+    let prev = null;
+    pt.points.forEach((p, i) => {
+      const e = en.points[i], inEn = new Set(e.occurrences.map(o => o.sentence_id));
+      const ids = new Set(p.occurrences.map(o => o.sentence_id).filter(id => inEn.has(id)));
+      const cur = ids.size ? { pt: key(p, ids), en: key(e, ids) } : null;
+      if (cur && prev) {
+        if (cur.en !== prev.en && cur.pt === prev.pt) out.changed_only_in_translation.push(p.meeting);
+        if (cur.pt !== prev.pt && cur.en === prev.en) out.changed_only_in_original.push(p.meeting);
+      }
+      prev = cur;
+    });
+    return out;
   }
   g.Timeline = { TERMS, timeline, divergence, find, norm, regex };
 })(globalThis);
