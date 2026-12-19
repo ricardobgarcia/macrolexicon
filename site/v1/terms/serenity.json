@@ -1,0 +1,363 @@
+{
+ "slug": "serenity",
+ "name_pt": "serenidade",
+ "name_en": "serenity",
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "com a meta impõe serenidade quanto ao ritmo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p07-s05",
+      "start": 31,
+      "end": 41,
+      "before": "com a meta impõe",
+      "match": "serenidade",
+      "after": "quanto ao ritmo"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "changed",
+    "wordings": [
+     "o Comitê reafirma serenidade e cautela na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p08-s01",
+      "start": 82,
+      "end": 92,
+      "before": "o Comitê reafirma",
+      "match": "serenidade",
+      "after": "e cautela na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "o Comitê reafirma serenidade e cautela na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p08-s01",
+      "start": 82,
+      "end": 92,
+      "before": "o Comitê reafirma",
+      "match": "serenidade",
+      "after": "e cautela na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "o Comitê reafirma serenidade e cautela na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p11-s01",
+      "start": 82,
+      "end": 92,
+      "before": "o Comitê reafirma",
+      "match": "serenidade",
+      "after": "e cautela na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "demanda serenidade e cautela na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p08-s01",
+      "start": 153,
+      "end": 163,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e cautela na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e cautela na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p08-s01",
+      "start": 153,
+      "end": 163,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e cautela na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "demandando serenidade e cautela na sua condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p07-s01",
+      "start": 318,
+      "end": 328,
+      "before": "demandando",
+      "match": "serenidade",
+      "after": "e cautela na sua condução"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "demandando serenidade e cautela na sua condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p07-s01",
+      "start": 318,
+      "end": 328,
+      "before": "demandando",
+      "match": "serenidade",
+      "after": "e cautela na sua condução"
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "com a meta impõe serenidade quanto ao ritmo",
+    "meetings": [
+     276
+    ]
+   },
+   {
+    "text": "o Comitê reafirma serenidade e cautela na condução",
+    "meetings": [
+     277,
+     278,
+     279
+    ]
+   },
+   {
+    "text": "demanda serenidade e cautela na condução",
+    "meetings": [
+     280,
+     281
+    ]
+   },
+   {
+    "text": "demandando serenidade e cautela na sua condução",
+    "meetings": [
+     282,
+     283
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "inflation target imposes serenity regarding the pace"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p07-s05",
+      "start": 47,
+      "end": 55,
+      "before": "inflation target imposes",
+      "match": "serenity",
+      "after": "regarding the pace"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "changed",
+    "wordings": [
+     "Committee reaffirms serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p08-s01",
+      "start": 83,
+      "end": 91,
+      "before": "Committee reaffirms",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "Committee reaffirms serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p08-s01",
+      "start": 83,
+      "end": 91,
+      "before": "Committee reaffirms",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "Committee reaffirms serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p11-s01",
+      "start": 83,
+      "end": 91,
+      "before": "Committee reaffirms",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "requires serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p08-s01",
+      "start": 149,
+      "end": 157,
+      "before": "requires",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "requires serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p08-s01",
+      "start": 149,
+      "end": 157,
+      "before": "requires",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "requiring serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p07-s01",
+      "start": 309,
+      "end": 317,
+      "before": "requiring",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "requiring serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p07-s01",
+      "start": 309,
+      "end": 317,
+      "before": "requiring",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "inflation target imposes serenity regarding the pace",
+    "meetings": [
+     276
+    ]
+   },
+   {
+    "text": "Committee reaffirms serenity",
+    "meetings": [
+     277,
+     278,
+     279
+    ]
+   },
+   {
+    "text": "requires serenity",
+    "meetings": [
+     280,
+     281
+    ]
+   },
+   {
+    "text": "requiring serenity",
+    "meetings": [
+     282,
+     283
+    ]
+   }
+  ]
+ }
+}

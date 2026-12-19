@@ -1,0 +1,319 @@
+{
+ "slug": "output-gap",
+ "name_pt": "hiato do produto",
+ "name_en": "output gap",
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "same",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p04-s02",
+      "start": 392,
+      "end": 408,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p04-s02",
+      "start": 478,
+      "end": 494,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "same",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p04-s02",
+      "start": 478,
+      "end": 494,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "em função de um hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p04-s02",
+      "start": 478,
+      "end": 494,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "em função de um hiato do produto positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p04-s02",
+      "start": 478,
+      "end": 494,
+      "before": "em função de um",
+      "match": "hiato do produto",
+      "after": "positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "em função de um hiato do produto mais positivo",
+    "meetings": [
+     276,
+     277,
+     278,
+     279,
+     280,
+     281
+    ]
+   },
+   {
+    "text": "em função de um hiato do produto positivo",
+    "meetings": [
+     282
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p04-s02",
+      "start": 384,
+      "end": 394,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p04-s02",
+      "start": 451,
+      "end": 461,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p04-s02",
+      "start": 451,
+      "end": 461,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p04-s02",
+      "start": 451,
+      "end": 461,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p04-s02",
+      "start": 451,
+      "end": 461,
+      "before": "positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "more positive output gap",
+    "meetings": [
+     276,
+     277,
+     278,
+     279,
+     280,
+     281
+    ]
+   },
+   {
+    "text": "positive output gap",
+    "meetings": [
+     282
+    ]
+   }
+  ]
+ }
+}

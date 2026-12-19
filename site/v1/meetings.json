@@ -1,0 +1,82 @@
+[
+ {
+  "meeting": 276,
+  "date": "2026-01-28",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21008",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2648",
+  "sentences": 18
+ },
+ {
+  "meeting": 277,
+  "date": "2026-03-18",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 14.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21055",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2653",
+  "sentences": 18
+ },
+ {
+  "meeting": 278,
+  "date": "2026-04-29",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 14.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21107",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2658",
+  "sentences": 18
+ },
+ {
+  "meeting": 279,
+  "date": "2026-06-17",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 14.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21165",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2673",
+  "sentences": 24
+ },
+ {
+  "meeting": 280,
+  "date": "2026-08-05",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 14,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21215",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2680",
+  "sentences": 17
+ },
+ {
+  "meeting": 281,
+  "date": "2026-09-16",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21261",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2689",
+  "sentences": 17
+ },
+ {
+  "meeting": 282,
+  "date": "2026-11-04",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2695",
+  "sentences": 18
+ },
+ {
+  "meeting": 283,
+  "date": "2026-12-09",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2699",
+  "sentences": 18
+ }
+]

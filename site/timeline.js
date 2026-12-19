@@ -1,0 +1,69 @@
+// Timeline engine. Shared by the page and by the API generator, so both give the same result.
+(function (g) {
+  const base = c => c.normalize('NFD')[0].toLowerCase();
+  const norm = s => Array.from(s.normalize('NFC'), base).join('');
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const W = '[a-z0-9]', set = s => new Set(s.split(' '));
+  // Terms: variants counted as the same expression. Patterns are already accent-free.
+  const TERMS = [
+    { slug: 'output-gap', pt: { name: 'hiato do produto', pattern: 'hiatos?( do produto)?' }, en: { name: 'output gap', pattern: 'output gaps?' } },
+    { slug: 'labor-market', pt: { name: 'mercado de trabalho', pattern: 'mercado de trabalho' }, en: { name: 'labor market', pattern: 'labou?r market' } },
+    { slug: 'calibration', pt: { name: 'calibração', pattern: 'calibracao' }, en: { name: 'calibration', pattern: 'calibration' } },
+    { slug: 'global-environment', pt: { name: 'ambiente externo', pattern: 'ambiente externo' }, en: { name: 'global environment', pattern: '(global|external) environment' } },
+    { slug: 'serenity', pt: { name: 'serenidade', pattern: 'serenidade' }, en: { name: 'serenity', pattern: 'serenity' } },
+    { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } }
+  ];
+  // Wording = the term plus up to 4 words before and 5 after, without crossing punctuation or the connectives below.
+  const BEFORE = 4, AFTER = 5, CUT = /[,;:.()]/;
+  const RULES = {
+    pt: { and: /\se\s/, stop: /\s(?=em função\b|enquanto\b|na medida\b)/, lead: set('e que enquanto ou'), tail: set('a o as os e ou de da do das dos em no na nos nas um uma que para por com ao') },
+    en: { and: /\sand\s/, stop: /\s(?=due to\b|while\b|insofar\b|amid\b|and\b|will\b)/, lead: set('a an the and or of to that while whereas by due in on with be is'), tail: set('a an the and or of to that in on for with by as at from its be about') }
+  };
+  const regex = (t, lang) => {
+    const p = t[lang].pattern || norm(t[lang].name.trim()).split(/\s+/).map(esc).join('\\s+');
+    return new RegExp('(?<!' + W + ')' + p + W + '*', 'g');
+  };
+  const words = s => s.trim().split(/\s+/).filter(Boolean);
+  function around(s, a, b, lang) {
+    const R = RULES[lang];
+    const before = words(s.slice(0, a).split(CUT).pop().split(R.and).pop()).slice(-BEFORE);
+    const after = words(s.slice(b).split(CUT)[0].split(R.stop)[0]).slice(0, AFTER);
+    while (before.length && R.lead.has(norm(before[0]))) before.shift();
+    while (after.length && R.tail.has(norm(after[after.length - 1]))) after.pop();
+    return { before: before.join(' '), match: s.slice(a, b), after: after.join(' ') };
+  }
+  const join = o => [o.before, o.match, o.after].filter(Boolean).join(' ');
+  function find(sentences, t, lang) {
+    const re = regex(t, lang), out = [];
+    for (const f of sentences) {
+      const s = f['text_' + lang].normalize('NFC'), n = norm(s); let m; re.lastIndex = 0;
+      while ((m = re.exec(n))) { const b = m.index + m[0].length; out.push({ sentence_id: f.id, start: m.index, end: b, ...around(s, m.index, b, lang) }); }
+    }
+    return out;
+  }
+  function timeline(meetings, sentences, t, lang) {
+    const by = new Map(meetings.map(r => [r.meeting, []]));
+    for (const f of sentences) by.get(f.meeting)?.push(f);
+    let last = null, seen = false; const points = [];
+    for (const r of meetings) {
+      const oc = find(by.get(r.meeting), t, lang), wordings = [...new Set(oc.map(join))], key = wordings.map(norm).sort().join('|');
+      let state;
+      if (!oc.length) state = last?.has ? 'left' : seen ? 'absent' : 'not_yet';
+      else if (last === null) state = 'series_start';
+      else if (!last.has) state = seen ? 'returned' : 'entered';
+      else state = last.key === key ? 'same' : 'changed';
+      if (oc.length) seen = true;
+      last = { has: oc.length > 0, key };
+      points.push({ meeting: r.meeting, date: r.date, state, wordings, occurrences: oc });
+    }
+    const all = new Map();
+    for (const p of points) for (const v of p.wordings) { const k = norm(v); if (!all.has(k)) all.set(k, { text: v, meetings: [] }); all.get(k).meetings.push(p.meeting); }
+    return { points, wordings: [...all.values()] };
+  }
+  // Meetings where the wording changed in only one of the two languages.
+  function divergence(pt, en) {
+    const only = (a, b) => a.points.filter((p, i) => p.state === 'changed' && b.points[i].state === 'same').map(p => p.meeting);
+    return { changed_only_in_translation: only(en, pt), changed_only_in_original: only(pt, en) };
+  }
+  g.Timeline = { TERMS, timeline, divergence, find, norm, regex };
+})(globalThis);

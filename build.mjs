@@ -1,0 +1,32 @@
+// Builds site/v1/ from meetings.csv, context.csv and texts/{pt,en}/<meeting>.txt
+import fs from 'node:fs';
+import './site/timeline.js';
+const { TERMS, timeline, divergence } = globalThis.Timeline;
+const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
+const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
+const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
+const out = 'site/v1/', json = (f, o) => fs.writeFileSync(out + f, JSON.stringify(o, null, 1) + '\n');
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { recursive: true });
+const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', en: 'https://www.bcb.gov.br/en/monetarypolicy/copomstatements/', api: 'https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=' };
+const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: URL.en + r.bcb_id_en }));
+const split = (lang, n) => fs.readFileSync(`texts/${lang}/${n}.txt`, 'utf8').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/));
+const whole = new Set(), sentences = [], pad = n => String(n).padStart(2, '0');
+for (const r of meetings) {
+  const pt = split('pt', r.meeting), en = split('en', r.meeting);
+  if (pt.length !== en.length) throw Error(`Meeting ${r.meeting}: ${pt.length} paragraphs in Portuguese, ${en.length} in English. Fix the blank lines in texts/.`);
+  // If a paragraph has a different number of sentences in each language, keep it whole so the pair stays true.
+  pt.forEach((p, i) => { if (p.length !== en[i].length) { console.warn(`Meeting ${r.meeting}, paragraph ${i + 1}: kept whole (${p.length} x ${en[i].length} sentences)`); pt[i] = [p.join(' ')]; en[i] = [en[i].join(' ')]; whole.add(r.meeting + '-' + i); } });
+  pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(i + 1)}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: i + 1, sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
+  r.sentences = pt.flat().length;
+}
+const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
+for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
+for (const [n, l] of Object.entries({ meetings, sentences, context })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, file: `terms/${t.slug}.json` })));
+for (const t of TERMS) {
+  const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), d = divergence(pt, en);
+  json(`terms/${t.slug}.json`, { slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, ...d, timeline_pt: pt, timeline_en: en });
+  if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d)); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
+}
+json('meta.json', { version: '1', status: 'preview', generated_on: process.env.DATE || new Date().toISOString().slice(0, 10), documents: meetings.length, sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
+console.log(meetings.length, 'meetings,', sentences.length, 'sentences');

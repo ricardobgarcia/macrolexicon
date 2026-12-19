@@ -1,0 +1,450 @@
+{
+ "slug": "calibration",
+ "name_pt": "calibração",
+ "name_en": "calibration",
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "a estratégia envolve calibração do nível de juros"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p07-s03",
+      "start": 103,
+      "end": 113,
+      "before": "a estratégia envolve",
+      "match": "calibração",
+      "after": "do nível de juros"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "changed",
+    "wordings": [
+     "início ao ciclo de calibração da política monetária",
+     "ajustes no ritmo dessa calibração",
+     "futuros do processo de calibração da taxa básica de juros"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p06-s04",
+      "start": 50,
+      "end": 60,
+      "before": "início ao ciclo de",
+      "match": "calibração",
+      "after": "da política monetária"
+     },
+     {
+      "sentence_id": "st277-p06-s04",
+      "start": 340,
+      "end": 350,
+      "before": "ajustes no ritmo dessa",
+      "match": "calibração",
+      "after": ""
+     },
+     {
+      "sentence_id": "st277-p08-s01",
+      "start": 184,
+      "end": 194,
+      "before": "futuros do processo de",
+      "match": "calibração",
+      "after": "da taxa básica de juros"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "changed",
+    "wordings": [
+     "sequência ao ciclo de calibração da política monetária",
+     "extensão dessa calibração",
+     "futuros do processo de calibração da taxa básica de juros"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p06-s04",
+      "start": 53,
+      "end": 63,
+      "before": "sequência ao ciclo de",
+      "match": "calibração",
+      "after": "da política monetária"
+     },
+     {
+      "sentence_id": "st278-p06-s04",
+      "start": 354,
+      "end": 364,
+      "before": "extensão dessa",
+      "match": "calibração",
+      "after": ""
+     },
+     {
+      "sentence_id": "st278-p08-s01",
+      "start": 184,
+      "end": 194,
+      "before": "futuros do processo de",
+      "match": "calibração",
+      "after": "da taxa básica de juros"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "changed",
+    "wordings": [
+     "total do ciclo de calibração será estabelecida à luz",
+     "sequência ao ciclo de calibração da política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p07-s02",
+      "start": 124,
+      "end": 134,
+      "before": "total do ciclo de",
+      "match": "calibração",
+      "after": "será estabelecida à luz"
+     },
+     {
+      "sentence_id": "st279-p10-s01",
+      "start": 69,
+      "end": 79,
+      "before": "sequência ao ciclo de",
+      "match": "calibração",
+      "after": "da política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "total do ciclo de calibração será estabelecida à luz"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p06-s01",
+      "start": 124,
+      "end": 134,
+      "before": "total do ciclo de",
+      "match": "calibração",
+      "after": "será estabelecida à luz"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "total do ciclo de calibração será estabelecida à luz"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p06-s01",
+      "start": 124,
+      "end": 134,
+      "before": "total do ciclo de",
+      "match": "calibração",
+      "after": "será estabelecida à luz"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "a estratégia envolve calibração do nível de juros",
+    "meetings": [
+     276
+    ]
+   },
+   {
+    "text": "início ao ciclo de calibração da política monetária",
+    "meetings": [
+     277
+    ]
+   },
+   {
+    "text": "ajustes no ritmo dessa calibração",
+    "meetings": [
+     277
+    ]
+   },
+   {
+    "text": "futuros do processo de calibração da taxa básica de juros",
+    "meetings": [
+     277,
+     278
+    ]
+   },
+   {
+    "text": "sequência ao ciclo de calibração da política monetária",
+    "meetings": [
+     278,
+     279
+    ]
+   },
+   {
+    "text": "extensão dessa calibração",
+    "meetings": [
+     278
+    ]
+   },
+   {
+    "text": "total do ciclo de calibração será estabelecida à luz",
+    "meetings": [
+     279,
+     280,
+     281
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "strategy entails interest rate calibration"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p07-s03",
+      "start": 114,
+      "end": 125,
+      "before": "strategy entails interest rate",
+      "match": "calibration",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "changed",
+    "wordings": [
+     "begin the monetary policy calibration cycle",
+     "pace of this calibration",
+     "steps of interest rate calibration could incorporate new information"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p06-s04",
+      "start": 65,
+      "end": 76,
+      "before": "begin the monetary policy",
+      "match": "calibration",
+      "after": "cycle"
+     },
+     {
+      "sentence_id": "st277-p06-s04",
+      "start": 309,
+      "end": 320,
+      "before": "pace of this",
+      "match": "calibration",
+      "after": ""
+     },
+     {
+      "sentence_id": "st277-p08-s01",
+      "start": 185,
+      "end": 196,
+      "before": "steps of interest rate",
+      "match": "calibration",
+      "after": "could incorporate new information"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "changed",
+    "wordings": [
+     "monetary policy calibration cycle",
+     "extension of this calibration",
+     "steps of interest rate calibration can incorporate new information"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p06-s04",
+      "start": 72,
+      "end": 83,
+      "before": "monetary policy",
+      "match": "calibration",
+      "after": "cycle"
+     },
+     {
+      "sentence_id": "st278-p06-s04",
+      "start": 327,
+      "end": 338,
+      "before": "extension of this",
+      "match": "calibration",
+      "after": ""
+     },
+     {
+      "sentence_id": "st278-p08-s01",
+      "start": 185,
+      "end": 196,
+      "before": "steps of interest rate",
+      "match": "calibration",
+      "after": "can incorporate new information"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "changed",
+    "wordings": [
+     "total magnitude of the calibration cycle",
+     "monetary policy calibration cycle"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p07-s02",
+      "start": 127,
+      "end": 138,
+      "before": "total magnitude of the",
+      "match": "calibration",
+      "after": "cycle"
+     },
+     {
+      "sentence_id": "st279-p10-s01",
+      "start": 89,
+      "end": 100,
+      "before": "monetary policy",
+      "match": "calibration",
+      "after": "cycle"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "total magnitude of the calibration cycle"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p06-s01",
+      "start": 129,
+      "end": 140,
+      "before": "total magnitude of the",
+      "match": "calibration",
+      "after": "cycle"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "total magnitude of the calibration cycle"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p06-s01",
+      "start": 129,
+      "end": 140,
+      "before": "total magnitude of the",
+      "match": "calibration",
+      "after": "cycle"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "strategy entails interest rate calibration",
+    "meetings": [
+     276
+    ]
+   },
+   {
+    "text": "begin the monetary policy calibration cycle",
+    "meetings": [
+     277
+    ]
+   },
+   {
+    "text": "pace of this calibration",
+    "meetings": [
+     277
+    ]
+   },
+   {
+    "text": "steps of interest rate calibration could incorporate new information",
+    "meetings": [
+     277
+    ]
+   },
+   {
+    "text": "monetary policy calibration cycle",
+    "meetings": [
+     278,
+     279
+    ]
+   },
+   {
+    "text": "extension of this calibration",
+    "meetings": [
+     278
+    ]
+   },
+   {
+    "text": "steps of interest rate calibration can incorporate new information",
+    "meetings": [
+     278
+    ]
+   },
+   {
+    "text": "total magnitude of the calibration cycle",
+    "meetings": [
+     279,
+     280,
+     281
+    ]
+   }
+  ]
+ }
+}

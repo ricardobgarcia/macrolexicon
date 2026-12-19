@@ -1,0 +1,450 @@
+{
+ "slug": "labor-market",
+ "name_pt": "mercado de trabalho",
+ "name_en": "labor market",
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [
+  279
+ ],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p02-s01",
+      "start": 173,
+      "end": 192,
+      "before": "o",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra sinais de resiliência"
+     },
+     {
+      "sentence_id": "st276-p05-s02",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "same",
+    "wordings": [
+     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p02-s01",
+      "start": 173,
+      "end": 192,
+      "before": "o",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra sinais de resiliência"
+     },
+     {
+      "sentence_id": "st277-p05-s02",
+      "start": 196,
+      "end": 215,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p02-s01",
+      "start": 173,
+      "end": 192,
+      "before": "o",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra sinais de resiliência"
+     },
+     {
+      "sentence_id": "st278-p05-s02",
+      "start": 307,
+      "end": 326,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho ainda com sinais de resiliência",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p02-s01",
+      "start": 203,
+      "end": 222,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda com sinais de resiliência"
+     },
+     {
+      "sentence_id": "st279-p05-s03",
+      "start": 107,
+      "end": 126,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho aquecido"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p02-s01",
+      "start": 218,
+      "end": 237,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "aquecido"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho aquecido"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p02-s01",
+      "start": 226,
+      "end": 245,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "aquecido"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "O mercado de trabalho permanece resiliente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p02-s02",
+      "start": 2,
+      "end": 21,
+      "before": "O",
+      "match": "mercado de trabalho",
+      "after": "permanece resiliente"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "O mercado de trabalho permanece resiliente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p02-s02",
+      "start": 2,
+      "end": 21,
+      "before": "O",
+      "match": "mercado de trabalho",
+      "after": "permanece resiliente"
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "o mercado de trabalho ainda mostra sinais de resiliência",
+    "meetings": [
+     276,
+     277,
+     278
+    ]
+   },
+   {
+    "text": "pressões no mercado de trabalho",
+    "meetings": [
+     276,
+     277,
+     278,
+     279
+    ]
+   },
+   {
+    "text": "mercado de trabalho ainda com sinais de resiliência",
+    "meetings": [
+     279
+    ]
+   },
+   {
+    "text": "mercado de trabalho aquecido",
+    "meetings": [
+     280,
+     281
+    ]
+   },
+   {
+    "text": "O mercado de trabalho permanece resiliente",
+    "meetings": [
+     282,
+     283
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "series_start",
+    "wordings": [
+     "labor market still shows signals of resilience",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p02-s01",
+      "start": 138,
+      "end": 150,
+      "before": "",
+      "match": "labor market",
+      "after": "still shows signals of resilience"
+     },
+     {
+      "sentence_id": "st276-p05-s02",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "same",
+    "wordings": [
+     "labor market still shows signals of resilience",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p02-s01",
+      "start": 144,
+      "end": 156,
+      "before": "",
+      "match": "labor market",
+      "after": "still shows signals of resilience"
+     },
+     {
+      "sentence_id": "st277-p05-s02",
+      "start": 197,
+      "end": 209,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "labor market still shows signals of resilience",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p02-s01",
+      "start": 144,
+      "end": 156,
+      "before": "",
+      "match": "labor market",
+      "after": "still shows signals of resilience"
+     },
+     {
+      "sentence_id": "st278-p05-s02",
+      "start": 281,
+      "end": 293,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "labor market still shows signals of resilience",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p02-s01",
+      "start": 200,
+      "end": 212,
+      "before": "",
+      "match": "labor market",
+      "after": "still shows signals of resilience"
+     },
+     {
+      "sentence_id": "st279-p05-s03",
+      "start": 113,
+      "end": 125,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "changed",
+    "wordings": [
+     "tight labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p02-s01",
+      "start": 213,
+      "end": 225,
+      "before": "tight",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "tight labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p02-s01",
+      "start": 216,
+      "end": 228,
+      "before": "tight",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "changed",
+    "wordings": [
+     "labor market remains resilient"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p02-s02",
+      "start": 4,
+      "end": 16,
+      "before": "",
+      "match": "labor market",
+      "after": "remains resilient"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "labor market remains resilient"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p02-s02",
+      "start": 4,
+      "end": 16,
+      "before": "",
+      "match": "labor market",
+      "after": "remains resilient"
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "labor market still shows signals of resilience",
+    "meetings": [
+     276,
+     277,
+     278,
+     279
+    ]
+   },
+   {
+    "text": "labor market pressures",
+    "meetings": [
+     276,
+     277,
+     278,
+     279
+    ]
+   },
+   {
+    "text": "tight labor market",
+    "meetings": [
+     280,
+     281
+    ]
+   },
+   {
+    "text": "labor market remains resilient",
+    "meetings": [
+     282,
+     283
+    ]
+   }
+  ]
+ }
+}

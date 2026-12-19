@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Macrolexicon</title>
+<meta name="claude:search" content="Macrolexicon: linha do tempo, em português e inglês, das expressões usadas pelo Copom em seus comunicados. A pessoa busca uma palavra e vê quando ela entrou, mudou e saiu do texto, ao lado de Selic, IPCA e desemprego conhecidos na data. Fundo azul-escuro com faixas sobre um eixo comum. Also: Copom statement diff, central bank language tracker, open data API.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--mar:#0a2540;--mar2:#123556;--ceu:#8fd3ff;--rosa:#ff5c8a;--tx:#fff;--tx2:#bcd3e6;--fio:#2d5376}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--mar)}
+body{margin:0;background:var(--mar);color:var(--tx);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.b{padding:clamp(24px,4vw,56px) max(16px,calc((100vw - 1080px)/2))}
+h1{font-weight:300;font-size:clamp(32px,7vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h2{font-weight:300;font-size:clamp(26px,4.5vw,36px);line-height:1.1;margin:0 0 14px}
+a{color:var(--ceu)}p{margin:0 0 12px;max-width:68ch}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:1px solid var(--fio);background:none;border-radius:22px;padding:0 16px}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.scroll{overflow-x:auto}
+html[lang=en] [data-l=pt],html[lang=pt-BR] [data-l=en]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:20px;margin-bottom:clamp(20px,4vw,40px)}
+header b{font-weight:600}
+#lang{display:flex}#lang button{font-size:15px;border-radius:0;padding:0 14px}#lang button:first-child{border-radius:8px 0 0 8px;border-right:0}#lang button:last-child{border-radius:0 8px 8px 0}
+#lang button[aria-pressed=true]{background:#fff;color:#0a2540;border-color:#fff;font-weight:600}
+h1{margin-bottom:10px}.sub{color:var(--tx2);margin-bottom:22px}
+form{display:flex;gap:8px;margin:0 0 12px;max-width:640px}
+#q{flex:1;height:52px;font-size:18px;background:#fff;color:#0a2540;border:0;border-radius:8px;padding:0 16px}
+form button{height:52px;border-radius:8px;background:var(--rosa);border:0;color:#0a2540;font-weight:600}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+#chips button{font-size:15px;padding:0 14px}
+#chips button[aria-pressed=true]{background:var(--ceu);color:#0a2540;border-color:var(--ceu)}
+#achado{font-size:clamp(20px,3.4vw,26px);font-weight:300;line-height:1.3;margin:28px 0 20px;max-width:34em;min-height:2.6em}
+#achado b{font-weight:600}
+</style>
+<main>
+<section class="b" style="padding-bottom:0">
+<header><b>Macrolexicon</b><div id="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-label="Português">PT</button><button type="button" data-lang="en" aria-label="English">EN</button></div></header>
+<h1><span data-l="pt">Desde quando o Copom diz isso?</span><span data-l="en">Since when has the Copom said that?</span></h1>
+<p class="sub"><span data-l="pt">A linguagem da economia brasileira, frase por frase. Prévia com os comunicados de 2026.</span><span data-l="en">The language of the Brazilian economy, sentence by sentence. Preview covering the 2026 statements of the central bank’s policy committee.</span></p>
+<form id="f" role="search"><input id="q" type="search" autocomplete="off"><button id="go"></button></form>
+<div id="chips" role="group"></div>
+<p id="achado" aria-live="polite"></p>
+</section>
+<style>
+#plano{padding-top:0}
+.eixo{min-width:calc(var(--n)*41px)}
+.g{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.datas{font-size:14px;color:var(--tx2);border-bottom:1px solid var(--fio);padding-bottom:6px;text-align:center}
+.datas span{display:block}
+.v{padding:12px 0 4px}
+.v p{margin:0 0 6px;font-size:16px;line-height:1.35;position:sticky;left:0;max-width:min(68ch,calc(100vw - 32px))}
+.v b{font-weight:600;color:var(--ceu)}
+.v i{height:14px;background:linear-gradient(var(--fio),var(--fio)) center/100% 1px no-repeat}
+.v i.on{background:var(--ceu)}.v i.ini{border-radius:7px 0 0 7px;margin-left:6%}.v i.fim{border-radius:0 7px 7px 0;margin-right:6%}.v i.ini.fim{border-radius:7px}
+.vazio{padding:20px 0;color:var(--tx2)}
+.faixa{border-top:1px solid var(--fio);margin-top:14px;padding-top:10px}
+.faixa h3{font-size:15px;font-weight:600;margin:0;position:sticky;left:0;width:max-content;max-width:calc(100vw - 32px)}
+.faixa svg{display:block;width:100%;height:74px;overflow:visible}
+</style>
+<section class="b" id="plano"><div class="scroll"><div class="eixo" id="eixo"></div></div></section>
+<style>
+#det{background:var(--mar2)}
+.r{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 32px;padding:20px 0;border-top:1px solid var(--fio)}
+.r h3{font-size:19px;font-weight:600;margin:0;line-height:1.3}
+.r .e{display:inline-block;font-size:14px;border-radius:4px;padding:2px 9px;background:#1f4a73;margin:6px 0}
+.r .e.changed,.r .e.left,.r .e.entered,.r .e.returned{background:var(--rosa);color:#0a2540;font-weight:600}
+.r dl{margin:4px 0 0;font-size:15px;color:var(--tx2);display:grid;gap:3px}.r dl div{display:flex;flex-wrap:wrap;gap:0 6px}.r dt::after{content:":"}.r dd{margin:0;color:var(--tx)}
+.fr{margin:0 0 14px}.fr p{margin:0;font-size:17px}.fr .or{font-size:15px;color:var(--tx2);margin-top:8px;padding-left:12px;border-left:2px solid var(--fio)}.fr .or b{color:#fff;font-weight:600}
+.r .so{font-size:15px;color:var(--ceu);margin:0 0 6px}
+mark{background:var(--ceu);color:#0a2540;padding:0 3px;border-radius:3px}
+.fr button{font-size:14px;padding:0 12px;margin-top:6px;border-radius:8px}
+@media(min-width:760px){.r{grid-template-columns:270px minmax(0,1fr)}}
+</style>
+<section class="b" id="det"><h2><span data-l="pt">Reunião por reunião</span><span data-l="en">Meeting by meeting</span></h2><p><span data-l="pt">Os indicadores mostram só o que já estava publicado no dia de cada decisão. Estar lado a lado não significa que um causou o outro.</span><span data-l="en">Indicators show only what had been published by the day of each decision. Appearing side by side does not mean one caused the other.</span></p><div id="lista"></div></section>
+<style>
+#api{background:var(--ceu);color:#0a2540}#api a{color:#0a2540;font-weight:600}
+#api table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:16px}#api td{border-top:1px solid #4d9bcb;padding:10px 12px 10px 0;vertical-align:top}
+#api td:first-child{width:48%;font-size:15px;overflow-wrap:anywhere}
+#api pre{background:var(--mar);color:#fff;padding:16px;border-radius:8px;font-size:14px;line-height:1.5;margin:0 0 10px}
+#api button{border-color:#0a2540}
+footer{font-size:15px;color:var(--tx2)}footer li{margin-bottom:8px;max-width:70ch}footer ul{padding-left:20px}
+</style>
+<section class="b" id="api"><h2><span data-l="pt">Dados abertos e API</span><span data-l="en">Open data and API</span></h2><p><span data-l="pt">A página lê os mesmos arquivos que você pode usar. São arquivos estáticos, sem chave de acesso. O caminho <code>/v1/</code> só muda se o formato mudar.</span><span data-l="en">This page reads the same files you can use. They are static files, with no access key. The <code>/v1/</code> path changes only if the format does.</span></p>
+<table><tbody>
+<tr><td><a href="v1/meetings.json">/v1/meetings.json</a></td><td><span data-l="pt">Datas, decisões, Selic e links</span><span data-l="en">Dates, decisions, Selic rate and links</span></td></tr>
+<tr><td><a href="v1/sentences.csv">/v1/sentences.csv</a></td><td><span data-l="pt">Cada frase em português e inglês, com identificador fixo</span><span data-l="en">Every sentence in Portuguese and English, with a fixed identifier</span></td></tr>
+<tr><td><a href="v1/context.csv">/v1/context.csv</a></td><td><span data-l="pt">Indicadores, data de publicação e fonte</span><span data-l="en">Indicators, publication date and source</span></td></tr>
+<tr><td><a href="v1/terms/index.json">/v1/terms/index.json</a></td><td><span data-l="pt">Linhas do tempo prontas, uma por verbete, nos dois idiomas</span><span data-l="en">Ready-made timelines, one per entry, in both languages</span></td></tr>
+</tbody></table>
+<pre class="scroll" id="cod">import pandas as pd
+base = "https://macrolexicon.org/v1/"
+s = pd.read_csv(base + "sentences.csv")
+s[s.text_en.str.contains("output gap")][["date", "text_pt", "text_en"]]</pre>
+<button id="cc" type="button"></button>
+<p style="margin-top:16px"><span data-l="pt">O endereço macrolexicon.org já é do projeto, mas ainda não está no ar. Até o lançamento, os arquivos só abrem dentro desta página.</span><span data-l="en">The address macrolexicon.org belongs to the project but is not live yet. Until launch, the files open only inside this page.</span></p>
+<p><span data-l="pt">Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. A base é aberta, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar.</span><span data-l="en">Statement texts: Banco Central do Brasil. IPCA and unemployment: IBGE. The database is open under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> license: use it freely, credit the source and keep open any derived database you publish.</span></p></section>
+<footer class="b"><h2><span data-l="pt">Como ler</span><span data-l="en">How to read this</span></h2><ul>
+<li><span data-l="pt"><b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda, a reunião recebe o selo "Mudou".</span><span data-l="en">A <b>wording</b> is the expression with up to four words before and five after, without crossing punctuation. If it changes, the meeting is marked "Changed".</span></li>
+<li><span data-l="pt">"Já estava no início" não quer dizer que a expressão nasceu ali. Esta prévia começa em janeiro de 2026.</span><span data-l="en">"There from the start" does not mean the expression was born there. This preview starts in January 2026.</span></li>
+<li><span data-l="pt">A versão em inglês usa a tradução oficial do Banco Central, e a busca lê o texto do idioma escolhido. Se houver diferença, vale o original em português.</span><span data-l="en">The English version uses the central bank’s official translation, and the search reads the text of the selected language. If the two differ, the Portuguese original prevails.</span></li>
+<li><span data-l="pt">Nos verbetes sugeridos, avisamos quando a formulação mudou em só um dos idiomas. Na busca livre esse aviso não aparece.</span><span data-l="en">For the suggested entries, we flag wording that changed in only one language. Free searches do not carry this flag.</span></li>
+<li><span data-l="pt">A busca ignora acentos e maiúsculas e encontra palavras pelo começo: "desaceler" acha "desaceleração" e "desacelerou".</span><span data-l="en">Search ignores case and finds words by their beginning: "decelerat" finds "deceleration" and "decelerated".</span></li>
+<li><span data-l="pt">A lista de votantes, a tabela de projeções e sua nota de rodapé ficam fora da busca.</span><span data-l="en">The list of voters, the projections table and its footnote are not searched.</span></li>
+<li><span data-l="pt">O desemprego não tem ajuste sazonal. Ele costuma subir no começo do ano e cair no segundo semestre.</span><span data-l="en">Unemployment is not seasonally adjusted. It usually rises early in the year and falls in the second half.</span></li>
+<li><span data-l="pt">Os textos foram transcritos das páginas oficiais, cujo link acompanha cada reunião.</span><span data-l="en">Texts were transcribed from the official pages, linked at each meeting.</span></li>
+</ul><p><span data-l="pt">Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.</span><span data-l="en">Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.</span></p></footer>
+</main>
+<script src="timeline.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const T={
+pt:{html:'pt-BR',mon:'jan fev mar abr mai jun jul ago set out nov dez'.split(' '),go:'Buscar',ql:'Palavra ou expressão',ph:'petróleo, câmbio, política fiscal',chips:'Verbetes sugeridos',plano:'Linha do tempo das formulações',load:'Carregando os comunicados.',fail:'Não foi possível carregar os comunicados. Recarregue a página.',short:'Digite pelo menos duas letras.',
+ none:(n,k)=>`${n} não aparece em nenhum dos ${k} comunicados de 2026.`,tip:'Nenhuma ocorrência. Tente o começo da palavra ou um dos verbetes sugeridos.',
+ from:(n,d)=>`${n} entrou em ${d}`,start:n=>`${n} já estava no primeiro comunicado da série`,left:d=>` e saiu do texto em ${d}. `,stay:' e segue no texto mais recente. ',one:'A formulação nunca mudou.',many:k=>`Teve ${k} formulações diferentes.`,
+ state:{series_start:'Já estava no início',not_yet:'Ainda não aparece',entered:'Entrou',returned:'Voltou',same:'Igual',changed:'Mudou',left:'Saiu',absent:'Ausente'},noshow:'Não aparece',nohere:'A expressão não aparece neste comunicado.',
+ onlyT:'A formulação mudou só na tradução oficial.',onlyO:'A formulação mudou só no original em português.',
+ dec:{hold:'manteve em',cut:'reduziu para',raise:'elevou para'},un:'Desemprego',nodata:'sem dado',q:'trimestre até ',link:n=>`Comunicado da ${n}ª reunião`,cite:'Copiar citação',ok:'Copiado',ko:'Não foi possível copiar',ex:'Copiar exemplo',
+ src:(n,d)=>`Copom, comunicado da ${n}ª reunião, ${d}`,seen:'Aparece em ',s1:'Selic decidida, % ao ano',s2:'IPCA em 12 meses conhecido na data, %',s3:'Desemprego conhecido na data, %'},
+en:{html:'en',mon:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),go:'Search',ql:'Word or expression',ph:'oil, currency, fiscal policy',chips:'Suggested entries',plano:'Timeline of wordings',load:'Loading the statements.',fail:'The statements could not be loaded. Please reload the page.',short:'Type at least two letters.',
+ none:(n,k)=>`${n} does not appear in any of the ${k} statements of 2026.`,tip:'No matches. Search reads the official English text: try an English word, its first letters or a suggested entry.',
+ from:(n,d)=>`${n} entered on ${d}`,start:n=>`${n} was already in the first statement of the series`,left:d=>` and left the text on ${d}. `,stay:' and is still in the latest text. ',one:'The wording never changed.',many:k=>`It had ${k} different wordings.`,
+ state:{series_start:'There from the start',not_yet:'Not there yet',entered:'Entered',returned:'Returned',same:'Same',changed:'Changed',left:'Left',absent:'Absent'},noshow:'Not found',nohere:'The expression does not appear in this statement.',
+ onlyT:'The wording changed only in the official translation.',onlyO:'The wording changed only in the Portuguese original.',
+ dec:{hold:'held at',cut:'cut to',raise:'raised to'},un:'Unemployment',nodata:'no data',q:'3 months to ',link:n=>`Statement of the ${ord(n)} meeting`,cite:'Copy citation',ok:'Copied',ko:'Could not copy',ex:'Copy example',
+ src:(n,d)=>`Copom, statement of the ${ord(n)} meeting, ${d}, official translation`,seen:'Appears on ',s1:'Selic rate decided, % a year',s2:'12-month IPCA inflation known on the date, %',s3:'Unemployment known on the date, %'}};
+const ord=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const {TERMS,timeline,divergence,find,norm,regex}=Timeline;
+const store={get(){try{return localStorage.getItem('lang')}catch{}},set(v){try{localStorage.setItem('lang',v)}catch{}}};
+const slug=s=>norm(s).replace(/\s+/g,'-');
+let L='pt',t,R=[],F=[],C=[],at=TERMS[0];
+const dia=d=>`${+d.slice(8)} ${t.mon[d.slice(5,7)-1]} ${d.slice(0,4)}`,mes=d=>`${t.mon[d.slice(5,7)-1]}${L==='pt'?'/':' '}${d.slice(0,4)}`,num=(v,c)=>L==='pt'?v.toFixed(c).replace('.',','):v.toFixed(c);
+const acha=s=>TERMS.find(e=>norm(e[L].name)===norm(s))||{free:1,pt:{name:s},en:{name:s}};
+const marca=(s,oc,tag)=>{let o='',p=0;for(const x of oc){o+=h(s.slice(p,x.start))+`<${tag}>`+h(s.slice(x.start,x.end))+`</${tag}>`;p=x.end}return o+h(s.slice(p))};
+function achado(l,e){
+  const P=l.points,c=P.filter(p=>p.occurrences.length),n='<b>'+h(e[L].name)+'</b>';
+  if(!c.length)return t.none(n,P.length);
+  const i=P.indexOf(c[0]),u=P.indexOf(c.at(-1)),k=l.wordings.length;
+  return (i?t.from(n,dia(P[i].date)):t.start(n))+(u<P.length-1?t.left(dia(P[u+1].date)):t.stay)+(k===1?t.one:t.many(k));
+}
+function faixa(nome,v,c){
+  const n=v.length,ok=v.filter(z=>z!==null);if(!ok.length)return '';
+  const lo=Math.min(...ok),hi=Math.max(...ok),y=z=>hi===lo?48:60-(z-lo)/(hi-lo)*26,x=i=>(i+.5)/n*100;
+  const tr=v.map((z,i)=>z!==null&&i&&v[i-1]!==null?`<line x1="${x(i-1)}%" y1="${y(v[i-1])}" x2="${x(i)}%" y2="${y(z)}" stroke="#8fd3ff" stroke-width="2"/>`:'').join('');
+  const pn=v.map((z,i)=>z===null?'':`<circle cx="${x(i)}%" cy="${y(z)}" r="4" fill="#fff"/><text x="${x(i)}%" y="${y(z)-10}" text-anchor="middle" font-size="14" fill="#fff">${num(z,c)}</text>`).join('');
+  return `<div class="faixa"><h3>${nome}</h3><svg role="img" aria-label="${nome}: ${v.map(z=>z===null?t.nodata:num(z,c)).join('; ')}">${tr}${pn}</svg></div>`;
+}
+const ctx=(r,i)=>C.find(c=>c.meeting===r&&c.indicator===i);
+function mostra(e){
+  at=e;const l=timeline(R,F,e,L),n=R.length,dv=e.free?null:divergence(timeline(R,F,e,'pt'),timeline(R,F,e,'en'));
+  $('q').value=e[L].name;$('achado').innerHTML=achado(l,e);
+  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===e.slug));
+  const x=$('eixo');x.style.setProperty('--n',n);
+  const re=regex(e,L),neg=s=>{re.lastIndex=0;const m=re.exec(norm(s));return m?marca(s,[{start:m.index,end:m.index+m[0].length}],'b'):h(s)};
+  x.innerHTML=`<div class="g datas">${R.map(r=>`<span>${t.mon[r.date.slice(5,7)-1]}</span>`).join('')}</div>`+
+   (l.wordings.map(v=>`<div class="v"><p>${neg(v.text)}</p><div class="g" role="img" aria-label="${t.seen}${v.meetings.map(r=>dia(R.find(q=>q.meeting===r).date)).join(', ')}">${R.map((r,i)=>{const on=k=>R[k]&&v.meetings.includes(R[k].meeting);return `<i class="${on(i)?'on'+(on(i-1)?'':' ini')+(on(i+1)?'':' fim'):''}"></i>`}).join('')}</div></div>`).join('')||`<p class="vazio">${t.tip}</p>`)+
+   faixa(t.s1,R.map(r=>r.selic_rate),2)+faixa(t.s2,R.map(r=>ctx(r.meeting,'ipca_12m')?.value??null),2)+faixa(t.s3,R.map(r=>ctx(r.meeting,'unemployment_3m')?.value??null),1);
+  $('lista').innerHTML=l.points.map((p,i)=>{const r=R[i],d=ctx(r.meeting,'unemployment_3m'),c=ctx(r.meeting,'ipca_12m'),ids=[...new Set(p.occurrences.map(o=>o.sentence_id))];
+   const so=dv?.changed_only_in_translation.includes(r.meeting)?t.onlyT:dv?.changed_only_in_original.includes(r.meeting)?t.onlyO:'';
+   return `<article class="r"><div><h3>${dia(r.date)}</h3><span class="e ${p.state}">${l.wordings.length?t.state[p.state]:t.noshow}</span>${so?`<p class="so">${so}</p>`:''}<dl><div><dt>Selic</dt><dd>${t.dec[r.decision]} ${num(r.selic_rate,2)}%</dd></div><div><dt>IPCA</dt><dd>${c?`${num(c.value,2)}% (${mes(c.reference_period)})`:t.nodata}</dd></div><div><dt>${t.un}</dt><dd>${d?`${num(d.value,1)}% (${t.q}${mes(d.reference_period)})`:t.nodata}</dd></div></dl><a href="${h(r['url_'+L])}">${t.link(r.meeting)}</a></div><div>${ids.map(id=>{const f=F.find(q=>q.id===id);
+     return `<div class="fr"><p>${marca(f['text_'+L].normalize('NFC'),p.occurrences.filter(o=>o.sentence_id===id),'mark')}</p>${L==='en'?`<p class="or" lang="pt-BR">${marca(f.text_pt.normalize('NFC'),e.free?[]:find([f],e,'pt'),'b')}</p>`:''}<button type="button" data-id="${id}">${t.cite}</button></div>`}).join('')||`<p style="color:var(--tx2)">${t.nohere}</p>`}</div></article>`}).join('');
+}
+const end=()=>history.replaceState(null,'',`#${L}/${at.free?encodeURIComponent(at[L].name):slug(at[L].name)}`);
+function idioma(l){
+  L=l;t=T[l];document.documentElement.lang=t.html;
+  $('go').textContent=t.go;$('q').placeholder=t.ph;$('q').setAttribute('aria-label',t.ql);$('cc').textContent=t.ex;
+  $('chips').setAttribute('aria-label',t.chips);$('plano').setAttribute('aria-label',t.plano);
+  $('chips').innerHTML=TERMS.map(e=>`<button type="button" data-s="${e.slug}">${e[L].name}</button>`).join('');
+  document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  if(R.length)mostra(at);else $('achado').textContent=t.load;
+}
+async function copia(b,s){const o=b.textContent;try{await navigator.clipboard.writeText(s);b.textContent=t.ok}catch{b.textContent=t.ko}setTimeout(()=>b.textContent=o,1600)}
+$('lang').onclick=e=>{const l=e.target.dataset.lang;if(l&&l!==L){idioma(l);store.set(l);if(R.length)end()}};
+$('chips').onclick=e=>{const s=e.target.dataset.s;if(s&&R.length){mostra(TERMS.find(x=>x.slug===s));end()}};
+$('f').onsubmit=e=>{e.preventDefault();if(!R.length)return;const s=$('q').value.trim();if(s.length<2){$('achado').textContent=t.short;return}mostra(acha(s));end();document.activeElement.blur()};
+$('lista').onclick=e=>{const id=e.target.dataset.id;if(!id)return;const f=F.find(q=>q.id===id),r=R.find(q=>q.meeting===f.meeting);copia(e.target,`"${f['text_'+L]}" (${t.src(r.meeting,dia(r.date))}. ${r['url_'+L]})`)};
+$('cc').onclick=e=>copia(e.target,$('cod').textContent);
+const doHash=()=>{const m=/^#(pt|en)(?:\/(.+))?$/.exec(location.hash);if(!m)return;let s='';try{s=decodeURIComponent(m[2]||'')}catch{}return{l:m[1],s}};
+const vai=s=>s&&(TERMS.find(e=>slug(e[L].name)===slug(s))||acha(s));
+addEventListener('hashchange',()=>{const k=doHash();if(!k||!R.length)return;if(k.l!==L)idioma(k.l);const e=vai(k.s);if(e)mostra(e)});
+window.claude?.hot?.snapshot(()=>({lang:L,name:at[L].name}));
+async function inicia(d){
+  const k=doHash(),g=store.get();idioma(k?.l||(T[d?.lang]?d.lang:T[g]?g:/^pt/i.test(navigator.language)?'pt':'en'));
+  try{const x=await Promise.all(['meetings','sentences','context'].map(n=>fetch(`v1/${n}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()})));[R,F,C]=x;mostra(vai(k?k.s:d?.name)||at)}
+  catch{$('achado').textContent=t.fail}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+ {
+  "slug": "output-gap",
+  "name_pt": "hiato do produto",
+  "name_en": "output gap",
+  "file": "terms/output-gap.json"
+ },
+ {
+  "slug": "labor-market",
+  "name_pt": "mercado de trabalho",
+  "name_en": "labor market",
+  "file": "terms/labor-market.json"
+ },
+ {
+  "slug": "calibration",
+  "name_pt": "calibração",
+  "name_en": "calibration",
+  "file": "terms/calibration.json"
+ },
+ {
+  "slug": "global-environment",
+  "name_pt": "ambiente externo",
+  "name_en": "global environment",
+  "file": "terms/global-environment.json"
+ },
+ {
+  "slug": "serenity",
+  "name_pt": "serenidade",
+  "name_en": "serenity",
+  "file": "terms/serenity.json"
+ },
+ {
+  "slug": "deanchoring",
+  "name_pt": "desancoragem",
+  "name_en": "deanchoring",
+  "file": "terms/deanchoring.json"
+ }
+]

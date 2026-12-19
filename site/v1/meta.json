@@ -1,0 +1,19 @@
+{
+ "version": "1",
+ "status": "preview",
+ "generated_on": "2026-12-19",
+ "documents": 8,
+ "sentences": 148,
+ "first_meeting": 276,
+ "last_meeting": 283,
+ "languages": [
+  "pt",
+  "en"
+ ],
+ "authoritative_language": "pt",
+ "data_license": "ODbL-1.0",
+ "text_source": "Banco Central do Brasil",
+ "indicator_source": "IBGE",
+ "notice_pt": "Projeto independente, sem vínculo com o Banco Central do Brasil.",
+ "notice_en": "Independent project, not affiliated with the Banco Central do Brasil."
+}

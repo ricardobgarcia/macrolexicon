@@ -1,0 +1,17 @@
+meeting,indicator,value,unit,reference_period,published_on,source_url
+276,unemployment_3m,5.2,percent,2025-11,2025-12-30,https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45581-no-trimestre-encerrado-em-novembro-desocupacao-cai-para-5-2-a-menor-taxa-desde-2012
+277,unemployment_3m,5.4,percent,2026-01,2026-03-05,https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45989-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-janeiro
+278,unemployment_3m,5.8,percent,2026-02,2026-03-27,https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46206-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-fevereiro
+279,unemployment_3m,5.8,percent,2026-04,2026-05-28,https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46888-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-abril
+280,unemployment_3m,5.4,percent,2026-06,2026-07-30,https://www.metropoles.com/brasil/ibge-desemprego-recua-no-trimestre-encerrado-em-junho-e-fica-em-54
+281,unemployment_3m,5.3,percent,2026-07,2026-08-27,https://www.folhavitoria.com.br/economia/pnad-continua-desemprego-no-pais-fica-em-53-no-trimestre-encerrado-em-julho-diz-ibge/
+282,unemployment_3m,5.2,percent,2026-09,2026-10-30,https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html
+283,unemployment_3m,5.1,percent,2026-10,2026-11-27,https://agenciagov.ebc.com.br/noticias/202611/desemprego-cai-no-pais-e-iguala-menor-patamar-da-serie
+276,ipca_12m,4.26,percent,2025-12,2026-01-09,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+277,ipca_12m,3.81,percent,2026-02,2026-03-12,https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_fev.pdf
+278,ipca_12m,4.14,percent,2026-03,2026-04-10,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+279,ipca_12m,4.72,percent,2026-05,2026-06-12,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+280,ipca_12m,4.64,percent,2026-06,2026-07-10,https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_jun.pdf
+281,ipca_12m,4.22,percent,2026-08,2026-09-11,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+282,ipca_12m,4.58,percent,2026-09,2026-10-09,https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html
+283,ipca_12m,4.63,percent,2026-10,2026-11-12,https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_out.pdf

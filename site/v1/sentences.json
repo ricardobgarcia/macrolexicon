@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "st276-p01-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo ainda se mantém incerto em função da conjuntura e da política econômica nos Estados Unidos, com reflexos nas condições financeiras globais.",
+  "text_en": "The global environment still remains uncertain due to the economic policy and economic outlook in the United States, altering global financial conditions."
+ },
+ {
+  "id": "st276-p01-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por tensão geopolítica.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened geopolitical tensions."
+ },
+ {
+  "id": "st276-p02-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores segue apresentando, conforme esperado, trajetória de moderação no crescimento da atividade econômica, enquanto o mercado de trabalho ainda mostra sinais de resiliência.",
+  "text_en": "Regarding the domestic scenario, the set of indicators continues to show, as expected, a path of moderation on economic growth, while the labor market still shows signals of resilience."
+ },
+ {
+  "id": "st276-p02-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e as medidas subjacentes seguiram apresentando arrefecimento, mas mantiveram-se acima da meta para a inflação.",
+  "text_en": "In recent releases, headline inflation and measures of underlying inflation continued to improve but remained above the inflation target."
+ },
+ {
+  "id": "st276-p03-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 4,0% e 3,8%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 4.0% and 3.8%, respectively."
+ },
+ {
+  "id": "st276-p03-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o terceiro trimestre de 2027, atual horizonte relevante de política monetária, situa-se em 3,2 % no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projections for the third quarter of 2027, currently the relevant horizon for monetary policy, stand at 3.2% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st276-p04-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, seguem mais elevados do que o usual.",
+  "text_en": "The risks to the inflation scenarios, both to the upside and to the downside, continue to be higher than usual."
+ },
+ {
+  "id": "st276-p04-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; e (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; and (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency."
+ },
+ {
+  "id": "st276-p04-s03",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente do choque de comércio e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade shock and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st276-p05-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando os impactos do contexto geopolítico na inflação brasileira, e como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor impacts of the geopolitical context on domestic inflation, and how the developments on domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st276-p05-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O cenário segue sendo marcado por expectativas desancoradas, projeções de inflação elevadas, resiliência na atividade econômica e pressões no mercado de trabalho.",
+  "text_en": "The current scenario continues to be marked by deanchored inflation expectations, high inflation projections, resilience on economic activity and labor market pressures."
+ },
+ {
+  "id": "st276-p06-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu manter a taxa básica de juros em 15,00% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to maintain the Selic rate at 15.00% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st276-p06-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st276-p07-s01",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O cenário atual, marcado por elevada incerteza, exige cautela na condução da política monetária.",
+  "text_en": "The current scenario, marked by heightened uncertainty, requires a cautious stance in monetary policy."
+ },
+ {
+  "id": "st276-p07-s02",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O Comitê avalia que a estratégia em curso tem se mostrado adequada para assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee evaluates that the present strategy has been proving appropriate to ensure the convergence of inflation to the target."
+ },
+ {
+  "id": "st276-p07-s03",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 7,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Em ambiente de inflação menor e transmissão da política monetária mais evidentes, a estratégia envolve calibração do nível de juros.",
+  "text_en": "In a context of more evident lower inflation and monetary policy transmission, the strategy entails interest rate calibration."
+ },
+ {
+  "id": "st276-p07-s04",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 7,
+  "sentence": 4,
+  "unit": "sentence",
+  "text_pt": "O Comitê antevê, em se confirmando o cenário esperado, iniciar a flexibilização da política monetária em sua próxima reunião, porém reforça que manterá a restrição adequada para assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee foresees, the expected scenario confirmed, to initiate the flexibilization of its monetary policy stance in its next meeting, however highlighting that it will keep monetary policy at a contractionary level to ensure convergence to the inflation target."
+ },
+ {
+  "id": "st276-p07-s05",
+  "meeting": 276,
+  "date": "2026-01-28",
+  "paragraph": 7,
+  "sentence": 5,
+  "unit": "sentence",
+  "text_pt": "O compromisso com a meta impõe serenidade quanto ao ritmo e à magnitude do ciclo, que dependerão da evolução de fatores que permitam maior confiança no atingimento da meta para a inflação no horizonte relevante para a condução da política monetária.",
+  "text_en": "The commitment to the inflation target imposes serenity regarding the pace and the magnitude of the easing cycle, which will depend on the evolution of factors that allow greater confidence in meeting the inflation target at the relevant horizon for the conduct of monetary policy."
+ },
+ {
+  "id": "st277-p01-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo tornou-se mais incerto, em função do acirramento de conflitos geopolíticos no Oriente Médio, com reflexos nas condições financeiras globais.",
+  "text_en": "The global environment became more uncertain due to escalation of the geopolitical conflicts in the Middle East, altering global financial conditions."
+ },
+ {
+  "id": "st277-p01-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodities prices."
+ },
+ {
+  "id": "st277-p02-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores segue apresentando, conforme esperado, trajetória de moderação no crescimento da atividade econômica, enquanto o mercado de trabalho ainda mostra sinais de resiliência.",
+  "text_en": "Regarding the domestic scenario, the set of indicators continues to show, as expected, a trajectory of moderation on economic growth, while the labor market still shows signals of resilience."
+ },
+ {
+  "id": "st277-p02-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e as medidas subjacentes seguiram apresentando algum arrefecimento, mas mantiveram-se acima da meta para a inflação.",
+  "text_en": "In recent releases, headline inflation and measures of underlying inflation continued to show some improvement but remained above the inflation target."
+ },
+ {
+  "id": "st277-p03-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 4,1% e 3,8%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 4.1% and 3.8%, respectively."
+ },
+ {
+  "id": "st277-p03-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o terceiro trimestre de 2027, atual horizonte relevante de política monetária, situa-se em 3,3% no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projections for the third quarter of 2027, currently the relevant horizon for monetary policy, stand at 3.3% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st277-p04-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, que já se encontravam mais elevados do que o usual, se intensificaram após o início dos conflitos no Oriente Médio.",
+  "text_en": "The risks to the inflation scenarios, both to the upside and to the downside, that were already higher than usual, intensified after the beginning of the Middle East conflicts."
+ },
+ {
+  "id": "st277-p04-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; e (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; and (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency."
+ },
+ {
+  "id": "st277-p04-s03",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente do choque de comércio e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade shock and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st277-p05-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st277-p05-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores do final de 2025 mostraram desaceleração na atividade econômica, enquanto o cenário segue sendo marcado por expectativas desancoradas, projeções de inflação elevadas, e pressões no mercado de trabalho.",
+  "text_en": "The indicators for the end of 2025 showed a softening of economic activity, whereas the current scenario continues to be marked by deanchored inflation expectations, high inflation projections and labor market pressures."
+ },
+ {
+  "id": "st277-p06-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê considera os impactos dos conflitos no Oriente Médio de forma prospectiva, em particular seus efeitos sobre a cadeia de suprimentos global e os preços de commodities que afetam direta e indiretamente a inflação no Brasil.",
+  "text_en": "The Committee considers the impacts of the Middle East conflicts prospectively, particularly their effects on the global supply chain and commodity prices that directly and indirectly affect inflation in Brazil."
+ },
+ {
+  "id": "st277-p06-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nesse momento, as projeções de inflação apresentam distanciamento adicional em relação à meta no horizonte relevante para a política monetária.",
+  "text_en": "Currently, inflation projections for the relevant horizon for the monetary policy present additional distance from the target."
+ },
+ {
+  "id": "st277-p06-s03",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 6,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Ao mesmo tempo, a incerteza acerca dessas projeções foi elevada consideravelmente, em função da falta de clareza sobre a duração dos conflitos e de seus efeitos sobre os condicionantes dos modelos de projeção analisados.",
+  "text_en": "At the same time, the uncertainty around those projections has considerably increased, due to the lack of clarity about the duration of the conflicts and their effects on the conditioning variables of the projection models."
+ },
+ {
+  "id": "st277-p06-s04",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 6,
+  "sentence": 4,
+  "unit": "sentence",
+  "text_pt": "O Comitê julgou apropriado dar início ao ciclo de calibração da política monetária, na medida em que o período prolongado de manutenção da taxa básica de juros em patamar contracionista propiciou evidências da transmissão da política monetária sobre a desaceleração da atividade econômica, criando condições para que ajustes no ritmo dessa calibração, à luz de novas informações, sejam possíveis de forma a assegurar o nível compatível com a convergência da inflação à meta.",
+  "text_en": "The Committee deemed it appropriate to begin the monetary policy calibration cycle, insofar as the prolonged period of the Selic at a contractionary level gave enough evidence about monetary policy transmission to the economic deceleration, creating the conditions under which adjustments to the pace of this calibration, in light of new information, can be made so as to ensure convergence to the inflation target."
+ },
+ {
+  "id": "st277-p07-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu reduzir a taxa básica de juros para 14,75% a.a. e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to reduce the Selic rate to 14.75% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st277-p07-s02",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st277-p08-s01",
+  "meeting": 277,
+  "date": "2026-03-18",
+  "paragraph": 8,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "No cenário atual, caracterizado por forte aumento da incerteza, o Comitê reafirma serenidade e cautela na condução da política monetária, de forma que os passos futuros do processo de calibração da taxa básica de juros possam incorporar novas informações que aumentem a clareza sobre a profundidade e a extensão dos conflitos no Oriente Médio, assim como seus efeitos diretos e indiretos sobre o nível de preços ao longo do tempo.",
+  "text_en": "In the current scenario, marked by heightened uncertainty, the Committee reaffirms serenity and cautiousness in the conduction of monetary policy, so that future steps of interest rate calibration could incorporate new information about the depth and duration of the conflicts in the Middle East, as well as their direct and indirect effects over time on the price level."
+ },
+ {
+  "id": "st278-p01-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo permanece incerto, em função da indefinição a respeito da duração, extensão, e desdobramentos dos conflitos geopolíticos no Oriente Médio, com reflexos nas condições financeiras globais.",
+  "text_en": "The global environment remains uncertain due to the lack of clarity about the duration, extent and consequences of the geopolitical conflicts in the Middle East, altering global financial conditions."
+ },
+ {
+  "id": "st278-p01-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodities prices."
+ },
+ {
+  "id": "st278-p02-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores segue apresentando, conforme esperado, trajetória de moderação no crescimento da atividade econômica, enquanto o mercado de trabalho ainda mostra sinais de resiliência.",
+  "text_en": "Regarding the domestic scenario, the set of indicators continues to show, as expected, a trajectory of moderation on economic growth, while the labor market still shows signals of resilience."
+ },
+ {
+  "id": "st278-p02-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e as medidas subjacentes aceleraram, distanciando-se adicionalmente da meta para a inflação.",
+  "text_en": "In recent releases, headline inflation and measures of underlying inflation have risen, moving further away from the inflation target."
+ },
+ {
+  "id": "st278-p03-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 4,9% e 4,0%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 4.9% and 4.0%, respectively."
+ },
+ {
+  "id": "st278-p03-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o quarto trimestre de 2027, atual horizonte relevante de política monetária, situa-se em 3,5% no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projections for the fourth quarter of 2027, currently the relevant horizon for monetary policy, stand at 3.5% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st278-p04-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual, perante a indefinição acerca dos conflitos no Oriente Médio.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual, given the uncertainty regarding the Middle East conflicts."
+ },
+ {
+  "id": "st278-p04-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem de restrições de oferta de petróleo e seus derivados; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; e (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from supply constraints in oil and its derivatives; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; and (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency."
+ },
+ {
+  "id": "st278-p04-s03",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st278-p05-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st278-p05-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade econômica mostram recuperação em relação ao último trimestre de 2025, mantendo-se consistentes com uma trajetória de desaceleração no acumulado de 2026, enquanto o cenário segue sendo marcado por expectativas desancoradas, projeções de inflação elevadas, e pressões no mercado de trabalho.",
+  "text_en": "Recent indicators of economic activity show a recovery in comparison to 2025Q4, remaining consistent with a trajectory of deceleration for the full year of 2026, while the current scenario continues to be marked by deanchored inflation expectations, high inflation projections and labor market pressures."
+ },
+ {
+  "id": "st278-p06-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê considera os impactos dos conflitos no Oriente Médio de forma prospectiva, em particular seus efeitos sobre a cadeia de suprimentos global e os preços de commodities que afetam direta e indiretamente a inflação no Brasil.",
+  "text_en": "The Committee considers the impacts of the Middle East conflicts prospectively, particularly their effects on the global supply chain and commodity prices that directly and indirectly affect inflation in Brazil."
+ },
+ {
+  "id": "st278-p06-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nesse momento, as projeções de inflação apresentam distanciamento adicional em relação à meta no horizonte relevante para a política monetária.",
+  "text_en": "Currently, inflation projections for the relevant horizon for the monetary policy present additional distance from the target."
+ },
+ {
+  "id": "st278-p06-s03",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 6,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Ao mesmo tempo, a incerteza acerca dessas projeções foi elevada consideravelmente, em função da falta de clareza sobre a duração dos conflitos e de seus efeitos sobre os condicionantes dos modelos de projeção analisados.",
+  "text_en": "At the same time, the uncertainty around those projections has considerably increased, due to the lack of clarity about the duration of the conflicts in the Middle East and their effects on the conditioning variables of the projection models."
+ },
+ {
+  "id": "st278-p06-s04",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 6,
+  "sentence": 4,
+  "unit": "sentence",
+  "text_pt": "O Comitê julgou apropriado dar sequência ao ciclo de calibração da política monetária, na medida em que o período prolongado de manutenção da taxa básica de juros em patamar contracionista propiciou evidências da transmissão da política monetária sobre a desaceleração da atividade econômica, criando condições para que ajustes no ritmo e extensão dessa calibração, à luz de novas informações, sejam possíveis de forma a assegurar o nível compatível com a convergência da inflação à meta.",
+  "text_en": "The Committee deemed it appropriate to proceed with the monetary policy calibration cycle, insofar as the prolonged period of the Selic at a contractionary level provided evidence about monetary policy transmission to the economic deceleration, creating the conditions under which adjustments to the pace and extension of this calibration, in light of new information, can be made so as to ensure convergence to the inflation target."
+ },
+ {
+  "id": "st278-p07-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu reduzir a taxa básica de juros para 14,50% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to reduce the Selic rate to 14.50% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st278-p07-s02",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st278-p08-s01",
+  "meeting": 278,
+  "date": "2026-04-29",
+  "paragraph": 8,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "No cenário atual, caracterizado por forte aumento da incerteza, o Comitê reafirma serenidade e cautela na condução da política monetária, de forma que os passos futuros do processo de calibração da taxa básica de juros possam incorporar novas informações que aumentem a clareza sobre a profundidade e a extensão dos conflitos no Oriente Médio, assim como seus efeitos diretos e indiretos sobre o nível de preços ao longo do tempo.",
+  "text_en": "In the current scenario, marked by heightened uncertainty, the Committee reaffirms serenity and cautiousness in the conduction of monetary policy, so that future steps of interest rate calibration can incorporate new information about the depth and duration of the conflicts in the Middle East, as well as their direct and indirect effects over time on the price level."
+ },
+ {
+  "id": "st279-p01-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo permanece incerto em função da indefinição sobre os termos do acordo para cessar os conflitos armados no Oriente Médio e as consequências dos efeitos já materializados desses conflitos até o momento, com reflexos nas condições financeiras globais.",
+  "text_en": "The global environment remains uncertain due to the lack of definition on the terms of the agreement for the end of the armed conflicts in the Middle East, and the consequences of the already materialized effects of these conflicts until this moment, altering global financial conditions."
+ },
+ {
+  "id": "st279-p01-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodities prices."
+ },
+ {
+  "id": "st279-p02-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores mostra aceleração da atividade econômica no primeiro trimestre do ano, com setores mais cíclicos voltando a desempenhar papel significativo, e mercado de trabalho ainda com sinais de resiliência.",
+  "text_en": "Regarding the domestic scenario, the set of indicators shows economic activity acceleration during the first quarter of this year, with cyclical sectors resuming to play a significant role, while the labor market still shows signals of resilience."
+ },
+ {
+  "id": "st279-p02-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e as medidas subjacentes aceleraram, distanciando-se adicionalmente da meta para a inflação, superando seu limite superior na última leitura.",
+  "text_en": "In recent releases, headline inflation and measures of underlying inflation accelerated, moving further away from the inflation target, surpassing the upper limit in the latest print."
+ },
+ {
+  "id": "st279-p03-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 5,30% e 4,10%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 5.30% and 4.10%, respectively."
+ },
+ {
+  "id": "st279-p03-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o quarto trimestre de 2027, atual horizonte relevante de política monetária, situa-se em 3,7% no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projections for the fourth quarter of 2027, currently the relevant horizon for monetary policy, stand at 3.7% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st279-p04-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual."
+ },
+ {
+  "id": "st279-p04-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem de choques de oferta, relacionados ao petróleo e seus derivados, e a efeitos climáticos sobre a produtividade agrícola e custos de energia; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada; e (iv) estímulos à demanda agregada, em particular ao componente de consumo, que tenham como resultado o crescimento da atividade econômica acima do produto potencial, enfraquecendo parte dos canais usuais de transmissão da política monetária.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from supply shocks in oil and its derivatives, and to climate effects upon agricultural productivity and energy costs; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency; and (iv) stimuli to aggregate demand, particularly its consumption component, resulting in economic activity growth above potential output, weakening some of the usual transmission channels of monetary policy."
+ },
+ {
+  "id": "st279-p04-s03",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st279-p05-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st279-p05-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade econômica mostram recuperação em relação ao último trimestre de 2025, mantendo-se consistentes com uma trajetória de desaceleração no acumulado de 2026.",
+  "text_en": "Recent indicators of economic activity show a recovery in comparison to 2025Q4, remaining consistent with a trajectory of deceleration for the full year of 2026."
+ },
+ {
+  "id": "st279-p05-s03",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 5,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O cenário segue sendo marcado por expectativas desancoradas, projeções de inflação elevadas, e pressões no mercado de trabalho.",
+  "text_en": "The current scenario continues to be marked by deanchored inflation expectations, high inflation projections and labor market pressures."
+ },
+ {
+  "id": "st279-p06-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Nesse momento, as projeções de inflação apresentam distanciamento adicional em relação à meta no horizonte relevante para a política monetária.",
+  "text_en": "Currently, inflation projections present further distancing from the target in the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st279-p06-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Ao mesmo tempo, a incerteza acerca dessas projeções permanece mais elevada que o usual, em função da falta de clareza sobre a trajetória dos condicionantes dos modelos de projeção analisados.",
+  "text_en": "At the same time, uncertainty on these projections remains higher than usual, due to the lack of clarity about the trajectory of the conditioning variables of the projection models considered."
+ },
+ {
+  "id": "st279-p07-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O período prolongado de manutenção da taxa básica de juros em patamar contracionista propiciou evidências da transmissão da política monetária sobre a desaceleração da atividade econômica.",
+  "text_en": "The prolonged period of the basic policy rate at a contractionary level provided evidence about monetary policy transmission to the economic deceleration."
+ },
+ {
+  "id": "st279-p07-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Em decorrência da dinâmica dos riscos associados à evolução dos preços, o Comitê reafirma que a magnitude total do ciclo de calibração será estabelecida à luz de novas informações visando assegurar a convergência da inflação à meta.",
+  "text_en": "Due to the dynamic of the risks associated to the evolution of prices, the Committee reaffirms that the total magnitude of the calibration cycle will be established in light of new information aiming to assure inflation conversion to the target."
+ },
+ {
+  "id": "st279-p08-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 8,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Na avaliação do Comitê, o grau de restrição acumulado pela política monetária permite diferentes trajetórias de taxas de juros compatíveis com a convergência da inflação para a meta.",
+  "text_en": "The Committee evaluates that the degree of restriction accumulated by monetary policy allows different trajectories of the policy rate consistent with inflation convergence to the target."
+ },
+ {
+  "id": "st279-p08-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 8,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os modelos de projeção, utilizando essas trajetórias da taxa básica entre seus condicionantes, estão sujeitos a incertezas acima das usuais na conjuntura atual.",
+  "text_en": "The projection models, utilizing these trajectories of the basic policy rate among its conditioning variables, are subject to higher than usual uncertainties in the current conjuncture."
+ },
+ {
+  "id": "st279-p08-s03",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 8,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Essas incertezas se somam ao cenário de choques de oferta, o que fundamenta a graduação, ao menos parcial, de seus efeitos sobre a dinâmica futura de preços.",
+  "text_en": "These uncertainties add to the supply shocks scenario, which support the gradation, at least partially, of its effects on future price dynamics."
+ },
+ {
+  "id": "st279-p09-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 9,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Nas simulações atuais, a trajetória de política monetária necessária para assegurar a convergência da inflação à meta, no atual horizonte relevante, implicaria que as taxas de inflação projetadas a partir do horizonte relevante vigente na próxima reunião estariam situadas abaixo da meta.",
+  "text_en": "In current simulations, the monetary policy trajectory necessary to ensure inflation convergence to the target in the current relevant horizon would imply that projected inflation rates for the next relevant horizon, starting at next meeting, would fall below the target."
+ },
+ {
+  "id": "st279-p09-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 9,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nessas condições, o Comitê avalia que trajetórias alternativas garantindo a convergência da inflação à meta no primeiro trimestre de 2028, o horizonte relevante a partir de sua próxima decisão, são compatíveis com a suavização na variação dos agregados macroeconômicos.",
+  "text_en": "Under these conditions the Committee assesses that alternative trajectories ensuring convergence of inflation to the target in 2028Q1, the relevant horizon for its next decision, are compatible with smoothening variations of macroeconomic aggregates."
+ },
+ {
+  "id": "st279-p10-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 10,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê julgou apropriado, nesse momento, dar sequência ao ciclo de calibração da política monetária, reduzindo a taxa básica de juros para 14,25% a.a.",
+  "text_en": "The Committee deemed it appropriate, at this moment, to proceed with the monetary policy calibration cycle, reducing the basic policy rate to 14.25% p.a."
+ },
+ {
+  "id": "st279-p11-s01",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 11,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "No cenário atual, caracterizado por forte aumento da incerteza, o Comitê reafirma serenidade e cautela na condução da política monetária.",
+  "text_en": "In the current scenario, marked by heightened uncertainty, the Committee reaffirms serenity and cautiousness in the conduction of monetary policy."
+ },
+ {
+  "id": "st279-p11-s02",
+  "meeting": 279,
+  "date": "2026-06-17",
+  "paragraph": 11,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st280-p01-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo permanece incerto em função da indefinição acerca dos conflitos armados no Oriente Médio e da incerteza sobre a política monetária em algumas economias avançadas.",
+  "text_en": "The global environment remains uncertain due to the lack of definition regarding the armed conflicts in the Middle East and uncertainty surrounding monetary policy in some advanced economies."
+ },
+ {
+  "id": "st280-p01-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodity prices."
+ },
+ {
+  "id": "st280-p02-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores divulgados desde a última reunião sugere uma moderação gradual da atividade econômica, embora ainda em patamar resiliente, com sinais mistos entre setores, e mercado de trabalho aquecido.",
+  "text_en": "Regarding the domestic scenario, the set of indicators released since the last meeting suggests a gradual moderation of economic activity, albeit at a resilient level, with mixed signs across sectors, and a tight labor market."
+ },
+ {
+  "id": "st280-p02-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia desacelerou, porém ainda acima do limite superior da meta, enquanto as medidas subjacentes desaceleraram para patamar ligeiramente abaixo do limite superior da meta.",
+  "text_en": "In recent releases, headline inflation decelerated, though surpassing the upper limit of the target, while measures of underlying inflation decelerated to a level slightly below the upper limit of the target."
+ },
+ {
+  "id": "st280-p03-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 5,0% e 4,2%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 5.0% and 4.2%, respectively."
+ },
+ {
+  "id": "st280-p03-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o primeiro trimestre de 2028, atual horizonte relevante de política monetária, situa-se em 3,2% no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projections for the first quarter of 2028, currently the relevant horizon for monetary policy, stand at 3.2% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st280-p04-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual, com assimetria altista.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual, with an upward asymmetry."
+ },
+ {
+  "id": "st280-p04-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem de choques de oferta, relacionados ao petróleo e seus derivados, e a efeitos climáticos sobre a produtividade agrícola e custos de energia; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada; e (iv) estímulos à demanda agregada, em particular ao componente de consumo, que tenham como resultado o crescimento da atividade econômica acima do produto potencial, enfraquecendo parte dos canais usuais de transmissão da política monetária.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from supply shocks in oil and its derivatives, and to climate effects upon agricultural productivity and energy costs; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency; and (iv) stimuli to aggregate demand, particularly its consumption component, resulting in economic activity growth above potential output, weakening some of the usual transmission channels of monetary policy."
+ },
+ {
+  "id": "st280-p04-s03",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st280-p05-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st280-p05-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade mantêm-se consistentes com uma trajetória de desaceleração no acumulado de 2026.",
+  "text_en": "Recent indicators of economic activity remain consistent with a trajectory of deceleration for the full year of 2026."
+ },
+ {
+  "id": "st280-p05-s03",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 5,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Comitê monitora com atenção a desancoragem adicional das expectativas de inflação para prazos mais longos na medida em que esta contribui para a determinação dos preços e aumenta o custo de desinflação.",
+  "text_en": "The Committee is closely monitoring a further deanchoring of longer-term inflation expectations, insofar as it contributes to price-setting behavior and increases the cost of disinflation."
+ },
+ {
+  "id": "st280-p06-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em decorrência da dinâmica dos riscos associados à evolução dos preços, o Comitê reafirma que a magnitude total do ciclo de calibração será estabelecida à luz de novas informações visando assegurar a convergência da inflação à meta.",
+  "text_en": "Due to the dynamic of the risks associated with the evolution of prices, the Committee reaffirms that the total magnitude of the calibration cycle will be established in light of new information aiming to ensure inflation convergence to the target."
+ },
+ {
+  "id": "st280-p07-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu reduzir a taxa básica de juros para 14,00% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to reduce the Selic rate to 14.00% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st280-p07-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st280-p08-s01",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 8,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O cenário atual, caracterizado por significativo aumento da incerteza, desancoragem das expectativas e riscos elevados em torno do cenário base, demanda serenidade e cautela na condução da política monetária.",
+  "text_en": "The current scenario, marked by heightened uncertainty, deanchoring of expectations, and elevated risks surrounding the reference scenario, requires serenity and cautiousness in the conduct of monetary policy."
+ },
+ {
+  "id": "st280-p08-s02",
+  "meeting": 280,
+  "date": "2026-08-05",
+  "paragraph": 8,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O Comitê seguirá acompanhando a evolução do cenário de forma a manter a restrição adequada para assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee will continue to monitor developments in the scenario in order to keep monetary policy adequately restrictive to ensure convergence to the inflation target."
+ },
+ {
+  "id": "st281-p01-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo permanece incerto em função da indefinição acerca dos conflitos armados no Oriente Médio e da incerteza sobre a política monetária em algumas economias avançadas.",
+  "text_en": "The global environment remains uncertain due to the lack of definition regarding the armed conflicts in the Middle East and uncertainty surrounding monetary policy in some advanced economies."
+ },
+ {
+  "id": "st281-p01-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodity prices."
+ },
+ {
+  "id": "st281-p02-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores divulgados desde a última reunião mostra uma moderação gradual da atividade econômica, principalmente em setores mais cíclicos, embora ainda em patamar resiliente, e mercado de trabalho aquecido.",
+  "text_en": "Regarding the domestic scenario, the set of indicators released since the last meeting shows a gradual moderation of economic activity, particularly in more cyclical sectors, albeit at a resilient level, and a tight labor market."
+ },
+ {
+  "id": "st281-p02-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e a média das medidas subjacentes desaceleraram, situando-se abaixo do limite superior do intervalo de tolerância, porém ainda acima da meta.",
+  "text_en": "In recent releases, headline inflation and the average underlying inflation measures decelerated, falling below the upper limit of the tolerance interval, although still above the target."
+ },
+ {
+  "id": "st281-p03-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus permanecem em valores acima da meta, situando-se em 4,9% e 4,3%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey remained above the inflation target and stand at 4.9% and 4.3%, respectively."
+ },
+ {
+  "id": "st281-p03-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o primeiro trimestre de 2028, atual horizonte relevante de política monetária, situa-se em 3,2% no cenário de referência (Tabela 1).",
+  "text_en": "Copom's inflation projection for the first quarter of 2028, currently the relevant horizon for monetary policy, stands at 3.2% in the reference scenario (Table 1)."
+ },
+ {
+  "id": "st281-p04-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual, com assimetria altista.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual, with an upward asymmetry."
+ },
+ {
+  "id": "st281-p04-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem de choques de oferta, relacionados ao petróleo e seus derivados, e a efeitos climáticos sobre a produtividade agrícola e custos de energia; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto mais positivo; (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada; e (iv) estímulos à demanda agregada, em particular ao componente de consumo, que tenham como resultado o crescimento da atividade econômica acima do produto potencial, enfraquecendo parte dos canais usuais de transmissão da política monetária.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from supply shocks in oil and its derivatives, and to climate effects upon agricultural productivity and energy costs; (ii) a stronger-than-expected resilience of services inflation due to a more positive output gap; (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency; and (iv) stimuli to aggregate demand, particularly its consumption component, resulting in economic activity growth above potential output, weakening some of the usual transmission channels of monetary policy."
+ },
+ {
+  "id": "st281-p04-s03",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks and the scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st281-p05-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st281-p05-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade mantêm-se consistentes com uma trajetória de desaceleração no acumulado de 2026.",
+  "text_en": "Recent indicators of economic activity remain consistent with a trajectory of deceleration for the full year of 2026."
+ },
+ {
+  "id": "st281-p05-s03",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 5,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Comitê monitora com atenção a desancoragem das expectativas de inflação para prazos mais longos na medida em que esta contribui para a determinação dos preços e aumenta o custo de desinflação.",
+  "text_en": "The Committee is closely monitoring the deanchoring of longer-term inflation expectations, insofar as it contributes to price-setting behavior and increases the cost of disinflation."
+ },
+ {
+  "id": "st281-p06-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em decorrência da dinâmica dos riscos associados à evolução dos preços, o Comitê reafirma que a magnitude total do ciclo de calibração será estabelecida à luz de novas informações visando assegurar a convergência da inflação à meta.",
+  "text_en": "Due to the dynamic of the risks associated with the evolution of prices, the Committee reaffirms that the total magnitude of the calibration cycle will be established in light of new information aiming to ensure inflation convergence to the target."
+ },
+ {
+  "id": "st281-p07-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu reduzir a taxa básica de juros para 13,75% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to reduce the Selic rate to 13.75% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st281-p07-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st281-p08-s01",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 8,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O cenário atual, caracterizado por significativo aumento da incerteza, desancoragem das expectativas e riscos elevados em torno do cenário base, demanda serenidade e cautela na condução da política monetária.",
+  "text_en": "The current scenario, marked by heightened uncertainty, deanchoring of expectations, and elevated risks surrounding the reference scenario, requires serenity and cautiousness in the conduct of monetary policy."
+ },
+ {
+  "id": "st281-p08-s02",
+  "meeting": 281,
+  "date": "2026-09-16",
+  "paragraph": 8,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O Comitê seguirá acompanhando a evolução do cenário de forma a manter a restrição adequada para assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee will continue to monitor developments in the scenario in order to keep monetary policy adequately restrictive to ensure convergence to the inflation target."
+ },
+ {
+  "id": "st282-p01-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo tornou-se mais adverso em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.",
+  "text_en": "The global environment became more adverse due to the persistence of the armed conflicts in the Middle East, with upward pressure on oil and its derived products' prices, as well as the tighter monetary policy in advanced economies."
+ },
+ {
+  "id": "st282-p01-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodity prices."
+ },
+ {
+  "id": "st282-p02-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores divulgados desde a última reunião aponta para uma moderação mais acentuada da atividade econômica, principalmente em setores mais cíclicos.",
+  "text_en": "Regarding the domestic scenario, the set of indicators released since the last meeting points to a more pronounced moderation of economic activity, particularly in more cyclical sectors."
+ },
+ {
+  "id": "st282-p02-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O mercado de trabalho permanece resiliente, porém apresentando sinais de desaquecimento na margem.",
+  "text_en": "The labor market remains resilient, albeit showing slowdown signs at the margin."
+ },
+ {
+  "id": "st282-p02-s03",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 2,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia e a média das medidas subjacentes aceleraram, situando-se acima do limite superior do intervalo de tolerância da meta.",
+  "text_en": "In recent releases, headline inflation and the average underlying inflation measures accelerated, placed above the upper limit of the target tolerance interval."
+ },
+ {
+  "id": "st282-p03-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus distanciaram-se adicionalmente em relação à meta desde a última reunião, situando-se em 5,2% e 4,8%, respectivamente.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey moved further away from the target since the last meeting, standing at 5.2% and 4.8%, respectively."
+ },
+ {
+  "id": "st282-p03-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o segundo trimestre de 2028, atual horizonte relevante de política monetária, elevou-se para 3,5% no cenário de referência (Tabela 1), com a incorporação dos choques de oferta materializados desde a última reunião.",
+  "text_en": "Copom's inflation projection for the second quarter of 2028, currently the relevant horizon for monetary policy, increased to 3.5% in the reference scenario (Table 1), incorporating the supply shocks that have materialized since the last meeting."
+ },
+ {
+  "id": "st282-p03-s03",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 3,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Copom relembra que essa projeção utiliza a trajetória da Selic extraída da Focus.",
+  "text_en": "The Committee reiterates that this projection is based on the Selic trajectory from the Focus survey."
+ },
+ {
+  "id": "st282-p04-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual, com assimetria altista.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual, with an upward asymmetry."
+ },
+ {
+  "id": "st282-p04-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem de choques de oferta, relacionados ao petróleo e seus derivados, e a efeitos climáticos sobre a produtividade agrícola e custos de energia; (ii) uma maior resiliência na inflação de serviços do que a projetada em função de um hiato do produto positivo; (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada; e (iv) estímulos à demanda agregada, em particular ao componente de consumo, que tenham como resultado o crescimento da atividade econômica acima do produto potencial, enfraquecendo parte dos canais usuais de transmissão da política monetária.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from supply shocks in oil and its derived products, and to climate effects upon agricultural productivity and energy costs; (ii) a stronger-than-expected resilience of services inflation due to a positive output gap; (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency; and (iv) stimuli to aggregate demand, particularly its consumption component, resulting in economic activity growth above potential output, weakening some of the usual transmission channels of monetary policy."
+ },
+ {
+  "id": "st282-p04-s03",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de condições financeiras mais restritivas, em um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks, as well as tighter financial conditions, in a scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st282-p05-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st282-p05-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade mantêm-se consistentes com uma trajetória de desaceleração no acumulado de 2026.",
+  "text_en": "Recent indicators of economic activity remain consistent with a trajectory of deceleration for the full year of 2026."
+ },
+ {
+  "id": "st282-p05-s03",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 5,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Comitê monitora com atenção a desancoragem das expectativas de inflação para prazos mais longos na medida em que esta contribui para a determinação dos preços e aumenta o custo de desinflação.",
+  "text_en": "The Committee is closely monitoring the deanchoring of longer-term inflation expectations, insofar as it contributes to price-setting behavior and increases the cost of disinflation."
+ },
+ {
+  "id": "st282-p06-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu manter a taxa Selic em 13,75% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to maintain the Selic rate at 13.75% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st282-p06-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st282-p07-s01",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O contexto atual, caracterizado por taxa Selic substancialmente contracionista, aumento significativo das incertezas em torno do cenário base, expectativas de inflação mais elevadas, e desaceleração da atividade econômica doméstica mais acentuada, apresenta um cenário desafiador para a política monetária, demandando serenidade e cautela na sua condução.",
+  "text_en": "The current scenario, marked by a substantially contractionary Selic rate, a significant increase in uncertainty surrounding the reference scenario, higher inflation expectations, and a more pronounced deceleration of domestic economic activity, presents a challenging scenario for monetary policy, requiring serenity and cautiousness in its conduct."
+ },
+ {
+  "id": "st282-p07-s02",
+  "meeting": 282,
+  "date": "2026-11-04",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O Comitê seguirá acompanhando a evolução do cenário, para manter a restrição adequada de forma a assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee will continue to monitor developments in the scenario in order to keep monetary policy adequately restrictive to ensure inflation convergence to the target."
+ },
+ {
+  "id": "st283-p01-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 1,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O ambiente externo mantem-se adverso, em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.",
+  "text_en": "The global environment remains adverse due to the persistence of the armed conflicts in the Middle East, with upward pressure on oil and its derived products' prices, as well as the tighter monetary policy in advanced economies."
+ },
+ {
+  "id": "st283-p01-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 1,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Tal cenário exige cautela por parte de países emergentes em ambiente marcado por elevação da volatilidade de preços de ativos e commodities.",
+  "text_en": "This scenario requires caution from emerging market economies amid heightened volatility of asset and commodity prices."
+ },
+ {
+  "id": "st283-p02-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 2,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Em relação ao cenário doméstico, o conjunto dos indicadores divulgados desde a última reunião apresentou um cenário de desaceleração da atividade econômica principalmente em setores mais cíclicos.",
+  "text_en": "Regarding the domestic scenario, the set of indicators released since the last meeting pointed to an economic activity deceleration, particularly in more cyclical sectors."
+ },
+ {
+  "id": "st283-p02-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 2,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O mercado de trabalho permanece resiliente, porém apresentando sinais de desaquecimento na margem.",
+  "text_en": "The labor market remains resilient, albeit showing slowdown signs at the margin."
+ },
+ {
+  "id": "st283-p02-s03",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 2,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Nas divulgações mais recentes, a inflação cheia acelerou, mantendo-se acima do limite superior do intervalo de tolerância da meta, enquanto a média das medidas subjacentes desacelerou, situando-se ligeiramente abaixo do limite superior do intervalo de tolerância.",
+  "text_en": "In recent releases, headline inflation accelerated, remaining above the upper limit of the target tolerance interval, while the average underlying inflation measures decelerated, falling slightly below the upper limit of the tolerance interval."
+ },
+ {
+  "id": "st283-p03-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 3,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "As expectativas de inflação para 2026 e 2027 apuradas pela pesquisa Focus situaram-se em 5,2% e 5,3%, respectivamente, com as expectativas para 2027 distanciando-se adicionalmente em relação à meta desde a última reunião.",
+  "text_en": "Inflation expectations for 2026 and 2027 collected by the Focus survey stood at 5.2% and 5.3%, respectively, with expectations for 2027 moving further away from the target since the last meeting."
+ },
+ {
+  "id": "st283-p03-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 3,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "A projeção de inflação do Copom para o segundo trimestre de 2028, atual horizonte relevante de política monetária, elevou-se para 3,6% no cenário de referência (Tabela 1), com a incorporação dos choques de oferta materializados desde a última reunião.",
+  "text_en": "Copom's inflation projection for the second quarter of 2028, currently the relevant horizon for monetary policy, increased to 3.6% in the reference scenario (Table 1), incorporating the supply shocks that have materialized since the last meeting."
+ },
+ {
+  "id": "st283-p03-s03",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 3,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Copom relembra que essa projeção utiliza a trajetória da Selic extraída da Focus.",
+  "text_en": "The Committee reiterates that this projection is based on the Selic trajectory from the Focus survey."
+ },
+ {
+  "id": "st283-p04-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 4,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "Os riscos para a inflação, tanto de alta quanto de baixa, permanecem mais elevados que o usual, com assimetria altista.",
+  "text_en": "The risks to inflation, both to the upside and to the downside, remain higher than usual, with an upward asymmetry."
+ },
+ {
+  "id": "st283-p04-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 4,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de alta para o cenário inflacionário e as expectativas de inflação, destacam-se (i) uma desancoragem das expectativas de inflação por período mais prolongado, com horizontes mais longos incorporando impactos potenciais de segunda ordem dos choques de oferta; (ii) uma maior resiliência na inflação de serviços do que a projetada; (iii) uma conjunção de políticas econômicas externa e interna que tenham impacto inflacionário maior que o esperado, por exemplo, por meio de uma taxa de câmbio persistentemente mais depreciada; e (iv) estímulos à demanda agregada, em particular ao componente de consumo, que tenham como resultado o crescimento da atividade econômica acima do produto potencial, enfraquecendo parte dos canais usuais de transmissão da política monetária.",
+  "text_en": "Among the upside risks for the inflation outlook and inflation expectations, it should be emphasized (i) a more prolonged period of deanchoring of inflation expectations, with longer horizons incorporating potential second-round effects stemming from the supply shocks; (ii) a stronger-than-expected resilience of services inflation; (iii) a conjunction of internal and external economic policies with a stronger-than-expected inflationary impact, for example, through a persistently more depreciated currency; and (iv) stimuli to aggregate demand, particularly its consumption component, resulting in economic activity growth above potential output, weakening some of the usual transmission channels of monetary policy."
+ },
+ {
+  "id": "st283-p04-s03",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 4,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "Entre os riscos de baixa, ressaltam-se (i) uma eventual desaceleração da atividade econômica doméstica mais acentuada do que a projetada, tendo impactos sobre o cenário de inflação; (ii) uma desaceleração global mais pronunciada decorrente dos choques de comércio e do petróleo, e de condições financeiras mais restritivas, em um cenário de maior incerteza; e (iii) uma redução nos preços das commodities com efeitos desinflacionários.",
+  "text_en": "Among the downside risks, it should be noted (i) a greater-than-projected deceleration of domestic economic activity, impacting the inflation scenario; (ii) a steeper global slowdown stemming from the trade and oil shocks, as well as tighter financial conditions, in a scenario of heightened uncertainty; and (iii) a reduction in commodity prices with disinflationary effects."
+ },
+ {
+  "id": "st283-p05-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 5,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Comitê segue acompanhando como os desenvolvimentos da política fiscal doméstica impactam a política monetária e os ativos financeiros, reforçando a postura de cautela em cenário de maior incerteza.",
+  "text_en": "The Committee continues to monitor how developments of domestic fiscal policy impact monetary policy and financial assets, reinforcing its cautious stance in a scenario of heightened uncertainty."
+ },
+ {
+  "id": "st283-p05-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 5,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Os indicadores correntes de atividade mantêm-se consistentes com uma trajetória de desaceleração no acumulado de 2026.",
+  "text_en": "Recent indicators of economic activity remain consistent with a trajectory of deceleration for the full year of 2026."
+ },
+ {
+  "id": "st283-p05-s03",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 5,
+  "sentence": 3,
+  "unit": "sentence",
+  "text_pt": "O Comitê monitora com atenção a desancoragem das expectativas de inflação para prazos mais longos na medida em que esta contribui para a determinação dos preços e aumenta o custo de desinflação.",
+  "text_en": "The Committee is closely monitoring the deanchoring of longer-term inflation expectations, insofar as it contributes to price-setting behavior and increases the cost of disinflation."
+ },
+ {
+  "id": "st283-p06-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 6,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O Copom decidiu manter a taxa Selic em 13,75% a.a., e entende que essa decisão é compatível com a estratégia de convergência da inflação para o redor da meta ao longo do horizonte relevante.",
+  "text_en": "Copom decided to maintain the Selic rate at 13.75% p.a., and judges that this decision is consistent with the strategy for inflation convergence to a level around its target, throughout the relevant horizon for monetary policy."
+ },
+ {
+  "id": "st283-p06-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 6,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "Sem prejuízo de seu objetivo fundamental de assegurar a estabilidade de preços, essa decisão também implica suavização das flutuações do nível de atividade econômica e fomento do pleno emprego.",
+  "text_en": "Without compromising its fundamental objective of ensuring price stability, this decision also implies smoothing economic fluctuations and fostering full employment."
+ },
+ {
+  "id": "st283-p07-s01",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 7,
+  "sentence": 1,
+  "unit": "sentence",
+  "text_pt": "O contexto atual, caracterizado por taxa Selic substancialmente contracionista, aumento significativo das incertezas em torno do cenário base, expectativas de inflação mais elevadas, e desaceleração da atividade econômica doméstica mais acentuada, apresenta um cenário desafiador para a política monetária, demandando serenidade e cautela na sua condução.",
+  "text_en": "The current scenario, marked by a substantially contractionary Selic rate, a significant increase in uncertainty surrounding the reference scenario, higher inflation expectations, and a more pronounced deceleration of domestic economic activity, presents a challenging scenario for monetary policy, requiring serenity and cautiousness in its conduct."
+ },
+ {
+  "id": "st283-p07-s02",
+  "meeting": 283,
+  "date": "2026-12-09",
+  "paragraph": 7,
+  "sentence": 2,
+  "unit": "sentence",
+  "text_pt": "O Comitê seguirá acompanhando a evolução do cenário, para manter a restrição adequada de forma a assegurar a convergência da inflação à meta.",
+  "text_en": "The Committee will continue to monitor developments in the scenario in order to keep monetary policy adequately restrictive to ensure inflation convergence to the target."
+ }
+]

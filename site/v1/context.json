@@ -1,0 +1,146 @@
+[
+ {
+  "meeting": 276,
+  "indicator": "unemployment_3m",
+  "value": 5.2,
+  "unit": "percent",
+  "reference_period": "2025-11",
+  "published_on": "2025-12-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45581-no-trimestre-encerrado-em-novembro-desocupacao-cai-para-5-2-a-menor-taxa-desde-2012"
+ },
+ {
+  "meeting": 277,
+  "indicator": "unemployment_3m",
+  "value": 5.4,
+  "unit": "percent",
+  "reference_period": "2026-01",
+  "published_on": "2026-03-05",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45989-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-janeiro"
+ },
+ {
+  "meeting": 278,
+  "indicator": "unemployment_3m",
+  "value": 5.8,
+  "unit": "percent",
+  "reference_period": "2026-02",
+  "published_on": "2026-03-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46206-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-fevereiro"
+ },
+ {
+  "meeting": 279,
+  "indicator": "unemployment_3m",
+  "value": 5.8,
+  "unit": "percent",
+  "reference_period": "2026-04",
+  "published_on": "2026-05-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46888-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-abril"
+ },
+ {
+  "meeting": 280,
+  "indicator": "unemployment_3m",
+  "value": 5.4,
+  "unit": "percent",
+  "reference_period": "2026-06",
+  "published_on": "2026-07-30",
+  "source_url": "https://www.metropoles.com/brasil/ibge-desemprego-recua-no-trimestre-encerrado-em-junho-e-fica-em-54"
+ },
+ {
+  "meeting": 281,
+  "indicator": "unemployment_3m",
+  "value": 5.3,
+  "unit": "percent",
+  "reference_period": "2026-07",
+  "published_on": "2026-08-27",
+  "source_url": "https://www.folhavitoria.com.br/economia/pnad-continua-desemprego-no-pais-fica-em-53-no-trimestre-encerrado-em-julho-diz-ibge/"
+ },
+ {
+  "meeting": 282,
+  "indicator": "unemployment_3m",
+  "value": 5.2,
+  "unit": "percent",
+  "reference_period": "2026-09",
+  "published_on": "2026-10-30",
+  "source_url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html"
+ },
+ {
+  "meeting": 283,
+  "indicator": "unemployment_3m",
+  "value": 5.1,
+  "unit": "percent",
+  "reference_period": "2026-10",
+  "published_on": "2026-11-27",
+  "source_url": "https://agenciagov.ebc.com.br/noticias/202611/desemprego-cai-no-pais-e-iguala-menor-patamar-da-serie"
+ },
+ {
+  "meeting": 276,
+  "indicator": "ipca_12m",
+  "value": 4.26,
+  "unit": "percent",
+  "reference_period": "2025-12",
+  "published_on": "2026-01-09",
+  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+ },
+ {
+  "meeting": 277,
+  "indicator": "ipca_12m",
+  "value": 3.81,
+  "unit": "percent",
+  "reference_period": "2026-02",
+  "published_on": "2026-03-12",
+  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_fev.pdf"
+ },
+ {
+  "meeting": 278,
+  "indicator": "ipca_12m",
+  "value": 4.14,
+  "unit": "percent",
+  "reference_period": "2026-03",
+  "published_on": "2026-04-10",
+  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+ },
+ {
+  "meeting": 279,
+  "indicator": "ipca_12m",
+  "value": 4.72,
+  "unit": "percent",
+  "reference_period": "2026-05",
+  "published_on": "2026-06-12",
+  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+ },
+ {
+  "meeting": 280,
+  "indicator": "ipca_12m",
+  "value": 4.64,
+  "unit": "percent",
+  "reference_period": "2026-06",
+  "published_on": "2026-07-10",
+  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_jun.pdf"
+ },
+ {
+  "meeting": 281,
+  "indicator": "ipca_12m",
+  "value": 4.22,
+  "unit": "percent",
+  "reference_period": "2026-08",
+  "published_on": "2026-09-11",
+  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+ },
+ {
+  "meeting": 282,
+  "indicator": "ipca_12m",
+  "value": 4.58,
+  "unit": "percent",
+  "reference_period": "2026-09",
+  "published_on": "2026-10-09",
+  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+ },
+ {
+  "meeting": 283,
+  "indicator": "ipca_12m",
+  "value": 4.63,
+  "unit": "percent",
+  "reference_period": "2026-10",
+  "published_on": "2026-11-12",
+  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_out.pdf"
+ }
+]
