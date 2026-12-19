@@ -22,6 +22,10 @@
     { slug: 'caution', pt: { name: 'cautela', pattern: 'cautela' }, en: { name: 'caution', pattern: 'caution|cautious' } },
     { slug: 'vigilant', pt: { name: 'vigilante', pattern: 'vigilantes?' }, en: { name: 'vigilant', pattern: 'vigilant' } }
   ];
+  // Related terms, in both directions.
+  const RELATED = [['output-gap', 'slack'], ['stimulative', 'contractionary'], ['serenity', 'caution', 'vigilant']];
+  for (const t of TERMS) t.related = RELATED.filter(g => g.includes(t.slug)).flat().filter(s => s !== t.slug);
+  for (const s of RELATED.flat()) if (!TERMS.some(t => t.slug === s)) throw Error('RELATED: unknown term ' + s);
   // Wording = the term plus up to 4 words before and 5 after, without crossing punctuation or the connectives below.
   // Before the term, the wording starts after the last "e/mas/em função" ("and/but/due to/due mainly"), and loses leading articles,
   // prepositions and "particular/especially". The list marker "·" cuts like punctuation.

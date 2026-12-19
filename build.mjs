@@ -47,12 +47,12 @@ const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({
 for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
 const pending = [], seen = new Set();
 for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
-json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, file: `terms/${t.slug}.json` })));
+json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
   const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), raw = divergence(pt, en), { pending: p, ...d } = review(raw, t.slug, reviewed);
   for (const k of Object.values(raw).flat()) seen.add(t.slug + ' ' + k);
   pending.push(...p.map(x => ({ term: t.slug, ...x })));
-  json(`terms/${t.slug}.json`, { slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, ...d, timeline_pt: pt, timeline_en: en });
+  json(`terms/${t.slug}.json`, { slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, ...d, timeline_pt: pt, timeline_en: en });
   if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d), p.length ? 'PENDING ' + p.map(x => x.meeting + ':' + x.side).join(' ') : ''); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
 }
 json('meta.json', { version: '1', status: 'preview', generated_on: process.env.DATE || new Date().toISOString().slice(0, 10), documents: meetings.length, sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
