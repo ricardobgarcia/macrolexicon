@@ -11,7 +11,16 @@
     { slug: 'calibration', pt: { name: 'calibração', pattern: 'calibra(cao|gem)' }, en: { name: 'calibration', pattern: 'calibration' } },
     { slug: 'global-environment', pt: { name: 'ambiente externo', pattern: '(ambiente|cenario|ambito) externo|cenario global' }, en: { name: 'global environment', pattern: '(global|external) (environment|outlook|scenario)' } },
     { slug: 'serenity', pt: { name: 'serenidade', pattern: 'serenidade' }, en: { name: 'serenity', pattern: 'serenity' } },
-    { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } }
+    { slug: 'deanchoring', pt: { name: 'desancoragem', pattern: 'desancora(gem|das?|dos?)' }, en: { name: 'deanchoring', pattern: 'de-?anchor(ing|ed)' } },
+    // English patterns follow the official translation in the aligned sentences.
+    { slug: 'slack', pt: { name: 'ociosidade', pattern: 'ociosidade' }, en: { name: 'slack', pattern: 'slack|idleness' } },
+    { slug: 'balance-of-risks', pt: { name: 'balanço de riscos', pattern: 'balanco de riscos' }, en: { name: 'balance of risks', pattern: 'balance of risks?' } },
+    { slug: 'stimulative', pt: { name: 'estimulativa', pattern: 'estimulativ[ao]s?' }, en: { name: 'stimulative', pattern: 'stimulative|accommodative' } },
+    { slug: 'contractionary', pt: { name: 'contracionista', pattern: 'contracionistas?' }, en: { name: 'contractionary', pattern: 'contractionary|restrictive' } },
+    { slug: 'reforms', pt: { name: 'reformas', pattern: 'reformas' }, en: { name: 'reforms', pattern: 'reforms?' } },
+    { slug: 'fiscal-policy', pt: { name: 'política fiscal', pattern: 'politica fiscal' }, en: { name: 'fiscal policy', pattern: 'fiscal (policy|side)' } },
+    { slug: 'caution', pt: { name: 'cautela', pattern: 'cautela' }, en: { name: 'caution', pattern: 'caution|cautious' } },
+    { slug: 'vigilant', pt: { name: 'vigilante', pattern: 'vigilantes?' }, en: { name: 'vigilant', pattern: 'vigilant' } }
   ];
   // Wording = the term plus up to 4 words before and 5 after, without crossing punctuation or the connectives below.
   // Before the term, the wording starts after the last "e/mas/em função" ("and/but/due to/due mainly"), and loses leading articles,
