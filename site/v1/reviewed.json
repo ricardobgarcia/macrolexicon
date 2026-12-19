@@ -1,0 +1,32 @@
+[
+ {
+  "term": "output-gap",
+  "meeting": 250,
+  "status": "approved"
+ },
+ {
+  "term": "labor-market",
+  "meeting": 279,
+  "status": "approved"
+ },
+ {
+  "term": "serenity",
+  "meeting": 248,
+  "status": "approved"
+ },
+ {
+  "term": "global-environment",
+  "meeting": 241,
+  "status": "rejected"
+ },
+ {
+  "term": "serenity",
+  "meeting": 251,
+  "status": "rejected"
+ },
+ {
+  "term": "deanchoring",
+  "meeting": 264,
+  "status": "rejected"
+ }
+]

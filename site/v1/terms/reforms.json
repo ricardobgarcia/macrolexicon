@@ -1,0 +1,3613 @@
+{
+ "slug": "reforms",
+ "name_pt": "reformas",
+ "name_en": "reforms",
+ "related": [],
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "entered",
+    "wordings": [
+     "processo de aprovação das reformas fiscais têm sido positivos até",
+     "implementação das reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p08-s01",
+      "start": 39,
+      "end": 47,
+      "before": "processo de aprovação das",
+      "match": "reformas",
+      "after": "fiscais têm sido positivos até"
+     },
+     {
+      "sentence_id": "st203-p10-s01",
+      "start": 387,
+      "end": 395,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st203-p11-s01",
+      "start": 357,
+      "end": 365,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "changed",
+    "wordings": [
+     "aprovação das reformas fiscais têm sido positivos até",
+     "implementação das reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p09-s01",
+      "start": 56,
+      "end": 64,
+      "before": "aprovação das",
+      "match": "reformas",
+      "after": "fiscais têm sido positivos até"
+     },
+     {
+      "sentence_id": "st204-p11-s01",
+      "start": 297,
+      "end": 305,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st204-p12-s01",
+      "start": 342,
+      "end": 350,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "changed",
+    "wordings": [
+     "implementação das reformas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st205-p09-s01",
+      "start": 64,
+      "end": 72,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "same",
+    "wordings": [
+     "implementação das reformas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st206-p08-s01",
+      "start": 232,
+      "end": 240,
+      "before": "implementação das",
+      "match": "reformas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "changed",
+    "wordings": [
+     "evolução do processo de reformas e ajustes na economia pode",
+     "velocidade do processo de reformas e ajustes na economia",
+     "evolução do processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st207-p03-s02",
+      "start": 100,
+      "end": 108,
+      "before": "evolução do processo de",
+      "match": "reformas",
+      "after": "e ajustes na economia pode"
+     },
+     {
+      "sentence_id": "st207-p09-s01",
+      "start": 104,
+      "end": 112,
+      "before": "velocidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes na economia"
+     },
+     {
+      "sentence_id": "st207-p11-s02",
+      "start": 88,
+      "end": 96,
+      "before": "evolução do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "changed",
+    "wordings": [
+     "ritmo de implementação de reformas e ajustes na economia impactou",
+     "ritmo de implementação de reformas e ajustes na economia não",
+     "evolução do processo de reformas e ajustes necessários na economia",
+     "ritmo de implementação de reformas e ajustes na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st208-p03-s02",
+      "start": 67,
+      "end": 75,
+      "before": "ritmo de implementação de",
+      "match": "reformas",
+      "after": "e ajustes na economia impactou"
+     },
+     {
+      "sentence_id": "st208-p05-s01",
+      "start": 260,
+      "end": 268,
+      "before": "ritmo de implementação de",
+      "match": "reformas",
+      "after": "e ajustes na economia não"
+     },
+     {
+      "sentence_id": "st208-p09-s02",
+      "start": 47,
+      "end": 55,
+      "before": "evolução do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st208-p10-s01",
+      "start": 149,
+      "end": 157,
+      "before": "ritmo de implementação de",
+      "match": "reformas",
+      "after": "e ajustes na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "changed",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st209-p08-s03",
+      "start": 79,
+      "end": 87,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st209-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "changed",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st210-p08-s03",
+      "start": 79,
+      "end": 87,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st210-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st211-p08-s03",
+      "start": 79,
+      "end": 87,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st211-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st212-p08-s03",
+      "start": 79,
+      "end": 87,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st212-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st213-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st213-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st214-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st214-p12-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "changed",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st215-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st216-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st216-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st217-p10-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st217-p10-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st218-p10-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st218-p10-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st219-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st219-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st220-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st220-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st221-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st221-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p08-s03",
+      "start": 78,
+      "end": 86,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st222-p11-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st222-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "same",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "continuidade do processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p08-s03",
+      "start": 87,
+      "end": 95,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st223-p12-s01",
+      "start": 52,
+      "end": 60,
+      "before": "continuidade do processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st223-p12-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "changed",
+    "wordings": [
+     "continuidade das reformas e ajustes necessários na economia",
+     "processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p08-s03",
+      "start": 87,
+      "end": 95,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st224-p11-s01",
+      "start": 36,
+      "end": 44,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st224-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "changed",
+    "wordings": [
+     "relação à continuidade das reformas e à perseverança nos ajustes",
+     "processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p08-s03",
+      "start": 75,
+      "end": 83,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": "e à perseverança nos ajustes"
+     },
+     {
+      "sentence_id": "st225-p11-s01",
+      "start": 33,
+      "end": 41,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st225-p11-s02",
+      "start": 69,
+      "end": 77,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas e à perseverança nos ajustes",
+     "processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p09-s04",
+      "start": 160,
+      "end": 168,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": "e à perseverança nos ajustes"
+     },
+     {
+      "sentence_id": "st226-p12-s01",
+      "start": 33,
+      "end": 41,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st226-p12-s01",
+      "start": 337,
+      "end": 345,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas e à perseverança nos ajustes",
+     "processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p09-s04",
+      "start": 161,
+      "end": 169,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": "e à perseverança nos ajustes"
+     },
+     {
+      "sentence_id": "st227-p12-s01",
+      "start": 33,
+      "end": 41,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st227-p12-s01",
+      "start": 337,
+      "end": 345,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas e à perseverança nos ajustes",
+     "processo de reformas e ajustes necessários na economia",
+     "continuidade da agenda de reformas afeta as expectativas e projeções"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p09-s04",
+      "start": 301,
+      "end": 309,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": "e à perseverança nos ajustes"
+     },
+     {
+      "sentence_id": "st228-p12-s01",
+      "start": 33,
+      "end": 41,
+      "before": "processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st228-p12-s01",
+      "start": 337,
+      "end": 345,
+      "before": "continuidade da agenda de",
+      "match": "reformas",
+      "after": "afeta as expectativas e projeções"
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "relação à continuidade das reformas podem elevar os prêmios",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p11-s01",
+      "start": 140,
+      "end": 148,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": "podem elevar os prêmios"
+     },
+     {
+      "sentence_id": "st229-p14-s01",
+      "start": 47,
+      "end": 55,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st229-p14-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "changed",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p11-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st230-p12-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st230-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p11-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st231-p12-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st231-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p11-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st232-p12-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st232-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p12-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st233-p13-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st233-p13-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p12-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st234-p13-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st234-p13-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p12-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st235-p13-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st235-p13-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p11-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st236-p12-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st236-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p11-s01",
+      "start": 162,
+      "end": 170,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st237-p12-s01",
+      "start": 45,
+      "end": 53,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st237-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "same",
+    "wordings": [
+     "relação à continuidade das reformas",
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p11-s01",
+      "start": 167,
+      "end": 175,
+      "before": "relação à continuidade das",
+      "match": "reformas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st238-p12-s01",
+      "start": 46,
+      "end": 54,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st238-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "changed",
+    "wordings": [
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p12-s01",
+      "start": 46,
+      "end": 54,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st239-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p12-s01",
+      "start": 46,
+      "end": 54,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st240-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "same",
+    "wordings": [
+     "perseverar no processo de reformas e ajustes necessários na economia",
+     "continuidade das reformas e alterações de caráter permanente"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p12-s01",
+      "start": 46,
+      "end": 54,
+      "before": "perseverar no processo de",
+      "match": "reformas",
+      "after": "e ajustes necessários na economia"
+     },
+     {
+      "sentence_id": "st241-p12-s02",
+      "start": 71,
+      "end": 79,
+      "before": "continuidade das",
+      "match": "reformas",
+      "after": "e alterações de caráter permanente"
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "processo de aprovação das reformas fiscais têm sido positivos até",
+    "meetings": [
+     203
+    ]
+   },
+   {
+    "text": "implementação das reformas e ajustes necessários na economia",
+    "meetings": [
+     203,
+     204
+    ]
+   },
+   {
+    "text": "aprovação das reformas fiscais têm sido positivos até",
+    "meetings": [
+     204
+    ]
+   },
+   {
+    "text": "implementação das reformas",
+    "meetings": [
+     205,
+     206
+    ]
+   },
+   {
+    "text": "evolução do processo de reformas e ajustes na economia pode",
+    "meetings": [
+     207
+    ]
+   },
+   {
+    "text": "velocidade do processo de reformas e ajustes na economia",
+    "meetings": [
+     207
+    ]
+   },
+   {
+    "text": "evolução do processo de reformas e ajustes necessários na economia",
+    "meetings": [
+     207,
+     208
+    ]
+   },
+   {
+    "text": "ritmo de implementação de reformas e ajustes na economia impactou",
+    "meetings": [
+     208
+    ]
+   },
+   {
+    "text": "ritmo de implementação de reformas e ajustes na economia não",
+    "meetings": [
+     208
+    ]
+   },
+   {
+    "text": "ritmo de implementação de reformas e ajustes na economia",
+    "meetings": [
+     208
+    ]
+   },
+   {
+    "text": "continuidade das reformas e ajustes necessários na economia",
+    "meetings": [
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224
+    ]
+   },
+   {
+    "text": "processo de reformas",
+    "meetings": [
+     209
+    ]
+   },
+   {
+    "text": "processo de reformas e ajustes necessários na economia",
+    "meetings": [
+     210,
+     211,
+     212,
+     213,
+     214,
+     224,
+     225,
+     226,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "continuidade do processo de reformas e ajustes necessários na economia",
+    "meetings": [
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223
+    ]
+   },
+   {
+    "text": "continuidade da agenda de reformas afeta as expectativas e projeções",
+    "meetings": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "relação à continuidade das reformas e à perseverança nos ajustes",
+    "meetings": [
+     225,
+     226,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "relação à continuidade das reformas podem elevar os prêmios",
+    "meetings": [
+     229
+    ]
+   },
+   {
+    "text": "perseverar no processo de reformas e ajustes necessários na economia",
+    "meetings": [
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241
+    ]
+   },
+   {
+    "text": "continuidade das reformas e alterações de caráter permanente",
+    "meetings": [
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241
+    ]
+   },
+   {
+    "text": "relação à continuidade das reformas",
+    "meetings": [
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "entered",
+    "wordings": [
+     "toward approval of fiscal reforms have been positive so far",
+     "implementation of the necessary reforms and adjustments in the economy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p08-s01",
+      "start": 36,
+      "end": 43,
+      "before": "toward approval of fiscal",
+      "match": "reforms",
+      "after": "have been positive so far"
+     },
+     {
+      "sentence_id": "st203-p10-s01",
+      "start": 400,
+      "end": 407,
+      "before": "implementation of the necessary",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st203-p11-s01",
+      "start": 359,
+      "end": 366,
+      "before": "implementation of the necessary",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "changed",
+    "wordings": [
+     "approval of fiscal reforms by the Congress has been",
+     "implementation of the necessary reforms and adjustments in the economy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p09-s01",
+      "start": 52,
+      "end": 59,
+      "before": "approval of fiscal",
+      "match": "reforms",
+      "after": "by the Congress has been"
+     },
+     {
+      "sentence_id": "st204-p11-s01",
+      "start": 317,
+      "end": 324,
+      "before": "implementation of the necessary",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st204-p12-s01",
+      "start": 359,
+      "end": 366,
+      "before": "implementation of the necessary",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "changed",
+    "wordings": [
+     "implementation of the necessary reforms – notably those of fiscal"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st205-p09-s01",
+      "start": 88,
+      "end": 95,
+      "before": "implementation of the necessary",
+      "match": "reforms",
+      "after": "– notably those of fiscal"
+     }
+    ]
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "changed",
+    "wordings": [
+     "implementation of reforms – notably those of fiscal"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st206-p08-s01",
+      "start": 207,
+      "end": 214,
+      "before": "implementation of",
+      "match": "reforms",
+      "after": "– notably those of fiscal"
+     }
+    ]
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "changed",
+    "wordings": [
+     "regarding the evolution of reforms and adjustments in the economy",
+     "process of reforms and adjustments in the Brazilian"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st207-p03-s02",
+      "start": 87,
+      "end": 94,
+      "before": "regarding the evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st207-p09-s01",
+      "start": 85,
+      "end": 92,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and adjustments in the Brazilian"
+     },
+     {
+      "sentence_id": "st207-p11-s02",
+      "start": 92,
+      "end": 99,
+      "before": "regarding the evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     }
+    ]
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "changed",
+    "wordings": [
+     "regarding the evolution of reforms and adjustments in the economy",
+     "evolution of reforms and adjustments in the economy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st208-p03-s02",
+      "start": 62,
+      "end": 69,
+      "before": "regarding the evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st208-p05-s01",
+      "start": 243,
+      "end": 250,
+      "before": "regarding the evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st208-p09-s02",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     },
+     {
+      "sentence_id": "st208-p10-s01",
+      "start": 90,
+      "end": 97,
+      "before": "regarding the evolution of",
+      "match": "reforms",
+      "after": "and adjustments in the economy"
+     }
+    ]
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "changed",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st209-p08-s03",
+      "start": 83,
+      "end": 90,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st209-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "changed",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st210-p08-s03",
+      "start": 83,
+      "end": 90,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st210-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st211-p08-s03",
+      "start": 83,
+      "end": 90,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st211-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st212-p08-s03",
+      "start": 83,
+      "end": 90,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st212-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st213-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st213-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st214-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st214-p12-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st215-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st216-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st216-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st217-p10-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st217-p10-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st218-p10-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st218-p10-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st219-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st219-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st220-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st220-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st221-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st221-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p08-s03",
+      "start": 82,
+      "end": 89,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st222-p11-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st222-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "evolution of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p08-s03",
+      "start": 93,
+      "end": 100,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st223-p12-s01",
+      "start": 43,
+      "end": 50,
+      "before": "evolution of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st223-p12-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "changed",
+    "wordings": [
+     "regarding the continuation of reforms and necessary adjustments",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p08-s03",
+      "start": 93,
+      "end": 100,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st224-p11-s01",
+      "start": 48,
+      "end": 55,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st224-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "changed",
+    "wordings": [
+     "regarding the continuation of reforms and the perseverance",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p08-s03",
+      "start": 77,
+      "end": 84,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and the perseverance"
+     },
+     {
+      "sentence_id": "st225-p11-s01",
+      "start": 42,
+      "end": 49,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st225-p11-s02",
+      "start": 66,
+      "end": 72,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and the perseverance",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p09-s04",
+      "start": 153,
+      "end": 160,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and the perseverance"
+     },
+     {
+      "sentence_id": "st226-p12-s01",
+      "start": 42,
+      "end": 49,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st226-p12-s01",
+      "start": 360,
+      "end": 366,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "same",
+    "wordings": [
+     "regarding the continuation of reforms and the perseverance",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p09-s04",
+      "start": 154,
+      "end": 161,
+      "before": "regarding the continuation of",
+      "match": "reforms",
+      "after": "and the perseverance"
+     },
+     {
+      "sentence_id": "st227-p12-s01",
+      "start": 42,
+      "end": 49,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st227-p12-s01",
+      "start": 360,
+      "end": 366,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "changed",
+    "wordings": [
+     "continuation of reforms and the perseverance",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda affects current expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p09-s04",
+      "start": 245,
+      "end": 252,
+      "before": "continuation of",
+      "match": "reforms",
+      "after": "and the perseverance"
+     },
+     {
+      "sentence_id": "st228-p12-s01",
+      "start": 42,
+      "end": 49,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st228-p12-s01",
+      "start": 360,
+      "end": 366,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda affects current expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "continuation of reforms may increase the risk premium",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p11-s01",
+      "start": 146,
+      "end": 153,
+      "before": "continuation of",
+      "match": "reforms",
+      "after": "may increase the risk premium"
+     },
+     {
+      "sentence_id": "st229-p14-s01",
+      "start": 60,
+      "end": 67,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st229-p14-s02",
+      "start": 69,
+      "end": 75,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "changed",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p11-s01",
+      "start": 154,
+      "end": 160,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st230-p12-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st230-p12-s02",
+      "start": 70,
+      "end": 76,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p11-s01",
+      "start": 148,
+      "end": 154,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st231-p12-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st231-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p11-s01",
+      "start": 148,
+      "end": 154,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st232-p12-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st232-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p12-s01",
+      "start": 148,
+      "end": 154,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st233-p13-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st233-p13-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p12-s01",
+      "start": 153,
+      "end": 159,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st234-p13-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st234-p13-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p12-s01",
+      "start": 152,
+      "end": 158,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st235-p13-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st235-p13-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p11-s01",
+      "start": 152,
+      "end": 158,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st236-p12-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st236-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "continuation of the reform agenda may increase the risk",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p11-s01",
+      "start": 153,
+      "end": 159,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda may increase the risk"
+     },
+     {
+      "sentence_id": "st237-p12-s01",
+      "start": 58,
+      "end": 65,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st237-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "changed",
+    "wordings": [
+     "continuation of the reform agenda",
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p11-s01",
+      "start": 159,
+      "end": 165,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda"
+     },
+     {
+      "sentence_id": "st238-p12-s01",
+      "start": 60,
+      "end": 67,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st238-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "changed",
+    "wordings": [
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p12-s01",
+      "start": 60,
+      "end": 67,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st239-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p12-s01",
+      "start": 60,
+      "end": 67,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st240-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "same",
+    "wordings": [
+     "process of reforms and necessary adjustments",
+     "continuation of the reform agenda and permanent changes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p12-s01",
+      "start": 60,
+      "end": 67,
+      "before": "process of",
+      "match": "reforms",
+      "after": "and necessary adjustments"
+     },
+     {
+      "sentence_id": "st241-p12-s02",
+      "start": 75,
+      "end": 81,
+      "before": "continuation of the",
+      "match": "reform",
+      "after": "agenda and permanent changes"
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "toward approval of fiscal reforms have been positive so far",
+    "meetings": [
+     203
+    ]
+   },
+   {
+    "text": "implementation of the necessary reforms and adjustments in the economy",
+    "meetings": [
+     203,
+     204
+    ]
+   },
+   {
+    "text": "approval of fiscal reforms by the Congress has been",
+    "meetings": [
+     204
+    ]
+   },
+   {
+    "text": "implementation of the necessary reforms – notably those of fiscal",
+    "meetings": [
+     205
+    ]
+   },
+   {
+    "text": "implementation of reforms – notably those of fiscal",
+    "meetings": [
+     206
+    ]
+   },
+   {
+    "text": "regarding the evolution of reforms and adjustments in the economy",
+    "meetings": [
+     207,
+     208
+    ]
+   },
+   {
+    "text": "process of reforms and adjustments in the Brazilian",
+    "meetings": [
+     207
+    ]
+   },
+   {
+    "text": "evolution of reforms and adjustments in the economy",
+    "meetings": [
+     208
+    ]
+   },
+   {
+    "text": "regarding the continuation of reforms and necessary adjustments",
+    "meetings": [
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224
+    ]
+   },
+   {
+    "text": "evolution of reforms",
+    "meetings": [
+     209
+    ]
+   },
+   {
+    "text": "evolution of reforms and necessary adjustments",
+    "meetings": [
+     210,
+     211,
+     212,
+     213,
+     214,
+     215,
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223
+    ]
+   },
+   {
+    "text": "continuation of the reform agenda affects current expectations",
+    "meetings": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     224,
+     225,
+     226,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "process of reforms and necessary adjustments",
+    "meetings": [
+     224,
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241
+    ]
+   },
+   {
+    "text": "regarding the continuation of reforms and the perseverance",
+    "meetings": [
+     225,
+     226,
+     227
+    ]
+   },
+   {
+    "text": "continuation of reforms and the perseverance",
+    "meetings": [
+     228
+    ]
+   },
+   {
+    "text": "continuation of reforms may increase the risk premium",
+    "meetings": [
+     229
+    ]
+   },
+   {
+    "text": "continuation of the reform agenda and permanent changes",
+    "meetings": [
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241
+    ]
+   },
+   {
+    "text": "continuation of the reform agenda may increase the risk",
+    "meetings": [
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237
+    ]
+   },
+   {
+    "text": "continuation of the reform agenda",
+    "meetings": [
+     238
+    ]
+   }
+  ]
+ }
+}

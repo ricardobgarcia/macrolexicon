@@ -2,23 +2,567 @@
  "slug": "calibration",
  "name_pt": "calibração",
  "name_en": "calibration",
+ "related": [],
  "changed_only_in_translation": [],
  "changed_only_in_original": [],
  "timeline_pt": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "entered",
+    "wordings": [
+     "calibragem do aperto monetário apropriado seguirá"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 34,
+      "end": 44,
+      "before": "",
+      "match": "calibragem",
+      "after": "do aperto monetário apropriado seguirá"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "returned",
     "wordings": [
-     "a estratégia envolve calibração do nível de juros"
+     "estratégia envolve calibração do nível de juros"
     ],
     "occurrences": [
      {
       "sentence_id": "st276-p07-s03",
       "start": 103,
       "end": 113,
-      "before": "a estratégia envolve",
+      "before": "estratégia envolve",
       "match": "calibração",
       "after": "do nível de juros"
      }
@@ -176,7 +720,13 @@
   ],
   "wordings": [
    {
-    "text": "a estratégia envolve calibração do nível de juros",
+    "text": "calibragem do aperto monetário apropriado seguirá",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "estratégia envolve calibração do nível de juros",
     "meetings": [
      276
     ]
@@ -226,9 +776,561 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "entered",
+    "wordings": [
+     "calibration of the appropriate tightening",
+     "This calibration"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 43,
+      "end": 54,
+      "before": "",
+      "match": "calibration",
+      "after": "of the appropriate tightening"
+     },
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 223,
+      "end": 234,
+      "before": "This",
+      "match": "calibration",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "returned",
     "wordings": [
      "strategy entails interest rate calibration"
     ],
@@ -394,6 +1496,18 @@
    }
   ],
   "wordings": [
+   {
+    "text": "calibration of the appropriate tightening",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "This calibration",
+    "meetings": [
+     270
+    ]
+   },
    {
     "text": "strategy entails interest rate calibration",
     "meetings": [

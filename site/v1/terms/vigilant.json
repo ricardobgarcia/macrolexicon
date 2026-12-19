@@ -1,0 +1,1639 @@
+{
+ "slug": "vigilant",
+ "name_pt": "vigilante",
+ "name_en": "vigilant",
+ "related": [
+  "serenity",
+  "caution"
+ ],
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "entered",
+    "wordings": [
+     "Copom enfatiza que seguirá vigilante e que os passos futuros"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p13-s02",
+      "start": 29,
+      "end": 38,
+      "before": "Copom enfatiza que seguirá",
+      "match": "vigilante",
+      "after": "e que os passos futuros"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "Comitê se manterá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p11-s01",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "Comitê se manterá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p11-s01",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "Comitê se manterá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p11-s01",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "changed",
+    "wordings": [
+     "Comitê segue vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p13-s01",
+      "start": 15,
+      "end": 24,
+      "before": "Comitê segue",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "same",
+    "wordings": [
+     "Comitê segue vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p07-s01",
+      "start": 67,
+      "end": 76,
+      "before": "Comitê segue",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "same",
+    "wordings": [
+     "Comitê segue vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p07-s01",
+      "start": 67,
+      "end": 76,
+      "before": "Comitê segue",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "returned",
+    "wordings": [
+     "Comitê se manterá vigilante e relembra"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p09-s03",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": "e relembra"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "changed",
+    "wordings": [
+     "Comitê se manterá vigilante e relembra que eventuais ajustes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p09-s03",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": "e relembra que eventuais ajustes"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "returned",
+    "wordings": [
+     "Comitê se manterá vigilante e a calibragem do aperto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 20,
+      "end": 29,
+      "before": "Comitê se manterá",
+      "match": "vigilante",
+      "after": "e a calibragem do aperto"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "Comitê enfatiza que seguirá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p07-s02",
+      "start": 30,
+      "end": 39,
+      "before": "Comitê enfatiza que seguirá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "Comitê enfatiza que seguirá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p07-s03",
+      "start": 30,
+      "end": 39,
+      "before": "Comitê enfatiza que seguirá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "Comitê seguirá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p07-s02",
+      "start": 17,
+      "end": 26,
+      "before": "Comitê seguirá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "changed",
+    "wordings": [
+     "Comitê enfatiza que seguirá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p07-s03",
+      "start": 30,
+      "end": 39,
+      "before": "Comitê enfatiza que seguirá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "Comitê enfatiza que seguirá vigilante"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p07-s03",
+      "start": 30,
+      "end": 39,
+      "before": "Comitê enfatiza que seguirá",
+      "match": "vigilante",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "Copom enfatiza que seguirá vigilante e que os passos futuros",
+    "meetings": [
+     248
+    ]
+   },
+   {
+    "text": "Comitê se manterá vigilante",
+    "meetings": [
+     249,
+     250,
+     251
+    ]
+   },
+   {
+    "text": "Comitê segue vigilante",
+    "meetings": [
+     252,
+     253,
+     254
+    ]
+   },
+   {
+    "text": "Comitê se manterá vigilante e relembra",
+    "meetings": [
+     263
+    ]
+   },
+   {
+    "text": "Comitê se manterá vigilante e relembra que eventuais ajustes",
+    "meetings": [
+     264
+    ]
+   },
+   {
+    "text": "Comitê se manterá vigilante e a calibragem do aperto",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "Comitê enfatiza que seguirá vigilante",
+    "meetings": [
+     271,
+     272,
+     274,
+     275
+    ]
+   },
+   {
+    "text": "Comitê seguirá vigilante",
+    "meetings": [
+     273
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "entered",
+    "wordings": [
+     "it will remain vigilant and that future policy steps"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p13-s02",
+      "start": 41,
+      "end": 49,
+      "before": "it will remain",
+      "match": "vigilant",
+      "after": "and that future policy steps"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "Committee will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p11-s01",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "Committee will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p11-s01",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "Committee will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p11-s01",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "changed",
+    "wordings": [
+     "Committee remains vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p13-s01",
+      "start": 22,
+      "end": 30,
+      "before": "Committee remains",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "same",
+    "wordings": [
+     "Committee remains vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p07-s01",
+      "start": 76,
+      "end": 84,
+      "before": "Committee remains",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "same",
+    "wordings": [
+     "Committee remains vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p07-s01",
+      "start": 76,
+      "end": 84,
+      "before": "Committee remains",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "returned",
+    "wordings": [
+     "Committee will remain vigilant and reminds"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p09-s03",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": "and reminds"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "changed",
+    "wordings": [
+     "Committee will remain vigilant and reminds that potential future"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p09-s03",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": "and reminds that potential future"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "returned",
+    "wordings": [
+     "Committee will remain vigilant and the calibration"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": "and the calibration"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "it will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p07-s02",
+      "start": 45,
+      "end": 53,
+      "before": "it will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "it will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p07-s03",
+      "start": 45,
+      "end": 53,
+      "before": "it will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "Committee will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p07-s02",
+      "start": 26,
+      "end": 34,
+      "before": "Committee will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "changed",
+    "wordings": [
+     "emphasizes it will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p07-s03",
+      "start": 40,
+      "end": 48,
+      "before": "emphasizes it will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "emphasizes it will remain vigilant"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p07-s03",
+      "start": 40,
+      "end": 48,
+      "before": "emphasizes it will remain",
+      "match": "vigilant",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "it will remain vigilant and that future policy steps",
+    "meetings": [
+     248
+    ]
+   },
+   {
+    "text": "Committee will remain vigilant",
+    "meetings": [
+     249,
+     250,
+     251,
+     273
+    ]
+   },
+   {
+    "text": "Committee remains vigilant",
+    "meetings": [
+     252,
+     253,
+     254
+    ]
+   },
+   {
+    "text": "Committee will remain vigilant and reminds",
+    "meetings": [
+     263
+    ]
+   },
+   {
+    "text": "Committee will remain vigilant and reminds that potential future",
+    "meetings": [
+     264
+    ]
+   },
+   {
+    "text": "Committee will remain vigilant and the calibration",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "it will remain vigilant",
+    "meetings": [
+     271,
+     272
+    ]
+   },
+   {
+    "text": "emphasizes it will remain vigilant",
+    "meetings": [
+     274,
+     275
+    ]
+   }
+  ]
+ }
+}

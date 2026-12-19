@@ -3,36 +3,115 @@
   "slug": "output-gap",
   "name_pt": "hiato do produto",
   "name_en": "output gap",
+  "related": [
+   "slack"
+  ],
   "file": "terms/output-gap.json"
  },
  {
   "slug": "labor-market",
   "name_pt": "mercado de trabalho",
   "name_en": "labor market",
+  "related": [],
   "file": "terms/labor-market.json"
  },
  {
   "slug": "calibration",
   "name_pt": "calibração",
   "name_en": "calibration",
+  "related": [],
   "file": "terms/calibration.json"
  },
  {
   "slug": "global-environment",
   "name_pt": "ambiente externo",
   "name_en": "global environment",
+  "related": [],
   "file": "terms/global-environment.json"
  },
  {
   "slug": "serenity",
   "name_pt": "serenidade",
   "name_en": "serenity",
+  "related": [
+   "caution",
+   "vigilant"
+  ],
   "file": "terms/serenity.json"
  },
  {
   "slug": "deanchoring",
   "name_pt": "desancoragem",
   "name_en": "deanchoring",
+  "related": [],
   "file": "terms/deanchoring.json"
+ },
+ {
+  "slug": "slack",
+  "name_pt": "ociosidade",
+  "name_en": "slack",
+  "related": [
+   "output-gap"
+  ],
+  "file": "terms/slack.json"
+ },
+ {
+  "slug": "balance-of-risks",
+  "name_pt": "balanço de riscos",
+  "name_en": "balance of risks",
+  "related": [],
+  "file": "terms/balance-of-risks.json"
+ },
+ {
+  "slug": "stimulative",
+  "name_pt": "estimulativa",
+  "name_en": "stimulative",
+  "related": [
+   "contractionary"
+  ],
+  "file": "terms/stimulative.json"
+ },
+ {
+  "slug": "contractionary",
+  "name_pt": "contracionista",
+  "name_en": "contractionary",
+  "related": [
+   "stimulative"
+  ],
+  "file": "terms/contractionary.json"
+ },
+ {
+  "slug": "reforms",
+  "name_pt": "reformas",
+  "name_en": "reforms",
+  "related": [],
+  "file": "terms/reforms.json"
+ },
+ {
+  "slug": "fiscal-policy",
+  "name_pt": "política fiscal",
+  "name_en": "fiscal policy",
+  "related": [],
+  "file": "terms/fiscal-policy.json"
+ },
+ {
+  "slug": "caution",
+  "name_pt": "cautela",
+  "name_en": "caution",
+  "related": [
+   "serenity",
+   "vigilant"
+  ],
+  "file": "terms/caution.json"
+ },
+ {
+  "slug": "vigilant",
+  "name_pt": "vigilante",
+  "name_en": "vigilant",
+  "related": [
+   "serenity",
+   "caution"
+  ],
+  "file": "terms/vigilant.json"
  }
 ]

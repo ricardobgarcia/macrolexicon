@@ -1,5 +1,765 @@
 [
  {
+  "meeting": 200,
+  "date": "2016-07-20",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 14.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15960",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2200",
+  "sentences": 15
+ },
+ {
+  "meeting": 201,
+  "date": "2016-08-31",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 14.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15961",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2201",
+  "sentences": 19
+ },
+ {
+  "meeting": 202,
+  "date": "2016-10-19",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 14,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15966",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2202",
+  "sentences": 23
+ },
+ {
+  "meeting": 203,
+  "date": "2016-11-30",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16023",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2203",
+  "sentences": 21
+ },
+ {
+  "meeting": 204,
+  "date": "2017-01-11",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 13,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16054",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2195",
+  "sentences": 23
+ },
+ {
+  "meeting": 205,
+  "date": "2017-02-22",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 12.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16088",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2204",
+  "sentences": 18
+ },
+ {
+  "meeting": 206,
+  "date": "2017-04-12",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 11.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16130",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2205",
+  "sentences": 19
+ },
+ {
+  "meeting": 207,
+  "date": "2017-05-31",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 10.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16180",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2215",
+  "sentences": 19
+ },
+ {
+  "meeting": 208,
+  "date": "2017-07-26",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 9.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16217",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2225",
+  "sentences": 20
+ },
+ {
+  "meeting": 209,
+  "date": "2017-09-06",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 8.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16260",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2232",
+  "sentences": 22
+ },
+ {
+  "meeting": 210,
+  "date": "2017-10-25",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 7.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16298",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2236",
+  "sentences": 22
+ },
+ {
+  "meeting": 211,
+  "date": "2017-12-06",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 7,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16340",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2239",
+  "sentences": 24
+ },
+ {
+  "meeting": 212,
+  "date": "2018-02-07",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 6.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16381",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2242",
+  "sentences": 23
+ },
+ {
+  "meeting": 213,
+  "date": "2018-03-21",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16417",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2244",
+  "sentences": 25
+ },
+ {
+  "meeting": 214,
+  "date": "2018-05-16",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16475",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2246",
+  "sentences": 28
+ },
+ {
+  "meeting": 215,
+  "date": "2018-06-20",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16512",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2250",
+  "sentences": 31
+ },
+ {
+  "meeting": 216,
+  "date": "2018-08-01",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16538",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2252",
+  "sentences": 31
+ },
+ {
+  "meeting": 217,
+  "date": "2018-09-19",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16569",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2255",
+  "sentences": 29
+ },
+ {
+  "meeting": 218,
+  "date": "2018-10-31",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16595",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2257",
+  "sentences": 30
+ },
+ {
+  "meeting": 219,
+  "date": "2018-12-12",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16633",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2260",
+  "sentences": 24
+ },
+ {
+  "meeting": 220,
+  "date": "2019-02-06",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16675",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2265",
+  "sentences": 25
+ },
+ {
+  "meeting": 221,
+  "date": "2019-03-20",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16703",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2267",
+  "sentences": 28
+ },
+ {
+  "meeting": 222,
+  "date": "2019-05-08",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16745",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2269",
+  "sentences": 28
+ },
+ {
+  "meeting": 223,
+  "date": "2019-06-19",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 6.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16780",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2273",
+  "sentences": 26
+ },
+ {
+  "meeting": 224,
+  "date": "2019-07-31",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 6,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16812",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2278",
+  "sentences": 26
+ },
+ {
+  "meeting": 225,
+  "date": "2019-09-18",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 5.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16857",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2287",
+  "sentences": 26
+ },
+ {
+  "meeting": 226,
+  "date": "2019-10-30",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16888",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2294",
+  "sentences": 24
+ },
+ {
+  "meeting": 227,
+  "date": "2019-12-11",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 4.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16924",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2303",
+  "sentences": 21
+ },
+ {
+  "meeting": 228,
+  "date": "2020-02-05",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 4.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16964",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2311",
+  "sentences": 20
+ },
+ {
+  "meeting": 229,
+  "date": "2020-03-18",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 3.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17003",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2317",
+  "sentences": 24
+ },
+ {
+  "meeting": 230,
+  "date": "2020-05-06",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 3,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17067",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2329",
+  "sentences": 27
+ },
+ {
+  "meeting": 231,
+  "date": "2020-06-17",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 2.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17095",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2336",
+  "sentences": 28
+ },
+ {
+  "meeting": 232,
+  "date": "2020-08-05",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 2,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17148",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2345",
+  "sentences": 26
+ },
+ {
+  "meeting": 233,
+  "date": "2020-09-16",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 2,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17188",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2355",
+  "sentences": 28
+ },
+ {
+  "meeting": 234,
+  "date": "2020-10-28",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 2,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17224",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2358",
+  "sentences": 27
+ },
+ {
+  "meeting": 235,
+  "date": "2020-12-09",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 2,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17268",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2364",
+  "sentences": 28
+ },
+ {
+  "meeting": 236,
+  "date": "2021-01-20",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 2,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17297",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2374",
+  "sentences": 27
+ },
+ {
+  "meeting": 237,
+  "date": "2021-03-17",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 2.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17341",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2381",
+  "sentences": 32
+ },
+ {
+  "meeting": 238,
+  "date": "2021-05-05",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 3.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17388",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2392",
+  "sentences": 28
+ },
+ {
+  "meeting": 239,
+  "date": "2021-06-16",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 4.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17422",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2399",
+  "sentences": 31
+ },
+ {
+  "meeting": 240,
+  "date": "2021-08-04",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 5.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17461",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2407",
+  "sentences": 31
+ },
+ {
+  "meeting": 241,
+  "date": "2021-09-22",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 6.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17510",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2413",
+  "sentences": 31
+ },
+ {
+  "meeting": 242,
+  "date": "2021-10-27",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 7.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17545",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2418",
+  "sentences": 24
+ },
+ {
+  "meeting": 243,
+  "date": "2021-12-08",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 9.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17585",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2423",
+  "sentences": 26
+ },
+ {
+  "meeting": 244,
+  "date": "2022-02-02",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 10.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17614",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2429",
+  "sentences": 27
+ },
+ {
+  "meeting": 245,
+  "date": "2022-03-16",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 11.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17637",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2434",
+  "sentences": 33
+ },
+ {
+  "meeting": 246,
+  "date": "2022-05-04",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 12.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17663",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2436",
+  "sentences": 28
+ },
+ {
+  "meeting": 247,
+  "date": "2022-06-15",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 13.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17683",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2440",
+  "sentences": 29
+ },
+ {
+  "meeting": 248,
+  "date": "2022-08-03",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17704",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2444",
+  "sentences": 33
+ },
+ {
+  "meeting": 249,
+  "date": "2022-09-21",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17731",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2449",
+  "sentences": 26
+ },
+ {
+  "meeting": 250,
+  "date": "2022-10-26",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17753",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2451",
+  "sentences": 28
+ },
+ {
+  "meeting": 251,
+  "date": "2022-12-07",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17794",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2456",
+  "sentences": 28
+ },
+ {
+  "meeting": 252,
+  "date": "2023-02-01",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17825",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2463",
+  "sentences": 25
+ },
+ {
+  "meeting": 253,
+  "date": "2023-03-22",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17857",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2467",
+  "sentences": 24
+ },
+ {
+  "meeting": 254,
+  "date": "2023-05-03",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17886",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2475",
+  "sentences": 23
+ },
+ {
+  "meeting": 255,
+  "date": "2023-06-21",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 13.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17920",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2483",
+  "sentences": 19
+ },
+ {
+  "meeting": 256,
+  "date": "2023-08-02",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 13.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17942",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2486",
+  "sentences": 19
+ },
+ {
+  "meeting": 257,
+  "date": "2023-09-20",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 12.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17981",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2493",
+  "sentences": 19
+ },
+ {
+  "meeting": 258,
+  "date": "2023-11-01",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 12.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18012",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2500",
+  "sentences": 19
+ },
+ {
+  "meeting": 259,
+  "date": "2023-12-13",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 11.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18047",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2506",
+  "sentences": 19
+ },
+ {
+  "meeting": 260,
+  "date": "2024-01-31",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 11.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18075",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2512",
+  "sentences": 19
+ },
+ {
+  "meeting": 261,
+  "date": "2024-03-20",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 10.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18114",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2519",
+  "sentences": 21
+ },
+ {
+  "meeting": 262,
+  "date": "2024-05-08",
+  "document": "statement",
+  "decision": "cut",
+  "selic_rate": 10.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18160",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2532",
+  "sentences": 20
+ },
+ {
+  "meeting": 263,
+  "date": "2024-06-19",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 10.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20178",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2545",
+  "sentences": 21
+ },
+ {
+  "meeting": 264,
+  "date": "2024-07-31",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 10.5,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20242",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2551",
+  "sentences": 21
+ },
+ {
+  "meeting": 265,
+  "date": "2024-09-18",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 10.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20325",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2565",
+  "sentences": 17
+ },
+ {
+  "meeting": 266,
+  "date": "2024-11-06",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 11.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20393",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2576",
+  "sentences": 17
+ },
+ {
+  "meeting": 267,
+  "date": "2024-12-11",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 12.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20457",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2584",
+  "sentences": 19
+ },
+ {
+  "meeting": 268,
+  "date": "2025-01-29",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 13.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20516",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2594",
+  "sentences": 17
+ },
+ {
+  "meeting": 269,
+  "date": "2025-03-19",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 14.25,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20581",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2603",
+  "sentences": 18
+ },
+ {
+  "meeting": 270,
+  "date": "2025-05-07",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 14.75,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20655",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2608",
+  "sentences": 19
+ },
+ {
+  "meeting": 271,
+  "date": "2025-06-18",
+  "document": "statement",
+  "decision": "raise",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20733",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2615",
+  "sentences": 17
+ },
+ {
+  "meeting": 272,
+  "date": "2025-07-30",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20779",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2622",
+  "sentences": 19
+ },
+ {
+  "meeting": 273,
+  "date": "2025-09-17",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20840",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2631",
+  "sentences": 18
+ },
+ {
+  "meeting": 274,
+  "date": "2025-11-05",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20912",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2636",
+  "sentences": 17
+ },
+ {
+  "meeting": 275,
+  "date": "2025-12-10",
+  "document": "statement",
+  "decision": "hold",
+  "selic_rate": 15,
+  "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20960",
+  "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2642",
+  "sentences": 17
+ },
+ {
   "meeting": 276,
   "date": "2026-01-28",
   "document": "statement",

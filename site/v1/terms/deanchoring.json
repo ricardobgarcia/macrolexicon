@@ -2,16 +2,1065 @@
  "slug": "deanchoring",
  "name_pt": "desancoragem",
  "name_en": "deanchoring",
+ "related": [],
  "changed_only_in_translation": [],
  "changed_only_in_original": [],
  "timeline_pt": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "entered",
+    "wordings": [
+     "elevaram o risco de desancoragem das expectativas de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p12-s01",
+      "start": 152,
+      "end": 164,
+      "before": "elevaram o risco de",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "changed",
+    "wordings": [
+     "elevam o risco de desancoragem das expectativas de inflação",
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p12-s01",
+      "start": 141,
+      "end": 153,
+      "before": "elevam o risco de",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st243-p14-s01",
+      "start": 73,
+      "end": 85,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "changed",
+    "wordings": [
+     "elevado o risco de desancoragem das expectativas de inflação",
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p12-s01",
+      "start": 153,
+      "end": 165,
+      "before": "elevado o risco de",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st244-p14-s01",
+      "start": 73,
+      "end": 85,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "elevado o risco de desancoragem das expectativas de inflação",
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p13-s01",
+      "start": 145,
+      "end": 157,
+      "before": "elevado o risco de",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st245-p15-s01",
+      "start": 62,
+      "end": 74,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p11-s01",
+      "start": 62,
+      "end": 74,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p11-s01",
+      "start": 62,
+      "end": 74,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "same",
+    "wordings": [
+     "risco de desancoragem das expectativas para prazos mais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p12-s01",
+      "start": 62,
+      "end": 74,
+      "before": "risco de",
+      "match": "desancoragem",
+      "after": "das expectativas para prazos mais"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "returned",
+    "wordings": [
+     "desancoragem maior",
+     "expectativas de inflação desancoradas em relação às metas",
+     "Comitê avalia que a desancoragem das expectativas de longo prazo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p04-s02",
+      "start": 289,
+      "end": 301,
+      "before": "",
+      "match": "desancoragem",
+      "after": "maior"
+     },
+     {
+      "sentence_id": "st253-p05-s02",
+      "start": 112,
+      "end": 124,
+      "before": "expectativas de inflação",
+      "match": "desancoradas",
+      "after": "em relação às metas"
+     },
+     {
+      "sentence_id": "st253-p05-s03",
+      "start": 22,
+      "end": 34,
+      "before": "Comitê avalia que a",
+      "match": "desancoragem",
+      "after": "das expectativas de longo prazo"
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "changed",
+    "wordings": [
+     "desancoragem maior",
+     "expectativas de inflação desancoradas",
+     "avalia que a desancoragem das expectativas de longo prazo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p04-s02",
+      "start": 468,
+      "end": 480,
+      "before": "",
+      "match": "desancoragem",
+      "after": "maior"
+     },
+     {
+      "sentence_id": "st254-p05-s02",
+      "start": 157,
+      "end": 169,
+      "before": "expectativas de inflação",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st254-p05-s03",
+      "start": 128,
+      "end": 140,
+      "before": "avalia que a",
+      "match": "desancoragem",
+      "after": "das expectativas de longo prazo"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "changed",
+    "wordings": [
+     "desancoragem maior",
+     "expectativas de inflação desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p04-s02",
+      "start": 467,
+      "end": 479,
+      "before": "",
+      "match": "desancoragem",
+      "after": "maior"
+     },
+     {
+      "sentence_id": "st255-p06-s01",
+      "start": 136,
+      "end": 148,
+      "before": "expectativas de inflação",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "expectativas de inflação desancoradas e um cenário global desafiador",
+     "expectativas desancoradas demandam maior cautela"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 131,
+      "end": 143,
+      "before": "expectativas de inflação",
+      "match": "desancoradas",
+      "after": "e um cenário global desafiador"
+     },
+     {
+      "sentence_id": "st262-p09-s01",
+      "start": 134,
+      "end": 146,
+      "before": "expectativas",
+      "match": "desancoradas",
+      "after": "demandam maior cautela"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "ampliação da desancoragem das expectativas de inflação",
+     "expectativas desancoradas demandam maior cautela"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 119,
+      "end": 131,
+      "before": "ampliação da",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st263-p09-s01",
+      "start": 223,
+      "end": 235,
+      "before": "expectativas",
+      "match": "desancoradas",
+      "after": "demandam maior cautela"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "changed",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "ampliação da desancoragem das expectativas de inflação",
+     "expectativas desancoradas demandam acompanhamento diligente e ainda"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p05-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 119,
+      "end": 131,
+      "before": "ampliação da",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st264-p09-s01",
+      "start": 219,
+      "end": 231,
+      "before": "expectativas",
+      "match": "desancoradas",
+      "after": "demandam acompanhamento diligente e ainda"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 159,
+      "end": 171,
+      "before": "expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 164,
+      "end": 176,
+      "before": "expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "recente é marcado por desancoragem adicional das expectativas de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p04-s03",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st267-p06-s01",
+      "start": 37,
+      "end": 49,
+      "before": "recente é marcado por",
+      "match": "desancoragem",
+      "after": "adicional das expectativas de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "recente é marcado por desancoragem adicional das expectativas de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st268-p06-s01",
+      "start": 37,
+      "end": 49,
+      "before": "recente é marcado por",
+      "match": "desancoragem",
+      "after": "adicional das expectativas de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "recente é marcado por desancoragem adicional das expectativas de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st269-p06-s01",
+      "start": 37,
+      "end": 49,
+      "before": "recente é marcado por",
+      "match": "desancoragem",
+      "after": "adicional das expectativas de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st270-p05-s03",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas",
+     "ambiente de expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st271-p05-s02",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st271-p05-s03",
+      "start": 77,
+      "end": 89,
+      "before": "ambiente de expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas",
+     "ambiente de expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st272-p05-s03",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st272-p05-s04",
+      "start": 77,
+      "end": 89,
+      "before": "ambiente de expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas",
+     "ambiente de expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st273-p05-s02",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st273-p05-s03",
+      "start": 77,
+      "end": 89,
+      "before": "ambiente de expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas",
+     "ambiente de expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st274-p05-s02",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st274-p05-s03",
+      "start": 77,
+      "end": 89,
+      "before": "ambiente de expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "desancoragem das expectativas de inflação",
+     "sendo marcado por expectativas desancoradas",
+     "ambiente de expectativas desancoradas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p04-s02",
+      "start": 104,
+      "end": 116,
+      "before": "",
+      "match": "desancoragem",
+      "after": "das expectativas de inflação"
+     },
+     {
+      "sentence_id": "st275-p05-s02",
+      "start": 47,
+      "end": 59,
+      "before": "sendo marcado por expectativas",
+      "match": "desancoradas",
+      "after": ""
+     },
+     {
+      "sentence_id": "st275-p05-s03",
+      "start": 77,
+      "end": 89,
+      "before": "ambiente de expectativas",
+      "match": "desancoradas",
+      "after": ""
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "changed",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "sendo marcado por expectativas desancoradas"
     ],
     "occurrences": [
@@ -19,7 +1068,7 @@
       "sentence_id": "st276-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -38,7 +1087,7 @@
     "date": "2026-03-18",
     "state": "same",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "sendo marcado por expectativas desancoradas"
     ],
     "occurrences": [
@@ -46,7 +1095,7 @@
       "sentence_id": "st277-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -65,7 +1114,7 @@
     "date": "2026-04-29",
     "state": "same",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "sendo marcado por expectativas desancoradas"
     ],
     "occurrences": [
@@ -73,7 +1122,7 @@
       "sentence_id": "st278-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -92,7 +1141,7 @@
     "date": "2026-06-17",
     "state": "same",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "sendo marcado por expectativas desancoradas"
     ],
     "occurrences": [
@@ -100,7 +1149,7 @@
       "sentence_id": "st279-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -119,7 +1168,7 @@
     "date": "2026-08-05",
     "state": "changed",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "monitora com atenção a desancoragem adicional das expectativas de inflação",
      "desancoragem das expectativas e riscos elevados"
     ],
@@ -128,7 +1177,7 @@
       "sentence_id": "st280-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -155,7 +1204,7 @@
     "date": "2026-09-16",
     "state": "changed",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "monitora com atenção a desancoragem das expectativas de inflação",
      "desancoragem das expectativas e riscos elevados"
     ],
@@ -164,7 +1213,7 @@
       "sentence_id": "st281-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -191,7 +1240,7 @@
     "date": "2026-11-04",
     "state": "changed",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "monitora com atenção a desancoragem das expectativas de inflação"
     ],
     "occurrences": [
@@ -199,7 +1248,7 @@
       "sentence_id": "st282-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -218,7 +1267,7 @@
     "date": "2026-12-09",
     "state": "same",
     "wordings": [
-     "uma desancoragem das expectativas de inflação",
+     "desancoragem das expectativas de inflação",
      "monitora com atenção a desancoragem das expectativas de inflação"
     ],
     "occurrences": [
@@ -226,7 +1275,7 @@
       "sentence_id": "st283-p04-s02",
       "start": 104,
       "end": 116,
-      "before": "uma",
+      "before": "",
       "match": "desancoragem",
       "after": "das expectativas de inflação"
      },
@@ -243,8 +1292,103 @@
   ],
   "wordings": [
    {
-    "text": "uma desancoragem das expectativas de inflação",
+    "text": "elevaram o risco de desancoragem das expectativas de inflação",
     "meetings": [
+     242
+    ]
+   },
+   {
+    "text": "elevam o risco de desancoragem das expectativas de inflação",
+    "meetings": [
+     243
+    ]
+   },
+   {
+    "text": "risco de desancoragem das expectativas para prazos mais",
+    "meetings": [
+     243,
+     244,
+     245,
+     246,
+     247,
+     248
+    ]
+   },
+   {
+    "text": "elevado o risco de desancoragem das expectativas de inflação",
+    "meetings": [
+     244,
+     245
+    ]
+   },
+   {
+    "text": "desancoragem maior",
+    "meetings": [
+     253,
+     254,
+     255
+    ]
+   },
+   {
+    "text": "expectativas de inflação desancoradas em relação às metas",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "Comitê avalia que a desancoragem das expectativas de longo prazo",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "expectativas de inflação desancoradas",
+    "meetings": [
+     254,
+     255
+    ]
+   },
+   {
+    "text": "avalia que a desancoragem das expectativas de longo prazo",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "expectativas de inflação desancoradas e um cenário global desafiador",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "expectativas desancoradas demandam maior cautela",
+    "meetings": [
+     262,
+     263
+    ]
+   },
+   {
+    "text": "ampliação da desancoragem das expectativas de inflação",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "desancoragem das expectativas de inflação",
+    "meetings": [
+     264,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
@@ -256,12 +1400,49 @@
     ]
    },
    {
+    "text": "expectativas desancoradas demandam acompanhamento diligente e ainda",
+    "meetings": [
+     264
+    ]
+   },
+   {
+    "text": "expectativas desancoradas",
+    "meetings": [
+     265,
+     266
+    ]
+   },
+   {
+    "text": "recente é marcado por desancoragem adicional das expectativas de inflação",
+    "meetings": [
+     267,
+     268,
+     269
+    ]
+   },
+   {
     "text": "sendo marcado por expectativas desancoradas",
     "meetings": [
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
      279
+    ]
+   },
+   {
+    "text": "ambiente de expectativas desancoradas",
+    "meetings": [
+     271,
+     272,
+     273,
+     274,
+     275
     ]
    },
    {
@@ -290,9 +1471,1048 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "entered",
+    "wordings": [
+     "increased the risk of deanchoring inflation expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p12-s01",
+      "start": 152,
+      "end": 163,
+      "before": "increased the risk of",
+      "match": "deanchoring",
+      "after": "inflation expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "changed",
+    "wordings": [
+     "increase the risk of deanchoring inflation expectations",
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p12-s01",
+      "start": 139,
+      "end": 150,
+      "before": "increase the risk of",
+      "match": "deanchoring",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st243-p14-s01",
+      "start": 99,
+      "end": 110,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "changed",
+    "wordings": [
+     "elevated the risk of deanchoring inflation expectations",
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p12-s01",
+      "start": 160,
+      "end": 171,
+      "before": "elevated the risk of",
+      "match": "deanchoring",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st244-p14-s01",
+      "start": 99,
+      "end": 110,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "elevated the risk of deanchoring inflation expectations",
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p13-s01",
+      "start": 160,
+      "end": 171,
+      "before": "elevated the risk of",
+      "match": "deanchoring",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st245-p15-s01",
+      "start": 80,
+      "end": 91,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p11-s01",
+      "start": 80,
+      "end": 91,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p11-s01",
+      "start": 80,
+      "end": 91,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "same",
+    "wordings": [
+     "risk of a deanchoring of long-term expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p12-s01",
+      "start": 80,
+      "end": 91,
+      "before": "risk of a",
+      "match": "deanchoring",
+      "after": "of long-term expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "returned",
+    "wordings": [
+     "larger or more persistent deanchoring of long-term inflation expectations",
+     "deanchored long-term inflation expectations",
+     "Committee judges that the deanchoring of long-term inflation expectations raises"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p04-s02",
+      "start": 308,
+      "end": 319,
+      "before": "larger or more persistent",
+      "match": "deanchoring",
+      "after": "of long-term inflation expectations"
+     },
+     {
+      "sentence_id": "st253-p05-s02",
+      "start": 92,
+      "end": 102,
+      "before": "",
+      "match": "deanchored",
+      "after": "long-term inflation expectations"
+     },
+     {
+      "sentence_id": "st253-p05-s03",
+      "start": 30,
+      "end": 41,
+      "before": "Committee judges that the",
+      "match": "deanchoring",
+      "after": "of long-term inflation expectations raises"
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "changed",
+    "wordings": [
+     "larger or more persistent deanchoring of long-term inflation expectations",
+     "environment of deanchored inflation expectations",
+     "judges that the deanchoring of long-term inflation expectations raises"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p04-s02",
+      "start": 452,
+      "end": 463,
+      "before": "larger or more persistent",
+      "match": "deanchoring",
+      "after": "of long-term inflation expectations"
+     },
+     {
+      "sentence_id": "st254-p05-s02",
+      "start": 143,
+      "end": 153,
+      "before": "environment of",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st254-p05-s03",
+      "start": 141,
+      "end": 152,
+      "before": "judges that the",
+      "match": "deanchoring",
+      "after": "of long-term inflation expectations raises"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "changed",
+    "wordings": [
+     "larger or more persistent deanchoring of long-term inflation expectations",
+     "environment of deanchored inflation expectations continues to require"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p04-s02",
+      "start": 452,
+      "end": 463,
+      "before": "larger or more persistent",
+      "match": "deanchoring",
+      "after": "of long-term inflation expectations"
+     },
+     {
+      "sentence_id": "st255-p06-s01",
+      "start": 127,
+      "end": 137,
+      "before": "environment of",
+      "match": "deanchored",
+      "after": "inflation expectations continues to require"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "deanchored inflation expectations",
+     "deanchored expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 103,
+      "end": 113,
+      "before": "",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st262-p09-s01",
+      "start": 137,
+      "end": 147,
+      "before": "",
+      "match": "deanchored",
+      "after": "expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "further deanchoring of inflation expectations",
+     "deanchored expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 111,
+      "end": 122,
+      "before": "further",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st263-p09-s01",
+      "start": 228,
+      "end": 238,
+      "before": "",
+      "match": "deanchored",
+      "after": "expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "further deanchoring of inflation expectations",
+     "deanchored expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 111,
+      "end": 122,
+      "before": "further",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st264-p09-s01",
+      "start": 235,
+      "end": 245,
+      "before": "",
+      "match": "deanchored",
+      "after": "expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "deanchored expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 144,
+      "end": 154,
+      "before": "",
+      "match": "deanchored",
+      "after": "expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "deanchored expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 151,
+      "end": 161,
+      "before": "",
+      "match": "deanchored",
+      "after": "expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by additional deanchoring of inflation expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p04-s03",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st267-p06-s01",
+      "start": 45,
+      "end": 56,
+      "before": "marked by additional",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by additional deanchoring of inflation expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st268-p06-s01",
+      "start": 45,
+      "end": 56,
+      "before": "marked by additional",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by additional deanchoring of inflation expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st269-p06-s01",
+      "start": 45,
+      "end": 56,
+      "before": "marked by additional",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st270-p05-s03",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations",
+     "environment with deanchored expectations requires a significantly contractionary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st271-p05-s02",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st271-p05-s03",
+      "start": 75,
+      "end": 85,
+      "before": "environment with",
+      "match": "deanchored",
+      "after": "expectations requires a significantly contractionary"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations",
+     "environment with deanchored expectations requires a significantly contractionary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st272-p05-s03",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st272-p05-s04",
+      "start": 75,
+      "end": 85,
+      "before": "environment with",
+      "match": "deanchored",
+      "after": "expectations requires a significantly contractionary"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations",
+     "environment with deanchored expectations requires a significantly contractionary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st273-p05-s02",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st273-p05-s03",
+      "start": 75,
+      "end": 85,
+      "before": "environment with",
+      "match": "deanchored",
+      "after": "expectations requires a significantly contractionary"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations",
+     "environment with deanchored expectations requires a significantly contractionary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st274-p05-s02",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st274-p05-s03",
+      "start": 75,
+      "end": 85,
+      "before": "environment with",
+      "match": "deanchored",
+      "after": "expectations requires a significantly contractionary"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "more prolonged period of deanchoring of inflation expectations",
+     "marked by deanchored inflation expectations",
+     "environment with deanchored expectations requires a significantly contractionary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p04-s02",
+      "start": 132,
+      "end": 143,
+      "before": "more prolonged period of",
+      "match": "deanchoring",
+      "after": "of inflation expectations"
+     },
+     {
+      "sentence_id": "st275-p05-s02",
+      "start": 47,
+      "end": 57,
+      "before": "marked by",
+      "match": "deanchored",
+      "after": "inflation expectations"
+     },
+     {
+      "sentence_id": "st275-p05-s03",
+      "start": 75,
+      "end": 85,
+      "before": "environment with",
+      "match": "deanchored",
+      "after": "expectations requires a significantly contractionary"
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "changed",
     "wordings": [
      "more prolonged period of deanchoring of inflation expectations",
      "marked by deanchored inflation expectations"
@@ -526,8 +2746,110 @@
   ],
   "wordings": [
    {
+    "text": "increased the risk of deanchoring inflation expectations",
+    "meetings": [
+     242
+    ]
+   },
+   {
+    "text": "increase the risk of deanchoring inflation expectations",
+    "meetings": [
+     243
+    ]
+   },
+   {
+    "text": "risk of a deanchoring of long-term expectations",
+    "meetings": [
+     243,
+     244,
+     245,
+     246,
+     247,
+     248
+    ]
+   },
+   {
+    "text": "elevated the risk of deanchoring inflation expectations",
+    "meetings": [
+     244,
+     245
+    ]
+   },
+   {
+    "text": "larger or more persistent deanchoring of long-term inflation expectations",
+    "meetings": [
+     253,
+     254,
+     255
+    ]
+   },
+   {
+    "text": "deanchored long-term inflation expectations",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "Committee judges that the deanchoring of long-term inflation expectations raises",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "environment of deanchored inflation expectations",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "judges that the deanchoring of long-term inflation expectations raises",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "environment of deanchored inflation expectations continues to require",
+    "meetings": [
+     255
+    ]
+   },
+   {
+    "text": "deanchored inflation expectations",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "deanchored expectations",
+    "meetings": [
+     262,
+     263,
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "further deanchoring of inflation expectations",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
     "text": "more prolonged period of deanchoring of inflation expectations",
     "meetings": [
+     265,
+     266,
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
@@ -539,12 +2861,36 @@
     ]
    },
    {
+    "text": "marked by additional deanchoring of inflation expectations",
+    "meetings": [
+     267,
+     268,
+     269
+    ]
+   },
+   {
     "text": "marked by deanchored inflation expectations",
     "meetings": [
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
      279
+    ]
+   },
+   {
+    "text": "environment with deanchored expectations requires a significantly contractionary",
+    "meetings": [
+     271,
+     272,
+     273,
+     274,
+     275
     ]
    },
    {

@@ -2,6 +2,7 @@
  "slug": "labor-market",
  "name_pt": "mercado de trabalho",
  "name_en": "labor market",
+ "related": [],
  "changed_only_in_translation": [],
  "changed_only_in_original": [
   279
@@ -9,11 +10,864 @@
  "timeline_pt": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "entered",
+    "wordings": [
+     "relativos ao mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p04-s01",
+      "start": 170,
+      "end": 189,
+      "before": "relativos ao",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "returned",
+    "wordings": [
+     "retomada no mercado de trabalho mais forte do que era"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p04-s01",
+      "start": 194,
+      "end": 213,
+      "before": "retomada no",
+      "match": "mercado de trabalho",
+      "after": "mais forte do que era"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s02",
+      "start": 505,
+      "end": 524,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s02",
+      "start": 505,
+      "end": 524,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s02",
+      "start": 513,
+      "end": 532,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p10-s02",
+      "start": 507,
+      "end": 526,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "exibindo maior resiliência no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p02-s01",
+      "start": 204,
+      "end": 223,
+      "before": "exibindo maior resiliência no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "mercado de trabalho tem apresentado maior dinamismo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "tem apresentado maior dinamismo"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho segue apresentando dinamismo maior"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "segue apresentando dinamismo maior"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho segue apresentando dinamismo maior"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "segue apresentando dinamismo maior"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho tem apresentado dinamismo maior",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "tem apresentado dinamismo maior"
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 61,
+      "end": 80,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho segue apresentando dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "segue apresentando dinamismo"
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 66,
+      "end": 85,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho segue apresentando dinamismo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "segue apresentando dinamismo"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho tem apresentado dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "tem apresentado dinamismo"
+     },
+     {
+      "sentence_id": "st268-p06-s01",
+      "start": 175,
+      "end": 194,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho tem apresentado dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "tem apresentado dinamismo"
+     },
+     {
+      "sentence_id": "st269-p06-s01",
+      "start": 171,
+      "end": 190,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho ainda tem apresentado dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda tem apresentado dinamismo"
+     },
+     {
+      "sentence_id": "st270-p05-s03",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho ainda tem apresentado algum dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p02-s01",
+      "start": 88,
+      "end": 107,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda tem apresentado algum dinamismo"
+     },
+     {
+      "sentence_id": "st271-p05-s02",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho ainda mostra dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p02-s01",
+      "start": 157,
+      "end": 176,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra dinamismo"
+     },
+     {
+      "sentence_id": "st272-p05-s03",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho ainda mostra dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p02-s01",
+      "start": 160,
+      "end": 179,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra dinamismo"
+     },
+     {
+      "sentence_id": "st273-p05-s02",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "mercado de trabalho ainda mostra dinamismo",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p02-s01",
+      "start": 168,
+      "end": 187,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "ainda mostra dinamismo"
+     },
+     {
+      "sentence_id": "st274-p05-s02",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "changed",
+    "wordings": [
+     "mercado de trabalho mostra resiliência",
+     "pressões no mercado de trabalho"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p02-s01",
+      "start": 217,
+      "end": 236,
+      "before": "",
+      "match": "mercado de trabalho",
+      "after": "mostra resiliência"
+     },
+     {
+      "sentence_id": "st275-p05-s02",
+      "start": 142,
+      "end": 161,
+      "before": "pressões no",
+      "match": "mercado de trabalho",
+      "after": ""
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "changed",
     "wordings": [
-     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "mercado de trabalho ainda mostra sinais de resiliência",
      "pressões no mercado de trabalho"
     ],
     "occurrences": [
@@ -21,7 +875,7 @@
       "sentence_id": "st276-p02-s01",
       "start": 173,
       "end": 192,
-      "before": "o",
+      "before": "",
       "match": "mercado de trabalho",
       "after": "ainda mostra sinais de resiliência"
      },
@@ -40,7 +894,7 @@
     "date": "2026-03-18",
     "state": "same",
     "wordings": [
-     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "mercado de trabalho ainda mostra sinais de resiliência",
      "pressões no mercado de trabalho"
     ],
     "occurrences": [
@@ -48,7 +902,7 @@
       "sentence_id": "st277-p02-s01",
       "start": 173,
       "end": 192,
-      "before": "o",
+      "before": "",
       "match": "mercado de trabalho",
       "after": "ainda mostra sinais de resiliência"
      },
@@ -67,7 +921,7 @@
     "date": "2026-04-29",
     "state": "same",
     "wordings": [
-     "o mercado de trabalho ainda mostra sinais de resiliência",
+     "mercado de trabalho ainda mostra sinais de resiliência",
      "pressões no mercado de trabalho"
     ],
     "occurrences": [
@@ -75,7 +929,7 @@
       "sentence_id": "st278-p02-s01",
       "start": 173,
       "end": 192,
-      "before": "o",
+      "before": "",
       "match": "mercado de trabalho",
       "after": "ainda mostra sinais de resiliência"
      },
@@ -157,14 +1011,14 @@
     "date": "2026-11-04",
     "state": "changed",
     "wordings": [
-     "O mercado de trabalho permanece resiliente"
+     "mercado de trabalho permanece resiliente"
     ],
     "occurrences": [
      {
       "sentence_id": "st282-p02-s02",
       "start": 2,
       "end": 21,
-      "before": "O",
+      "before": "",
       "match": "mercado de trabalho",
       "after": "permanece resiliente"
      }
@@ -175,14 +1029,14 @@
     "date": "2026-12-09",
     "state": "same",
     "wordings": [
-     "O mercado de trabalho permanece resiliente"
+     "mercado de trabalho permanece resiliente"
     ],
     "occurrences": [
      {
       "sentence_id": "st283-p02-s02",
       "start": 2,
       "end": 21,
-      "before": "O",
+      "before": "",
       "match": "mercado de trabalho",
       "after": "permanece resiliente"
      }
@@ -191,20 +1045,116 @@
   ],
   "wordings": [
    {
-    "text": "o mercado de trabalho ainda mostra sinais de resiliência",
+    "text": "relativos ao mercado de trabalho",
     "meetings": [
-     276,
-     277,
-     278
+     244
+    ]
+   },
+   {
+    "text": "retomada no mercado de trabalho mais forte do que era",
+    "meetings": [
+     248
+    ]
+   },
+   {
+    "text": "mercado de trabalho",
+    "meetings": [
+     249,
+     250,
+     251,
+     252
+    ]
+   },
+   {
+    "text": "exibindo maior resiliência no mercado de trabalho",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "mercado de trabalho tem apresentado maior dinamismo",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "mercado de trabalho segue apresentando dinamismo maior",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "mercado de trabalho tem apresentado dinamismo maior",
+    "meetings": [
+     265
     ]
    },
    {
     "text": "pressões no mercado de trabalho",
     "meetings": [
+     265,
+     266,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
      279
+    ]
+   },
+   {
+    "text": "mercado de trabalho segue apresentando dinamismo",
+    "meetings": [
+     266,
+     267
+    ]
+   },
+   {
+    "text": "mercado de trabalho tem apresentado dinamismo",
+    "meetings": [
+     268,
+     269
+    ]
+   },
+   {
+    "text": "mercado de trabalho ainda tem apresentado dinamismo",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "mercado de trabalho ainda tem apresentado algum dinamismo",
+    "meetings": [
+     271
+    ]
+   },
+   {
+    "text": "mercado de trabalho ainda mostra dinamismo",
+    "meetings": [
+     272,
+     273,
+     274
+    ]
+   },
+   {
+    "text": "mercado de trabalho mostra resiliência",
+    "meetings": [
+     275
+    ]
+   },
+   {
+    "text": "mercado de trabalho ainda mostra sinais de resiliência",
+    "meetings": [
+     276,
+     277,
+     278
     ]
    },
    {
@@ -221,7 +1171,7 @@
     ]
    },
    {
-    "text": "O mercado de trabalho permanece resiliente",
+    "text": "mercado de trabalho permanece resiliente",
     "meetings": [
      282,
      283
@@ -232,9 +1182,862 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "entered",
+    "wordings": [
+     "labor market data"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p04-s01",
+      "start": 126,
+      "end": 138,
+      "before": "",
+      "match": "labor market",
+      "after": "data"
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "returned",
+    "wordings": [
+     "labor market recovery stronger than expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p04-s01",
+      "start": 181,
+      "end": 193,
+      "before": "",
+      "match": "labor market",
+      "after": "recovery stronger than expected"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s02",
+      "start": 479,
+      "end": 491,
+      "before": "",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s02",
+      "start": 483,
+      "end": 495,
+      "before": "",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s02",
+      "start": 494,
+      "end": 506,
+      "before": "",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "same",
+    "wordings": [
+     "labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p10-s02",
+      "start": 489,
+      "end": 501,
+      "before": "",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "resilience observed in the labor market"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p02-s01",
+      "start": 185,
+      "end": 197,
+      "before": "resilience observed in the",
+      "match": "labor market",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "labor market has exhibited more strength than"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "has exhibited more strength than"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "labor market continues to exhibit more strength"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "continues to exhibit more strength"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "labor market continues to exhibit more strength"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "continues to exhibit more strength"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "labor market has been exhibiting more strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "has been exhibiting more strength"
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 53,
+      "end": 65,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "changed",
+    "wordings": [
+     "labor market continues to exhibit strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "continues to exhibit strength"
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 60,
+      "end": 72,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "labor market continues to exhibit strength"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "continues to exhibit strength"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "labor market has been exhibiting strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "has been exhibiting strength"
+     },
+     {
+      "sentence_id": "st268-p06-s01",
+      "start": 158,
+      "end": 170,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "labor market has been exhibiting strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "has been exhibiting strength"
+     },
+     {
+      "sentence_id": "st269-p06-s01",
+      "start": 148,
+      "end": 160,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "labor market is still exhibiting strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "is still exhibiting strength"
+     },
+     {
+      "sentence_id": "st270-p05-s03",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "labor market is still showing some strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p02-s01",
+      "start": 80,
+      "end": 92,
+      "before": "",
+      "match": "labor market",
+      "after": "is still showing some strength"
+     },
+     {
+      "sentence_id": "st271-p05-s02",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "changed",
+    "wordings": [
+     "labor market is still showing strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p02-s01",
+      "start": 134,
+      "end": 146,
+      "before": "",
+      "match": "labor market",
+      "after": "is still showing strength"
+     },
+     {
+      "sentence_id": "st272-p05-s03",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "labor market is still showing strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p02-s01",
+      "start": 142,
+      "end": 154,
+      "before": "",
+      "match": "labor market",
+      "after": "is still showing strength"
+     },
+     {
+      "sentence_id": "st273-p05-s02",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "labor market is still showing strength",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p02-s01",
+      "start": 135,
+      "end": 147,
+      "before": "",
+      "match": "labor market",
+      "after": "is still showing strength"
+     },
+     {
+      "sentence_id": "st274-p05-s02",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "changed",
+    "wordings": [
+     "labor market shows resilience",
+     "labor market pressures"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p02-s01",
+      "start": 182,
+      "end": 194,
+      "before": "",
+      "match": "labor market",
+      "after": "shows resilience"
+     },
+     {
+      "sentence_id": "st275-p05-s02",
+      "start": 146,
+      "end": 158,
+      "before": "",
+      "match": "labor market",
+      "after": "pressures"
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "changed",
     "wordings": [
      "labor market still shows signals of resilience",
      "labor market pressures"
@@ -414,8 +2217,64 @@
   ],
   "wordings": [
    {
-    "text": "labor market still shows signals of resilience",
+    "text": "labor market data",
     "meetings": [
+     244
+    ]
+   },
+   {
+    "text": "labor market recovery stronger than expected",
+    "meetings": [
+     248
+    ]
+   },
+   {
+    "text": "labor market",
+    "meetings": [
+     249,
+     250,
+     251,
+     252
+    ]
+   },
+   {
+    "text": "resilience observed in the labor market",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "labor market has exhibited more strength than",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "labor market continues to exhibit more strength",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "labor market has been exhibiting more strength",
+    "meetings": [
+     265
+    ]
+   },
+   {
+    "text": "labor market pressures",
+    "meetings": [
+     265,
+     266,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
@@ -423,7 +2282,47 @@
     ]
    },
    {
-    "text": "labor market pressures",
+    "text": "labor market continues to exhibit strength",
+    "meetings": [
+     266,
+     267
+    ]
+   },
+   {
+    "text": "labor market has been exhibiting strength",
+    "meetings": [
+     268,
+     269
+    ]
+   },
+   {
+    "text": "labor market is still exhibiting strength",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "labor market is still showing some strength",
+    "meetings": [
+     271
+    ]
+   },
+   {
+    "text": "labor market is still showing strength",
+    "meetings": [
+     272,
+     273,
+     274
+    ]
+   },
+   {
+    "text": "labor market shows resilience",
+    "meetings": [
+     275
+    ]
+   },
+   {
+    "text": "labor market still shows signals of resilience",
     "meetings": [
      276,
      277,

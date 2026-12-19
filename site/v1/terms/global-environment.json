@@ -2,23 +2,1770 @@
  "slug": "global-environment",
  "name_pt": "ambiente externo",
  "name_en": "global environment",
+ "related": [],
  "changed_only_in_translation": [],
  "changed_only_in_original": [],
  "timeline_pt": {
   "points": [
    {
-    "meeting": 276,
-    "date": "2026-01-28",
+    "meeting": 200,
+    "date": "2016-07-20",
     "state": "series_start",
     "wordings": [
-     "O ambiente externo ainda se mantém incerto"
+     "âmbito externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st200-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "same",
+    "wordings": [
+     "âmbito externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st201-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "same",
+    "wordings": [
+     "âmbito externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st202-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "changed",
+    "wordings": [
+     "âmbito externo",
+     "desinflação depende de ambiente externo adequado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st203-p13-s03",
+      "start": 58,
+      "end": 74,
+      "before": "desinflação depende de",
+      "match": "ambiente externo",
+      "after": "adequado"
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "changed",
+    "wordings": [
+     "âmbito externo",
+     "grau de incerteza no cenário externo pode dificultar o processo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st204-p11-s01",
+      "start": 45,
+      "end": 60,
+      "before": "grau de incerteza no",
+      "match": "cenário externo",
+      "after": "pode dificultar o processo"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "same",
+    "wordings": [
+     "âmbito externo",
+     "grau de incerteza no cenário externo pode dificultar o processo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st205-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st205-p08-s01",
+      "start": 136,
+      "end": 151,
+      "before": "grau de incerteza no",
+      "match": "cenário externo",
+      "after": "pode dificultar o processo"
+     }
+    ]
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "same",
+    "wordings": [
+     "âmbito externo",
+     "grau de incerteza no cenário externo pode dificultar o processo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st206-p04-s01",
+      "start": 3,
+      "end": 17,
+      "before": "",
+      "match": "âmbito externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st206-p08-s01",
+      "start": 136,
+      "end": 151,
+      "before": "grau de incerteza no",
+      "match": "cenário externo",
+      "after": "pode dificultar o processo"
+     }
+    ]
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "changed",
+    "wordings": [
+     "cenário externo tem se mostrado favorável"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st207-p04-s01",
+      "start": 17,
+      "end": 32,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     }
+    ]
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "same",
+    "wordings": [
+     "cenário externo tem se mostrado favorável"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st208-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     }
+    ]
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "changed",
+    "wordings": [
+     "cenário externo tem se mostrado favorável",
+     "reversão do corrente cenário externo favorável para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st209-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     },
+     {
+      "sentence_id": "st209-p08-s04",
+      "start": 63,
+      "end": 78,
+      "before": "reversão do corrente",
+      "match": "cenário externo",
+      "after": "favorável para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "same",
+    "wordings": [
+     "cenário externo tem se mostrado favorável",
+     "reversão do corrente cenário externo favorável para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st210-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     },
+     {
+      "sentence_id": "st210-p08-s04",
+      "start": 63,
+      "end": 78,
+      "before": "reversão do corrente",
+      "match": "cenário externo",
+      "after": "favorável para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "same",
+    "wordings": [
+     "cenário externo tem se mostrado favorável",
+     "reversão do corrente cenário externo favorável para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st211-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     },
+     {
+      "sentence_id": "st211-p08-s04",
+      "start": 63,
+      "end": 78,
+      "before": "reversão do corrente",
+      "match": "cenário externo",
+      "after": "favorável para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "same",
+    "wordings": [
+     "cenário externo tem se mostrado favorável",
+     "reversão do corrente cenário externo favorável para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st212-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     },
+     {
+      "sentence_id": "st212-p08-s04",
+      "start": 63,
+      "end": 78,
+      "before": "reversão do corrente",
+      "match": "cenário externo",
+      "after": "favorável para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "same",
+    "wordings": [
+     "cenário externo tem se mostrado favorável",
+     "reversão do corrente cenário externo favorável para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st213-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tem se mostrado favorável"
+     },
+     {
+      "sentence_id": "st213-p08-s04",
+      "start": 64,
+      "end": 79,
+      "before": "reversão do corrente",
+      "match": "cenário externo",
+      "after": "favorável para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "changed",
+    "wordings": [
+     "cenário externo tornou-se mais desafiador e apresentou",
+     "continuidade da reversão do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st214-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "tornou-se mais desafiador e apresentou"
+     },
+     {
+      "sentence_id": "st214-p08-s04",
+      "start": 71,
+      "end": 86,
+      "before": "continuidade da reversão do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "changed",
+    "wordings": [
+     "cenário externo seguiu mais desafiador e apresentou",
+     "continuidade da reversão do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "seguiu mais desafiador e apresentou"
+     },
+     {
+      "sentence_id": "st215-p08-s04",
+      "start": 71,
+      "end": 86,
+      "before": "continuidade da reversão do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "cenário externo apresentou certa acomodação no período",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "apresentou certa acomodação no período"
+     },
+     {
+      "sentence_id": "st216-p08-s04",
+      "start": 59,
+      "end": 74,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "changed",
+    "wordings": [
+     "cenário externo permanece desafiador",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st217-p08-s04",
+      "start": 59,
+      "end": 74,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "cenário externo permanece desafiador",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st218-p08-s04",
+      "start": 59,
+      "end": 74,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "changed",
+    "wordings": [
+     "cenário externo permanece desafiador para economias emergentes",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador para economias emergentes"
+     },
+     {
+      "sentence_id": "st219-p08-s04",
+      "start": 59,
+      "end": 74,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "changed",
+    "wordings": [
+     "cenário externo permanece desafiador",
+     "deterioração do cenário externo para economias emergentes",
+     "especialmente quanto ao cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st220-p08-s04",
+      "start": 59,
+      "end": 74,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     },
+     {
+      "sentence_id": "st220-p08-s05",
+      "start": 67,
+      "end": 82,
+      "before": "especialmente quanto ao",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "changed",
+    "wordings": [
+     "cenário externo permanece desafiador",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st221-p08-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "cenário externo permanece desafiador",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st222-p08-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "changed",
+    "wordings": [
+     "cenário externo mostra-se menos adverso",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "mostra-se menos adverso"
+     },
+     {
+      "sentence_id": "st223-p08-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "changed",
+    "wordings": [
+     "cenário externo mostra-se benigno",
+     "reversão do cenário externo benigno para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p04-s01",
+      "start": 2,
+      "end": 17,
+      "before": "",
+      "match": "cenário externo",
+      "after": "mostra-se benigno"
+     },
+     {
+      "sentence_id": "st224-p08-s04",
+      "start": 57,
+      "end": 72,
+      "before": "reversão do",
+      "match": "cenário externo",
+      "after": "benigno para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "changed",
+    "wordings": [
+     "cenário externo",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p04-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st225-p08-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "same",
+    "wordings": [
+     "cenário externo",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p04-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st226-p09-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "same",
+    "wordings": [
+     "cenário externo",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p04-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st227-p09-s04",
+      "start": 61,
+      "end": 76,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "same",
+    "wordings": [
+     "cenário externo",
+     "deterioração do cenário externo para economias emergentes"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p04-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st228-p09-s04",
+      "start": 202,
+      "end": 217,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "para economias emergentes"
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "cenário externo",
+     "deterioração do cenário externo ou frustrações em relação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st229-p11-s01",
+      "start": 79,
+      "end": 94,
+      "before": "deterioração do",
+      "match": "cenário externo",
+      "after": "ou frustrações em relação"
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "changed",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "changed",
+    "wordings": [
+     "cenário externo observam-se dois fatores adicionais"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": "observam-se dois fatores adicionais"
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "changed",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p03-s01",
+      "start": 3,
+      "end": 18,
+      "before": "",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo seguiu se deteriorando"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "seguiu se deteriorando"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "ambiente externo seguiu se deteriorando"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "seguiu se deteriorando"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mantém-se adverso e volátil"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso e volátil"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "same",
+    "wordings": [
+     "ambiente externo mantém-se adverso e volátil"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso e volátil"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "ambiente externo mantém-se adverso e volátil"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso e volátil"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "ambiente externo mantém-se adverso e volátil"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso e volátil"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo segue marcado pela perspectiva"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p03-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "segue marcado pela perspectiva"
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo se deteriorou"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p01-s01",
+      "start": 68,
+      "end": 84,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "se deteriorou"
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo se mantém adverso"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "se mantém adverso"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "same",
+    "wordings": [
+     "ambiente externo se mantém adverso"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "se mantém adverso"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mostra-se incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mostra-se incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mostra-se mais incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mostra-se mais incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mostra-se adverso",
+     "cenário global desafiador"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mostra-se adverso"
+     },
+     {
+      "sentence_id": "st258-p08-s01",
+      "start": 167,
+      "end": 181,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo segue volátil e mostra-se menos",
+     "cenário global desafiador"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "segue volátil e mostra-se menos"
+     },
+     {
+      "sentence_id": "st259-p08-s01",
+      "start": 167,
+      "end": 181,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo segue volátil",
+     "cenário global desafiador"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "segue volátil"
+     },
+     {
+      "sentence_id": "st260-p08-s01",
+      "start": 167,
+      "end": 181,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "ambiente externo segue volátil",
+     "cenário global desafiador"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "segue volátil"
+     },
+     {
+      "sentence_id": "st261-p08-s01",
+      "start": 167,
+      "end": 181,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mostra-se mais adverso",
+     "cenário global desafiador",
+     "avalia que o cenário global incerto e o cenário doméstico"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mostra-se mais adverso"
+     },
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 149,
+      "end": 163,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     },
+     {
+      "sentence_id": "st262-p09-s01",
+      "start": 37,
+      "end": 51,
+      "before": "avalia que o",
+      "match": "cenário global",
+      "after": "incerto e o cenário doméstico"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mantém-se adverso",
+     "cenário global desafiador",
+     "destacando que o cenário global incerto e o cenário doméstico"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso"
+     },
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 166,
+      "end": 180,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     },
+     {
+      "sentence_id": "st263-p09-s01",
+      "start": 90,
+      "end": 104,
+      "before": "destacando que o",
+      "match": "cenário global",
+      "after": "incerto e o cenário doméstico"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mantém-se adverso",
+     "Comitê avalia que o cenário externo",
+     "cenário global desafiador",
+     "destacando que o cenário global incerto e o cenário doméstico"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso"
+     },
+     {
+      "sentence_id": "st264-p01-s03",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": ""
+     },
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 166,
+      "end": 180,
+      "before": "",
+      "match": "cenário global",
+      "after": "desafiador"
+     },
+     {
+      "sentence_id": "st264-p09-s01",
+      "start": 86,
+      "end": 100,
+      "before": "destacando que o",
+      "match": "cenário global",
+      "after": "incerto e o cenário doméstico"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo permanece desafiador",
+     "Comitê avalia que o cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st265-p01-s03",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "same",
+    "wordings": [
+     "ambiente externo permanece desafiador",
+     "Comitê avalia que o cenário externo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st266-p01-s03",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo permanece desafiador",
+     "Comitê avalia que o cenário externo segue exigindo cautela por parte"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st267-p01-s03",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": "segue exigindo cautela por parte"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "same",
+    "wordings": [
+     "ambiente externo permanece desafiador",
+     "Comitê avalia que o cenário externo segue exigindo cautela por parte"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st268-p01-s03",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": "segue exigindo cautela por parte"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "ambiente externo permanece desafiador",
+     "Comitê avalia que o cenário externo segue exigindo cautela por parte"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "permanece desafiador"
+     },
+     {
+      "sentence_id": "st269-p01-s04",
+      "start": 22,
+      "end": 37,
+      "before": "Comitê avalia que o",
+      "match": "cenário externo",
+      "after": "segue exigindo cautela por parte"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mostra-se adverso e particularmente incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mostra-se adverso e particularmente incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo mantém-se adverso e particularmente incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "mantém-se adverso e particularmente incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo está mais adverso e incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "está mais adverso e incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo se mantém incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "se mantém incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "changed",
+    "wordings": [
+     "ambiente externo ainda se mantém incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "ainda se mantém incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "ambiente externo ainda se mantém incerto"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p01-s01",
+      "start": 2,
+      "end": 18,
+      "before": "",
+      "match": "ambiente externo",
+      "after": "ainda se mantém incerto"
+     }
+    ]
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "same",
+    "wordings": [
+     "ambiente externo ainda se mantém incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st276-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "ainda se mantém incerto"
      }
@@ -29,14 +1776,14 @@
     "date": "2026-03-18",
     "state": "changed",
     "wordings": [
-     "O ambiente externo tornou-se mais incerto"
+     "ambiente externo tornou-se mais incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st277-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "tornou-se mais incerto"
      }
@@ -47,14 +1794,14 @@
     "date": "2026-04-29",
     "state": "changed",
     "wordings": [
-     "O ambiente externo permanece incerto"
+     "ambiente externo permanece incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st278-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "permanece incerto"
      }
@@ -65,14 +1812,14 @@
     "date": "2026-06-17",
     "state": "same",
     "wordings": [
-     "O ambiente externo permanece incerto"
+     "ambiente externo permanece incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st279-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "permanece incerto"
      }
@@ -83,14 +1830,14 @@
     "date": "2026-08-05",
     "state": "same",
     "wordings": [
-     "O ambiente externo permanece incerto"
+     "ambiente externo permanece incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st280-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "permanece incerto"
      }
@@ -101,14 +1848,14 @@
     "date": "2026-09-16",
     "state": "same",
     "wordings": [
-     "O ambiente externo permanece incerto"
+     "ambiente externo permanece incerto"
     ],
     "occurrences": [
      {
       "sentence_id": "st281-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "permanece incerto"
      }
@@ -119,14 +1866,14 @@
     "date": "2026-11-04",
     "state": "changed",
     "wordings": [
-     "O ambiente externo tornou-se mais adverso"
+     "ambiente externo tornou-se mais adverso"
     ],
     "occurrences": [
      {
       "sentence_id": "st282-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "tornou-se mais adverso"
      }
@@ -137,14 +1884,14 @@
     "date": "2026-12-09",
     "state": "changed",
     "wordings": [
-     "O ambiente externo mantem-se adverso"
+     "ambiente externo mantem-se adverso"
     ],
     "occurrences": [
      {
       "sentence_id": "st283-p01-s01",
       "start": 2,
       "end": 18,
-      "before": "O",
+      "before": "",
       "match": "ambiente externo",
       "after": "mantem-se adverso"
      }
@@ -153,19 +1900,343 @@
   ],
   "wordings": [
    {
-    "text": "O ambiente externo ainda se mantém incerto",
+    "text": "âmbito externo",
     "meetings": [
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206
+    ]
+   },
+   {
+    "text": "desinflação depende de ambiente externo adequado",
+    "meetings": [
+     203
+    ]
+   },
+   {
+    "text": "grau de incerteza no cenário externo pode dificultar o processo",
+    "meetings": [
+     204,
+     205,
+     206
+    ]
+   },
+   {
+    "text": "cenário externo tem se mostrado favorável",
+    "meetings": [
+     207,
+     208,
+     209,
+     210,
+     211,
+     212,
+     213
+    ]
+   },
+   {
+    "text": "reversão do corrente cenário externo favorável para economias emergentes",
+    "meetings": [
+     209,
+     210,
+     211,
+     212,
+     213
+    ]
+   },
+   {
+    "text": "cenário externo tornou-se mais desafiador e apresentou",
+    "meetings": [
+     214
+    ]
+   },
+   {
+    "text": "continuidade da reversão do cenário externo para economias emergentes",
+    "meetings": [
+     214,
+     215
+    ]
+   },
+   {
+    "text": "cenário externo seguiu mais desafiador e apresentou",
+    "meetings": [
+     215
+    ]
+   },
+   {
+    "text": "cenário externo apresentou certa acomodação no período",
+    "meetings": [
+     216
+    ]
+   },
+   {
+    "text": "deterioração do cenário externo para economias emergentes",
+    "meetings": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223,
+     225,
+     226,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "cenário externo permanece desafiador",
+    "meetings": [
+     217,
+     218,
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "cenário externo permanece desafiador para economias emergentes",
+    "meetings": [
+     219
+    ]
+   },
+   {
+    "text": "especialmente quanto ao cenário externo",
+    "meetings": [
+     220
+    ]
+   },
+   {
+    "text": "cenário externo mostra-se menos adverso",
+    "meetings": [
+     223
+    ]
+   },
+   {
+    "text": "cenário externo mostra-se benigno",
+    "meetings": [
+     224
+    ]
+   },
+   {
+    "text": "reversão do cenário externo benigno para economias emergentes",
+    "meetings": [
+     224
+    ]
+   },
+   {
+    "text": "cenário externo",
+    "meetings": [
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     242,
+     243,
+     244,
+     245
+    ]
+   },
+   {
+    "text": "deterioração do cenário externo ou frustrações em relação",
+    "meetings": [
+     229
+    ]
+   },
+   {
+    "text": "cenário externo observam-se dois fatores adicionais",
+    "meetings": [
+     241
+    ]
+   },
+   {
+    "text": "ambiente externo seguiu se deteriorando",
+    "meetings": [
+     246,
+     247
+    ]
+   },
+   {
+    "text": "ambiente externo mantém-se adverso e volátil",
+    "meetings": [
+     248,
+     249,
+     250,
+     251
+    ]
+   },
+   {
+    "text": "ambiente externo segue marcado pela perspectiva",
+    "meetings": [
+     252
+    ]
+   },
+   {
+    "text": "ambiente externo se deteriorou",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "ambiente externo se mantém adverso",
+    "meetings": [
+     254,
+     255
+    ]
+   },
+   {
+    "text": "ambiente externo mostra-se incerto",
+    "meetings": [
+     256
+    ]
+   },
+   {
+    "text": "ambiente externo mostra-se mais incerto",
+    "meetings": [
+     257
+    ]
+   },
+   {
+    "text": "ambiente externo mostra-se adverso",
+    "meetings": [
+     258
+    ]
+   },
+   {
+    "text": "cenário global desafiador",
+    "meetings": [
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264
+    ]
+   },
+   {
+    "text": "ambiente externo segue volátil e mostra-se menos",
+    "meetings": [
+     259
+    ]
+   },
+   {
+    "text": "ambiente externo segue volátil",
+    "meetings": [
+     260,
+     261
+    ]
+   },
+   {
+    "text": "ambiente externo mostra-se mais adverso",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "avalia que o cenário global incerto e o cenário doméstico",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "ambiente externo mantém-se adverso",
+    "meetings": [
+     263,
+     264,
+     283
+    ]
+   },
+   {
+    "text": "destacando que o cenário global incerto e o cenário doméstico",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "Comitê avalia que o cenário externo",
+    "meetings": [
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "ambiente externo permanece desafiador",
+    "meetings": [
+     265,
+     266,
+     267,
+     268,
+     269
+    ]
+   },
+   {
+    "text": "Comitê avalia que o cenário externo segue exigindo cautela por parte",
+    "meetings": [
+     267,
+     268,
+     269
+    ]
+   },
+   {
+    "text": "ambiente externo mostra-se adverso e particularmente incerto",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "ambiente externo mantém-se adverso e particularmente incerto",
+    "meetings": [
+     271
+    ]
+   },
+   {
+    "text": "ambiente externo está mais adverso e incerto",
+    "meetings": [
+     272
+    ]
+   },
+   {
+    "text": "ambiente externo se mantém incerto",
+    "meetings": [
+     273
+    ]
+   },
+   {
+    "text": "ambiente externo ainda se mantém incerto",
+    "meetings": [
+     274,
+     275,
      276
     ]
    },
    {
-    "text": "O ambiente externo tornou-se mais incerto",
+    "text": "ambiente externo tornou-se mais incerto",
     "meetings": [
      277
     ]
    },
    {
-    "text": "O ambiente externo permanece incerto",
+    "text": "ambiente externo permanece incerto",
     "meetings": [
      278,
      279,
@@ -174,15 +2245,9 @@
     ]
    },
    {
-    "text": "O ambiente externo tornou-se mais adverso",
+    "text": "ambiente externo tornou-se mais adverso",
     "meetings": [
      282
-    ]
-   },
-   {
-    "text": "O ambiente externo mantem-se adverso",
-    "meetings": [
-     283
     ]
    }
   ]
@@ -190,9 +2255,1688 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "entered",
+    "wordings": [
+     "external outlook still offers a relatively benign"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st201-p04-s01",
+      "start": 4,
+      "end": 20,
+      "before": "",
+      "match": "external outlook",
+      "after": "still offers a relatively benign"
+     }
+    ]
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "same",
+    "wordings": [
+     "external outlook still offers a relatively benign"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st202-p04-s01",
+      "start": 4,
+      "end": 20,
+      "before": "",
+      "match": "external outlook",
+      "after": "still offers a relatively benign"
+     }
+    ]
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "changed",
+    "wordings": [
+     "global outlook is particularly uncertain",
+     "relies on an adequate global environment"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "is particularly uncertain"
+     },
+     {
+      "sentence_id": "st203-p13-s03",
+      "start": 71,
+      "end": 89,
+      "before": "relies on an adequate",
+      "match": "global environment",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "changed",
+    "wordings": [
+     "global outlook remains quite uncertain",
+     "highly uncertain global outlook might make disinflation more difficult"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains quite uncertain"
+     },
+     {
+      "sentence_id": "st204-p11-s01",
+      "start": 42,
+      "end": 56,
+      "before": "highly uncertain",
+      "match": "global outlook",
+      "after": "might make disinflation more difficult"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "same",
+    "wordings": [
+     "global outlook remains quite uncertain",
+     "highly uncertain global outlook might make disinflation more difficult"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st205-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains quite uncertain"
+     },
+     {
+      "sentence_id": "st205-p08-s01",
+      "start": 112,
+      "end": 126,
+      "before": "highly uncertain",
+      "match": "global outlook",
+      "after": "might make disinflation more difficult"
+     }
+    ]
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "same",
+    "wordings": [
+     "global outlook remains quite uncertain",
+     "highly uncertain global outlook might make disinflation more difficult"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st206-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains quite uncertain"
+     },
+     {
+      "sentence_id": "st206-p08-s01",
+      "start": 112,
+      "end": 126,
+      "before": "highly uncertain",
+      "match": "global outlook",
+      "after": "might make disinflation more difficult"
+     }
+    ]
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "returned",
+    "wordings": [
+     "global outlook has been favorable"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st208-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     }
+    ]
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "changed",
+    "wordings": [
+     "global outlook has been favorable",
+     "current benign global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st209-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     },
+     {
+      "sentence_id": "st209-p08-s04",
+      "start": 75,
+      "end": 89,
+      "before": "current benign",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "same",
+    "wordings": [
+     "global outlook has been favorable",
+     "current benign global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st210-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     },
+     {
+      "sentence_id": "st210-p08-s04",
+      "start": 75,
+      "end": 89,
+      "before": "current benign",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "same",
+    "wordings": [
+     "global outlook has been favorable",
+     "current benign global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st211-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     },
+     {
+      "sentence_id": "st211-p08-s04",
+      "start": 75,
+      "end": 89,
+      "before": "current benign",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "same",
+    "wordings": [
+     "global outlook has been favorable",
+     "current benign global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st212-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     },
+     {
+      "sentence_id": "st212-p08-s04",
+      "start": 75,
+      "end": 89,
+      "before": "current benign",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "same",
+    "wordings": [
+     "global outlook has been favorable",
+     "current benign global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st213-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has been favorable"
+     },
+     {
+      "sentence_id": "st213-p08-s04",
+      "start": 76,
+      "end": 90,
+      "before": "current benign",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "changed",
+    "wordings": [
+     "global outlook has become more challenging",
+     "further changes in the global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st214-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has become more challenging"
+     },
+     {
+      "sentence_id": "st214-p08-s04",
+      "start": 66,
+      "end": 80,
+      "before": "further changes in the",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "changed",
+    "wordings": [
+     "global outlook remained more challenging and showed",
+     "further changes in the global outlook for emerging economies"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remained more challenging and showed"
+     },
+     {
+      "sentence_id": "st215-p08-s04",
+      "start": 66,
+      "end": 80,
+      "before": "further changes in the",
+      "match": "global outlook",
+      "after": "for emerging economies"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "global outlook showed some accommodation recently",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "showed some accommodation recently"
+     },
+     {
+      "sentence_id": "st216-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "changed",
+    "wordings": [
+     "global outlook remains challenging",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st217-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "global outlook remains challenging",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st218-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "changed",
+    "wordings": [
+     "global outlook remains challenging for emerging economies",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging for emerging economies"
+     },
+     {
+      "sentence_id": "st219-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "changed",
+    "wordings": [
+     "global outlook remains challenging",
+     "global outlook for emerging economies deteriorates",
+     "notably related to the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st220-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     },
+     {
+      "sentence_id": "st220-p08-s05",
+      "start": 78,
+      "end": 92,
+      "before": "notably related to the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "changed",
+    "wordings": [
+     "global outlook remains challenging",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st221-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "global outlook remains challenging",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st222-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "changed",
+    "wordings": [
+     "global outlook has become less challenging",
+     "global outlook for emerging economies deteriorates"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has become less challenging"
+     },
+     {
+      "sentence_id": "st223-p08-s04",
+      "start": 40,
+      "end": 54,
+      "before": "",
+      "match": "global outlook",
+      "after": "for emerging economies deteriorates"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "changed",
+    "wordings": [
+     "global outlook has become benign"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p04-s01",
+      "start": 4,
+      "end": 18,
+      "before": "",
+      "match": "global outlook",
+      "after": "has become benign"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "changed",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p04-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p04-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p04-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p04-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "Regarding the global outlook",
+     "deterioration of the external scenario"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     },
+     {
+      "sentence_id": "st229-p11-s01",
+      "start": 83,
+      "end": 100,
+      "before": "deterioration of the",
+      "match": "external scenario",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "changed",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p03-s01",
+      "start": 16,
+      "end": 30,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p03-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p03-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p03-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "Regarding the global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p03-s01",
+      "start": 14,
+      "end": 28,
+      "before": "Regarding the",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "global environment has deteriorated further"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "has deteriorated further"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "global environment has deteriorated further"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "has deteriorated further"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "changed",
+    "wordings": [
+     "global environment remains adverse and volatile"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse and volatile"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "same",
+    "wordings": [
+     "global environment remains adverse and volatile"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse and volatile"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "global environment remains adverse and volatile"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse and volatile"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "global environment remains adverse and volatile"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse and volatile"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "changed",
+    "wordings": [
+     "global environment continues to be adverse"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p03-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "continues to be adverse"
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "changed",
+    "wordings": [
+     "global environment has deteriorated"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st253-p01-s01",
+      "start": 73,
+      "end": 91,
+      "before": "",
+      "match": "global environment",
+      "after": "has deteriorated"
+     }
+    ]
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "changed",
+    "wordings": [
+     "global environment remains challenging"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "same",
+    "wordings": [
+     "global environment remains challenging"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "global environment remains uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "changed",
+    "wordings": [
+     "global environment became more uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "became more uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "changed",
+    "wordings": [
+     "global environment is adverse",
+     "challenging global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "is adverse"
+     },
+     {
+      "sentence_id": "st258-p08-s01",
+      "start": 177,
+      "end": 191,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "changed",
+    "wordings": [
+     "global environment remains volatile and is less",
+     "challenging global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains volatile and is less"
+     },
+     {
+      "sentence_id": "st259-p08-s01",
+      "start": 177,
+      "end": 191,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "changed",
+    "wordings": [
+     "global environment remains volatile",
+     "challenging global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains volatile"
+     },
+     {
+      "sentence_id": "st260-p08-s01",
+      "start": 177,
+      "end": 191,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "global environment remains volatile",
+     "challenging global outlook"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains volatile"
+     },
+     {
+      "sentence_id": "st261-p08-s01",
+      "start": 177,
+      "end": 191,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "changed",
+    "wordings": [
+     "global environment has become more adverse because",
+     "challenging global outlook",
+     "judges that the uncertain global scenario and the domestic scenario"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "has become more adverse because"
+     },
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 156,
+      "end": 170,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     },
+     {
+      "sentence_id": "st262-p09-s01",
+      "start": 52,
+      "end": 67,
+      "before": "judges that the uncertain",
+      "match": "global scenario",
+      "after": "and the domestic scenario"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "global environment remains adverse because",
+     "challenging global outlook",
+     "highlighting that the uncertain global scenario and the domestic scenario"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse because"
+     },
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 168,
+      "end": 182,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     },
+     {
+      "sentence_id": "st263-p09-s01",
+      "start": 97,
+      "end": 112,
+      "before": "highlighting that the uncertain",
+      "match": "global scenario",
+      "after": "and the domestic scenario"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "changed",
+    "wordings": [
+     "global environment remains adverse because",
+     "Committee judges that the external environment",
+     "challenging global outlook",
+     "highlighting that the uncertain global scenario and the domestic scenario"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse because"
+     },
+     {
+      "sentence_id": "st264-p01-s03",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": ""
+     },
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 168,
+      "end": 182,
+      "before": "challenging",
+      "match": "global outlook",
+      "after": ""
+     },
+     {
+      "sentence_id": "st264-p09-s01",
+      "start": 104,
+      "end": 119,
+      "before": "highlighting that the uncertain",
+      "match": "global scenario",
+      "after": "and the domestic scenario"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "global environment remains challenging",
+     "Committee judges that the external environment"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st265-p01-s03",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "same",
+    "wordings": [
+     "global environment remains challenging",
+     "Committee judges that the external environment"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st266-p01-s03",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "global environment remains challenging",
+     "Committee judges that the external environment continues to require caution"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st267-p01-s03",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": "continues to require caution"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "same",
+    "wordings": [
+     "global environment remains challenging",
+     "Committee judges that the external environment continues to require caution"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st268-p01-s03",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": "continues to require caution"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "global environment remains challenging",
+     "Committee judges that the external environment continues to require caution"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains challenging"
+     },
+     {
+      "sentence_id": "st269-p01-s04",
+      "start": 30,
+      "end": 50,
+      "before": "Committee judges that the",
+      "match": "external environment",
+      "after": "continues to require caution"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "global environment is adverse and particularly uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "is adverse and particularly uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "global environment remains adverse and particularly uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains adverse and particularly uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "changed",
+    "wordings": [
+     "global environment is more adverse and uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "is more adverse and uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "global environment remains uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "remains uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "changed",
+    "wordings": [
+     "global environment still remains uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "still remains uncertain"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "global environment still remains uncertain"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p01-s01",
+      "start": 4,
+      "end": 22,
+      "before": "",
+      "match": "global environment",
+      "after": "still remains uncertain"
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "same",
     "wordings": [
      "global environment still remains uncertain"
     ],
@@ -336,24 +4080,320 @@
   ],
   "wordings": [
    {
-    "text": "global environment still remains uncertain",
+    "text": "external outlook still offers a relatively benign",
     "meetings": [
-     276
+     201,
+     202
     ]
    },
    {
-    "text": "global environment became more uncertain",
+    "text": "global outlook is particularly uncertain",
     "meetings": [
-     277
+     203
+    ]
+   },
+   {
+    "text": "relies on an adequate global environment",
+    "meetings": [
+     203
+    ]
+   },
+   {
+    "text": "global outlook remains quite uncertain",
+    "meetings": [
+     204,
+     205,
+     206
+    ]
+   },
+   {
+    "text": "highly uncertain global outlook might make disinflation more difficult",
+    "meetings": [
+     204,
+     205,
+     206
+    ]
+   },
+   {
+    "text": "global outlook has been favorable",
+    "meetings": [
+     208,
+     209,
+     210,
+     211,
+     212,
+     213
+    ]
+   },
+   {
+    "text": "current benign global outlook for emerging economies",
+    "meetings": [
+     209,
+     210,
+     211,
+     212,
+     213
+    ]
+   },
+   {
+    "text": "global outlook has become more challenging",
+    "meetings": [
+     214
+    ]
+   },
+   {
+    "text": "further changes in the global outlook for emerging economies",
+    "meetings": [
+     214,
+     215
+    ]
+   },
+   {
+    "text": "global outlook remained more challenging and showed",
+    "meetings": [
+     215
+    ]
+   },
+   {
+    "text": "global outlook showed some accommodation recently",
+    "meetings": [
+     216
+    ]
+   },
+   {
+    "text": "global outlook for emerging economies deteriorates",
+    "meetings": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222,
+     223
+    ]
+   },
+   {
+    "text": "global outlook remains challenging",
+    "meetings": [
+     217,
+     218,
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "global outlook remains challenging for emerging economies",
+    "meetings": [
+     219
+    ]
+   },
+   {
+    "text": "notably related to the global outlook",
+    "meetings": [
+     220
+    ]
+   },
+   {
+    "text": "global outlook has become less challenging",
+    "meetings": [
+     223
+    ]
+   },
+   {
+    "text": "global outlook has become benign",
+    "meetings": [
+     224
+    ]
+   },
+   {
+    "text": "Regarding the global outlook",
+    "meetings": [
+     225,
+     226,
+     227,
+     228,
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239,
+     240,
+     241,
+     242,
+     243,
+     244,
+     245
+    ]
+   },
+   {
+    "text": "deterioration of the external scenario",
+    "meetings": [
+     229
+    ]
+   },
+   {
+    "text": "global environment has deteriorated further",
+    "meetings": [
+     246,
+     247
+    ]
+   },
+   {
+    "text": "global environment remains adverse and volatile",
+    "meetings": [
+     248,
+     249,
+     250,
+     251
+    ]
+   },
+   {
+    "text": "global environment continues to be adverse",
+    "meetings": [
+     252
+    ]
+   },
+   {
+    "text": "global environment has deteriorated",
+    "meetings": [
+     253
+    ]
+   },
+   {
+    "text": "global environment remains challenging",
+    "meetings": [
+     254,
+     255,
+     265,
+     266,
+     267,
+     268,
+     269
     ]
    },
    {
     "text": "global environment remains uncertain",
     "meetings": [
+     256,
+     273,
      278,
      279,
      280,
      281
+    ]
+   },
+   {
+    "text": "global environment became more uncertain",
+    "meetings": [
+     257,
+     277
+    ]
+   },
+   {
+    "text": "global environment is adverse",
+    "meetings": [
+     258
+    ]
+   },
+   {
+    "text": "challenging global outlook",
+    "meetings": [
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264
+    ]
+   },
+   {
+    "text": "global environment remains volatile and is less",
+    "meetings": [
+     259
+    ]
+   },
+   {
+    "text": "global environment remains volatile",
+    "meetings": [
+     260,
+     261
+    ]
+   },
+   {
+    "text": "global environment has become more adverse because",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "judges that the uncertain global scenario and the domestic scenario",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "global environment remains adverse because",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "highlighting that the uncertain global scenario and the domestic scenario",
+    "meetings": [
+     263,
+     264
+    ]
+   },
+   {
+    "text": "Committee judges that the external environment",
+    "meetings": [
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "Committee judges that the external environment continues to require caution",
+    "meetings": [
+     267,
+     268,
+     269
+    ]
+   },
+   {
+    "text": "global environment is adverse and particularly uncertain",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "global environment remains adverse and particularly uncertain",
+    "meetings": [
+     271
+    ]
+   },
+   {
+    "text": "global environment is more adverse and uncertain",
+    "meetings": [
+     272
+    ]
+   },
+   {
+    "text": "global environment still remains uncertain",
+    "meetings": [
+     274,
+     275,
+     276
     ]
    },
    {

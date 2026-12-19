@@ -2,23 +2,792 @@
  "slug": "serenity",
  "name_pt": "serenidade",
  "name_en": "serenity",
- "changed_only_in_translation": [],
+ "related": [
+  "caution",
+  "vigilant"
+ ],
+ "changed_only_in_translation": [
+  248
+ ],
  "changed_only_in_original": [],
  "timeline_pt": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "entered",
+    "wordings": [
+     "serenidade e perseverança nas decisões"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p13-s01",
+      "start": 28,
+      "end": 38,
+      "before": "",
+      "match": "serenidade",
+      "after": "e perseverança nas decisões"
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "serenidade e perseverança nas decisões"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p13-s01",
+      "start": 28,
+      "end": 38,
+      "before": "",
+      "match": "serenidade",
+      "after": "e perseverança nas decisões"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "serenidade e perseverança nas decisões"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p13-s01",
+      "start": 28,
+      "end": 38,
+      "before": "",
+      "match": "serenidade",
+      "after": "e perseverança nas decisões"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "returned",
+    "wordings": [
+     "momento exige serenidade para avaliação da extensão"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p16-s03",
+      "start": 35,
+      "end": 45,
+      "before": "momento exige",
+      "match": "serenidade",
+      "after": "para avaliação da extensão"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "volátil requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p09-s04",
+      "start": 74,
+      "end": 84,
+      "before": "volátil requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "volátil requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p09-s05",
+      "start": 74,
+      "end": 84,
+      "before": "volátil requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "same",
+    "wordings": [
+     "volátil requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p09-s06",
+      "start": 80,
+      "end": 90,
+      "before": "volátil requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s04",
+      "start": 82,
+      "end": 92,
+      "before": "requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s04",
+      "start": 82,
+      "end": 92,
+      "before": "requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "requer serenidade na avaliação dos riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s04",
+      "start": 63,
+      "end": 73,
+      "before": "requer",
+      "match": "serenidade",
+      "after": "na avaliação dos riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "serenidade na condução da política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p07-s03",
+      "start": 53,
+      "end": 63,
+      "before": "",
+      "match": "serenidade",
+      "after": "na condução da política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "same",
+    "wordings": [
+     "serenidade na condução da política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p06-s04",
+      "start": 53,
+      "end": 63,
+      "before": "",
+      "match": "serenidade",
+      "after": "na condução da política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p08-s02",
+      "start": 169,
+      "end": 179,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p07-s01",
+      "start": 169,
+      "end": 179,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p08-s01",
+      "start": 202,
+      "end": 212,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p08-s01",
+      "start": 202,
+      "end": 212,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p08-s01",
+      "start": 202,
+      "end": 212,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p08-s01",
+      "start": 202,
+      "end": 212,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 184,
+      "end": 194,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 201,
+      "end": 211,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "demanda serenidade e moderação na condução"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 201,
+      "end": 211,
+      "before": "demanda",
+      "match": "serenidade",
+      "after": "e moderação na condução"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "returned",
     "wordings": [
-     "com a meta impõe serenidade quanto ao ritmo"
+     "meta impõe serenidade quanto ao ritmo"
     ],
     "occurrences": [
      {
       "sentence_id": "st276-p07-s05",
       "start": 31,
       "end": 41,
-      "before": "com a meta impõe",
+      "before": "meta impõe",
       "match": "serenidade",
       "after": "quanto ao ritmo"
      }
@@ -29,14 +798,14 @@
     "date": "2026-03-18",
     "state": "changed",
     "wordings": [
-     "o Comitê reafirma serenidade e cautela na condução"
+     "Comitê reafirma serenidade e cautela na condução"
     ],
     "occurrences": [
      {
       "sentence_id": "st277-p08-s01",
       "start": 82,
       "end": 92,
-      "before": "o Comitê reafirma",
+      "before": "Comitê reafirma",
       "match": "serenidade",
       "after": "e cautela na condução"
      }
@@ -47,14 +816,14 @@
     "date": "2026-04-29",
     "state": "same",
     "wordings": [
-     "o Comitê reafirma serenidade e cautela na condução"
+     "Comitê reafirma serenidade e cautela na condução"
     ],
     "occurrences": [
      {
       "sentence_id": "st278-p08-s01",
       "start": 82,
       "end": 92,
-      "before": "o Comitê reafirma",
+      "before": "Comitê reafirma",
       "match": "serenidade",
       "after": "e cautela na condução"
      }
@@ -65,14 +834,14 @@
     "date": "2026-06-17",
     "state": "same",
     "wordings": [
-     "o Comitê reafirma serenidade e cautela na condução"
+     "Comitê reafirma serenidade e cautela na condução"
     ],
     "occurrences": [
      {
       "sentence_id": "st279-p11-s01",
       "start": 82,
       "end": 92,
-      "before": "o Comitê reafirma",
+      "before": "Comitê reafirma",
       "match": "serenidade",
       "after": "e cautela na condução"
      }
@@ -153,13 +922,64 @@
   ],
   "wordings": [
    {
-    "text": "com a meta impõe serenidade quanto ao ritmo",
+    "text": "serenidade e perseverança nas decisões",
+    "meetings": [
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "momento exige serenidade para avaliação da extensão",
+    "meetings": [
+     245
+    ]
+   },
+   {
+    "text": "volátil requer serenidade na avaliação dos riscos",
+    "meetings": [
+     246,
+     247,
+     248
+    ]
+   },
+   {
+    "text": "requer serenidade na avaliação dos riscos",
+    "meetings": [
+     249,
+     250,
+     251
+    ]
+   },
+   {
+    "text": "serenidade na condução da política monetária",
+    "meetings": [
+     254,
+     255
+    ]
+   },
+   {
+    "text": "demanda serenidade e moderação na condução",
+    "meetings": [
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264
+    ]
+   },
+   {
+    "text": "meta impõe serenidade quanto ao ritmo",
     "meetings": [
      276
     ]
    },
    {
-    "text": "o Comitê reafirma serenidade e cautela na condução",
+    "text": "Comitê reafirma serenidade e cautela na condução",
     "meetings": [
      277,
      278,
@@ -185,9 +1005,772 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "entered",
+    "wordings": [
+     "serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p13-s01",
+      "start": 32,
+      "end": 40,
+      "before": "",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p13-s01",
+      "start": 32,
+      "end": 40,
+      "before": "",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "same",
+    "wordings": [
+     "serenity"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p13-s01",
+      "start": 32,
+      "end": 40,
+      "before": "",
+      "match": "serenity",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "returned",
+    "wordings": [
+     "moment requires serenity to assess the size"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p16-s03",
+      "start": 42,
+      "end": 50,
+      "before": "moment requires",
+      "match": "serenity",
+      "after": "to assess the size"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "changed",
+    "wordings": [
+     "volatile current scenario requires serenity when evaluating the risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st246-p09-s04",
+      "start": 81,
+      "end": 89,
+      "before": "volatile current scenario requires",
+      "match": "serenity",
+      "after": "when evaluating the risks"
+     }
+    ]
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "same",
+    "wordings": [
+     "volatile current scenario requires serenity when evaluating the risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p09-s05",
+      "start": 81,
+      "end": 89,
+      "before": "volatile current scenario requires",
+      "match": "serenity",
+      "after": "when evaluating the risks"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "changed",
+    "wordings": [
+     "volatile current scenario requires serenity when evaluating the prospective risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st248-p09-s06",
+      "start": 87,
+      "end": 95,
+      "before": "volatile current scenario requires",
+      "match": "serenity",
+      "after": "when evaluating the prospective risks"
+     }
+    ]
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "changed",
+    "wordings": [
+     "volatile current scenario requires serenity when evaluating risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s04",
+      "start": 87,
+      "end": 95,
+      "before": "volatile current scenario requires",
+      "match": "serenity",
+      "after": "when evaluating risks"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "volatile current scenario requires serenity when evaluating risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s04",
+      "start": 87,
+      "end": 95,
+      "before": "volatile current scenario requires",
+      "match": "serenity",
+      "after": "when evaluating risks"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "changed",
+    "wordings": [
+     "requires serenity when evaluating risks"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s04",
+      "start": 74,
+      "end": 82,
+      "before": "requires",
+      "match": "serenity",
+      "after": "when evaluating risks"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "serenity in the conduct of monetary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p07-s03",
+      "start": 68,
+      "end": 76,
+      "before": "",
+      "match": "serenity",
+      "after": "in the conduct of monetary"
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "same",
+    "wordings": [
+     "serenity in the conduct of monetary"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p06-s04",
+      "start": 68,
+      "end": 76,
+      "before": "",
+      "match": "serenity",
+      "after": "in the conduct of monetary"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p08-s02",
+      "start": 167,
+      "end": 175,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p07-s01",
+      "start": 167,
+      "end": 175,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p08-s01",
+      "start": 202,
+      "end": 210,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p08-s01",
+      "start": 202,
+      "end": 210,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p08-s01",
+      "start": 202,
+      "end": 210,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p08-s01",
+      "start": 202,
+      "end": 210,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p08-s01",
+      "start": 181,
+      "end": 189,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p08-s01",
+      "start": 193,
+      "end": 201,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "requires serenity and moderation in the conduct"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p08-s01",
+      "start": 193,
+      "end": 201,
+      "before": "requires",
+      "match": "serenity",
+      "after": "and moderation in the conduct"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "returned",
     "wordings": [
      "inflation target imposes serenity regarding the pace"
     ],
@@ -207,7 +1790,7 @@
     "date": "2026-03-18",
     "state": "changed",
     "wordings": [
-     "Committee reaffirms serenity"
+     "Committee reaffirms serenity and cautiousness in the conduction"
     ],
     "occurrences": [
      {
@@ -216,7 +1799,7 @@
       "end": 91,
       "before": "Committee reaffirms",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in the conduction"
      }
     ]
    },
@@ -225,7 +1808,7 @@
     "date": "2026-04-29",
     "state": "same",
     "wordings": [
-     "Committee reaffirms serenity"
+     "Committee reaffirms serenity and cautiousness in the conduction"
     ],
     "occurrences": [
      {
@@ -234,7 +1817,7 @@
       "end": 91,
       "before": "Committee reaffirms",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in the conduction"
      }
     ]
    },
@@ -243,7 +1826,7 @@
     "date": "2026-06-17",
     "state": "same",
     "wordings": [
-     "Committee reaffirms serenity"
+     "Committee reaffirms serenity and cautiousness in the conduction"
     ],
     "occurrences": [
      {
@@ -252,7 +1835,7 @@
       "end": 91,
       "before": "Committee reaffirms",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in the conduction"
      }
     ]
    },
@@ -261,7 +1844,7 @@
     "date": "2026-08-05",
     "state": "changed",
     "wordings": [
-     "requires serenity"
+     "requires serenity and cautiousness in the conduct"
     ],
     "occurrences": [
      {
@@ -270,7 +1853,7 @@
       "end": 157,
       "before": "requires",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in the conduct"
      }
     ]
    },
@@ -279,7 +1862,7 @@
     "date": "2026-09-16",
     "state": "same",
     "wordings": [
-     "requires serenity"
+     "requires serenity and cautiousness in the conduct"
     ],
     "occurrences": [
      {
@@ -288,7 +1871,7 @@
       "end": 157,
       "before": "requires",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in the conduct"
      }
     ]
    },
@@ -297,7 +1880,7 @@
     "date": "2026-11-04",
     "state": "changed",
     "wordings": [
-     "requiring serenity"
+     "requiring serenity and cautiousness in its conduct"
     ],
     "occurrences": [
      {
@@ -306,7 +1889,7 @@
       "end": 317,
       "before": "requiring",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in its conduct"
      }
     ]
    },
@@ -315,7 +1898,7 @@
     "date": "2026-12-09",
     "state": "same",
     "wordings": [
-     "requiring serenity"
+     "requiring serenity and cautiousness in its conduct"
     ],
     "occurrences": [
      {
@@ -324,12 +1907,73 @@
       "end": 317,
       "before": "requiring",
       "match": "serenity",
-      "after": ""
+      "after": "and cautiousness in its conduct"
      }
     ]
    }
   ],
   "wordings": [
+   {
+    "text": "serenity",
+    "meetings": [
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "moment requires serenity to assess the size",
+    "meetings": [
+     245
+    ]
+   },
+   {
+    "text": "volatile current scenario requires serenity when evaluating the risks",
+    "meetings": [
+     246,
+     247
+    ]
+   },
+   {
+    "text": "volatile current scenario requires serenity when evaluating the prospective risks",
+    "meetings": [
+     248
+    ]
+   },
+   {
+    "text": "volatile current scenario requires serenity when evaluating risks",
+    "meetings": [
+     249,
+     250
+    ]
+   },
+   {
+    "text": "requires serenity when evaluating risks",
+    "meetings": [
+     251
+    ]
+   },
+   {
+    "text": "serenity in the conduct of monetary",
+    "meetings": [
+     254,
+     255
+    ]
+   },
+   {
+    "text": "requires serenity and moderation in the conduct",
+    "meetings": [
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264
+    ]
+   },
    {
     "text": "inflation target imposes serenity regarding the pace",
     "meetings": [
@@ -337,7 +1981,7 @@
     ]
    },
    {
-    "text": "Committee reaffirms serenity",
+    "text": "Committee reaffirms serenity and cautiousness in the conduction",
     "meetings": [
      277,
      278,
@@ -345,14 +1989,14 @@
     ]
    },
    {
-    "text": "requires serenity",
+    "text": "requires serenity and cautiousness in the conduct",
     "meetings": [
      280,
      281
     ]
    },
    {
-    "text": "requiring serenity",
+    "text": "requiring serenity and cautiousness in its conduct",
     "meetings": [
      282,
      283

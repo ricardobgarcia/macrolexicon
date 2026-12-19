@@ -2,23 +2,988 @@
  "slug": "output-gap",
  "name_pt": "hiato do produto",
  "name_en": "output gap",
- "changed_only_in_translation": [],
+ "related": [
+  "slack"
+ ],
+ "changed_only_in_translation": [
+  250
+ ],
  "changed_only_in_original": [],
  "timeline_pt": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "entered",
+    "wordings": [
+     "hiato do produto mais estreito que o utilizado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s02",
+      "start": 388,
+      "end": 404,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais estreito que o utilizado"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais estreito que o utilizado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s02",
+      "start": 388,
+      "end": 404,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais estreito que o utilizado"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais estreito que o utilizado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s02",
+      "start": 396,
+      "end": 412,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais estreito que o utilizado"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais estreito que o utilizado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p10-s02",
+      "start": 390,
+      "end": 406,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais estreito que o utilizado"
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "returned",
+    "wordings": [
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p06-s04",
+      "start": 389,
+      "end": 405,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p04-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st256-p08-s04",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p04-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st257-p08-s02",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st258-p09-s02",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st259-p09-s02",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st260-p09-s02",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st261-p10-s01",
+      "start": 326,
+      "end": 342,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "changed",
+    "wordings": [
+     "hiato do produto mais apertado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p05-s02",
+      "start": 248,
+      "end": 264,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais apertado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p05-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "reavaliação do hiato para o campo positivo",
+     "hiato do produto mais apertado",
+     "hiato do produto positivo",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p02-s01",
+      "start": 192,
+      "end": 197,
+      "before": "reavaliação do",
+      "match": "hiato",
+      "after": "para o campo positivo"
+     },
+     {
+      "sentence_id": "st265-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 82,
+      "end": 98,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "positivo"
+     },
+     {
+      "sentence_id": "st265-p07-s01",
+      "start": 357,
+      "end": 373,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "changed",
+    "wordings": [
+     "hiato do produto mais apertado",
+     "hiato do produto positivo",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais apertado"
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 87,
+      "end": 103,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "positivo"
+     },
+     {
+      "sentence_id": "st266-p07-s01",
+      "start": 364,
+      "end": 380,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "indicou abertura adicional do hiato",
+     "hiato do produto mais positivo",
+     "maior abertura do hiato do produto",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p02-s01",
+      "start": 233,
+      "end": 238,
+      "before": "indicou abertura adicional do",
+      "match": "hiato",
+      "after": ""
+     },
+     {
+      "sentence_id": "st267-p04-s03",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     },
+     {
+      "sentence_id": "st267-p06-s01",
+      "start": 187,
+      "end": 203,
+      "before": "maior abertura do",
+      "match": "hiato do produto",
+      "after": ""
+     },
+     {
+      "sentence_id": "st267-p08-s02",
+      "start": 315,
+      "end": 331,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "hiato do produto mais positivo",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     },
+     {
+      "sentence_id": "st268-p08-s02",
+      "start": 366,
+      "end": 382,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     },
+     {
+      "sentence_id": "st269-p08-s02",
+      "start": 366,
+      "end": 382,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo",
+     "hiato do produto e do balanço de riscos"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     },
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 354,
+      "end": 370,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "e do balanço de riscos"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "hiato do produto mais positivo"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p04-s02",
+      "start": 261,
+      "end": 277,
+      "before": "",
+      "match": "hiato do produto",
+      "after": "mais positivo"
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st276-p04-s02",
       "start": 261,
       "end": 277,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -29,14 +994,14 @@
     "date": "2026-03-18",
     "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st277-p04-s02",
       "start": 261,
       "end": 277,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -47,14 +1012,14 @@
     "date": "2026-04-29",
     "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st278-p04-s02",
       "start": 392,
       "end": 408,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -65,14 +1030,14 @@
     "date": "2026-06-17",
     "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st279-p04-s02",
       "start": 478,
       "end": 494,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -83,14 +1048,14 @@
     "date": "2026-08-05",
     "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st280-p04-s02",
       "start": 478,
       "end": 494,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -101,14 +1066,14 @@
     "date": "2026-09-16",
     "state": "same",
     "wordings": [
-     "em função de um hiato do produto mais positivo"
+     "hiato do produto mais positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st281-p04-s02",
       "start": 478,
       "end": 494,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "mais positivo"
      }
@@ -119,14 +1084,14 @@
     "date": "2026-11-04",
     "state": "changed",
     "wordings": [
-     "em função de um hiato do produto positivo"
+     "hiato do produto positivo"
     ],
     "occurrences": [
      {
       "sentence_id": "st282-p04-s02",
       "start": 478,
       "end": 494,
-      "before": "em função de um",
+      "before": "",
       "match": "hiato do produto",
       "after": "positivo"
      }
@@ -142,8 +1107,80 @@
   ],
   "wordings": [
    {
-    "text": "em função de um hiato do produto mais positivo",
+    "text": "hiato do produto mais estreito que o utilizado",
     "meetings": [
+     249,
+     250,
+     251,
+     252
+    ]
+   },
+   {
+    "text": "hiato do produto e do balanço de riscos",
+    "meetings": [
+     255,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270
+    ]
+   },
+   {
+    "text": "hiato do produto mais apertado",
+    "meetings": [
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "reavaliação do hiato para o campo positivo",
+    "meetings": [
+     265
+    ]
+   },
+   {
+    "text": "hiato do produto positivo",
+    "meetings": [
+     265,
+     266,
+     282
+    ]
+   },
+   {
+    "text": "indicou abertura adicional do hiato",
+    "meetings": [
+     267
+    ]
+   },
+   {
+    "text": "hiato do produto mais positivo",
+    "meetings": [
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
@@ -153,9 +1190,9 @@
     ]
    },
    {
-    "text": "em função de um hiato do produto positivo",
+    "text": "maior abertura do hiato do produto",
     "meetings": [
-     282
+     267
     ]
    }
   ]
@@ -163,9 +1200,968 @@
  "timeline_en": {
   "points": [
    {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "entered",
+    "wordings": [
+     "output gap tighter than the currently adopted"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st249-p09-s02",
+      "start": 371,
+      "end": 381,
+      "before": "",
+      "match": "output gap",
+      "after": "tighter than the currently adopted"
+     }
+    ]
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "changed",
+    "wordings": [
+     "output gap tighter than the one currently"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st250-p09-s02",
+      "start": 371,
+      "end": 381,
+      "before": "",
+      "match": "output gap",
+      "after": "tighter than the one currently"
+     }
+    ]
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "same",
+    "wordings": [
+     "output gap tighter than the one currently"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s02",
+      "start": 382,
+      "end": 392,
+      "before": "",
+      "match": "output gap",
+      "after": "tighter than the one currently"
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "same",
+    "wordings": [
+     "output gap tighter than the one currently"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st252-p10-s02",
+      "start": 377,
+      "end": 387,
+      "before": "",
+      "match": "output gap",
+      "after": "tighter than the one currently"
+     }
+    ]
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "returned",
+    "wordings": [
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st255-p06-s04",
+      "start": 398,
+      "end": 408,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "changed",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st256-p04-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st256-p08-s04",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "same",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st257-p04-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st257-p08-s02",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "same",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st258-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st258-p09-s02",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "same",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st259-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st259-p09-s02",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "same",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st260-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st260-p09-s02",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "same",
+    "wordings": [
+     "tighter output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st261-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st261-p10-s01",
+      "start": 317,
+      "end": 327,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "changed",
+    "wordings": [
+     "tighter output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "same",
+    "wordings": [
+     "tighter output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p05-s02",
+      "start": 249,
+      "end": 259,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "tighter output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p05-s02",
+      "start": 255,
+      "end": 265,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "changed",
+    "wordings": [
+     "reassessment regarding the output gap being positive",
+     "tighter output gap",
+     "positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p02-s01",
+      "start": 193,
+      "end": 203,
+      "before": "reassessment regarding the",
+      "match": "output gap",
+      "after": "being positive"
+     },
+     {
+      "sentence_id": "st265-p04-s02",
+      "start": 251,
+      "end": 261,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st265-p06-s01",
+      "start": 86,
+      "end": 96,
+      "before": "positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st265-p07-s01",
+      "start": 385,
+      "end": 395,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "changed",
+    "wordings": [
+     "tighter output gap",
+     "positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p04-s02",
+      "start": 251,
+      "end": 261,
+      "before": "tighter",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st266-p06-s01",
+      "start": 93,
+      "end": 103,
+      "before": "positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st266-p07-s01",
+      "start": 378,
+      "end": 388,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "further widening of the output gap",
+     "more positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p02-s01",
+      "start": 207,
+      "end": 217,
+      "before": "further widening of the",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st267-p04-s03",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st267-p06-s01",
+      "start": 194,
+      "end": 204,
+      "before": "further widening of the",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st267-p08-s02",
+      "start": 322,
+      "end": 332,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "more positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st268-p08-s02",
+      "start": 377,
+      "end": 387,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "more positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st269-p08-s02",
+      "start": 377,
+      "end": 387,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "same",
+    "wordings": [
+     "more positive output gap",
+     "output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     },
+     {
+      "sentence_id": "st270-p08-s01",
+      "start": 434,
+      "end": 444,
+      "before": "",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "more positive output gap"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p04-s02",
+      "start": 257,
+      "end": 267,
+      "before": "more positive",
+      "match": "output gap",
+      "after": ""
+     }
+    ]
+   },
+   {
     "meeting": 276,
     "date": "2026-01-28",
-    "state": "series_start",
+    "state": "same",
     "wordings": [
      "more positive output gap"
     ],
@@ -298,20 +2294,91 @@
   ],
   "wordings": [
    {
+    "text": "output gap tighter than the currently adopted",
+    "meetings": [
+     249
+    ]
+   },
+   {
+    "text": "output gap tighter than the one currently",
+    "meetings": [
+     250,
+     251,
+     252
+    ]
+   },
+   {
+    "text": "output gap",
+    "meetings": [
+     255,
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     265,
+     266,
+     267,
+     268,
+     269,
+     270
+    ]
+   },
+   {
+    "text": "tighter output gap",
+    "meetings": [
+     256,
+     257,
+     258,
+     259,
+     260,
+     261,
+     262,
+     263,
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "reassessment regarding the output gap being positive",
+    "meetings": [
+     265
+    ]
+   },
+   {
+    "text": "positive output gap",
+    "meetings": [
+     265,
+     266,
+     282
+    ]
+   },
+   {
+    "text": "further widening of the output gap",
+    "meetings": [
+     267
+    ]
+   },
+   {
     "text": "more positive output gap",
     "meetings": [
+     267,
+     268,
+     269,
+     270,
+     271,
+     272,
+     273,
+     274,
+     275,
      276,
      277,
      278,
      279,
      280,
      281
-    ]
-   },
-   {
-    "text": "positive output gap",
-    "meetings": [
-     282
     ]
    }
   ]

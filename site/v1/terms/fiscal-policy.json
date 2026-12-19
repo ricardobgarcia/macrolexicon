@@ -1,0 +1,2440 @@
+{
+ "slug": "fiscal-policy",
+ "name_pt": "política fiscal",
+ "name_en": "fiscal policy",
+ "related": [],
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "entered",
+    "wordings": [
+     "políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p11-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p11-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p11-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p12-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "changed",
+    "wordings": [
+     "prolongamento das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p12-s01",
+      "start": 36,
+      "end": 53,
+      "before": "prolongamento das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "prolongamento das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p12-s01",
+      "start": 37,
+      "end": 54,
+      "before": "prolongamento das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "prolongamento das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p11-s01",
+      "start": 37,
+      "end": 54,
+      "before": "prolongamento das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "prolongamento das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p11-s01",
+      "start": 37,
+      "end": 54,
+      "before": "prolongamento das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "changed",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "same",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "same",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "same",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "same",
+    "wordings": [
+     "novos prolongamentos das políticas fiscais de resposta à pandemia"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p11-s01",
+      "start": 41,
+      "end": 58,
+      "before": "novos prolongamentos das",
+      "match": "políticas fiscais",
+      "after": "de resposta à pandemia"
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "changed",
+    "wordings": [
+     "políticas fiscais que impliquem impulso adicional"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p11-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "que impliquem impulso adicional"
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "políticas fiscais que impliquem impulso adicional"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p12-s01",
+      "start": 16,
+      "end": 33,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "que impliquem impulso adicional"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "returned",
+    "wordings": [
+     "políticas fiscais que impliquem sustentação da demanda"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p09-s02",
+      "start": 224,
+      "end": 241,
+      "before": "",
+      "match": "políticas fiscais",
+      "after": "que impliquem sustentação da demanda"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "returned",
+    "wordings": [
+     "desenvolvimentos futuros da política fiscal"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s05",
+      "start": 73,
+      "end": 88,
+      "before": "desenvolvimentos futuros da",
+      "match": "política fiscal",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "incerteza advinda da política fiscal"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p05-s01",
+      "start": 153,
+      "end": 168,
+      "before": "incerteza advinda da",
+      "match": "política fiscal",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal e seus impactos sobre",
+     "Comitê reafirma que uma política fiscal crível e comprometida"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p06-s01",
+      "start": 64,
+      "end": 79,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "e seus impactos sobre"
+     },
+     {
+      "sentence_id": "st262-p06-s02",
+      "start": 26,
+      "end": 41,
+      "before": "Comitê reafirma que uma",
+      "match": "política fiscal",
+      "after": "crível e comprometida"
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal impactam a política monetária",
+     "Comitê reafirma que uma política fiscal crível e comprometida"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p06-s01",
+      "start": 67,
+      "end": 82,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     },
+     {
+      "sentence_id": "st263-p06-s02",
+      "start": 26,
+      "end": 41,
+      "before": "Comitê reafirma que uma",
+      "match": "política fiscal",
+      "after": "crível e comprometida"
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal impactam a política monetária",
+     "Comitê reafirma que uma política fiscal crível e comprometida"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p06-s01",
+      "start": 67,
+      "end": 82,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     },
+     {
+      "sentence_id": "st264-p06-s03",
+      "start": 26,
+      "end": 41,
+      "before": "Comitê reafirma que uma",
+      "match": "política fiscal",
+      "after": "crível e comprometida"
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "same",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal impactam a política monetária",
+     "Comitê reafirma que uma política fiscal crível e comprometida"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p05-s01",
+      "start": 67,
+      "end": 82,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     },
+     {
+      "sentence_id": "st265-p05-s03",
+      "start": 26,
+      "end": 41,
+      "before": "Comitê reafirma que uma",
+      "match": "política fiscal",
+      "after": "crível e comprometida"
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "same",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal impactam a política monetária",
+     "Comitê reafirma que uma política fiscal crível e comprometida"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p05-s01",
+      "start": 74,
+      "end": 89,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     },
+     {
+      "sentence_id": "st266-p05-s03",
+      "start": 26,
+      "end": 41,
+      "before": "Comitê reafirma que uma",
+      "match": "política fiscal",
+      "after": "crível e comprometida"
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "desenvolvimentos recentes da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p05-s01",
+      "start": 74,
+      "end": 89,
+      "before": "desenvolvimentos recentes da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p05-s01",
+      "start": 68,
+      "end": 83,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p05-s01",
+      "start": 68,
+      "end": 83,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "política fiscal",
+     "como os desenvolvimentos da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p05-s01",
+      "start": 137,
+      "end": 152,
+      "before": "",
+      "match": "política fiscal",
+      "after": ""
+     },
+     {
+      "sentence_id": "st270-p05-s02",
+      "start": 68,
+      "end": 83,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p05-s01",
+      "start": 68,
+      "end": 83,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p05-s02",
+      "start": 59,
+      "end": 74,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p05-s01",
+      "start": 136,
+      "end": 151,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p05-s01",
+      "start": 136,
+      "end": 151,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p05-s01",
+      "start": 136,
+      "end": 151,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p05-s01",
+      "start": 118,
+      "end": 133,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "como os desenvolvimentos da política fiscal doméstica impactam a política monetária"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p05-s01",
+      "start": 56,
+      "end": 71,
+      "before": "como os desenvolvimentos da",
+      "match": "política fiscal",
+      "after": "doméstica impactam a política monetária"
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "políticas fiscais de resposta à pandemia",
+    "meetings": [
+     230,
+     231,
+     232,
+     233
+    ]
+   },
+   {
+    "text": "prolongamento das políticas fiscais de resposta à pandemia",
+    "meetings": [
+     234,
+     235,
+     236,
+     237
+    ]
+   },
+   {
+    "text": "novos prolongamentos das políticas fiscais de resposta à pandemia",
+    "meetings": [
+     238,
+     239,
+     240,
+     241,
+     242,
+     243
+    ]
+   },
+   {
+    "text": "políticas fiscais que impliquem impulso adicional",
+    "meetings": [
+     244,
+     245
+    ]
+   },
+   {
+    "text": "políticas fiscais que impliquem sustentação da demanda",
+    "meetings": [
+     247
+    ]
+   },
+   {
+    "text": "desenvolvimentos futuros da política fiscal",
+    "meetings": [
+     251
+    ]
+   },
+   {
+    "text": "incerteza advinda da política fiscal",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "desenvolvimentos recentes da política fiscal e seus impactos sobre",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "Comitê reafirma que uma política fiscal crível e comprometida",
+    "meetings": [
+     262,
+     263,
+     264,
+     265,
+     266
+    ]
+   },
+   {
+    "text": "desenvolvimentos recentes da política fiscal impactam a política monetária",
+    "meetings": [
+     263,
+     264,
+     265,
+     266,
+     267
+    ]
+   },
+   {
+    "text": "como os desenvolvimentos da política fiscal impactam a política monetária",
+    "meetings": [
+     268,
+     269,
+     270,
+     271,
+     272
+    ]
+   },
+   {
+    "text": "política fiscal",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "como os desenvolvimentos da política fiscal doméstica impactam a política monetária",
+    "meetings": [
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "not_yet",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "entered",
+    "wordings": [
+     "fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p11-s01",
+      "start": 19,
+      "end": 32,
+      "before": "",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p11-s01",
+      "start": 19,
+      "end": 32,
+      "before": "",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p11-s01",
+      "start": 19,
+      "end": 32,
+      "before": "",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "same",
+    "wordings": [
+     "fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p12-s01",
+      "start": 19,
+      "end": 32,
+      "before": "",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "changed",
+    "wordings": [
+     "extension of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p12-s01",
+      "start": 36,
+      "end": 49,
+      "before": "extension of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "same",
+    "wordings": [
+     "extension of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p12-s01",
+      "start": 35,
+      "end": 48,
+      "before": "extension of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "extension of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p11-s01",
+      "start": 35,
+      "end": 48,
+      "before": "extension of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "same",
+    "wordings": [
+     "extension of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p11-s01",
+      "start": 35,
+      "end": 48,
+      "before": "extension of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "changed",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "same",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "same",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st240-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "same",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st241-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "same",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st242-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "same",
+    "wordings": [
+     "further extensions of fiscal policy responses to the pandemic"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st243-p11-s01",
+      "start": 41,
+      "end": 54,
+      "before": "further extensions of",
+      "match": "fiscal policy",
+      "after": "responses to the pandemic"
+     }
+    ]
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "changed",
+    "wordings": [
+     "fiscal policies that imply additional impulses"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st244-p11-s01",
+      "start": 19,
+      "end": 34,
+      "before": "",
+      "match": "fiscal policies",
+      "after": "that imply additional impulses"
+     }
+    ]
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "same",
+    "wordings": [
+     "fiscal policies that imply additional impulses"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st245-p12-s01",
+      "start": 19,
+      "end": 34,
+      "before": "",
+      "match": "fiscal policies",
+      "after": "that imply additional impulses"
+     }
+    ]
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "returned",
+    "wordings": [
+     "fiscal policies that support aggregate demand"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st247-p09-s02",
+      "start": 277,
+      "end": 292,
+      "before": "",
+      "match": "fiscal policies",
+      "after": "that support aggregate demand"
+     }
+    ]
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "returned",
+    "wordings": [
+     "monitor future developments in fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st251-p09-s05",
+      "start": 58,
+      "end": 71,
+      "before": "monitor future developments in",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "returned",
+    "wordings": [
+     "uncertainty arising from fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st254-p05-s01",
+      "start": 170,
+      "end": 183,
+      "before": "uncertainty arising from",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "returned",
+    "wordings": [
+     "recent developments on the fiscal side and their impacts on monetary",
+     "stresses that a credible fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st262-p06-s01",
+      "start": 66,
+      "end": 77,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "and their impacts on monetary"
+     },
+     {
+      "sentence_id": "st262-p06-s02",
+      "start": 39,
+      "end": 52,
+      "before": "stresses that a credible",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "changed",
+    "wordings": [
+     "recent developments on the fiscal side impact monetary policy and financial",
+     "stresses that a credible fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st263-p06-s01",
+      "start": 66,
+      "end": 77,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     },
+     {
+      "sentence_id": "st263-p06-s02",
+      "start": 39,
+      "end": 52,
+      "before": "stresses that a credible",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "same",
+    "wordings": [
+     "recent developments on the fiscal side impact monetary policy and financial",
+     "stresses that a credible fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st264-p06-s01",
+      "start": 66,
+      "end": 77,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     },
+     {
+      "sentence_id": "st264-p06-s03",
+      "start": 39,
+      "end": 52,
+      "before": "stresses that a credible",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "same",
+    "wordings": [
+     "recent developments on the fiscal side impact monetary policy and financial",
+     "stresses that a credible fiscal policy"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st265-p05-s01",
+      "start": 66,
+      "end": 77,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     },
+     {
+      "sentence_id": "st265-p05-s03",
+      "start": 39,
+      "end": 52,
+      "before": "stresses that a credible",
+      "match": "fiscal policy",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "changed",
+    "wordings": [
+     "recent developments on the fiscal side impact monetary policy and financial",
+     "stresses that a credible fiscal policy committed to debt sustainability"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st266-p05-s01",
+      "start": 77,
+      "end": 88,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     },
+     {
+      "sentence_id": "st266-p05-s03",
+      "start": 39,
+      "end": 52,
+      "before": "stresses that a credible",
+      "match": "fiscal policy",
+      "after": "committed to debt sustainability"
+     }
+    ]
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "changed",
+    "wordings": [
+     "recent developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st267-p05-s01",
+      "start": 77,
+      "end": 88,
+      "before": "recent developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "changed",
+    "wordings": [
+     "developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st268-p05-s01",
+      "start": 71,
+      "end": 82,
+      "before": "developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "same",
+    "wordings": [
+     "developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st269-p05-s01",
+      "start": 71,
+      "end": 82,
+      "before": "developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "changed",
+    "wordings": [
+     "particularly the fiscal policy",
+     "developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st270-p05-s01",
+      "start": 110,
+      "end": 123,
+      "before": "particularly the",
+      "match": "fiscal policy",
+      "after": ""
+     },
+     {
+      "sentence_id": "st270-p05-s02",
+      "start": 71,
+      "end": 82,
+      "before": "developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "changed",
+    "wordings": [
+     "developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st271-p05-s01",
+      "start": 71,
+      "end": 82,
+      "before": "developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "same",
+    "wordings": [
+     "developments on the fiscal side impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st272-p05-s02",
+      "start": 62,
+      "end": 73,
+      "before": "developments on the",
+      "match": "fiscal side",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "changed",
+    "wordings": [
+     "developments on domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st273-p05-s01",
+      "start": 123,
+      "end": 136,
+      "before": "developments on domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "same",
+    "wordings": [
+     "developments on domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st274-p05-s01",
+      "start": 123,
+      "end": 136,
+      "before": "developments on domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "same",
+    "wordings": [
+     "developments on domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st275-p05-s01",
+      "start": 123,
+      "end": 136,
+      "before": "developments on domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "same",
+    "wordings": [
+     "developments on domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st276-p05-s01",
+      "start": 131,
+      "end": 144,
+      "before": "developments on domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "changed",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st277-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st278-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st279-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st280-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st281-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st282-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "same",
+    "wordings": [
+     "how developments of domestic fiscal policy impact monetary policy and financial"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st283-p05-s01",
+      "start": 64,
+      "end": 77,
+      "before": "how developments of domestic",
+      "match": "fiscal policy",
+      "after": "impact monetary policy and financial"
+     }
+    ]
+   }
+  ],
+  "wordings": [
+   {
+    "text": "fiscal policy responses to the pandemic",
+    "meetings": [
+     230,
+     231,
+     232,
+     233
+    ]
+   },
+   {
+    "text": "extension of fiscal policy responses to the pandemic",
+    "meetings": [
+     234,
+     235,
+     236,
+     237
+    ]
+   },
+   {
+    "text": "further extensions of fiscal policy responses to the pandemic",
+    "meetings": [
+     238,
+     239,
+     240,
+     241,
+     242,
+     243
+    ]
+   },
+   {
+    "text": "fiscal policies that imply additional impulses",
+    "meetings": [
+     244,
+     245
+    ]
+   },
+   {
+    "text": "fiscal policies that support aggregate demand",
+    "meetings": [
+     247
+    ]
+   },
+   {
+    "text": "monitor future developments in fiscal policy",
+    "meetings": [
+     251
+    ]
+   },
+   {
+    "text": "uncertainty arising from fiscal policy",
+    "meetings": [
+     254
+    ]
+   },
+   {
+    "text": "recent developments on the fiscal side and their impacts on monetary",
+    "meetings": [
+     262
+    ]
+   },
+   {
+    "text": "stresses that a credible fiscal policy",
+    "meetings": [
+     262,
+     263,
+     264,
+     265
+    ]
+   },
+   {
+    "text": "recent developments on the fiscal side impact monetary policy and financial",
+    "meetings": [
+     263,
+     264,
+     265,
+     266,
+     267
+    ]
+   },
+   {
+    "text": "stresses that a credible fiscal policy committed to debt sustainability",
+    "meetings": [
+     266
+    ]
+   },
+   {
+    "text": "developments on the fiscal side impact monetary policy and financial",
+    "meetings": [
+     268,
+     269,
+     270,
+     271,
+     272
+    ]
+   },
+   {
+    "text": "particularly the fiscal policy",
+    "meetings": [
+     270
+    ]
+   },
+   {
+    "text": "developments on domestic fiscal policy impact monetary policy and financial",
+    "meetings": [
+     273,
+     274,
+     275,
+     276
+    ]
+   },
+   {
+    "text": "how developments of domestic fiscal policy impact monetary policy and financial",
+    "meetings": [
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283
+    ]
+   }
+  ]
+ }
+}

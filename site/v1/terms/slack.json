@@ -1,0 +1,2323 @@
+{
+ "slug": "slack",
+ "name_pt": "ociosidade",
+ "name_en": "slack",
+ "related": [
+  "output-gap"
+ ],
+ "changed_only_in_translation": [],
+ "changed_only_in_original": [],
+ "timeline_pt": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "series_start",
+    "wordings": [
+     "alto nível de ociosidade",
+     "nível de ociosidade na economia pode produzir desinflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st200-p03-s02",
+      "start": 82,
+      "end": 92,
+      "before": "alto nível de",
+      "match": "ociosidade",
+      "after": ""
+     },
+     {
+      "sentence_id": "st200-p09-s01",
+      "start": 179,
+      "end": 189,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "na economia pode produzir desinflação"
+     }
+    ]
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "same",
+    "wordings": [
+     "alto nível de ociosidade",
+     "nível de ociosidade na economia pode produzir desinflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st201-p03-s01",
+      "start": 258,
+      "end": 268,
+      "before": "alto nível de",
+      "match": "ociosidade",
+      "after": ""
+     },
+     {
+      "sentence_id": "st201-p10-s01",
+      "start": 328,
+      "end": 338,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "na economia pode produzir desinflação"
+     }
+    ]
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "same",
+    "wordings": [
+     "alto nível de ociosidade",
+     "nível de ociosidade na economia pode produzir desinflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st202-p03-s03",
+      "start": 44,
+      "end": 54,
+      "before": "alto nível de",
+      "match": "ociosidade",
+      "after": ""
+     },
+     {
+      "sentence_id": "st202-p10-s01",
+      "start": 156,
+      "end": 166,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "na economia pode produzir desinflação"
+     }
+    ]
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "changed",
+    "wordings": [
+     "elevado nível de ociosidade na economia podem produzir desinflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p11-s01",
+      "start": 75,
+      "end": 85,
+      "before": "elevado nível de",
+      "match": "ociosidade",
+      "after": "na economia podem produzir desinflação"
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "same",
+    "wordings": [
+     "elevado nível de ociosidade na economia podem produzir desinflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p12-s01",
+      "start": 75,
+      "end": 85,
+      "before": "elevado nível de",
+      "match": "ociosidade",
+      "after": "na economia podem produzir desinflação"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "returned",
+    "wordings": [
+     "mitigados pelo grau de ociosidade na economia e pelas expectativas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p12-s04",
+      "start": 47,
+      "end": 57,
+      "before": "mitigados pelo grau de",
+      "match": "ociosidade",
+      "after": "na economia e pelas expectativas"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade ainda elevado podem produzir trajetória",
+     "mitigados pelo grau de ociosidade na economia e pelas expectativas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p08-s02",
+      "start": 114,
+      "end": 124,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "ainda elevado podem produzir trajetória"
+     },
+     {
+      "sentence_id": "st216-p12-s04",
+      "start": 47,
+      "end": 57,
+      "before": "mitigados pelo grau de",
+      "match": "ociosidade",
+      "after": "na economia e pelas expectativas"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva",
+     "mitigados pelo grau de ociosidade na economia e pelas expectativas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     },
+     {
+      "sentence_id": "st217-p11-s04",
+      "start": 47,
+      "end": 57,
+      "before": "mitigados pelo grau de",
+      "match": "ociosidade",
+      "after": "na economia e pelas expectativas"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva",
+     "mitigados pelo grau de ociosidade na economia e pelas expectativas"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     },
+     {
+      "sentence_id": "st218-p11-s04",
+      "start": 47,
+      "end": 57,
+      "before": "mitigados pelo grau de",
+      "match": "ociosidade",
+      "after": "na economia e pelas expectativas"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado pode produzir trajetória prospectiva",
+     "risco associado à ociosidade dos fatores de produção tenha"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode produzir trajetória prospectiva"
+     },
+     {
+      "sentence_id": "st222-p08-s05",
+      "start": 48,
+      "end": 58,
+      "before": "risco associado à",
+      "match": "ociosidade",
+      "after": "dos fatores de produção tenha"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado pode continuar produzindo trajetória"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode continuar produzindo trajetória"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode continuar produzindo trajetória"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode continuar produzindo trajetória"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode continuar produzindo trajetória"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p08-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode continuar produzindo trajetória"
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p09-s02",
+      "start": 42,
+      "end": 52,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado"
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade elevado pode continuar produzindo trajetória"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p09-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode continuar produzindo trajetória"
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade elevado pode continuar produzindo trajetória"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p09-s02",
+      "start": 28,
+      "end": 38,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "elevado pode continuar produzindo trajetória"
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p10-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p10-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p10-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p10-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "changed",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação",
+     "notadamente quando essa ociosidade está concentrada no setor"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p11-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     },
+     {
+      "sentence_id": "st233-p11-s01",
+      "start": 116,
+      "end": 126,
+      "before": "notadamente quando essa",
+      "match": "ociosidade",
+      "after": "está concentrada no setor"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "same",
+    "wordings": [
+     "nível de ociosidade pode produzir trajetória de inflação",
+     "notadamente quando essa ociosidade está concentrada no setor"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p11-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     },
+     {
+      "sentence_id": "st234-p11-s01",
+      "start": 116,
+      "end": 126,
+      "before": "notadamente quando essa",
+      "match": "ociosidade",
+      "after": "está concentrada no setor"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "changed",
+    "wordings": [
+     "presença de ociosidade",
+     "nível de ociosidade pode produzir trajetória de inflação",
+     "notadamente quando essa ociosidade está concentrada no setor"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p03-s03",
+      "start": 14,
+      "end": 24,
+      "before": "presença de",
+      "match": "ociosidade",
+      "after": ""
+     },
+     {
+      "sentence_id": "st235-p11-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     },
+     {
+      "sentence_id": "st235-p11-s01",
+      "start": 116,
+      "end": 126,
+      "before": "notadamente quando essa",
+      "match": "ociosidade",
+      "after": "está concentrada no setor"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "same",
+    "wordings": [
+     "presença de ociosidade",
+     "nível de ociosidade pode produzir trajetória de inflação",
+     "notadamente quando essa ociosidade está concentrada no setor"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p03-s03",
+      "start": 14,
+      "end": 24,
+      "before": "presença de",
+      "match": "ociosidade",
+      "after": ""
+     },
+     {
+      "sentence_id": "st236-p10-s01",
+      "start": 24,
+      "end": 34,
+      "before": "nível de",
+      "match": "ociosidade",
+      "after": "pode produzir trajetória de inflação"
+     },
+     {
+      "sentence_id": "st236-p10-s01",
+      "start": 116,
+      "end": 126,
+      "before": "notadamente quando essa",
+      "match": "ociosidade",
+      "after": "está concentrada no setor"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "changed",
+    "wordings": [
+     "presença de ociosidade"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p03-s02",
+      "start": 14,
+      "end": 24,
+      "before": "presença de",
+      "match": "ociosidade",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "same",
+    "wordings": [
+     "presença de ociosidade"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p03-s02",
+      "start": 14,
+      "end": 24,
+      "before": "presença de",
+      "match": "ociosidade",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "changed",
+    "wordings": [
+     "Devido à presença de ociosidade"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p03-s02",
+      "start": 21,
+      "end": 31,
+      "before": "Devido à presença de",
+      "match": "ociosidade",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "alto nível de ociosidade",
+    "meetings": [
+     200,
+     201,
+     202
+    ]
+   },
+   {
+    "text": "nível de ociosidade na economia pode produzir desinflação",
+    "meetings": [
+     200,
+     201,
+     202
+    ]
+   },
+   {
+    "text": "elevado nível de ociosidade na economia podem produzir desinflação",
+    "meetings": [
+     203,
+     204
+    ]
+   },
+   {
+    "text": "mitigados pelo grau de ociosidade na economia e pelas expectativas",
+    "meetings": [
+     215,
+     216,
+     217,
+     218
+    ]
+   },
+   {
+    "text": "nível de ociosidade ainda elevado podem produzir trajetória",
+    "meetings": [
+     216
+    ]
+   },
+   {
+    "text": "nível de ociosidade elevado pode produzir trajetória prospectiva",
+    "meetings": [
+     217,
+     218,
+     219,
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "risco associado à ociosidade dos fatores de produção tenha",
+    "meetings": [
+     222
+    ]
+   },
+   {
+    "text": "nível de ociosidade elevado pode continuar produzindo trajetória",
+    "meetings": [
+     223,
+     224,
+     225,
+     227,
+     228
+    ]
+   },
+   {
+    "text": "nível de ociosidade elevado",
+    "meetings": [
+     226
+    ]
+   },
+   {
+    "text": "nível de ociosidade pode produzir trajetória de inflação",
+    "meetings": [
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236
+    ]
+   },
+   {
+    "text": "notadamente quando essa ociosidade está concentrada no setor",
+    "meetings": [
+     233,
+     234,
+     235,
+     236
+    ]
+   },
+   {
+    "text": "presença de ociosidade",
+    "meetings": [
+     235,
+     236,
+     237,
+     238
+    ]
+   },
+   {
+    "text": "Devido à presença de ociosidade",
+    "meetings": [
+     239
+    ]
+   }
+  ]
+ },
+ "timeline_en": {
+  "points": [
+   {
+    "meeting": 200,
+    "date": "2016-07-20",
+    "state": "series_start",
+    "wordings": [
+     "high level of idleness",
+     "idleness level in the economy can"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st200-p03-s02",
+      "start": 86,
+      "end": 94,
+      "before": "high level of",
+      "match": "idleness",
+      "after": ""
+     },
+     {
+      "sentence_id": "st200-p09-s01",
+      "start": 163,
+      "end": 171,
+      "before": "",
+      "match": "idleness",
+      "after": "level in the economy can"
+     }
+    ]
+   },
+   {
+    "meeting": 201,
+    "date": "2016-08-31",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack",
+     "level of economic slack may lead to disinflation"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st201-p03-s01",
+      "start": 267,
+      "end": 272,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": ""
+     },
+     {
+      "sentence_id": "st201-p10-s01",
+      "start": 313,
+      "end": 318,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "may lead to disinflation"
+     }
+    ]
+   },
+   {
+    "meeting": 202,
+    "date": "2016-10-19",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack",
+     "level of economic slack may lead to disinflation"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st202-p03-s03",
+      "start": 63,
+      "end": 68,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": ""
+     },
+     {
+      "sentence_id": "st202-p10-s01",
+      "start": 150,
+      "end": 155,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "may lead to disinflation"
+     }
+    ]
+   },
+   {
+    "meeting": 203,
+    "date": "2016-11-30",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may produce disinflation"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st203-p11-s01",
+      "start": 78,
+      "end": 83,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may produce disinflation"
+     }
+    ]
+   },
+   {
+    "meeting": 204,
+    "date": "2017-01-11",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may produce disinflation"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st204-p12-s01",
+      "start": 78,
+      "end": 83,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may produce disinflation"
+     }
+    ]
+   },
+   {
+    "meeting": 205,
+    "date": "2017-02-22",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 206,
+    "date": "2017-04-12",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 207,
+    "date": "2017-05-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 208,
+    "date": "2017-07-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 209,
+    "date": "2017-09-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 210,
+    "date": "2017-10-25",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 211,
+    "date": "2017-12-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 212,
+    "date": "2018-02-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 213,
+    "date": "2018-03-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 214,
+    "date": "2018-05-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 215,
+    "date": "2018-06-20",
+    "state": "returned",
+    "wordings": [
+     "level of economic slack and by inflation expectations anchored"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st215-p12-s04",
+      "start": 56,
+      "end": 61,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "and by inflation expectations anchored"
+     }
+    ]
+   },
+   {
+    "meeting": 216,
+    "date": "2018-08-01",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected",
+     "level of economic slack and by inflation expectations anchored"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st216-p08-s02",
+      "start": 137,
+      "end": 142,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     },
+     {
+      "sentence_id": "st216-p12-s04",
+      "start": 56,
+      "end": 61,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "and by inflation expectations anchored"
+     }
+    ]
+   },
+   {
+    "meeting": 217,
+    "date": "2018-09-19",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected",
+     "level of economic slack and by inflation expectations anchored"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st217-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     },
+     {
+      "sentence_id": "st217-p11-s04",
+      "start": 56,
+      "end": 61,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "and by inflation expectations anchored"
+     }
+    ]
+   },
+   {
+    "meeting": 218,
+    "date": "2018-10-31",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected",
+     "level of economic slack and by inflation expectations anchored"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st218-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     },
+     {
+      "sentence_id": "st218-p11-s04",
+      "start": 56,
+      "end": 61,
+      "before": "level of economic",
+      "match": "slack",
+      "after": "and by inflation expectations anchored"
+     }
+    ]
+   },
+   {
+    "meeting": 219,
+    "date": "2018-12-12",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st219-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 220,
+    "date": "2019-02-06",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st220-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 221,
+    "date": "2019-03-20",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st221-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 222,
+    "date": "2019-05-08",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may lead to a lower-than-expected",
+     "risk associated with economic slack has increased at the margin"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st222-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may lead to a lower-than-expected"
+     },
+     {
+      "sentence_id": "st222-p08-s05",
+      "start": 70,
+      "end": 75,
+      "before": "risk associated with economic",
+      "match": "slack",
+      "after": "has increased at the margin"
+     }
+    ]
+   },
+   {
+    "meeting": 223,
+    "date": "2019-06-19",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may continue to produce lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st223-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may continue to produce lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 224,
+    "date": "2019-07-31",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may continue to produce lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st224-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may continue to produce lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 225,
+    "date": "2019-09-18",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may continue to produce lower-than-expected"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st225-p08-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may continue to produce lower-than-expected"
+     }
+    ]
+   },
+   {
+    "meeting": 226,
+    "date": "2019-10-30",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st226-p09-s02",
+      "start": 67,
+      "end": 72,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 227,
+    "date": "2019-12-11",
+    "state": "changed",
+    "wordings": [
+     "high level of economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st227-p09-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 228,
+    "date": "2020-02-05",
+    "state": "same",
+    "wordings": [
+     "high level of economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st228-p09-s02",
+      "start": 48,
+      "end": 53,
+      "before": "high level of economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 229,
+    "date": "2020-03-18",
+    "state": "changed",
+    "wordings": [
+     "economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st229-p10-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 230,
+    "date": "2020-05-06",
+    "state": "same",
+    "wordings": [
+     "economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st230-p10-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 231,
+    "date": "2020-06-17",
+    "state": "same",
+    "wordings": [
+     "economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st231-p10-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 232,
+    "date": "2020-08-05",
+    "state": "same",
+    "wordings": [
+     "economic slack may continue to produce"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st232-p10-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     }
+    ]
+   },
+   {
+    "meeting": 233,
+    "date": "2020-09-16",
+    "state": "changed",
+    "wordings": [
+     "economic slack may continue to produce",
+     "when this slack is concentrated in the service"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st233-p11-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     },
+     {
+      "sentence_id": "st233-p11-s01",
+      "start": 133,
+      "end": 138,
+      "before": "when this",
+      "match": "slack",
+      "after": "is concentrated in the service"
+     }
+    ]
+   },
+   {
+    "meeting": 234,
+    "date": "2020-10-28",
+    "state": "changed",
+    "wordings": [
+     "economic slack may continue to produce",
+     "when the slack is concentrated in the service"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st234-p11-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     },
+     {
+      "sentence_id": "st234-p11-s01",
+      "start": 132,
+      "end": 137,
+      "before": "when the",
+      "match": "slack",
+      "after": "is concentrated in the service"
+     }
+    ]
+   },
+   {
+    "meeting": 235,
+    "date": "2020-12-09",
+    "state": "changed",
+    "wordings": [
+     "Economic slack and central bank communication",
+     "economic slack may continue to produce",
+     "when the slack is concentrated in the service"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st235-p03-s03",
+      "start": 9,
+      "end": 14,
+      "before": "Economic",
+      "match": "slack",
+      "after": "and central bank communication"
+     },
+     {
+      "sentence_id": "st235-p11-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     },
+     {
+      "sentence_id": "st235-p11-s01",
+      "start": 132,
+      "end": 137,
+      "before": "when the",
+      "match": "slack",
+      "after": "is concentrated in the service"
+     }
+    ]
+   },
+   {
+    "meeting": 236,
+    "date": "2021-01-20",
+    "state": "changed",
+    "wordings": [
+     "Economic slack and central bank communication",
+     "economic slack may continue to produce",
+     "when slack is concentrated in the service"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st236-p03-s03",
+      "start": 9,
+      "end": 14,
+      "before": "Economic",
+      "match": "slack",
+      "after": "and central bank communication"
+     },
+     {
+      "sentence_id": "st236-p10-s01",
+      "start": 26,
+      "end": 31,
+      "before": "economic",
+      "match": "slack",
+      "after": "may continue to produce"
+     },
+     {
+      "sentence_id": "st236-p10-s01",
+      "start": 128,
+      "end": 133,
+      "before": "when",
+      "match": "slack",
+      "after": "is concentrated in the service"
+     }
+    ]
+   },
+   {
+    "meeting": 237,
+    "date": "2021-03-17",
+    "state": "changed",
+    "wordings": [
+     "Economic slack and central bank communication"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st237-p03-s02",
+      "start": 9,
+      "end": 14,
+      "before": "Economic",
+      "match": "slack",
+      "after": "and central bank communication"
+     }
+    ]
+   },
+   {
+    "meeting": 238,
+    "date": "2021-05-05",
+    "state": "same",
+    "wordings": [
+     "Economic slack and central bank communication"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st238-p03-s02",
+      "start": 9,
+      "end": 14,
+      "before": "Economic",
+      "match": "slack",
+      "after": "and central bank communication"
+     }
+    ]
+   },
+   {
+    "meeting": 239,
+    "date": "2021-06-16",
+    "state": "changed",
+    "wordings": [
+     "economic slack"
+    ],
+    "occurrences": [
+     {
+      "sentence_id": "st239-p03-s02",
+      "start": 16,
+      "end": 21,
+      "before": "economic",
+      "match": "slack",
+      "after": ""
+     }
+    ]
+   },
+   {
+    "meeting": 240,
+    "date": "2021-08-04",
+    "state": "left",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 241,
+    "date": "2021-09-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 242,
+    "date": "2021-10-27",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 243,
+    "date": "2021-12-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 244,
+    "date": "2022-02-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 245,
+    "date": "2022-03-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 246,
+    "date": "2022-05-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 247,
+    "date": "2022-06-15",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 248,
+    "date": "2022-08-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 249,
+    "date": "2022-09-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 250,
+    "date": "2022-10-26",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 251,
+    "date": "2022-12-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 252,
+    "date": "2023-02-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 253,
+    "date": "2023-03-22",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 254,
+    "date": "2023-05-03",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 255,
+    "date": "2023-06-21",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 256,
+    "date": "2023-08-02",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 257,
+    "date": "2023-09-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 258,
+    "date": "2023-11-01",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 259,
+    "date": "2023-12-13",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 260,
+    "date": "2024-01-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 261,
+    "date": "2024-03-20",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 262,
+    "date": "2024-05-08",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 263,
+    "date": "2024-06-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 264,
+    "date": "2024-07-31",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 265,
+    "date": "2024-09-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 266,
+    "date": "2024-11-06",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 267,
+    "date": "2024-12-11",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 268,
+    "date": "2025-01-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 269,
+    "date": "2025-03-19",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 270,
+    "date": "2025-05-07",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 271,
+    "date": "2025-06-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 272,
+    "date": "2025-07-30",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 273,
+    "date": "2025-09-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 274,
+    "date": "2025-11-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 275,
+    "date": "2025-12-10",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 276,
+    "date": "2026-01-28",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 277,
+    "date": "2026-03-18",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 278,
+    "date": "2026-04-29",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 279,
+    "date": "2026-06-17",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 280,
+    "date": "2026-08-05",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 281,
+    "date": "2026-09-16",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 282,
+    "date": "2026-11-04",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   },
+   {
+    "meeting": 283,
+    "date": "2026-12-09",
+    "state": "absent",
+    "wordings": [],
+    "occurrences": []
+   }
+  ],
+  "wordings": [
+   {
+    "text": "high level of idleness",
+    "meetings": [
+     200
+    ]
+   },
+   {
+    "text": "idleness level in the economy can",
+    "meetings": [
+     200
+    ]
+   },
+   {
+    "text": "high level of economic slack",
+    "meetings": [
+     201,
+     202,
+     226
+    ]
+   },
+   {
+    "text": "level of economic slack may lead to disinflation",
+    "meetings": [
+     201,
+     202
+    ]
+   },
+   {
+    "text": "high level of economic slack may produce disinflation",
+    "meetings": [
+     203,
+     204
+    ]
+   },
+   {
+    "text": "level of economic slack and by inflation expectations anchored",
+    "meetings": [
+     215,
+     216,
+     217,
+     218
+    ]
+   },
+   {
+    "text": "high level of economic slack may lead to a lower-than-expected",
+    "meetings": [
+     216,
+     217,
+     218,
+     219,
+     220,
+     221,
+     222
+    ]
+   },
+   {
+    "text": "risk associated with economic slack has increased at the margin",
+    "meetings": [
+     222
+    ]
+   },
+   {
+    "text": "high level of economic slack may continue to produce lower-than-expected",
+    "meetings": [
+     223,
+     224,
+     225
+    ]
+   },
+   {
+    "text": "high level of economic slack may continue to produce",
+    "meetings": [
+     227,
+     228
+    ]
+   },
+   {
+    "text": "economic slack may continue to produce",
+    "meetings": [
+     229,
+     230,
+     231,
+     232,
+     233,
+     234,
+     235,
+     236
+    ]
+   },
+   {
+    "text": "when this slack is concentrated in the service",
+    "meetings": [
+     233
+    ]
+   },
+   {
+    "text": "when the slack is concentrated in the service",
+    "meetings": [
+     234,
+     235
+    ]
+   },
+   {
+    "text": "Economic slack and central bank communication",
+    "meetings": [
+     235,
+     236,
+     237,
+     238
+    ]
+   },
+   {
+    "text": "when slack is concentrated in the service",
+    "meetings": [
+     236
+    ]
+   },
+   {
+    "text": "economic slack",
+    "meetings": [
+     239
+    ]
+   }
+  ]
+ }
+}
