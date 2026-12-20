@@ -1,10 +1,10 @@
-# Estado do projeto em 19/12/2026
+# Estado do projeto em 20/12/2026
 
 Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensagens de commit. Os casos de mudança em um só idioma à espera de revisão estão em `docs/pending-review.md`. As diferenças de conteúdo entre os idiomas estão em `docs/translation-differences.md`.
 
 ## Tarefas do CLAUDE.md
 
-1. **Histórico: feita.** O coletor rodou contra o site do Banco Central. As 84 reuniões (200 a 283) estão em `raw/` e `texts/`, e os 168 arquivos de `raw/` conferem com o SHA-256 do manifesto. Os oito textos de 2026 transcritos à mão eram idênticos ao original, nos dois idiomas. Das linhas `CONFERIR`, sobram as notas de rodapé (ficam para a tarefa 7) e a contagem de parágrafos de 207 e 211, resolvida por `alignment.csv`.
+1. **Histórico: feita.** O coletor rodou contra o site do Banco Central. As 84 reuniões (200 a 283) estão em `raw/` e `texts/`, e os 168 arquivos de `raw/` conferem com o SHA-256 do manifesto. Os oito textos de 2026 transcritos à mão eram idênticos ao original, nos dois idiomas. Das linhas `CONFERIR`, sobrava a contagem de parágrafos de 207 e 211, resolvida por `alignment.csv`. As notas de rodapé foram para `annexes.json` (tarefa 7).
 2. **Regras no texto antigo: parcial.** As regras de formulação e os 14 verbetes estão prontos. Falta a divisão em frases de 2016 a 2019. Nesses anos, o português faz frases longas terminadas em ponto e vírgula, que o inglês divide em duas ou três. Por isso, 37 parágrafos ficam inteiros (`unit: paragraph`): 201 §3 §5, 203 §3 §6, 204 §7, 205 §6, 206 §6 §11, 207 §5 §6, 208 §5 §6, 209 §5 §6, 210 a 225 §5, 226 a 228 §12, 233 §5, 234 §16, 235 §15 e 270 §8.
 3. **Indicadores de 2016 a 2025:** não começada.
 4. **Inglês atrasado: feita (branch `pages`).** Sem `texts/en/<n>.txt`, o build publica o português e marca a reunião `text_en_status: pending`, com `text_en` e `url_en` vazios. A linha do tempo em inglês marca `pending_translation`, que não conta como saída. O coletor grava só o português e avisa. A próxima execução completa o inglês.
@@ -22,7 +22,30 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
      - A lógica está em `units`, `compare` e `diffWords`, no `timeline.js`.
      - Mudança só no inglês não é contada nem mostrada (54 casos), mas fica em `text_en_changed`.
    - Na 283, dá 6 de 18 frases, como no modelo.
-7. a 9.: não começadas.
+7. **Trechos omitidos: feita (branch `pages`, etapa A).** Votantes em `votes.csv` e `/v1/votes`. Tabelas e notas em `annexes.json` e `/v1/annexes`, por tipo (`table`, `note`, `translation_note`, `other`), fora de `sentences` e, por isso, fora da busca, das linhas do tempo e da contagem de frases. Ver "Etapa A" abaixo.
+8. e 9.: não começadas.
+
+## Plano de 20/12/2026 (etapas A, B e C)
+
+Pedido do Ricardo em 20/12/2026, um commit por item, sem push nem merge. Parar no fim de cada etapa e atualizar este arquivo.
+
+- **Etapa A, correções e dados: feita e aprovada.** Commits `cd76f43` a `e8c79e9`, mais um de ajustes (notas novas, `annexes`, conferência).
+- **Etapa B, início: em andamento.** 9. Cabeçalho com subtítulo e menu em todas as páginas. 10. Mapa com rolagem, linhas que abrem e busca dentro do mapa. Parar com imagens a 390 e 1280 px.
+- **Etapa C, páginas: não começada.** 11. Reuniões (`/reuniao/`, `/en/meeting/`). 12. Computador a partir de 1000 px. 13. `/busca/` com blocos do verbete. 14. Glossário. 15. Como ler, Dados e API, Sobre (contato: contact@macrolexicon.org; mostrar a tradução ao Ricardo). 16. Favicon, imagem de compartilhamento, nome acessível de PT/EN, bloco de código pelo teclado.
+- A 283 deve continuar com 6 de 18 frases. No fim de cada etapa, rodar as conferências de `tools/`.
+
+## Etapa A: decisões
+
+- **Inglês segue o português na presença.** No mapa, no verbete e na reunião em inglês, o verbete conta onde o português tem o termo (`followPt` em `pages.mjs`). Onde a tradução usa outras palavras (ambiente externo 200 e 207, contracionista 253), a página mostra a frase alinhada em inglês e avisa. `timeline_en` na API não mudou: ainda só conta a ocorrência em inglês que tem par em português.
+- **"Novas ou mudaram".** Havendo frase nova: "16 de 18 frases são novas ou mudaram"; com uma só, "1 de 18 frases é nova". Sem nova, "6 de 18 frases mudaram".
+- **"Saiu".** Risca o trecho inteiro retirado em volta da expressão (`struckPassage`), ou a frase inteira, se foi retirada. Volta a riscar só a formulação quando parte da expressão ficou (248: "políticas fiscais" virou "estímulos fiscais") ou quando o par está abaixo de 0,65.
+- **Pontuação na marcação.** `diffWords` separa pontuação das palavras (número com vírgula ou ponto entre algarismos fica inteiro). `compare` e `dice` não mudaram.
+- **Datas.** `generated_on` no fuso America/Sao_Paulo. Linhas novas de `raw/manifest.csv` com horário de Brasília e fuso explícito; as antigas ficam em UTC.
+- **Votos.** `collect.py` lê do original em português três formatos de frase; o resto vira `CONFERIR`. Uma forma por nome (`NOMES` em `collect.py`: "Roberto Oliveira Campos Neto" e "Fabio Kanczuk"); a publicada fica em `name_as_published`. `selic_change_pp` é a variação proposta. Resultado idêntico a `design/votes-check.csv`. `python collect.py --votes` refaz `votes.csv` e `annexes.json` sem rede.
+- **Anexos.** Depois dos votantes: tabela com as linhas de título logo antes, notas (com `*` ou em `<sub>`), o aviso de tradução (só inglês) e, como `other`, o aviso da ata (200, inglês) e o contato da assessoria (223, inglês). Pareados entre os idiomas por tipo e ordem; os números batem nas 84 reuniões. Na página da reunião, aparecem embaixo do comunicado completo. `check-raw-coverage.py` confere que tudo depois dos votantes está em `annexes.json`; testado com uma nota retirada e uma célula trocada.
+- **Notas do Macrolexicon** (`notes.csv`, `/v1/notes`). Aparecem em cada bloco do verbete que cruza o intervalo; a linha do tempo não muda. Aprovadas: ociosidade 237 a 239; contracionista 253; cautela 243, 265 a 269 e 271. Reformas 206 fica sem nota (falso positivo: lista de riscos). O texto em inglês foi escrito por nós no mesmo estilo.
+- **Trecho sobre o cenário externo** (para achar casos assim): parágrafo cuja primeira frase fala em ambiente, cenário ou âmbito externo, ou conjuntura externa. É regra de apoio, não está no build.
+- **CSV no build.** `build.mjs` lê CSV com campos entre aspas; os arquivos de antes deram a mesma saída.
 
 ## Decisões desta sessão
 
@@ -40,14 +63,14 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
   - Aprovadas: hiato 250, mercado de trabalho 279, serenidade 248.
   - Rejeitadas: ambiente externo 241, serenidade 251, desancoragem 264.
   - Os 30 casos novos ficam ocultos até revisão.
-- **Notas de rodapé** ("Valor obtido pelo procedimento usual…", "No cenário de referência…", "This press release represents…") ficam para a tarefa 7.
+- **Notas de rodapé** ("Valor obtido pelo procedimento usual…", "No cenário de referência…", "This press release represents…") estão em `annexes.json` (etapa A).
 - **Git.** O autor está configurado só neste repositório, com o e-mail noreply do GitHub. Ricardo cuida do repositório remoto e do push. As mensagens de commit trazem a linha `Co-Authored-By: Claude`.
 
 ## Decisões das tarefas 4 a 6 (branch `pages`)
 
 - **Endereços** (aprovados com ajuste em 19/12/2026). O português, que é o original, não tem prefixo: `/`, `/verbete/<slug>/`, `/reuniao/<n>/`, `/busca/` e `/dados/`. O inglês fica em `/en/`: `/en/term/<slug>/`, `/en/meeting/<n>/`, `/en/search/` e `/en/data/`. Slug do verbete: o nome sem acento em português, e o `slug` da API em inglês. Não há redirecionamento automático pela língua do navegador, porque o robô de busca seria levado para o inglês. Os endereços antigos com `#` levam às páginas novas.
 - **Arquivos novos na API**, sem mudar os existentes: `terms/<slug>.csv` (botão Baixar CSV), `text_en_status` em `meetings`, `awaiting_translation` em `meta.json` e o estado `pending_translation`.
-- **Linha do tempo em inglês.** O mapa e o verbete em inglês usam a linha do tempo em inglês, como a página antiga. Por isso o ambiente externo aparece com uma saída na 207 em inglês. A página em inglês avisa que vale o original.
+- **Linha do tempo em inglês.** Desde a etapa A, a presença no mapa, no verbete e na reunião em inglês segue o português; as formulações seguem a tradução. A API (`timeline_en`) não mudou.
 - **Ordem do mapa, desempate por "mais ocorrências".** Contamos os comunicados em que o verbete aparece, não as ocorrências. Assim a ordem bate com o modelo: política fiscal, desancoragem, mercado de trabalho.
 - **Formulações.** O verbete mostra a formulação do motor, com o termo realçado e "…" onde a frase continua. Os modelos tinham trechos escritos à mão, como "em função de um hiato do produto positivo". O motor corta em "em função", então a página mostra "…hiato do produto positivo…".
 - **Sem frase sobre palavra substituta.** Não escrevemos "o Copom usava outra palavra", porque não há dado revisado sobre isso. O verbete só lista os relacionados.
@@ -89,7 +112,8 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 
 - Do inglês de 2016 a 2025, só as páginas de 214, 230 e 231 foram abertas no site para comparação.
 - Depois da primeira coleta, o caminho do coletor com rede só foi testado refazendo uma reunião (242) a partir de `raw/`.
-- O texto de `raw/` está todo em `texts/`, salvo cabeçalho, votantes, tabelas e notas (`tools/check-raw-coverage.py`). Os números com decimal batem entre as frases alinhadas, salvo os casos registrados em `docs/translation-differences.md` (`tools/check-decimals.mjs`). As duas conferências passam nas 84 reuniões.
+- Etapa A (20/12/2026): amostra de 56 páginas (início, busca, dados, os 14 verbetes, 11 reuniões), nos dois idiomas, a 390 e 1100 px, sem erro de console, sem rolagem horizontal, uma só `h1` e nada abaixo de 14 px. Votos e anexos foram lidos só das cópias em `raw/`, não do site com rede. Nenhuma frase nova foi conferida no site do Banco Central.
+- O texto de `raw/` está todo em `texts/` e, depois dos votantes, em `annexes.json`, salvo cabeçalho e os próprios votantes (`tools/check-raw-coverage.py`). Os números com decimal batem entre as frases alinhadas, salvo os casos registrados em `docs/translation-differences.md` (`tools/check-decimals.mjs`). As duas conferências passam nas 84 reuniões.
 
 ## Conferências no texto original
 

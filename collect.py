@@ -3,7 +3,7 @@
 Uso:  pip install playwright && playwright install chromium
       python collect.py --from 200
       python collect.py --reextract [reunião ...]   refaz texts/ a partir de raw/, sem rede
-      python collect.py --votes                     refaz votes.csv e omitted.json a partir de raw/, sem rede
+      python collect.py --votes                     refaz votes.csv e annexes.json a partir de raw/, sem rede
       node build.mjs
 
 Grava, sem sobrescrever o que já existe:
@@ -12,7 +12,7 @@ Grava, sem sobrescrever o que já existe:
   texts/pt/<reunião>.txt e texts/en/<reunião>.txt texto limpo, um parágrafo por bloco
   meetings.csv                                    data, decisão, taxa e identificadores
   votes.csv                                       voto de cada membro, do original em português (refeito a cada execução)
-  omitted.json                                    tabelas e notas depois dos votantes, por idioma (refeito a cada execução)
+  annexes.json                                    tabelas e notas depois dos votantes, por idioma (refeito a cada execução)
 Se o inglês ainda não saiu, grava só o português (bcb_id_en vazio) e avisa; a próxima execução busca o inglês.
 Com --reextract, reescreve texts/ a partir das cópias em raw/ e lista o que mudou; não toca em raw/ nem em meetings.csv.
 """
@@ -118,7 +118,8 @@ class Partes(html.parser.HTMLParser):
     VAZIAS = {"br", "img", "hr", "meta", "input", "col", "wbr"}
     def __init__(self, container=None):
         super().__init__(convert_charrefs=True); self.out, self.cur, self.sub = [], "", False
-        self.linhas = self.linha = self.celula = None; self.container, self.nivel = container, 0 if container is None else -1
+        # nivel: profundidade dentro do contêiner; -1 antes dele, -2 depois. Sem contêiner, lê tudo.
+        self.linhas = self.linha = self.celula = None; self.container, self.nivel = container, 1 if container is None else -1
     def limpo(self, x): return re.sub(r"\s+", " ", x.replace("\u200b", "")).strip()
     def fecha(self):
         if t := self.limpo(self.cur): self.out.append(("p", t, self.sub))
@@ -137,7 +138,7 @@ class Partes(html.parser.HTMLParser):
     def handle_endtag(self, t):
         if self.nivel <= 0: return
         self.nivel -= 1
-        if self.nivel == 0: self.fecha(); self.nivel = -2; return
+        if self.nivel == 0 and self.container: self.fecha(); self.nivel = -2; return  # fim do contêiner
         if self.linhas is not None:
             if t in ("td", "th") and self.celula is not None: self.linha.append(self.limpo(self.celula)); self.celula = None
             elif t == "tr" and self.linha is not None: self.linhas.append(self.linha); self.linha = None
@@ -154,7 +155,7 @@ VOTANTES = re.compile(r"\s*[\"“]?\s*(Votaram|The following members)")
 AVISO_TRADUCAO = re.compile(r"\W*(Note: )?This press release represents")
 OUTROS_CONHECIDOS = {200: "aviso da ata", 223: "contato da assessoria de imprensa"}  # só no inglês; tipo other
 
-def omitidos(n, lang):
+def anexos(n, lang):
     """Trechos depois dos votantes, em ordem: dicts com type (table, note, translation_note, other), caption, rows e text."""
     if lang == "pt": h, p = json.loads(brutos_de(n)["pt"].read_bytes())["conteudo"][0]["textoComunicado"], Partes()
     else: h, p = brutos_de(n)["en"].read_text(encoding="utf8"), Partes("ExternalClass")
@@ -174,23 +175,23 @@ def omitidos(n, lang):
         else: avisos.append(f"trecho depois dos votantes sem tipo ({lang}): {titulo[0][:60]}")
     return itens, avisos
 
-def gravar_omitidos():
-    """Reescreve omitted.json a partir de raw/: tabelas e notas de cada reunião, por idioma."""
+def gravar_anexos():
+    """Reescreve annexes.json a partir de raw/: tabelas e notas de cada reunião, por idioma."""
     todos, avisos = [], []
     for f in sorted(pathlib.Path("raw/pt").glob("*.json"), key=lambda f: int(f.stem)):
         n = int(f.stem)
         for lang in ("pt", "en"):
             if lang == "en" and not brutos_de(n)["en"].exists(): continue
-            itens, a = omitidos(n, lang); avisos += [(n, x) for x in a]
+            itens, a = anexos(n, lang); avisos += [(n, x) for x in a]
             todos += [{"meeting": n, "lang": lang, "order": i + 1, **x} for i, x in enumerate(itens)]
         conta = lambda lang, t: sum(1 for x in todos if x["meeting"] == n and x["lang"] == lang and x["type"] == t)
         if brutos_de(n)["en"].exists():
             for t in ("table", "note"):
                 if conta("pt", t) != conta("en", t): avisos.append((n, f"{conta('pt', t)} {t} em português e {conta('en', t)} em inglês"))
-    pathlib.Path("omitted.json").write_text(json.dumps(todos, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    pathlib.Path("annexes.json").write_text(json.dumps(todos, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     for n, motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
     tipos = sorted({x["type"] for x in todos})
-    print("omitted.json: " + ", ".join(f"{sum(1 for x in todos if x['type'] == t)} {t}" for t in tipos))
+    print("annexes.json: " + ", ".join(f"{sum(1 for x in todos if x['type'] == t)} {t}" for t in tipos))
 
 def brutos_de(n): return {"pt": pathlib.Path("raw/pt", f"{n}.json"), "en": pathlib.Path("raw/en", f"{n}.html")}
 
@@ -230,7 +231,7 @@ def reextrair(desde, so):
         nav.close()
     print(f"{len(numeros)} reuniões relidas de raw/; {len(mudou)} arquivos de texts/ reescritos" + (":" if mudou else "."))
     for x in mudou: print("  ", x)
-    gravar_votos(); gravar_omitidos()
+    gravar_votos(); gravar_anexos()
 
 def guardar(arquivo, dados, url):
     """Arquiva a cópia original e registra no manifesto. Nunca altera uma cópia existente."""
@@ -298,13 +299,13 @@ def coletar(desde, pausa, base=BASE, executavel=None):
     with arq.open("w", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, CAMPOS, lineterminator="\n"); w.writeheader(); w.writerows(linhas[k] for k in sorted(linhas))
     for n, motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
-    gravar_votos(); gravar_omitidos()
+    gravar_votos(); gravar_anexos()
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--from", dest="desde", type=int, default=200); a.add_argument("--pause", type=float, default=3)
     a.add_argument("--reextract", nargs="*", type=int, metavar="MEETING", help="refaz texts/ a partir de raw/, sem rede (todas desde --from, ou só as reuniões dadas)")
-    a.add_argument("--votes", action="store_true", help="só refaz votes.csv e omitted.json a partir de raw/ e meetings.csv, sem rede")
+    a.add_argument("--votes", action="store_true", help="só refaz votes.csv e annexes.json a partir de raw/ e meetings.csv, sem rede")
     o = a.parse_args()
-    if o.votes: gravar_votos(); gravar_omitidos()
+    if o.votes: gravar_votos(); gravar_anexos()
     elif o.reextract is not None: reextrair(o.desde, o.reextract)
     else: coletar(o.desde, o.pause)
