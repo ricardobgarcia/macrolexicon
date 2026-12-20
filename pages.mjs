@@ -2,7 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
-const { diffWords, norm, units } = globalThis.Timeline;
+const { diffWords, norm, units, plain } = globalThis.Timeline;
 
 const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
 // Rewritten sentences: word marks only for pairs at least this similar (the pairing threshold itself is SIMILARITY, 0.5).
@@ -130,6 +130,26 @@ function shared(list) {
 function struck(s, o) {
   const c = cut(s, o), w = s.slice(0, c.a).trim().split(' ').filter(Boolean), k = 10;
   return (w.length > k ? '…' : '') + h(w.slice(-k).join(' ')) + (w.length ? ' ' : '') + '<s>' + h(s.slice(c.a, c.b)) + '</s>' + (c.post ? '…' : '');
+}
+// What left the text with an expression: the whole passage taken out, struck through, after up to 10 words before it.
+// prev is the sentence that had the expression, o its occurrence, next the sentence paired with it in the following
+// statement (null if the sentence was removed: then the whole sentence is struck). Without a removed passage around the
+// expression, or for a pair too different for word marks (below MARK_FROM), it falls back to struck (the wording).
+function struckPassage(prev, o, next) {
+  const P = plain(prev), shift = prev.normalize('NFC').indexOf(P), a = o.start - shift, b = o.end - shift;
+  let x = 0, y = P.length;
+  if (next != null) {
+    // Only when every token of the expression was taken out, in one stretch.
+    const ops = diffWords(prev, next).filter(t => t.op !== '+'), hit = ops.map((t, k) => t.at < b && t.at + t.w.length > a ? k : -1).filter(k => k >= 0);
+    if (!hit.length || shift < 0) return struck(prev, o);
+    let i = hit[0], j = hit.at(-1);
+    if (ops.slice(i, j + 1).some(t => t.op === '=')) return struck(prev, o);
+    while (i > 0 && ops[i - 1].op === '-') i--;
+    while (j < ops.length - 1 && ops[j + 1].op === '-') j++;
+    x = ops[i].at; y = ops[j].at + ops[j].w.length;
+  }
+  const w = P.slice(0, x).trim().split(' ').filter(Boolean), k = 10;
+  return (w.length > k ? '…' : '') + h(w.slice(-k).join(' ')) + (w.length ? ' ' : '') + '<s>' + h(P.slice(x, y)) + '</s>' + (/[^\s.;:,!?)”"’]/.test(P.slice(y)) ? '…' : '');
 }
 // One side of a word-level difference, with long unchanged stretches shortened to "…". Punctuation is a token of its
 // own, so a mark never takes in a comma or period that did not change; spaces follow the side's own text.
@@ -393,8 +413,32 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
       : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
     const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); if (p.other?.length) return otherWords(p.other, l); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
+    // For an expression that left: the sentence that took the place of the one that had it, in this page's language
+    // (undefined: no comparison; null: the sentence was removed). In Portuguese, the part of a whole paragraph is found
+    // by the occurrence's position.
+    const nextOf = o => {
+      if (!c || ms[i - 1].meeting !== sent.get(o.sentence_id).meeting) return undefined;
+      if (l === 'en') { const it = c.items.find(x => x.pair?.sentence_id === o.sentence_id); return !it ? null : it.similarity < MARK_FROM ? undefined : text(sent.get(it.unit.sentence_id), 'en'); }
+      const whole = text(sent.get(o.sentence_id), 'pt'); let from = 0;
+      const part = units([sent.get(o.sentence_id)], 'pt').find(u => { const k = whole.indexOf(u.text, from); from = k + u.text.length; return o.start >= k && o.start < from; });
+      const it = part && c.items.find(x => x.pair?.key === part.key);
+      return it?.similarity < MARK_FROM ? undefined : { it, part };
+    };
+    const leftQuotes = (T, j) => {
+      const p = I[T.t.slug + l].P[j], seen = new Set();
+      if (p.other?.length) return otherWords(p.other, l);
+      return p.occurrences.map(o => {
+        const s = text(sent.get(o.sentence_id), l), nx = nextOf(o);
+        let q;
+        if (nx === undefined) q = struck(s, o);
+        else if (l === 'en') q = struckPassage(s, o, nx);
+        else if (!nx.part) q = struck(s, o);
+        else { const off = s.indexOf(nx.part.text); q = struckPassage(nx.part.text, { ...o, start: o.start - off, end: o.end - off }, nx.it ? nx.it.unit.text : null); }
+        return seen.has(q) || !seen.add(q) ? '' : `<p class="quote">${q}</p>`;
+      }).join('');
+    };
     const left = root => mv.left.map(T => { const X = I[T.t.slug + l], j = X.idx[X.idx.indexOf(i) - 1], n = runBefore(T), st = ms[X.runStart(j)];
-      return `<div class="item"><h2>${L(l, 'Saiu', 'Left')}: ${h(name(T, l))}</h2><p>${n === 1 ? L(l, `Estava no comunicado anterior, de ${monthYear(prev.date, l)}.`, `It was in the previous statement, of ${monthYear(prev.date, l)}.`) : L(l, `Estava em todos os ${n} comunicados desde ${monthYear(st.date, l)}.`, `It had been in all ${n} statements since ${monthYear(st.date, l)}.`)}</p>${occQuotes(T, j, struck)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
+      return `<div class="item"><h2>${L(l, 'Saiu', 'Left')}: ${h(name(T, l))}</h2><p>${n === 1 ? L(l, `Estava no comunicado anterior, de ${monthYear(prev.date, l)}.`, `It was in the previous statement, of ${monthYear(prev.date, l)}.`) : L(l, `Estava em todos os ${n} comunicados desde ${monthYear(st.date, l)}.`, `It had been in all ${n} statements since ${monthYear(st.date, l)}.`)}</p>${leftQuotes(T, j)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
     const entered = root => mv.entered.map(T => { const X = I[T.t.slug + l], st = X.P[i].state; let g = X.idx.indexOf(i) - 1, gone = 0; while (g >= 0 && !X.has(X.idx[g])) { g--; gone++; } const from = ms[X.idx[g + 1]];
       return `<div class="item"><h2>${st === 'entered' ? L(l, 'Entrou', 'Entered') : L(l, 'Voltou', 'Returned')}: ${h(name(T, l))}</h2><p>${st === 'entered' ? L(l, `Primeira vez nesta base, que começa em ${monthYear(ms[0].date, l)}.`, `First time in this database, which starts in ${monthYear(ms[0].date, l)}.`) : L(l, `Estava fora do texto desde ${monthYear(from.date, l)}, por ${statements(gone, l)}.`, `It had been out of the text since ${monthYear(from.date, l)}, for ${statements(gone, l)}.`)}</p>${occQuotes(T, i, quote)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
     const rewritten = root => {
