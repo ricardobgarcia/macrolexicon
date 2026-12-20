@@ -30,7 +30,15 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 Pedido do Ricardo em 20/12/2026, um commit por item, sem push nem merge. Parar no fim de cada etapa e atualizar este arquivo.
 
 - **Etapa A, correções e dados: feita e aprovada.** Commits `cd76f43` a `e8c79e9`, mais um de ajustes (notas novas, `annexes`, conferência).
-- **Etapa B, início: em andamento.** 9. Cabeçalho com subtítulo e menu em todas as páginas. 10. Mapa com rolagem, linhas que abrem e busca dentro do mapa. Parar com imagens a 390 e 1280 px.
+- **Etapa B, início: feita, à espera de aprovação.** 9. Cabeçalho com subtítulo e menu em todas as páginas. 10. Mapa com rolagem, linhas que abrem e busca dentro do mapa.
+
+## Etapa B: decisões
+
+- **Menu.** Reuniões, Glossário, Como ler, Dados e API, Sobre, com a seção atual sublinhada (`aria-current="page"` na própria página, `"true"` nas páginas de reunião). Já aponta para os endereços da etapa C (`/reuniao/`, `/glossario/`, `/como-ler/`, `/sobre/` e os ingleses), que ainda dão 404. No celular, uma linha que rola para o lado; a partir de 960 px, na mesma linha do nome. O rodapé perdeu os dois links, que agora estão no menu.
+- **Mapa.** A partir de 760 px, caixa com 600 px de altura que rola por dentro, recebe foco pelo teclado, com anos e "Situação hoje" presos no topo e a Selic presa embaixo. No celular, sem rolagem interna, com os anos presos no topo da tela. Nenhuma linha vem aberta: sem JavaScript, a linha é link para o verbete; com JavaScript (`assets/home.js`), vira botão que abre no lugar até 6 formulações, "Ler todas as frases" e "Fechar", uma aberta por vez. A situação do verbete que entrou, voltou ou saiu na última reunião fica em negrito.
+- **Busca no mapa.** O resultado entra como primeira linha, em branco. Nome de verbete (em qualquer dos dois idiomas): faixa, situação e formulações, sem baixar nada. Outra palavra: baixa `meetings.json` e `sentences.json` só nessa hora, usa o motor de `timeline.js` e mostra faixa, situação e os 3 trechos mais recentes (6 palavras de cada lado). "Ler todas as frases" leva ao verbete ou a `/busca/?q=`. O endereço guarda a busca (`/?q=`); "Limpar busca" apaga. Sem JavaScript, o formulário vai para `/busca/`.
+- **Sugestões "Experimente".** O modelo trazia "El Niño", que não aparece em nenhum comunicado. Ficaram petróleo, câmbio e pandemia (oil, exchange rate e pandemic em inglês), que aparecem nos textos.
+- **Faixa da última reunião.** Mantido o texto atual ("No comunicado mais recente, 6 de 18 frases mudaram"), não o do modelo ("Na última reunião, saiu…"), porque não fazia parte da etapa. Só o alinhamento mudou.
 - **Etapa C, páginas: não começada.** 11. Reuniões (`/reuniao/`, `/en/meeting/`). 12. Computador a partir de 1000 px. 13. `/busca/` com blocos do verbete. 14. Glossário. 15. Como ler, Dados e API, Sobre (contato: contact@macrolexicon.org; mostrar a tradução ao Ricardo). 16. Favicon, imagem de compartilhamento, nome acessível de PT/EN, bloco de código pelo teclado.
 - A 283 deve continuar com 6 de 18 frases. No fim de cada etapa, rodar as conferências de `tools/`.
 
@@ -113,6 +121,7 @@ Pedido do Ricardo em 20/12/2026, um commit por item, sem push nem merge. Parar n
 - Do inglês de 2016 a 2025, só as páginas de 214, 230 e 231 foram abertas no site para comparação.
 - Depois da primeira coleta, o caminho do coletor com rede só foi testado refazendo uma reunião (242) a partir de `raw/`.
 - Etapa A (20/12/2026): amostra de 56 páginas (início, busca, dados, os 14 verbetes, 11 reuniões), nos dois idiomas, a 390 e 1100 px, sem erro de console, sem rolagem horizontal, uma só `h1` e nada abaixo de 14 px. Votos e anexos foram lidos só das cópias em `raw/`, não do site com rede. Nenhuma frase nova foi conferida no site do Banco Central.
+- Etapa B (20/12/2026): início nos dois idiomas a 390 e 1280 px; abrir e fechar linha, busca por verbete, busca livre, busca sem resultado, `/?q=` ao abrir, foco e rolagem do mapa pelo teclado, anos presos no celular e a página sem JavaScript, no Chromium do Playwright. A mesma amostra de 56 páginas passou a 390 e 1100 px. Nenhum leitor de tela foi usado.
 - O texto de `raw/` está todo em `texts/` e, depois dos votantes, em `annexes.json`, salvo cabeçalho e os próprios votantes (`tools/check-raw-coverage.py`). Os números com decimal batem entre as frases alinhadas, salvo os casos registrados em `docs/translation-differences.md` (`tools/check-decimals.mjs`). As duas conferências passam nas 84 reuniões.
 
 ## Conferências no texto original

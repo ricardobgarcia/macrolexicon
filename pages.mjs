@@ -56,7 +56,6 @@ function period(a, b, n, l) {
   const and = n === 2 ? L(l, ' e ', ' and ') : L(l, ' a ', ' to ');
   return cap(a.slice(0, 4) === b.slice(0, 4) ? month(a, l) + and + monthYear(b, l) : monthYear(a, l) + and + monthYear(b, l));
 }
-const YEARS = { pt: { 10: 'Dez', 11: 'Onze', 12: 'Doze', 13: 'Treze', 14: 'Catorze', 15: 'Quinze' }, en: { 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen' } };
 
 // ---- English pages: whether a term is in a statement follows the Portuguese original (map, entry, meeting).
 // The English wordings still come from timeline_en. Where the Portuguese has the term and the aligned English sentences
@@ -294,10 +293,6 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     const iL = lastOf(l), r = ms[iL], rows = terms.map(T => ({ T, X: I[T.t.slug + l], name: name(T, l) }));
     const g = X => X.status === 'left' ? 0 : X.status === 'never' ? 2 : 1, k = X => X.status === 'left' ? X.exit : X.since ?? 0;
     rows.sort((a, b) => g(a.X) - g(b.X) || k(a.X) - k(b.X) || b.X.present - a.X.present || a.name.localeCompare(b.name, l));
-    // Open on the desktop: the term that entered, returned or left in the latest statement; the longest run wins.
-    const moved = rows.filter(o => ['entered', 'returned', 'left'].includes(o.X.P[iL].state)).map(o => ({ o, n: o.X.P[iL].state === 'left' ? o.X.run(o.X.idx[o.X.idx.indexOf(iL) - 1]) : o.X.run(iL) }));
-    const open = moved.sort((a, b) => b.n - a.n)[0]?.o;
-    const years = Math.round((Date.parse(ms[last].date) - Date.parse(ms[0].date)) / 3.15576e10);
     const mv = moves(iL, l), c = comparison(iL, l), prevPending = iL !== last;
     const changed = c ? c.counts.sentences - c.counts.same : 0, total = c ? c.counts.sentences : byMeeting.get(r.meeting).length;
     const dec = { hold: L(l, 'manteve a Selic em', 'held the Selic rate at'), cut: L(l, 'reduziu a Selic para', 'cut the Selic rate to'), raise: L(l, 'elevou a Selic para', 'raised the Selic rate to') }[r.decision];
@@ -311,31 +306,43 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     const latestEn = prevPending ? 'In the latest statement with an English translation' : 'In the latest statement';
     const headline = !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : changed ? L(l, `No comunicado mais recente, ${changedText(changed, total, c, l)}`, `${latestEn}, ${changedText(changed, total, c, l)}`) : L(l, `No comunicado mais recente, nenhuma das ${total} frases mudou`, `${latestEn}, none of the ${total} sentences changed`);
     const pendingNote = root => prevPending && l === 'en' ? `<p>The statement of ${fullDate(ms[last].date, l)} is awaiting the official English translation. <a href="${root + PATH.meeting('pt', ms[last].meeting)}" hreflang="pt-BR">Read it in Portuguese</a>.</p>` : '';
-    const row = o => {
-      const { X } = o, href = root => root + PATH.term(l, o.T.t);
-      const line = root => `<a class="row" href="${href(root)}"><span class="name">${h(o.name)}</span>${strip(X)}<span class="leg"><span class="sr">${L(l, `${X.present} de ${X.total} comunicados; `, `${X.present} of ${X.total} statements; `)}</span>${legend(X, ms, l)}</span></a>`;
-      if (o !== open) return line;
-      // Wordings of the open term: the most recent ones, in order of first appearance.
-      const W = o.T[l].wordings.map(w => ({ ...w, ix: w.meetings.map(m => ms.findIndex(r => r.meeting === m)) }));
+    // Rows of the map. Without JavaScript each row is a link to the entry; with it (assets/home.js), a button that opens
+    // the panel in place: up to 6 wordings, the most recent ones, in order of first appearance. None comes open.
+    // The status of a term that entered, returned or left in the latest statement is shown in bold.
+    const segsOf = ix => { const s = []; for (const i of ix) { const z = s.at(-1); if (z && z.b === i - 1) z.b = i; else s.push({ a: i, b: i }); } return s; };
+    const row = (o, root) => {
+      const { X } = o, href = root + PATH.term(l, o.T.t), slug = o.T.t.slug, hot = ['entered', 'returned', 'left'].includes(X.P[iL].state);
+      const W = TL[slug + l].wordings.map(w => ({ ...w, ix: w.meetings.map(m => ms.findIndex(r => r.meeting === m)) }));
       const shown = [...W].sort((a, b) => b.ix.at(-1) - a.ix.at(-1)).slice(0, 6).sort((a, b) => a.ix[0] - b.ix[0]);
-      const segsOf = ix => { const s = []; for (const i of ix) { const z = s.at(-1); if (z && z.b === i - 1) z.b = i; else s.push({ a: i, b: i }); } return s; };
-      const wr = w => `<div class="wrow"><span class="quote">${h(w.text)}</span><span class="strip" aria-hidden="true">${segsOf(w.ix).map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}</span><span class="leg">${w.ix.length > 1 ? shortMY(ms[w.ix[0]].date, l) + L(l, ' a ', ' to ') + shortMY(ms[w.ix.at(-1)].date, l) : shortMY(ms[w.ix[0]].date, l)}</span></div>`;
-      return root => `<div class="open">${line(root)}<div class="wrows" aria-label="${L(l, 'Formulações', 'Wordings')}">${shown.map(wr).join('')}</div><p class="more"><a class="btn dark" href="${href(root)}">${L(l, 'Ler as frases completas', 'Read the full sentences')}</a>${W.length > shown.length ? `<span>${L(l, `As ${shown.length} formulações mais recentes, de ${W.length}.`, `The ${shown.length} most recent wordings, of ${W.length}.`)}</span>` : ''}</p></div>`;
+      const wr = w => `<div class="wrow"><span class="quote">${h(w.text)}</span><span class="leg">${w.ix.length > 1 ? shortMY(ms[w.ix[0]].date, l) + L(l, ' a ', ' to ') + shortMY(ms[w.ix.at(-1)].date, l) : shortMY(ms[w.ix[0]].date, l)}</span><span class="strip" aria-hidden="true">${segsOf(w.ix).map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}</span></div>`;
+      const count = L(l, `Em ${X.present} dos ${X.total} comunicados`, `In ${X.present} of the ${X.total} statements`);
+      return `<div class="trow" id="t-${slug}" data-count="${h(count)}"><a class="row" href="${href}"><span class="name">${h(o.name)}</span>${strip(X)}<span class="leg${hot ? ' hot' : ''}"><span class="sr">${L(l, `${X.present} de ${X.total} comunicados; `, `${X.present} of ${X.total} statements; `)}</span>${legend(X, ms, l)}</span></a>
+<div class="panel" id="p-${slug}" hidden><div class="wrows">${shown.map(wr).join('')}</div><p class="more"><a class="btn dark" href="${href}">${L(l, 'Ler todas as frases', 'Read all the sentences')}</a><button type="button" class="btn line close">${L(l, 'Fechar', 'Close')}</button>${W.length > shown.length ? `<span>${L(l, `As ${shown.length} formulações mais recentes, de ${W.length}.`, `The ${shown.length} most recent wordings, of ${W.length}.`)}</span>` : ''}</p></div></div>`;
     };
-    const fns = rows.map(row);
+    // Suggestions under the search box: words that are in the statements of this language.
+    const tries = L(l, ['petróleo', 'câmbio', 'pandemia'], ['oil', 'exchange rate', 'pandemic']);
+    const lead = (tap) => L(l, `Azul: comunicados em que a expressão aparece. Rosa: saída. No topo, as que saíram primeiro. ${tap ? 'Toque numa linha para abrir.' : 'Clique numa linha para ver como a frase mudou.'}`,
+      `Blue: statements where the expression appears. Pink: its exit. At the top, those that left first. ${tap ? 'Tap a row to open it.' : 'Click a row to see how the wording changed.'}`);
+    const homeCfg = root => ({ lang: l, root, search: PATH.search(l), total: ms.filter(r => has(r, l)).length,
+      terms: terms.map(T => ({ names: [norm(T.t.pt.name), norm(T.t.en.name)], slug: T.t.slug, name: name(T, l), href: PATH.term(l, T.t) })) });
     const terms_ = terms.map(T => ({ names: [norm(T.t.pt.name).replace(/\s+/g, '-'), T.t.slug], pt: PATH.term('pt', T.t), en: PATH.term('en', T.t) }));
     write(PATH.home(l), layout({
       l, path: PATH.home(l), alt: PATH.home(other(l)),
       title: L(l, 'Macrolexicon: desde quando o Copom diz isso?', 'Macrolexicon: since when has the Copom said that?'),
       desc: L(l, `Linha do tempo das expressões dos ${N} comunicados do Copom, de ${monthYear(ms[0].date, l)} a ${monthYear(ms[last].date, l)}, em português e inglês, com dados abertos.`, `Timeline of the expressions in the ${N} Copom statements from ${monthYear(ms[0].date, l)} to ${monthYear(ms[last].date, l)}, in Portuguese and English, with open data.`),
+      scripts: ['timeline.js', 'assets/home.js'],
       body: root => `<div class="hero wrap"><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
-<form class="search" role="search" action="${root + PATH.search(l)}" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form></div>
-<section class="map wrap" id="mapa" aria-labelledby="map-h"><div class="scroll"><div class="inner">
-<div class="axis"><h2 id="map-h">${L(l, `${YEARS.pt[years] || years} anos de palavras do Copom`, `${YEARS.en[years] || years} years of Copom words`)}</h2><p class="lead">${L(l, 'Cada faixa azul mostra os comunicados em que a expressão aparece. O traço rosa marca a saída. No topo, as que saíram primeiro; embaixo, as que estão no texto.', 'Each blue band shows the statements where the expression appears. The pink mark is its exit. At the top, those that left first; below, those still in the text.')}</p>${ticks(ms)}<span></span></div>
-${fns.map(f => f(root)).join('\n')}
+<div class="finder"><form class="search" id="map-search" role="search" action="${root + PATH.search(l)}" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form>
+<p class="tries"><span>${L(l, 'Experimente', 'Try')}</span>${tries.map(t => `<a href="${root + PATH.search(l)}?q=${encodeURIComponent(t)}" data-q="${h(t)}">${h(t)}</a>`).join('')}</p></div></div>
+<section class="map wrap" id="mapa" aria-labelledby="map-h"><p class="lead tap">${lead(true)}</p>
+<div class="box"><div class="scroll" tabindex="0" role="region" aria-label="${L(l, `Mapa das expressões, de ${ms[0].date.slice(0, 4)} a ${ms[last].date.slice(0, 4)}`, `Map of the expressions, ${ms[0].date.slice(0, 4)} to ${ms[last].date.slice(0, 4)}`)}"><div class="inner">
+<div class="mhead"><h2 id="map-h">${L(l, 'Expressões acompanhadas', 'Tracked expressions')}</h2>${ticks(ms)}<span class="sit">${L(l, 'Situação hoje', 'Status today')}</span></div>
+<div class="found" id="found" hidden></div>
+${rows.map(o => row(o, root)).join('\n')}
 ${selic(l)}
-</div></div>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}</section>
+</div></div></div><p class="lead click">${lead(false)}</p>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}<p class="sr" id="map-status" aria-live="polite"></p></section>
 <section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
+<script type="application/json" id="home-cfg">${JSON.stringify(homeCfg(root))}</script>
 <script type="application/json" id="old-links">${JSON.stringify({ lang: l, terms: terms_, search: { pt: PATH.search('pt'), en: PATH.search('en') } })}</script>
 <script>
 // Addresses of the first version (#pt/hiato-do-produto) lead to the term page or to the search.

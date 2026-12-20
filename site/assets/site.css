@@ -57,8 +57,9 @@ code{font-size:.95em}
 .search button{height:52px;border:0;border-radius:8px;background:var(--pink);color:var(--bg);padding:0 18px;font:600 16px 'Hanken Grotesk',sans-serif;cursor:pointer}
 @media(min-width:760px){
  .hero{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;padding-top:36px;padding-bottom:36px}
- .hero h1{flex:1 1 420px;max-width:620px;font-size:60px;line-height:1.03;margin:0}
- .hero .search{flex:1 1 340px;max-width:460px}
+ .hero h1{flex:1 1 420px;max-width:620px;font-size:56px;line-height:1.04;margin:0}
+ .hero .search,.hero .finder{flex:1 1 340px;max-width:470px}
+ .hero .finder .search{max-width:none}
  .hero .sum,.hero .band,.hero .meta{flex:1 1 100%}
 }
 
@@ -71,57 +72,88 @@ code{font-size:.95em}
 .strip .exit{position:absolute;top:-3px;height:calc(100% + 6px);width:3px;background:var(--pink)}
 .strip.big{height:20px}
 
-/* Home map */
-.map{padding-top:32px;padding-bottom:28px}
-.map h2{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:6px}
-.map .lead{color:var(--tx2);margin-bottom:18px}
-.map .ticks{position:sticky;top:0;background:var(--bg);z-index:2;height:28px;padding-top:6px}
-.map .ticks span{top:6px}
-.axis{display:contents}
-.axis>span{display:none}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name leg" "strip strip";column-gap:10px;align-items:baseline;min-height:44px;padding:9px 0 11px;border-top:1px solid var(--line);color:#fff;text-decoration:none}
+/* Home: suggestions under the search box */
+.tries{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px;color:var(--tx2)}
+.tries a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Home map. Phone: no inner scroll; the years stick to the top of the screen while the map goes by. */
+.map{padding-top:16px;padding-bottom:28px}
+.map .lead{color:var(--tx2);font-size:15px;margin-bottom:10px}
+.map .lead.click{display:none}
+.map .note{color:var(--tx2);font-size:15px;margin-top:12px;max-width:80ch}
+.mhead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 16px 4px;border-bottom:1px solid var(--base)}
+.mhead h2,.mhead .sit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name leg" "strip strip";column-gap:10px;align-items:baseline;width:100%;min-height:44px;padding:9px 0 11px;border:0;border-top:1px solid var(--line);background:none;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .row .name{grid-area:name;font-weight:600;margin-bottom:6px}
 .row .leg{grid-area:leg;font-size:14px;color:var(--tx2);margin-bottom:6px;text-align:right}
+.row .leg.hot{color:#fff;font-weight:600}
 .row .strip{grid-area:strip}
 .row:hover .name{color:var(--sky)}
-.open .wrows,.open .more{display:none}
-.selic{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+/* An open row and the search result: white, in place in the map. */
+.trow.is-open,.found{background:#fff;color:var(--bg);margin:0 -16px;padding:0 16px 16px}
+.trow.is-open .row{color:var(--bg);border-top-color:transparent;padding-top:12px}
+.trow.is-open .row:hover .name{color:var(--sky2)}
+.trow.is-open .row .leg{color:var(--bg)}
+/* An opened row scrolls into view clear of the stuck years (and, on computers, of the stuck Selic). */
+.trow{scroll-margin-top:44px;scroll-margin-bottom:12px}
+.trow.is-open .strip,.found .strip{background-image:linear-gradient(var(--linew),var(--linew))}
+.trow.is-open .seg,.found .seg{background:var(--sky2)}
+.wrow{padding:9px 0 11px;border-top:1px solid #dbe5ec}
+.wrow .quote{display:block;font-family:var(--serif);font-size:18px;line-height:1.25}
+.wrow .leg{display:block;font-size:14px;color:var(--tx2w);margin-bottom:5px}
+.wrow .strip{height:10px;background-image:linear-gradient(#e4ecf1,#e4ecf1)}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+.more .btn{min-height:44px}
+.more .btn.line{border-color:var(--bg);color:var(--bg);font-weight:400}
+.more span{font-size:15px;color:var(--tx2w)}
+.found{padding-top:12px}
+.found .fname{display:block;font-size:20px;font-weight:600;line-height:1.25}
+.found .fcount{display:block;font-size:14px;color:var(--tx2w);margin-bottom:8px}
+.found .fband{display:block;margin-bottom:12px}
+.found .fband .exit{background:var(--pink)}
+.found .ex{padding:9px 0 11px;border-top:1px solid #dbe5ec}
+.found .ex .when{display:block;font-size:14px;color:var(--tx2w)}
+.found .ex .quote{display:block;font-family:var(--serif);font-size:19px;line-height:1.3}
+.found .hl{font-weight:600;background:var(--hl);padding:0 3px}
+.found .none{padding:2px 0 0}
+.found .more .fc{display:none}
+.selic{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .selic h3{font-size:16px;font-weight:600}
 .chart{position:relative;height:128px}
 .chart svg{position:absolute;top:18px;left:0;width:100%;height:calc(100% - 38px);overflow:visible}
 .chart span{position:absolute;font-size:14px}
 .chart .v0{left:0;top:0}.chart .vlast{right:0;top:0}.chart .vmin{bottom:0;transform:translateX(-50%)}
-.map .note{color:var(--tx2);font-size:15px;margin-top:16px;max-width:70ch}
+/* Computer: the map is 600 px tall and scrolls inside, with the years stuck on top and the Selic at the bottom. */
 @media(min-width:760px){
  .map{padding-top:0;padding-bottom:36px}
- .map .scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
- .map .inner{min-width:900px}
- .axis{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;column-gap:24px;align-items:end}
- .axis>span{display:block}
- .map h2{font-size:18px;margin:0 0 4px}
- .map .lead{display:none}
- .map .ticks{position:relative;padding:0;height:22px}.map .ticks span{top:0}
- .row{grid-template-columns:190px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0}
+ .map .lead.tap{display:none}.map .lead.click{display:block;margin:12px 0 0}
+ .box{border:1px solid var(--base);border-radius:8px;overflow:hidden}
+ .scroll{height:600px;overflow:auto}
+ .inner{min-width:860px}
+ .mhead{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:12px 20px 8px}
+ .mhead h2,.mhead .sit{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+ .mhead h2{font-size:16px;font-weight:600;line-height:1.25}
+ .mhead .sit{font-size:15px;color:var(--tx2)}
+ .row{grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0 20px}
  .row .name,.row .leg{margin:0;text-align:left}
  .row .leg{font-size:15px}
  .row .strip{height:14px}
- .open{background:#fff;color:var(--bg);border-radius:8px;margin:4px -16px;padding:14px 16px 18px}
- .open .row{color:var(--bg);border-top:0;min-height:36px}
- .open .row .name{font-size:20px}
- .open .row .leg{color:var(--bg);font-weight:600}
- .open .strip{background-image:linear-gradient(var(--linew),var(--linew))}
- .open .seg{background:var(--sky2)}
- .open .wrows{display:block}
- .wrow{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;column-gap:24px;align-items:center;min-height:40px;border-top:1px solid #dbe5ec;padding:4px 0}
- .wrow .quote{font-family:var(--serif);font-size:18px;line-height:1.2}
- .wrow .strip{height:14px;background:none}
- .wrow .seg{min-width:5px}
- .wrow .leg{font-size:15px;color:var(--tx2w)}
- .open .more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px}
- .open .more .btn{min-height:44px}
- .open .more span{font-size:15px;color:var(--tx2w)}
- .selic{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;column-gap:24px;align-items:center;padding-top:10px}
- .chart{height:140px}
+ .trow.is-open,.found{margin:0;padding:0 20px 16px}
+ .trow{scroll-margin-top:48px;scroll-margin-bottom:112px}
+ .found{padding-top:8px}
+ .trow.is-open .row{padding:0;min-height:48px}
+ .trow.is-open .row .name{font-size:20px}
+ .wrow{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"q strip leg";column-gap:24px;align-items:center;min-height:40px;padding:4px 0}
+ .wrow .quote{grid-area:q}.wrow .leg{grid-area:leg;margin:0;font-size:15px}.wrow .strip{grid-area:strip;height:14px}
+ .found .fhead{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"name band stat";column-gap:24px;align-items:center;min-height:44px}
+ .found .fname{grid-area:name}.found .fband{grid-area:band}.found .fcount{grid-area:stat;margin:0;font-size:15px;font-weight:600;color:var(--bg)}
+ .found .fcount .c{display:none}.found .more .fc{display:inline}
+ .found .fband{margin:0}.found .fband .strip{height:14px}
+ .found .ex{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:baseline}
+ .found .ex .when{font-size:15px}
+ .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:200px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:8px 20px 10px;border-top:1px solid var(--base)}
+ .chart{height:84px}
+ .chart svg{top:16px;height:calc(100% - 34px)}
 }
 
 /* Latest statement call */
@@ -130,7 +162,7 @@ code{font-size:.95em}
 .latest h2{font-size:24px;font-weight:600;line-height:1.2;margin-bottom:8px}
 .latest p{margin-bottom:18px;max-width:64ch}
 .latest a:not(.btn){color:var(--bg)}
-@media(min-width:760px){.latest .wrap{max-width:1152px;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-top:36px;padding-bottom:36px}.latest .wrap>div{flex:1 1 480px}.latest h2{font-size:28px}.latest p{margin:0}}
+@media(min-width:760px){.latest .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-top:36px;padding-bottom:36px}.latest .wrap>div{flex:1 1 480px}.latest h2{font-size:28px}.latest p{margin:0}}
 
 /* Term and meeting headers (blue) */
 .head{padding-top:24px;padding-bottom:26px}

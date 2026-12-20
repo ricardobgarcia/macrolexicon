@@ -17,7 +17,7 @@ Abra http://localhost:8000. As páginas são HTML estático gerado por `node bui
 | busca | `/busca/?q=petróleo` | `/en/search/?q=oil` |
 | dados abertos e como ler | `/dados/` | `/en/data/` |
 
-Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
+Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. No início, com JavaScript, as linhas do mapa abrem no lugar e a busca mostra o resultado dentro do mapa, guardando a busca no endereço (`/?q=`); sem JavaScript, cada linha leva ao verbete e a busca vai para `/busca/` (`site/assets/home.js`). CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
 
 ## API
 
