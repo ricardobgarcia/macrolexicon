@@ -50,10 +50,34 @@ function period(a, b, n, l) {
 }
 const YEARS = { pt: { 10: 'Dez', 11: 'Onze', 12: 'Doze', 13: 'Treze', 14: 'Catorze', 15: 'Quinze' }, en: { 10: 'Ten', 11: 'Eleven', 12: 'Twelve', 13: 'Thirteen', 14: 'Fourteen', 15: 'Fifteen' } };
 
+// ---- English pages: whether a term is in a statement follows the Portuguese original (map, entry, meeting).
+// The English wordings still come from timeline_en. Where the Portuguese has the term and the aligned English sentences
+// do not (the official translation uses other words), the point keeps those sentence ids in `other`. Pages only:
+// timeline_en in the API does not change.
+function followPt(pt, en, sent) {
+  const points = []; let last = null, seen = false;
+  pt.points.forEach((p, i) => {
+    const e = en.points[i];
+    if (e.state === 'pending_translation') { points.push({ ...e, other: [] }); return; }
+    if (e.occurrences.length && !p.occurrences.length) throw Error(`English has a term the Portuguese lacks (${e.meeting})`);
+    const on = p.occurrences.length > 0, other = on && !e.occurrences.length ? [...new Set(p.occurrences.map(o => o.sentence_id))] : [];
+    const key = other.length ? 'other|' + other.map(id => norm(sent.get(id).text_en)).join('|') : e.wordings.map(norm).sort().join('|');
+    let state;
+    if (!on) state = last?.on ? 'left' : seen ? 'absent' : 'not_yet';
+    else if (last === null) state = 'series_start';
+    else if (!last.on) state = seen ? 'returned' : 'entered';
+    else state = last.key === key ? 'same' : 'changed';
+    if (on) seen = true;
+    last = { on, key };
+    points.push({ ...e, state, other });
+  });
+  return { points, wordings: en.wordings };
+}
+
 // ---- A term's timeline in one language, as the pages need it.
 // Statements awaiting the official English translation are skipped: they neither break nor extend a run.
 function info(tl) {
-  const P = tl.points, N = P.length, has = i => P[i].occurrences.length > 0;
+  const P = tl.points, N = P.length, has = i => P[i].occurrences.length > 0 || P[i].other?.length > 0;
   const idx = P.map((_, i) => i).filter(i => P[i].state !== 'pending_translation'), last = idx.at(-1);
   const segs = [];
   P.forEach((p, i) => { if (has(i)) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); } });
@@ -195,8 +219,12 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   // The comparison published in /v1/changes/, made once by build.mjs.
   // One classification, the Portuguese one, for both languages. In English it needs the previous statement in English too.
   const comparison = (i, l) => l === 'pt' || (i > 0 && has(ms[i - 1], 'en')) ? changes.get(ms[i].meeting) : null;
-  const I = {};
-  for (const T of terms) for (const l of LANGS) I[T.t.slug + l] = info(T[l]);
+  // Timelines as the pages show them: in English, presence follows the Portuguese (followPt).
+  const TL = {}, I = {};
+  for (const T of terms) { TL[T.t.slug + 'pt'] = T.pt; TL[T.t.slug + 'en'] = followPt(T.pt, T.en, sent); }
+  for (const T of terms) for (const l of LANGS) I[T.t.slug + l] = info(TL[T.t.slug + l]);
+  // The official translation uses other words: the aligned English sentences, whole.
+  const otherWords = (ids, l) => `<p class="when">${L(l, 'A tradução oficial usa outras palavras.', 'Here the official translation uses other words for the term.')}</p>` + ids.map(id => `<p class="quote">${h(text(sent.get(id), l).replace(/^·\s*/, ''))}</p>`).join('');
   const name = (T, l) => T.t[l].name;
   const indicator = (r, k) => context.filter(c => c.meeting === r.meeting && c.indicator === k).sort((a, b) => a.published_on < b.published_on ? 1 : -1)[0];
   const lastOf = l => { let i = last; while (!has(ms[i], l)) i--; return i; };
@@ -270,7 +298,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
 <div class="axis"><h2 id="map-h">${L(l, `${YEARS.pt[years] || years} anos de palavras do Copom`, `${YEARS.en[years] || years} years of Copom words`)}</h2><p class="lead">${L(l, 'Cada faixa azul mostra os comunicados em que a expressão aparece. O traço rosa marca a saída. No topo, as que saíram primeiro; embaixo, as que estão no texto.', 'Each blue band shows the statements where the expression appears. The pink mark is its exit. At the top, those that left first; below, those still in the text.')}</p>${ticks(ms)}<span></span></div>
 ${fns.map(f => f(root)).join('\n')}
 ${selic(l)}
-</div></div>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}English bands count an occurrence only if the aligned Portuguese sentence has the term too: the Portuguese original prevails.</p>` : ''}</section>
+</div></div>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}</section>
 <section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
 <script type="application/json" id="old-links">${JSON.stringify({ lang: l, terms: terms_, search: { pt: PATH.search('pt'), en: PATH.search('en') } })}</script>
 <script>
@@ -308,6 +336,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
         return `<div class="block">${head}${now ? `<p class="tag">${L(l, 'Saiu do texto', 'Left the text')}</p>` : ''}<p>${L(l, `A expressão não aparece em ${statements(n, l)}.`, `The expression does not appear in ${statements(n, l)}.`)}</p><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
       }
       const p = P[k.a], r = ms[k.a], seen = new Set(), qs = [];
+      if (p.other?.length) qs.push(otherWords(p.other, l));
       for (const o of p.occurrences) {
         const w = norm(joinW(o)); if (seen.has(w)) continue; seen.add(w);
         // The same wording in every statement of the block (each has it: a block is a run with the same set of wordings).
@@ -315,7 +344,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
         qs.push(`<p class="quote">${shared(all)}</p>`);
       }
       const only = d.changed_only_in_translation.includes(r.meeting) ? L(l, 'A formulação mudou só na tradução oficial.', 'The wording changed only in the official translation.') : d.changed_only_in_original.includes(r.meeting) ? L(l, 'A formulação mudou só no original em português.', 'The wording changed only in the Portuguese original.') : '';
-      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0].sentence_id}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0]?.sentence_id ?? p.other[0]}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
     };
     const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
     const related = T.t.related.map(s => terms.find(x => x.t.slug === s));
@@ -327,7 +356,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1><p class="sum">${summary}</p>
 <div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 <p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
-${l === 'en' ? `<p class="meta">Official English translation. An occurrence counts only if the aligned Portuguese sentence has the term too; if the two differ, the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a> prevails.</p>` : ''}</div>
+${l === 'en' ? `<p class="meta">Official English translation. Whether the expression is in a statement follows the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a>, which prevails. Where the translation uses other words, the entry shows the aligned English sentence.</p>` : ''}</div>
 <section class="paper"><div class="col"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. In grey, the text around the wording that is the same in every statement of the block.')}</p>
 ${[...X.blocks].reverse().map(k => block(k, root)).join('\n')}</div></section>
 <section class="use"><div class="col"><h2>${L(l, 'Usar estes dados', 'Use this data')}</h2><p>${quoteText(l)} ${L(l, 'Cada citação leva ao comunicado original.', 'Each quote links to the original statement.')}</p>
@@ -358,7 +387,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
       : changed ? L(l, `${changed} de ${total} frases ${changed === 1 ? 'mudou' : 'mudaram'} desde ${since}`, `${changed} of ${total} sentences changed since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
-    const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
+    const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); if (p.other?.length) return otherWords(p.other, l); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
     const left = root => mv.left.map(T => { const X = I[T.t.slug + l], j = X.idx[X.idx.indexOf(i) - 1], n = runBefore(T), st = ms[X.runStart(j)];
       return `<div class="item"><h2>${L(l, 'Saiu', 'Left')}: ${h(name(T, l))}</h2><p>${n === 1 ? L(l, `Estava no comunicado anterior, de ${monthYear(prev.date, l)}.`, `It was in the previous statement, of ${monthYear(prev.date, l)}.`) : L(l, `Estava em todos os ${n} comunicados desde ${monthYear(st.date, l)}.`, `It had been in all ${n} statements since ${monthYear(st.date, l)}.`)}</p>${occQuotes(T, j, struck)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
     const entered = root => mv.entered.map(T => { const X = I[T.t.slug + l], st = X.P[i].state; let g = X.idx.indexOf(i) - 1, gone = 0; while (g >= 0 && !X.has(X.idx[g])) { g--; gone++; } const from = ms[X.idx[g + 1]];
@@ -429,7 +458,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     const how = L(l, [
       '<b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda de um comunicado para o seguinte, começa um novo bloco na página do verbete.',
       `Esta base começa em ${monthYear(ms[0].date, l)}, na ${ordinal(ms[0].meeting, l)} reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.`,
-      'A versão em inglês usa a tradução oficial do Banco Central. Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo. Se houver diferença, vale o original em português.',
+      'A versão em inglês usa a tradução oficial do Banco Central. Se a expressão está ou não num comunicado, quem diz é o original em português, que prevalece. Quando a tradução usa outras palavras, o verbete em inglês mostra a frase alinhada e avisa. Na API, <code>timeline_en</code> só conta uma ocorrência em inglês se a frase alinhada em português também tiver o termo.',
       'Quando o comunicado em inglês ainda não saiu, a reunião é publicada em português e marcada como “aguardando tradução oficial”. As linhas do tempo em inglês não contam essa reunião como ausência. Até a tradução sair, os identificadores de frase dessa reunião (<code>text_en_status: pending</code>) são provisórios: podem mudar quando o inglês chegar.',
       'Avisamos quando a formulação de um verbete mudou em só um dos idiomas apenas depois de revisar o caso contra o original.',
       'Na página da reunião, cada frase do português é comparada com o comunicado anterior, e essa classificação vale também para a página em inglês, que mostra o texto em inglês das mesmas frases. Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a frase mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases do comunicado for nova, ou se mais da metade das frases do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.',
@@ -442,7 +471,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     ], [
       'A <b>wording</b> is the expression with up to four words before and five after, without crossing punctuation. When it changes from one statement to the next, a new block starts on the entry page.',
       `This database starts in ${monthYear(ms[0].date, l)}, at the ${ordinal(ms[0].meeting, l)} meeting. An expression in the first statement may be older.`,
-      'The English version uses the central bank’s official translation. In English, an occurrence counts only if the aligned Portuguese sentence has the term too. If the two differ, the Portuguese original prevails.',
+      'The English version uses the central bank’s official translation. Whether an expression is in a statement follows the Portuguese original, which prevails. Where the translation uses other words, the English entry shows the aligned English sentence and says so. In the API, <code>timeline_en</code> counts an English occurrence only if the aligned Portuguese sentence has the term too.',
       'When the English statement is not out yet, the meeting is published in Portuguese and marked “awaiting the official translation”. English timelines do not count that meeting as an absence. Until the translation is out, the sentence identifiers of that meeting (<code>text_en_status: pending</code>) are provisional: they may change when the English arrives.',
       'We flag wording that changed in only one language only after checking the case against the original.',
       'On a meeting page, each Portuguese sentence is compared with the previous statement, and that classification also applies to the English page, which shows the English text of the same sentences. A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar sentence of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the statement’s sentences are new, or more than half of the previous statement’s sentences were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.',
