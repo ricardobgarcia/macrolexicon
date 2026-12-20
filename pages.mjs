@@ -413,10 +413,10 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
     const noteFor = k => notes.filter(x => x.slug === T.t.slug && x.from <= ms[k.b].meeting && x.to >= ms[k.a].meeting).map(x => `<p class="enote"><b>${L(l, 'Nota do Macrolexicon', 'Macrolexicon note')}</b> ${h(x['note_' + l])}</p>`).join('');
     const block = (k, root) => {
       const n = k.b - k.a + 1, head = `<div class="bhead"><h3>${period(ms[k.a].date, ms[k.b].date, n, l)}</h3>${k.type === 'on' ? `<span>${statements(n, l)}</span>` : ''}</div>`;
-      if (k.type === 'pending') return `<div class="block">${head}<p>${L(l, 'Aguardando tradução oficial.', 'Awaiting the official English translation.')}</p></div>`;
+      if (k.type === 'pending') return `<div class="block">${head}<div class="bq"><p>${L(l, 'Aguardando tradução oficial.', 'Awaiting the official English translation.')}</p></div></div>`;
       if (k.type !== 'on') {
         const now = k.type === 'gone' && k.b >= X.last;
-        return `<div class="block">${head}${now ? `<p class="tag">${L(l, 'Saiu do texto', 'Left the text')}</p>` : ''}<p>${L(l, `A expressão não aparece em ${statements(n, l)}.`, `The expression does not appear in ${statements(n, l)}.`)}</p><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
+        return `<div class="block">${head}${now ? `<p class="tag">${L(l, 'Saiu do texto', 'Left the text')}</p>` : ''}<div class="bq"><p>${L(l, `A expressão não aparece em ${statements(n, l)}.`, `The expression does not appear in ${statements(n, l)}.`)}</p></div><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
       }
       const p = P[k.a], r = ms[k.a], seen = new Set(), qs = [];
       if (p.other?.length) qs.push(otherWords(p.other, l));
@@ -427,7 +427,12 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
         qs.push(`<p class="quote">${shared(all)}</p>`);
       }
       const only = d.changed_only_in_translation.includes(r.meeting) ? L(l, 'A formulação mudou só na tradução oficial.', 'The wording changed only in the official translation.') : d.changed_only_in_original.includes(r.meeting) ? L(l, 'A formulação mudou só no original em português.', 'The wording changed only in the Portuguese original.') : '';
-      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0]?.sentence_id ?? p.other[0]}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
+      // Links: the meeting (in a block of several statements, the first and the last), and the original statement of the
+      // most recent one.
+      const at = j => { const q = P[j]; return `${root + PATH.meeting(l, ms[j].meeting)}#${q.occurrences[0]?.sentence_id ?? q.other[0]}`; }, z = ms[k.b];
+      const links = n === 1 ? `<a href="${at(k.a)}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a>`
+        : `<a href="${at(k.a)}">${L(l, `Primeira reunião, ${shortMY(r.date, l)}`, `First meeting, ${shortMY(r.date, l)}`)}</a><a href="${at(k.b)}">${L(l, `Última, ${shortMY(z.date, l)}`, `Last, ${shortMY(z.date, l)}`)}</a>`;
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}</div><p class="sel">${selicNote(k.a, k.b)}</p><p class="src">${links}<a href="${h(z['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
     };
     const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
     const related = T.t.related.map(s => terms.find(x => x.t.slug === s));
@@ -440,7 +445,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
 <div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 <p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
 ${l === 'en' ? `<p class="meta">Official English translation. Whether the expression is in a statement follows the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a>, which prevails. Where the translation uses other words, the entry shows the aligned English sentence.</p>` : ''}</div>
-<section class="paper"><div class="col"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. In grey, the text around the wording that is the same in every statement of the block.')}</p>
+<section class="paper"><div class="col wide"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. In grey, the text around the wording that is the same in every statement of the block.')}</p>
 ${[...X.blocks].reverse().map(k => block(k, root)).join('\n')}</div></section>
 <section class="use"><div class="col"><h2>${L(l, 'Usar estes dados', 'Use this data')}</h2><p>${quoteText(l)} ${L(l, 'Cada citação leva ao comunicado original.', 'Each quote links to the original statement.')}</p>
 <div class="btns"><button type="button" class="btn sky" hidden data-copy="${h(cite)}" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar citação', 'Copy citation')}</button><a class="btn line" href="${root}v1/terms/${T.t.slug}.csv" download>${L(l, 'Baixar CSV', 'Download CSV')}</a><a class="btn line" href="${root}v1/terms/${T.t.slug}.json">JSON</a></div>
@@ -518,8 +523,9 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
           const enSame = o.en_changed === false, note = enSame ? `<p class="when">${L(l, 'A tradução oficial em inglês desta frase não mudou.', 'The Portuguese original changed; the official English translation of this sentence did not.')}</p>` : '';
           if (enSame && l === 'en') out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="quote">${h(tx(cur))}</p></div>`);
           // Below MARK_FROM the two sentences share too little for word marks to help: both are shown whole, unmarked.
-          else if (o.similarity < MARK_FROM) out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="when">${mon(prev.date)}</p><p class="quote before">${h(tx(o.pair))}</p><p class="when">${mon(r.date)}</p><p class="quote">${h(tx(cur))}</p></div>`);
-          else { const ops = diffWords(tx(o.pair), tx(cur)); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
+          // Before and after: one under the other on phones, side by side from 1000 px (site.css).
+          else if (o.similarity < MARK_FROM) out.push(`<div class="item pair"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<div class="ba"><div><p class="when">${mon(prev.date)}</p><p class="quote before">${h(tx(o.pair))}</p></div><div><p class="when">${mon(r.date)}</p><p class="quote">${h(tx(cur))}</p></div></div></div>`);
+          else { const ops = diffWords(tx(o.pair), tx(cur)); out.push(`<div class="item pair"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<div class="ba"><div><p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p></div><div><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div></div></div>`); }
         } else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p>${whole(cur)}<p class="quote">${whole(cur) ? h(tx(cur)) : `<strong class="ins">${h(tx(cur))}</strong>`}</p></div>`);
       }
       for (const u of c.removed) { if (!once('-' + u.sentence_id)) continue; out.push(`<div class="item"><h3>${nth(u.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p>${whole(u)}<p class="quote before">${whole(u) ? h(tx(u)) : `<span class="del">${h(tx(u))}</span>`}</p></div>`); }
@@ -544,7 +550,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
-<section class="paper"><div class="col">${entered(root)}${rewritten(root)}${continued(root)}<div class="votes">${votesBlock(r, l)}</div>${full}</div></section>`
+<section class="paper"><div class="col wide">${entered(root)}${rewritten(root)}${continued(root)}<div class="votes">${votesBlock(r, l)}</div>${full}</div></section>`
     }));
   }
 

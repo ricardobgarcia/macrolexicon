@@ -186,7 +186,7 @@ code{font-size:.95em}
 .bhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .bhead h3{font-size:16px;font-weight:600;line-height:1.3}
 .bhead span{flex:none;font-size:15px;color:var(--tx2w)}
-.block>p{margin-top:8px}
+.block>p,.bq>p{margin-top:8px}
 .squares{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
 .squares span{width:14px;height:14px;background:var(--sky2);border-radius:2px}
 .quote{font-family:var(--serif);overflow-wrap:anywhere}
@@ -335,3 +335,21 @@ pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14p
 .members{list-style:none;margin:0;padding:0}
 .members li{padding:7px 0;border-top:1px solid #dbe5ec}
 .members span{font-size:15px;color:var(--tx2w)}
+
+/* From 1000 px. Entry: period, squares, Selic and links in a 280 px column, the sentences in the other.
+   Meeting: before and after side by side. The rest of the text keeps the reading width. */
+.ba>div+div{margin-top:10px}
+@media(min-width:1000px){
+ .paper .col.wide{max-width:1200px;margin-left:auto;margin-right:auto}
+ .col.wide>*{max-width:760px}
+ .col.wide>.block,.col.wide>.item.pair{max-width:none}
+ .block{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"head q" "sq q" "sel q" "src q";column-gap:40px;align-items:start}
+ .block>.bhead{grid-area:head;display:block}.block>.bhead span{display:block;margin-top:2px}
+ .block>.squares,.block>.tag{grid-area:sq;justify-self:start}
+ .block>.sel{grid-area:sel}.block>.src{grid-area:src;flex-direction:column;align-items:flex-start}
+ .block>.bq{grid-area:q;max-width:760px}
+ .block>.bq>p:first-child{margin-top:0}
+ .block .src a{min-height:36px}
+ .ba{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+ .ba>div+div{margin-top:0}
+}
