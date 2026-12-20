@@ -8,6 +8,8 @@
  "pt": {
   "restructured": false,
   "counts": {
+   "sentences": 17,
+   "previous_sentences": 19,
    "same": 7,
    "changed": 8,
    "new": 2,
@@ -17,127 +19,169 @@
    {
     "status": "changed",
     "sentence_id": "st271-p01-s01",
+    "part": null,
     "previous_sentence_id": "st270-p01-s01",
+    "previous_part": null,
     "similarity": 0.852
    },
    {
     "status": "changed",
     "sentence_id": "st271-p01-s02",
+    "part": null,
     "previous_sentence_id": "st270-p01-s03",
+    "previous_part": null,
     "similarity": 0.978
    },
    {
     "status": "changed",
     "sentence_id": "st271-p01-s03",
+    "part": null,
     "previous_sentence_id": "st270-p01-s04",
+    "previous_part": null,
     "similarity": 0.909
    },
    {
     "status": "changed",
     "sentence_id": "st271-p02-s01",
+    "part": null,
     "previous_sentence_id": "st270-p02-s01",
+    "previous_part": null,
     "similarity": 0.929
    },
    {
     "status": "same",
     "sentence_id": "st271-p02-s02",
+    "part": null,
     "previous_sentence_id": "st270-p02-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p03-s01",
+    "part": null,
     "previous_sentence_id": "st270-p03-s01",
+    "previous_part": null,
     "similarity": 0.958
    },
    {
     "status": "same",
     "sentence_id": "st271-p03-s02",
+    "part": null,
     "previous_sentence_id": "st270-p03-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p04-s01",
+    "part": null,
     "previous_sentence_id": "st270-p04-s01",
+    "previous_part": null,
     "similarity": 0.944
    },
    {
     "status": "same",
     "sentence_id": "st271-p04-s02",
+    "part": null,
     "previous_sentence_id": "st270-p04-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p04-s03",
+    "part": null,
     "previous_sentence_id": "st270-p04-s03",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p05-s01",
+    "part": null,
     "previous_sentence_id": "st270-p05-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p05-s02",
+    "part": null,
     "previous_sentence_id": "st270-p05-s03",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p05-s03",
+    "part": null,
     "previous_sentence_id": "st270-p05-s04",
+    "previous_part": null,
     "similarity": 0.696
    },
    {
     "status": "changed",
     "sentence_id": "st271-p06-s01",
+    "part": null,
     "previous_sentence_id": "st270-p06-s01",
+    "previous_part": null,
     "similarity": 0.95
    },
    {
     "status": "same",
     "sentence_id": "st271-p06-s02",
+    "part": null,
     "previous_sentence_id": "st270-p06-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "new",
     "sentence_id": "st271-p07-s01",
+    "part": null,
     "previous_sentence_id": null,
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "new",
     "sentence_id": "st271-p07-s02",
+    "part": null,
     "previous_sentence_id": null,
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p01-s02",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p05-s01",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p07-s01",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p08-s01",
+    "previous_part": null,
     "similarity": null
    }
   ]
@@ -145,6 +189,8 @@
  "en": {
   "restructured": false,
   "counts": {
+   "sentences": 17,
+   "previous_sentences": 19,
    "same": 7,
    "changed": 8,
    "new": 2,
@@ -154,127 +200,169 @@
    {
     "status": "changed",
     "sentence_id": "st271-p01-s01",
+    "part": null,
     "previous_sentence_id": "st270-p01-s01",
+    "previous_part": null,
     "similarity": 0.862
    },
    {
     "status": "changed",
     "sentence_id": "st271-p01-s02",
+    "part": null,
     "previous_sentence_id": "st270-p01-s03",
+    "previous_part": null,
     "similarity": 0.974
    },
    {
     "status": "changed",
     "sentence_id": "st271-p01-s03",
+    "part": null,
     "previous_sentence_id": "st270-p01-s04",
+    "previous_part": null,
     "similarity": 0.8
    },
    {
     "status": "changed",
     "sentence_id": "st271-p02-s01",
+    "part": null,
     "previous_sentence_id": "st270-p02-s01",
+    "previous_part": null,
     "similarity": 0.889
    },
    {
     "status": "same",
     "sentence_id": "st271-p02-s02",
+    "part": null,
     "previous_sentence_id": "st270-p02-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p03-s01",
+    "part": null,
     "previous_sentence_id": "st270-p03-s01",
+    "previous_part": null,
     "similarity": 0.957
    },
    {
     "status": "same",
     "sentence_id": "st271-p03-s02",
+    "part": null,
     "previous_sentence_id": "st270-p03-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p04-s01",
+    "part": null,
     "previous_sentence_id": "st270-p04-s01",
+    "previous_part": null,
     "similarity": 0.842
    },
    {
     "status": "same",
     "sentence_id": "st271-p04-s02",
+    "part": null,
     "previous_sentence_id": "st270-p04-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p04-s03",
+    "part": null,
     "previous_sentence_id": "st270-p04-s03",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p05-s01",
+    "part": null,
     "previous_sentence_id": "st270-p05-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "same",
     "sentence_id": "st271-p05-s02",
+    "part": null,
     "previous_sentence_id": "st270-p05-s03",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "changed",
     "sentence_id": "st271-p05-s03",
+    "part": null,
     "previous_sentence_id": "st270-p05-s04",
+    "previous_part": null,
     "similarity": 0.609
    },
    {
     "status": "changed",
     "sentence_id": "st271-p06-s01",
+    "part": null,
     "previous_sentence_id": "st270-p06-s01",
+    "previous_part": null,
     "similarity": 0.949
    },
    {
     "status": "same",
     "sentence_id": "st271-p06-s02",
+    "part": null,
     "previous_sentence_id": "st270-p06-s02",
+    "previous_part": null,
     "similarity": 1
    },
    {
     "status": "new",
     "sentence_id": "st271-p07-s01",
+    "part": null,
     "previous_sentence_id": null,
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "new",
     "sentence_id": "st271-p07-s02",
+    "part": null,
     "previous_sentence_id": null,
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p01-s02",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p05-s01",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p07-s01",
+    "previous_part": null,
     "similarity": null
    },
    {
     "status": "removed",
     "sentence_id": null,
+    "part": null,
     "previous_sentence_id": "st270-p08-s01",
+    "previous_part": null,
     "similarity": null
    }
   ]

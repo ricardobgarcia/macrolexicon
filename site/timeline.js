@@ -110,13 +110,24 @@
     }
     return out;
   }
-  // Two consecutive statements, sentence by sentence, in one language. Each sentence is:
+  // Sentences of a paragraph: split after a period followed by a capital letter. build.mjs splits texts/ with it.
+  const SENTENCE = /(?<=\.)\s+(?=[A-ZÀ-Ú])/;
+  // Comparison units of a statement in one language: {key, sentence_id, part, paragraph, text}.
+  // In Portuguese, a paragraph kept whole in sentences.json only to pair it with the English (unit: paragraph)
+  // is split again into its own sentences, numbered by part (1, 2…); part is null when the unit is the whole entry.
+  function units(sentences, lang) {
+    return sentences.flatMap(f => {
+      const t = f['text_' + lang], parts = lang === 'pt' && f.unit === 'paragraph' ? t.split(SENTENCE) : [t];
+      return parts.map((x, k) => ({ key: parts.length > 1 ? `${f.id}/${k + 1}` : f.id, sentence_id: f.id, part: parts.length > 1 ? k + 1 : null, paragraph: f.paragraph, text: x }));
+    });
+  }
+  // Two consecutive statements, unit by unit (see units). Each unit is:
   //   same     the previous statement has exactly the same text, anywhere (the list marker "·" aside);
-  //   changed  paired with the most similar previous sentence not already used, if their word similarity
+  //   changed  paired with the most similar previous unit not already used, if their word similarity
   //            (Dice coefficient on words, accents and case ignored) is at least SIMILARITY;
-  //   new      no such sentence.
-  // Previous sentences left without a pair are removed. The statement is restructured when new and removed
-  // sentences together are more than half of its sentences.
+  //   new      no such unit.
+  // Previous units left without a pair are removed. The statement is restructured when new and removed
+  // units together are more than half of its units.
   const SIMILARITY = 0.5;
   const plain = s => s.normalize('NFC').replace(/^·\s*/, '').replace(/\s+/g, ' ').trim();
   const tokens = s => plain(s).split(' ').filter(Boolean);
@@ -125,20 +136,20 @@
     let k = 0; for (const w of b) { const c = m.get(w); if (c) { k++; m.set(w, c - 1); } }
     return a.length + b.length ? 2 * k / (a.length + b.length) : 0;
   }
-  function compare(prev, cur, lang) {
-    const T = f => f['text_' + lang], same = new Map();
-    for (const f of prev) same.set(plain(T(f)), f.id);
-    const kept = new Set(), out = cur.map(f => { const id = same.get(plain(T(f))); if (id) kept.add(id); return id ? { id: f.id, status: 'same', changed: false, pair: id, similarity: 1 } : { id: f.id, status: 'new', changed: true, pair: null, similarity: null }; });
-    const free = prev.filter(f => !kept.has(f.id)), low = s => tokens(s).map(norm), cand = [];
-    for (const o of out.filter(o => o.changed)) {
-      const a = low(T(cur.find(f => f.id === o.id)));
-      for (const f of free) { const d = dice(a, low(T(f))); if (d >= SIMILARITY) cand.push({ o, id: f.id, d }); }
+  function compare(prev, cur) {
+    const same = new Map();
+    for (const u of prev) same.set(plain(u.text), u);
+    const kept = new Set(), items = cur.map(u => { const p = same.get(plain(u.text)); if (p) kept.add(p.key); return p ? { unit: u, status: 'same', changed: false, pair: p, similarity: 1 } : { unit: u, status: 'new', changed: true, pair: null, similarity: null }; });
+    const free = prev.filter(u => !kept.has(u.key)), low = t => tokens(t).map(norm), cand = [];
+    for (const o of items.filter(o => o.changed)) {
+      const a = low(o.unit.text);
+      for (const u of free) { const d = dice(a, low(u.text)); if (d >= SIMILARITY) cand.push({ o, u, d }); }
     }
     const used = new Set();
-    for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.id)) { Object.assign(c.o, { status: 'changed', pair: c.id, similarity: Math.round(c.d * 1000) / 1000 }); used.add(c.id); }
-    const removed = free.filter(f => !used.has(f.id)).map(f => f.id), k = st => out.filter(o => o.status === st).length;
-    const counts = { same: k('same'), changed: k('changed'), new: k('new'), removed: removed.length };
-    return { sentences: out, removed, counts, restructured: counts.new + counts.removed > cur.length / 2 };
+    for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.u.key)) { Object.assign(c.o, { status: 'changed', pair: c.u, similarity: Math.round(c.d * 1000) / 1000 }); used.add(c.u.key); }
+    const removed = free.filter(u => !used.has(u.key)), k = st => items.filter(o => o.status === st).length;
+    const counts = { sentences: cur.length, previous_sentences: prev.length, same: k('same'), changed: k('changed'), new: k('new'), removed: removed.length };
+    return { items, removed, counts, restructured: counts.new + counts.removed > cur.length / 2 };
   }
   // Word-level difference between two sentences: [{op: '=' | '-' | '+', w}], from the longest common subsequence.
   function diffWords(a, b) {
@@ -149,5 +160,5 @@
     while (i < n) out.push({ op: '-', w: x[i++] }); while (j < m) out.push({ op: '+', w: y[j++] });
     return out;
   }
-  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, diffWords, SIMILARITY, dice, tokens };
+  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, dice, tokens };
 })(globalThis);

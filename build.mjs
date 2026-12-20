@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages } from './pages.mjs';
-const { TERMS, timeline, divergence, review, compare, SIMILARITY } = globalThis.Timeline;
+const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE } = globalThis.Timeline;
 const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
@@ -13,7 +13,7 @@ const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', e
 const hasEn = n => fs.existsSync(`texts/en/${n}.txt`);
 const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: r.bcb_id_en && hasEn(r.meeting) ? URL.en + r.bcb_id_en : null, text_en_status: hasEn(r.meeting) ? 'available' : 'pending' }));
 for (const r of meetings) if (r.text_en_status === 'available' && !r.url_en) throw Error(`Meeting ${r.meeting}: texts/en exists but meetings.csv has no bcb_id_en.`);
-const split = (lang, n) => fs.readFileSync(`texts/${lang}/${n}.txt`, 'utf8').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').split(/(?<=\.)\s+(?=[A-ZÀ-Ú])/));
+const split = (lang, n) => fs.readFileSync(`texts/${lang}/${n}.txt`, 'utf8').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').split(SENTENCE));
 // alignment.csv joins paragraphs that one language splits in two (meeting,pt,en; e.g. 207,7-8,7), before the sentences are paired.
 // Each paragraph keeps the number of its first Portuguese paragraph, so ids follow texts/pt.
 const alignment = fs.existsSync('alignment.csv') ? csv('alignment.csv') : [];
@@ -72,13 +72,16 @@ for (const t of TERMS) {
 }
 // changes/<meeting>.json: each statement compared with the previous one, sentence by sentence, in each language (compare in timeline.js).
 // Statuses: same, changed, new, removed. null where there is no previous statement or no text in that language yet.
+// Portuguese sentences are split by the Portuguese alone: a paragraph kept whole in sentences.json (unit: paragraph)
+// is compared sentence by sentence, each identified by its sentence_id and part (1, 2…).
 const byMeeting = new Map(meetings.map(r => [r.meeting, sentences.filter(f => f.meeting === r.meeting)])), changes = new Map();
 meetings.forEach((r, i) => {
   const p = meetings[i - 1], ok = (m, l) => l === 'pt' || m.text_en_status === 'available', c = {};
-  for (const l of ['pt', 'en']) c[l] = p && ok(p, l) && ok(r, l) ? compare(byMeeting.get(p.meeting), byMeeting.get(r.meeting), l) : null;
+  for (const l of ['pt', 'en']) c[l] = p && ok(p, l) && ok(r, l) ? compare(units(byMeeting.get(p.meeting), l), units(byMeeting.get(r.meeting), l)) : null;
   changes.set(r.meeting, c);
   const side = x => x && { restructured: x.restructured, counts: x.counts,
-    pairs: [...x.sentences.map(o => ({ status: o.status, sentence_id: o.id, previous_sentence_id: o.pair, similarity: o.similarity })), ...x.removed.map(id => ({ status: 'removed', sentence_id: null, previous_sentence_id: id, similarity: null }))] };
+    pairs: [...x.items.map(o => ({ status: o.status, sentence_id: o.unit.sentence_id, part: o.unit.part, previous_sentence_id: o.pair?.sentence_id ?? null, previous_part: o.pair?.part ?? null, similarity: o.similarity })),
+      ...x.removed.map(u => ({ status: 'removed', sentence_id: null, part: null, previous_sentence_id: u.sentence_id, previous_part: u.part, similarity: null }))] };
   json(`changes/${r.meeting}.json`, { meeting: r.meeting, date: r.date, previous_meeting: p?.meeting ?? null, previous_date: p?.date ?? null, similarity: 'dice_words', threshold: SIMILARITY, pt: side(c.pt), en: side(c.en) });
 });
 const generated = process.env.DATE || new Date().toISOString().slice(0, 10);

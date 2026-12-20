@@ -2,7 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
-const { diffWords, norm } = globalThis.Timeline;
+const { diffWords, norm, units } = globalThis.Timeline;
 
 const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
 const L = (l, pt, en) => l === 'pt' ? pt : en;
@@ -232,7 +232,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     const open = moved.sort((a, b) => b.n - a.n)[0]?.o;
     const years = Math.round((Date.parse(ms[last].date) - Date.parse(ms[0].date)) / 3.15576e10);
     const mv = moves(iL, l), c = comparison(iL, l), prevPending = iL !== last;
-    const changed = c ? c.sentences.filter(s => s.changed).length : 0, total = byMeeting.get(r.meeting).length;
+    const changed = c ? c.counts.sentences - c.counts.same : 0, total = c ? c.counts.sentences : byMeeting.get(r.meeting).length;
     const dec = { hold: L(l, 'manteve a Selic em', 'held the Selic rate at'), cut: L(l, 'reduziu a Selic para', 'cut the Selic rate to'), raise: L(l, 'elevou a Selic para', 'raised the Selic rate to') }[r.decision];
     const clauses = [`${dec} ${pct(r.selic_rate, l)}`];
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(iL) - 1]); };
@@ -337,16 +337,18 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
   // ---- Meeting.
   function meetingPage(i, l) {
     const r = ms[i], prev = ms[i - 1], next = ms[i + 1], path = PATH.meeting(l, r.meeting), own = has(r, l), tl = own ? l : 'pt';
-    const S = byMeeting.get(r.meeting), c = own ? comparison(i, l) : null, total = S.length, changed = c ? c.sentences.filter(s => s.changed).length : 0;
+    const S = byMeeting.get(r.meeting), c = own ? comparison(i, l) : null;
+    // Comparison units: Portuguese sentences split by the Portuguese alone (see units in timeline.js).
+    const U = c ? c.items.map(o => o.unit) : units(S, tl), total = U.length, changed = c ? total - c.counts.same : 0;
     const dec = { hold: L(l, 'mantida em', 'held at'), cut: L(l, 'reduzida para', 'cut to'), raise: L(l, 'elevada para', 'raised to') }[r.decision];
     const since = prev && (prev.date.slice(0, 4) === r.date.slice(0, 4) ? month(prev.date, l) : monthYear(prev.date, l));
     const mon = d => cap(d.slice(0, 4) === r.date.slice(0, 4) || d === r.date ? month(d, l) : monthYear(d, l));
     const ind = (k, label, fmt) => { const x = indicator(r, k); return `<div><dt>${label}</dt><dd>${x ? `${fmt(x)}. <a href="${h(x.source_url)}">${L(l, 'Publicado', 'Published')} ${L(l, 'em', 'on')} ${shortDate(x.published_on, l)}</a>` : L(l, 'sem dado', 'no data')}</dd></div>`; };
-    const paras = [...new Set(S.map(s => s.paragraph))].map(p => S.filter(s => s.paragraph === p));
-    const flag = new Map(c ? c.sentences.map(s => [s.id, s]) : []);
+    const paras = [...new Set(S.map(s => s.paragraph))].map(p => S.filter(s => s.paragraph === p)), uparas = [...new Set(U.map(u => u.paragraph))].map(p => U.filter(u => u.paragraph === p));
+    const flag = new Map(c ? c.items.map(o => [o.unit.key, o]) : []);
     // Paragraph name: its first words, up to about 18 letters, never ending on an article, preposition or conjunction.
     const SMALL = new Set('a o as os e de da do das dos em no na nos nas para por pelo pela com ao aos um uma que the of to and an in on for with by as at that'.split(' '));
-    const label = ss => { const w = text(ss[0], tl).replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
+    const label = us => { const w = us[0].text.normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
     const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
     const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}.`;
@@ -365,12 +367,12 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
         `O texto foi reestruturado: ${c.counts.new} das ${total} frases são novas e ${c.counts.removed} frases do comunicado de ${since} foram retiradas. Por isso, esta página não mostra o antes e depois frase a frase. Compare o <a href="#comunicado">comunicado completo</a> com o <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">de ${since}</a>.`,
         `The text was restructured: ${c.counts.new} of the ${total} sentences are new and ${c.counts.removed} sentences of the ${cap(since)} statement were removed. So this page does not show a sentence-by-sentence before and after. Compare the <a href="#comunicado">full statement</a> with <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">the one of ${cap(since)}</a>.`)}</p></div>`;
       const nth = p => L(l, `${p}º parágrafo`, `Paragraph ${p}`), out = [];
-      for (const s of c.sentences.filter(s => s.changed)) {
-        const cur = sent.get(s.id);
-        if (s.pair) { const ops = diffWords(text(sent.get(s.pair), l), text(cur, l)); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
-        else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p><p class="quote"><strong class="ins">${h(text(cur, l).replace(/^·\s*/, ''))}</strong></p></div>`);
+      for (const o of c.items.filter(o => o.changed)) {
+        const cur = o.unit;
+        if (o.pair) { const ops = diffWords(o.pair.text, cur.text); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
+        else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p><p class="quote"><strong class="ins">${h(cur.text.normalize('NFC').replace(/^·\s*/, ''))}</strong></p></div>`);
       }
-      for (const id of c.removed) { const p = sent.get(id); out.push(`<div class="item"><h3>${nth(p.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p><p class="quote before"><span class="del">${h(text(p, l).replace(/^·\s*/, ''))}</span></p></div>`); }
+      for (const u of c.removed) out.push(`<div class="item"><h3>${nth(u.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p><p class="quote before"><span class="del">${h(u.text.normalize('NFC').replace(/^·\s*/, ''))}</span></p></div>`);
       return out.length ? `<h2>${L(l, 'O que foi reescrito', 'What was rewritten')}</h2>${out.join('')}` : '';
     };
     const continued = root => { const xs = mv.continued.map(T => ({ T, n: I[T.t.slug + l].run(i), ch: I[T.t.slug + l].P[i].state === 'changed' })).sort((a, b) => b.n - a.n || name(a.T, l).localeCompare(name(b.T, l), l));
@@ -385,7 +387,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 <p class="note">${L(l, 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.')}</p>
 <nav class="pager" aria-label="${L(l, 'Outras reuniões', 'Other meetings')}">${prev ? `<a href="${root + PATH.meeting(l, prev.meeting)}" rel="prev">← ${shortMY(prev.date, l)}</a>` : '<span></span>'}<a href="#comunicado">${L(l, 'Comunicado completo', 'Full statement')}</a>${next ? `<a href="${root + PATH.meeting(l, next.meeting)}" rel="next">${shortMY(next.date, l)} →</a>` : '<span></span>'}</nav>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
-<div class="pmap">${paras.map(ss => { const k = ss.filter(s => flag.get(s.id)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(s => `<span${flag.get(s.id)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
+<div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
 <section class="paper"><div class="col">${entered(root)}${rewritten(root)}${continued(root)}${full}</div></section>`
     }));

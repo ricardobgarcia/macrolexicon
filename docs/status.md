@@ -52,6 +52,7 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 ## Limitações conhecidas
 
 - **Identificador de frase com inglês atrasado.** Os identificadores são provisórios enquanto `text_en_status` for `pending`, como está documentado no README e na página de dados. Enquanto falta o inglês, as frases seguem só a divisão do português. Se, quando o inglês chegar, um parágrafo ficar inteiro (`unit: paragraph`) ou entrar em `alignment.csv`, os identificadores dessa reunião mudam. Desde 2020, isso só aconteceu na 270.
+- **Comparação com mais frases que `sentences.json`.** Em português, a comparação divide os parágrafos inteiros (`unit: paragraph`) pelas frases do próprio português. Por isso, em 17 reuniões, `counts.sentences` de `changes/<n>.json` é maior que o número de frases em `sentences.json`: 201 (19→20), 203 (21→22), 206 (19→20), 207 (19→20), 208 (20→21), 210 (22→23), 211 (24→25), 212 (23→24), 213 (25→26), 215 (31→32), 216 (31→33), 226 (24→25), 227 (21→22), 228 (20→21), 233 (28→29), 234 (27→28) e 235 (28→30).
 - **Comparação entre reuniões é por palavra.** Uma vírgula a mais muda a palavra ("econômica," e "econômica"). Em reescritas grandes (229→230, 241→242), muitas frases ficam sem par e aparecem como novas ou retiradas.
 
 - **As regras de corte não são simétricas.**
