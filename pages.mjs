@@ -169,6 +169,9 @@ function legend(I, ms, l) {
   }
 }
 const stripText = (I, ms, l) => L(l, `${I.present} de ${I.total} comunicados; `, `${I.present} of ${I.total} statements; `) + legend(I, ms, l);
+// "6 de 18 frases mudaram"; with new sentences among them, "16 de 18 frases são novas ou mudaram".
+const changedText = (k, n, c, l) => c.counts.new ? (k === 1 ? L(l, `1 de ${n} frases é nova`, `1 of ${n} sentences is new`) : L(l, `${k} de ${n} frases são novas ou mudaram`, `${k} of ${n} sentences are new or changed`))
+  : L(l, `${k} de ${n} frases ${k === 1 ? 'mudou' : 'mudaram'}`, `${k} of ${n} sentences changed`);
 const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.', 'Serif type is always the Copom’s own words.');
 
 function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [] }) {
@@ -273,7 +276,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     if (ent.length) clauses.push(L(l, ent.length > 1 ? 'passou a usar as expressões ' : 'passou a usar a expressão ', ent.length > 1 ? 'started using the expressions ' : 'started using the expression ') + list(ent.map(T => name(T, l)), l));
     if (ret.length) clauses.push(L(l, ret.length > 1 ? 'voltou a usar as expressões ' : 'voltou a usar a expressão ', ret.length > 1 ? 'used again the expressions ' : 'used again the expression ') + list(ret.map(T => name(T, l)), l));
     const latestEn = prevPending ? 'In the latest statement with an English translation' : 'In the latest statement';
-    const headline = !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : changed ? L(l, `No comunicado mais recente, ${changed} de ${total} frases ${changed === 1 ? 'mudou' : 'mudaram'}`, `${latestEn}, ${changed} of ${total} sentences changed`) : L(l, `No comunicado mais recente, nenhuma das ${total} frases mudou`, `${latestEn}, none of the ${total} sentences changed`);
+    const headline = !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : changed ? L(l, `No comunicado mais recente, ${changedText(changed, total, c, l)}`, `${latestEn}, ${changedText(changed, total, c, l)}`) : L(l, `No comunicado mais recente, nenhuma das ${total} frases mudou`, `${latestEn}, none of the ${total} sentences changed`);
     const pendingNote = root => prevPending && l === 'en' ? `<p>The statement of ${fullDate(ms[last].date, l)} is awaiting the official English translation. <a href="${root + PATH.meeting('pt', ms[last].meeting)}" hreflang="pt-BR">Read it in Portuguese</a>.</p>` : '';
     const row = o => {
       const { X } = o, href = root => root + PATH.term(l, o.T.t);
@@ -385,7 +388,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
     const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}.`;
     const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
-      : changed ? L(l, `${changed} de ${total} frases ${changed === 1 ? 'mudou' : 'mudaram'} desde ${since}`, `${changed} of ${total} sentences changed since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
+      : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
     const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); if (p.other?.length) return otherWords(p.other, l); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
     const left = root => mv.left.map(T => { const X = I[T.t.slug + l], j = X.idx[X.idx.indexOf(i) - 1], n = runBefore(T), st = ms[X.runStart(j)];
