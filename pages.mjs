@@ -21,7 +21,6 @@ const PATH = {
   meeting: (l, n) => L(l, `reuniao/${n}/`, `en/meeting/${n}/`),
   search: l => L(l, 'busca/', 'en/search/'),
   data: l => L(l, 'dados/', 'en/data/'),
-  // Menu pages. meetings, glossary, how and about are written in stage C (docs/status.md).
   meetings: l => L(l, 'reuniao/', 'en/meeting/'),
   glossary: l => L(l, 'glossario/', 'en/glossary/'),
   how: l => L(l, 'como-ler/', 'en/how-to-read/'),
@@ -30,7 +29,7 @@ const PATH = {
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
-const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'pt'];
+const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'pt'];
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
 
@@ -49,6 +48,9 @@ const num = (v, c, l) => L(l, v.toFixed(c).replace('.', ','), v.toFixed(c));
 const pct = (v, l) => num(v, 2, l) + '%';
 const statements = (n, l) => L(l, n === 1 ? '1 comunicado' : `${n} comunicados`, n === 1 ? '1 statement' : `${n} statements`);
 const ordinal = (n, l) => L(l, `${n}ª`, n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'));
+// Small numbers in words, as the votes block writes them ("Os sete membros", "All seven members").
+const WORDS = { pt: 'zero um dois três quatro cinco seis sete oito nove dez onze doze'.split(' '), en: 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ') };
+const words = (n, l) => WORDS[l][n] ?? String(n);
 const list = (xs, l) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + L(l, ' e ', ' and ') + xs.at(-1);
 // Months of a run of statements: "Junho de 2023", "Março e maio de 2023", "Dezembro de 2024 a setembro de 2026".
 function period(a, b, n, l) {
@@ -244,7 +246,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, annexes, notes }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, annexes, notes, votes }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -264,6 +266,32 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   const indicator = (r, k) => context.filter(c => c.meeting === r.meeting && c.indicator === k).sort((a, b) => a.published_on < b.published_on ? 1 : -1)[0];
   const lastOf = l => { let i = last; while (!has(ms[i], l)) i--; return i; };
   let count = 0;
+  // ---- Votes (votes.csv). The score counts first those who voted with the decision, then the others. Nothing here
+  // says why a member voted otherwise.
+  const score = (r, l) => r.votes_for == null ? null : `${r.votes_for} ${L(l, 'a', 'to')} ${r.votes_against}`;
+  const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) === 1 ? 'percentage point' : 'percentage point')}`;
+  // What a group of votes proposed: "Manter", "Reduzir 0,25 ponto".
+  const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
+  function votesBlock(r, l) {
+    const vs = votes.filter(v => v.meeting === r.meeting);
+    if (!vs.length) return `<h2 id="votos">${L(l, 'Votos', 'Votes')}</h2><p class="note">${L(l, 'sem dado', 'no data')}</p>`;
+    const groups = [];
+    for (const v of [...vs.filter(v => v.vote === 'with_decision'), ...vs.filter(v => v.vote !== 'with_decision')]) {
+      let g = groups.find(x => x.x === v.selic_change_pp && x.with === (v.vote === 'with_decision'));
+      if (!g) groups.push(g = { x: v.selic_change_pp, with: v.vote === 'with_decision', vs: [] });
+      g.vs.push(v);
+    }
+    const n = vs.length, rate = pct(r.selic_rate, l);
+    const act = (x, full) => x === 0 ? L(l, `manter a Selic${full ? ' em ' + rate : ''}`, `hold the Selic rate${full ? ' at ' + rate : ''}`)
+      : L(l, `${x < 0 ? 'reduzir' : 'elevar'} a Selic em ${pp(x, l)}${full ? ', para ' + rate : ''}`, `${x < 0 ? 'cut' : 'raise'} the Selic rate by ${pp(x, l)}${full ? ', to ' + rate : ''}`);
+    let sum;
+    if (groups.length === 1) sum = L(l, `Os ${words(n, l)} membros votaram por ${act(groups[0].x, true)}.`, `All ${words(n, l)} members voted to ${act(groups[0].x, true)}.`);
+    else if (groups.every(g => Math.sign(g.x) === Math.sign(groups[0].x) && g.x !== 0)) sum = L(l, `Os ${words(n, l)} votaram por ${groups[0].x < 0 ? 'reduzir' : 'elevar'} a Selic, em tamanhos diferentes.`, `All ${words(n, l)} voted to ${groups[0].x < 0 ? 'cut' : 'raise'} the Selic rate, by different amounts.`);
+    else sum = groups.map((g, k) => k === 0 ? L(l, `${cap(words(g.vs.length, l))} votaram por ${act(g.x, true)}`, `${cap(words(g.vs.length, l))} voted to ${act(g.x, true)}`) : L(l, `${words(g.vs.length, l)}, por ${act(g.x, false)}`, `${words(g.vs.length, l)} to ${act(g.x, false)}`)).join(L(l, ' e ', ', and ')) + '.';
+    const sq = groups.flatMap(g => g.vs.map(() => `<span${g.with ? ' class="on"' : ''}></span>`)).join('');
+    return `<h2 id="votos">${L(l, 'Votos', 'Votes')}: ${score(r, l)}</h2><p class="note">${sum}</p><div class="vsq" aria-hidden="true">${sq}</div>`
+      + groups.map(g => `<h3>${proposal(g.x, l)}</h3><ul class="members">${g.vs.map(v => `<li>${h(v.member)}${v.role === 'chair' ? ` <span>${L(l, 'presidente', 'chair')}</span>` : ''}</li>`).join('')}</ul>`).join('');
+  }
   const write = (path, html) => { fs.mkdirSync(SITE + path, { recursive: true }); fs.writeFileSync(SITE + path + 'index.html', html); count++; };
   for (const d of GENERATED) fs.rmSync(SITE + d, { recursive: true, force: true });
 
@@ -438,7 +466,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const label = us => { const w = (l === 'pt' ? us[0].text : text(sent.get(us[0].sentence_id), tl)).normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
     const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
-    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}.`;
+    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}${r.votes_for == null ? '' : L(l, `, por ${r.votes_for} votos a ${r.votes_against}`, `, by ${r.votes_for} votes to ${r.votes_against}`)}.`;
     const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
       : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
@@ -516,7 +544,40 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
-<section class="paper"><div class="col">${entered(root)}${rewritten(root)}${continued(root)}${full}</div></section>`
+<section class="paper"><div class="col">${entered(root)}${rewritten(root)}${continued(root)}<div class="votes">${votesBlock(r, l)}</div>${full}</div></section>`
+    }));
+  }
+
+  // ---- Meetings: one table per year, most recent first. On phones each meeting is a stacked block (site.css).
+  function meetingsPage(l) {
+    const path = PATH.meetings(l), years = [...new Set(ms.map(r => r.date.slice(0, 4)))].reverse();
+    const splits = ms.filter(r => r.votes_against > 0).length;
+    const decWord = { hold: L(l, 'mantida', 'held'), cut: L(l, 'reduzida', 'cut'), raise: L(l, 'elevada', 'raised') };
+    const cols = [L(l, 'Data', 'Date'), L(l, 'Reunião', 'Meeting'), L(l, 'Selic ao ano', 'Selic rate, a year'), L(l, 'Votos', 'Votes'), L(l, 'Frases novas ou alteradas', 'New or changed sentences'), L(l, 'Expressões acompanhadas', 'Tracked expressions')];
+    const row = (r, root) => {
+      const i = ms.indexOf(r), own = has(r, l), c = own ? comparison(i, l) : null, sc = score(r, l);
+      let ch;
+      if (c) { const k = c.counts.sentences - c.counts.same, n = c.counts.sentences; ch = `<span class="cbar" aria-hidden="true"><span style="width:${(k / n * 100).toFixed(1)}%"></span></span><span>${L(l, `${k} de ${n}`, `${k} of ${n}`)}</span>`; }
+      else ch = `<span class="na">${!own ? 'Awaiting the official translation' : i === 0 ? L(l, 'primeiro comunicado desta base', 'first statement in this database') : L(l, 'sem comparação', 'no comparison')}</span>`;
+      let tm = '';
+      if (own && i > 0) {
+        const mv = moves(i, l), st = T => I[T.t.slug + l].P[i].state;
+        const parts = [[L(l, 'Saiu', 'Left'), mv.left], [L(l, 'Entrou', 'Entered'), mv.entered.filter(T => st(T) === 'entered')], [L(l, 'Voltou', 'Returned'), mv.entered.filter(T => st(T) === 'returned')]].filter(x => x[1].length);
+        tm = parts.length ? parts.map(([k, xs]) => `<span class="mv"><b>${k}:</b> ${h(xs.map(T => name(T, l)).join(', '))}</span>`).join('') : `<span class="na">${L(l, 'Sem entrada nem saída', 'No entry or exit')}</span>`;
+      }
+      return `<tr${r.votes_against > 0 ? ' class="split"' : ''}><th scope="row"><a href="${root + PATH.meeting(l, r.meeting)}">${L(l, `${+r.date.slice(8)} de ${month(r.date, l)}`, `${month(r.date, l)} ${+r.date.slice(8)}`)}</a></th>`
+        + `<td class="n"><span class="sr">${cols[1]}: </span>${ordinal(r.meeting, l)}<span class="m"> ${L(l, 'reunião', 'meeting')}</span></td>`
+        + `<td class="rate"><span class="sr">Selic: </span><b>${pct(r.selic_rate, l)}</b> <span>${decWord[r.decision]}</span></td>`
+        + `<td class="vt">${sc == null ? `<span class="na">${L(l, 'sem dado', 'no data')}</span>` : `<span class="m">${L(l, 'Votos', 'Votes')} </span>${r.votes_against > 0 ? `<strong>${sc}</strong>` : sc}`}</td>`
+        + `<td class="ch"><span class="m">${cols[4]}: </span>${ch}</td><td class="tm">${tm}</td></tr>`;
+    };
+    write(path, layout({
+      l, path, alt: PATH.meetings(other(l)), section: 'meetings',
+      title: L(l, 'Reuniões do Copom | Macrolexicon', 'Copom meetings | Macrolexicon'),
+      desc: L(l, `Os ${N} comunicados do Copom de ${monthYear(ms[0].date, l)} a ${monthYear(ms[last].date, l)}: decisão, votos, quanto do texto mudou e as expressões que entraram ou saíram.`, `The ${N} Copom statements from ${monthYear(ms[0].date, l)} to ${monthYear(ms[last].date, l)}: decision, votes, how much of the text changed and the expressions that entered or left.`),
+      body: root => `<div class="head wrap"><h1>${L(l, 'Reuniões', 'Meetings')}</h1><p class="sum">${L(l, `Os ${N} comunicados, do mais recente ao mais antigo. A barra mostra quanto do texto mudou em relação ao anterior.`, `The ${N} statements, most recent first. The bar shows how much of the text changed from the previous one.`)}${splits ? L(l, ` Em destaque, ${splits === 1 ? 'a decisão' : `as ${words(splits, l)} decisões`} sem unanimidade.`, ` Highlighted: the ${splits === 1 ? 'decision' : words(splits, l) + ' decisions'} that were not unanimous.`) : ''}</p>
+<nav class="years" aria-label="${L(l, 'Anos', 'Years')}">${years.map(y => `<a href="#y${y}">${y}</a>`).join('')}</nav></div>
+<section class="paper"><div class="wrap mlist">${years.map(y => `<h2 id="y${y}">${y}</h2><table class="meetings"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ms.filter(r => r.date.startsWith(y)).reverse().map(r => row(r, root)).join('')}</tbody></table>`).join('\n')}</div></section>`
     }));
   }
 
@@ -586,7 +647,7 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
   }
 
   for (const l of LANGS) {
-    home(l); searchPage(l); dataPage(l);
+    home(l); searchPage(l); dataPage(l); meetingsPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
   }
@@ -594,7 +655,7 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
   fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
     body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
   // Sitemap with the language pairs. The search page is left out.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

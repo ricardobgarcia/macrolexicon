@@ -288,3 +288,50 @@ pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14p
 /* Our own note on an entry (notes.csv): sans, never serif */
 .enote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--sky2);background:#f2f7fb;color:#0a2540;font-size:16px}
 .enote b{display:block;font-size:14px;font-weight:600;color:var(--tx2w)}
+
+/* Meetings list. Computer: one table per year. Phone: each meeting is a stacked block, without sideways scroll. */
+.years{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.years a{min-height:44px;display:inline-flex;align-items:center}
+.mlist{padding-top:28px;padding-bottom:36px}
+.mlist h2{font-size:28px;font-weight:600;margin:0 0 8px;scroll-margin-top:12px}
+.mlist h2:not(:first-child){margin-top:36px}
+.meetings{width:100%;border-collapse:collapse}
+.meetings th,.meetings td{text-align:left;vertical-align:top;font-weight:400}
+.meetings thead th{font-size:15px;color:var(--tx2w);padding:0 12px 10px 0;border-bottom:1px solid var(--bg)}
+.meetings tbody th,.meetings td{padding:11px 12px 11px 0;border-bottom:1px solid #dbe5ec}
+.meetings tbody th a{font-weight:600}
+.meetings .n{color:var(--tx2w)}
+.meetings .rate b{font-weight:600}.meetings .rate span{color:var(--tx2w)}
+.meetings .vt strong{font-weight:600;background:var(--hl2);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.meetings .ch{white-space:nowrap}
+.cbar{display:inline-block;vertical-align:-1px;width:84px;height:10px;margin-right:10px;border:1px solid #8ba3b8;border-radius:2px;background:#fff;overflow:hidden}
+.cbar span{display:block;height:100%;background:var(--pink)}
+.meetings .mv{display:block}.meetings .mv b{font-weight:600}
+.meetings .na{color:var(--tx2w)}
+.meetings .m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:759px){
+ .meetings thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .meetings,.meetings tbody{display:block}
+ .meetings tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 0 14px;border-bottom:1px solid #dbe5ec}
+ .meetings tbody th,.meetings td{display:block;padding:0;border:0}
+ .meetings tbody th{grid-column:1}.meetings .n{grid-column:2;text-align:right}
+ .meetings .rate{grid-column:1}.meetings .vt{grid-column:2;text-align:right}
+ .meetings .ch,.meetings .tm{grid-column:1/-1}
+ .meetings .ch{margin-top:4px;white-space:normal}
+ .meetings .n{align-self:center}
+ .meetings .m{position:static;width:auto;height:auto;overflow:visible;clip-path:none;color:var(--tx2w)}
+ .meetings .n .m{display:none}
+ .meetings .tm:empty{display:none}
+}
+@media(max-width:759px){.meetings tbody th a{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Votes block on a meeting page */
+.votes{margin-top:28px;padding-top:4px}
+.votes .note{margin-bottom:14px}
+.vsq{display:flex;gap:4px;margin:0 0 16px}
+.vsq span{flex:1;max-width:40px;height:18px;border-radius:2px;border:2px solid var(--pink);background:#fff}
+.vsq span.on{background:var(--sky2);border-color:var(--sky2)}
+.votes h3{font-size:17px;font-weight:600;margin:16px 0 6px}
+.members{list-style:none;margin:0;padding:0}
+.members li{padding:7px 0;border-top:1px solid #dbe5ec}
+.members span{font-size:15px;color:var(--tx2w)}

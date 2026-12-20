@@ -160,4 +160,4 @@ json('meta.json', { version: '1', status: 'preview', generated_on: generated, do
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, annexes, notes }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, annexes, notes, votes }), 'pages');
