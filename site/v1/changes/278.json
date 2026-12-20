@@ -1,0 +1,182 @@
+{
+ "meeting": 278,
+ "date": "2026-04-29",
+ "previous_meeting": 277,
+ "previous_date": "2026-03-18",
+ "language": "pt",
+ "similarity": "dice_words",
+ "threshold": 0.5,
+ "restructured": false,
+ "counts": {
+  "sentences": 18,
+  "previous_sentences": 18,
+  "same": 8,
+  "changed": 10,
+  "new": 0,
+  "removed": 0
+ },
+ "pairs": [
+  {
+   "status": "changed",
+   "sentence_id": "st278-p01-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p01-s01",
+   "previous_part": null,
+   "similarity": 0.68,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p01-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p01-s02",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p02-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p02-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p02-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p02-s02",
+   "previous_part": null,
+   "similarity": 0.762,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p03-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p03-s01",
+   "previous_part": null,
+   "similarity": 0.917,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p03-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p03-s02",
+   "previous_part": null,
+   "similarity": 0.926,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p04-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p04-s01",
+   "previous_part": null,
+   "similarity": 0.737,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p04-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p04-s02",
+   "previous_part": null,
+   "similarity": 0.879,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p04-s03",
+   "part": null,
+   "previous_sentence_id": "st277-p04-s03",
+   "previous_part": null,
+   "similarity": 0.957,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p05-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p05-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p05-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p05-s02",
+   "previous_part": null,
+   "similarity": 0.64,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p06-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p06-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p06-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p06-s02",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p06-s03",
+   "part": null,
+   "previous_sentence_id": "st277-p06-s03",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p06-s04",
+   "part": null,
+   "previous_sentence_id": "st277-p06-s04",
+   "previous_part": null,
+   "similarity": 0.973,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st278-p07-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p07-s01",
+   "previous_part": null,
+   "similarity": 0.944,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p07-s02",
+   "part": null,
+   "previous_sentence_id": "st277-p07-s02",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "same",
+   "sentence_id": "st278-p08-s01",
+   "part": null,
+   "previous_sentence_id": "st277-p08-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": true
+  }
+ ]
+}

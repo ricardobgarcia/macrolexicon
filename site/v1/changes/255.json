@@ -1,0 +1,272 @@
+{
+ "meeting": 255,
+ "date": "2023-06-21",
+ "previous_meeting": 254,
+ "previous_date": "2023-05-03",
+ "language": "pt",
+ "similarity": "dice_words",
+ "threshold": 0.5,
+ "restructured": false,
+ "counts": {
+  "sentences": 19,
+  "previous_sentences": 23,
+  "same": 3,
+  "changed": 11,
+  "new": 5,
+  "removed": 9
+ },
+ "pairs": [
+  {
+   "status": "new",
+   "sentence_id": "st255-p01-s01",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "new",
+   "sentence_id": "st255-p01-s02",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p01-s03",
+   "part": null,
+   "previous_sentence_id": "st254-p01-s03",
+   "previous_part": null,
+   "similarity": 0.795,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p02-s01",
+   "part": null,
+   "previous_sentence_id": "st254-p02-s01",
+   "previous_part": null,
+   "similarity": 0.621,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st255-p02-s02",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "new",
+   "sentence_id": "st255-p02-s03",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p02-s04",
+   "part": null,
+   "previous_sentence_id": "st254-p02-s02",
+   "previous_part": null,
+   "similarity": 0.727,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p02-s05",
+   "part": null,
+   "previous_sentence_id": "st254-p02-s03",
+   "previous_part": null,
+   "similarity": 0.844,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p03-s01",
+   "part": null,
+   "previous_sentence_id": "st254-p03-s01",
+   "previous_part": null,
+   "similarity": 0.9,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p03-s02",
+   "part": null,
+   "previous_sentence_id": "st254-p03-s02",
+   "previous_part": null,
+   "similarity": 0.882,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st255-p04-s01",
+   "part": null,
+   "previous_sentence_id": "st254-p04-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p04-s02",
+   "part": null,
+   "previous_sentence_id": "st254-p04-s02",
+   "previous_part": null,
+   "similarity": 0.971,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p04-s03",
+   "part": null,
+   "previous_sentence_id": "st254-p04-s03",
+   "previous_part": null,
+   "similarity": 0.914,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p05-s01",
+   "part": null,
+   "previous_sentence_id": "st254-p06-s02",
+   "previous_part": null,
+   "similarity": 0.682,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st255-p05-s02",
+   "part": null,
+   "previous_sentence_id": "st254-p06-s03",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p06-s01",
+   "part": null,
+   "previous_sentence_id": "st254-p05-s02",
+   "previous_part": null,
+   "similarity": 0.59,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st255-p06-s02",
+   "part": null,
+   "previous_sentence_id": "st254-p07-s01",
+   "previous_part": null,
+   "similarity": 0.563,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st255-p06-s03",
+   "part": null,
+   "previous_sentence_id": "st254-p07-s02",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "new",
+   "sentence_id": "st255-p06-s04",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p01-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p01-s02",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p03-s03",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p05-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p05-s03",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p05-s04",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p06-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p07-s03",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st254-p07-s04",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  }
+ ]
+}

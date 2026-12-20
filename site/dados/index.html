@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dados abertos e API | Macrolexicon</title>
+<meta name="description" content="Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.">
+<link rel="canonical" href="https://macrolexicon.org/dados/">
+<link rel="alternate" hreflang="pt-BR" href="https://macrolexicon.org/dados/">
+<link rel="alternate" hreflang="en" href="https://macrolexicon.org/en/data/">
+<link rel="alternate" hreflang="x-default" href="https://macrolexicon.org/dados/">
+<meta property="og:title" content="Dados abertos e API | Macrolexicon">
+<meta property="og:description" content="Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://macrolexicon.org/assets/share-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top"><div class="wrap topbar"><a class="brand" href="../"><b>Macrolexicon</b><span>A linguagem da política monetária, frase por frase</span></a>
+<nav class="menu" aria-label="Principal"><a href="../reuniao/">Reuniões</a><a href="../glossario/">Glossário</a><a href="../como-ler/">Como ler</a><a href="../dados/" aria-current="page">Dados e API</a><a href="../sobre/">Sobre</a></nav><nav class="lang" aria-label="Idioma / Language"><a href="../dados/" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT<span class="sr"> – Português</span></a><a href="../en/data/" hreflang="en" lang="en">EN<span class="sr"> – English</span></a></nav></div></header>
+<main id="main">
+<div class="head wrap"><h1>Dados e API</h1><p class="sum">Os mesmos arquivos que o site usa, abertos e sem cadastro. Baixe ou leia direto do seu código.</p></div>
+<section class="paper"><div class="wrap files"><h2>Arquivos</h2>
+<table class="api"><thead><tr><th scope="col">Arquivo</th><th scope="col">O que traz</th><th scope="col">Baixar</th></tr></thead><tbody><tr><th scope="row">meetings</th><td>Data, decisão, Selic, placar e ligação para o original</td><td class="dl"><a href="../v1/meetings.json" aria-label="meetings.json">JSON</a><a href="../v1/meetings.csv" aria-label="meetings.csv">CSV</a></td></tr><tr><th scope="row">votes</th><td>Voto de cada membro em cada reunião</td><td class="dl"><a href="../v1/votes.json" aria-label="votes.json">JSON</a><a href="../v1/votes.csv" aria-label="votes.csv">CSV</a></td></tr><tr><th scope="row">sentences</th><td>Todas as frases, em português e inglês, com identificador fixo</td><td class="dl"><a href="../v1/sentences.json" aria-label="sentences.json">JSON</a><a href="../v1/sentences.csv" aria-label="sentences.csv">CSV</a></td></tr><tr><th scope="row">terms/index</th><td>Linha do tempo de cada expressão; cada verbete também em <code>terms/</code>, em JSON e CSV</td><td class="dl"><a href="../v1/terms/index.json" aria-label="terms/index.json">JSON</a></td></tr><tr><th scope="row">changes/283</th><td>Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião</td><td class="dl"><a href="../v1/changes/283.json" aria-label="changes/283.json">JSON</a></td></tr><tr><th scope="row">context</th><td>IPCA e desemprego conhecidos em cada reunião, com data e fonte</td><td class="dl"><a href="../v1/context.json" aria-label="context.json">JSON</a><a href="../v1/context.csv" aria-label="context.csv">CSV</a></td></tr><tr><th scope="row">glossary</th><td>Definições e fontes do glossário</td><td class="dl"><a href="../v1/glossary.json" aria-label="glossary.json">JSON</a><a href="../v1/glossary.csv" aria-label="glossary.csv">CSV</a></td></tr><tr><th scope="row">annexes</th><td>Tabelas e notas dos comunicados, fora da busca e da contagem de frases</td><td class="dl"><a href="../v1/annexes.json" aria-label="annexes.json">JSON</a><a href="../v1/annexes.csv" aria-label="annexes.csv">CSV</a></td></tr><tr><th scope="row">notes</th><td>Notas do Macrolexicon sobre um verbete</td><td class="dl"><a href="../v1/notes.json" aria-label="notes.json">JSON</a><a href="../v1/notes.csv" aria-label="notes.csv">CSV</a></td></tr><tr><th scope="row">reviewed</th><td>Mudanças num só idioma, revisadas contra o original</td><td class="dl"><a href="../v1/reviewed.json" aria-label="reviewed.json">JSON</a><a href="../v1/reviewed.csv" aria-label="reviewed.csv">CSV</a></td></tr><tr><th scope="row">meta</th><td>Data de atualização, cobertura e licença</td><td class="dl"><a href="../v1/meta.json" aria-label="meta.json">JSON</a></td></tr></tbody></table>
+<h2>Usar no código</h2>
+<pre id="code" tabindex="0" role="region" aria-label="Exemplo em Python">import pandas as pd
+
+base = &#34;https://macrolexicon.org/v1/&#34;
+frases = pd.read_csv(base + &#34;sentences.csv&#34;)
+frases[frases.text_pt.str.contains(&#34;hiato do produto&#34;)]</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="Copiado" data-ko="Não foi possível copiar">Copiar exemplo</button></div>
+<p>Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso.</p>
+<p>O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.</p></div></section>
+<section class="paper"><div class="wrap qas"><div class="qa" id="licenca"><h2>Licença</h2><div><p>Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.</p></div></div><div class="qa" id="metodo"><h2>Método</h2><div><p>Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.</p><p>As frases são divididas em ponto seguido de maiúscula, no português.</p></div></div><div class="qa" id="como-citar"><h2>Como citar</h2><div><p>Garcia, R. B. (2026). Macrolexicon: a linguagem da política monetária, frase por frase. macrolexicon.org</p></div></div><div class="qa" id="identificador-de-frase"><h2>Identificador de frase</h2><div><p>Cada frase tem um endereço próprio, como <code>st283-p01-s01</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.</p></div></div><div class="qa" id="atualizacao"><h2>Atualização</h2><div><p>Gerado em 20 de dezembro de 2026, com 84 comunicados.</p></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.</p>
+</div></footer>
+<script src="../assets/copy.js"></script>
+</body>
+</html>

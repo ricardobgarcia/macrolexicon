@@ -7,7 +7,21 @@ Linha do tempo das expressões usadas nos comunicados do Copom, em português e 
 
     python3 -m http.server -d site
 
-Abra http://localhost:8000. Cada verbete tem endereço próprio, como `#pt/hiato-do-produto` e `#en/output-gap`.
+Abra http://localhost:8000. As páginas são HTML estático gerado por `node build.mjs` (`pages.mjs`), nunca editado à mão:
+
+| Página | Português | Inglês |
+|---|---|---|
+| início | `/` | `/en/` |
+| verbete | `/verbete/hiato-do-produto/` | `/en/term/output-gap/` |
+| reuniões (lista) | `/reuniao/` | `/en/meeting/` |
+| reunião | `/reuniao/283/` | `/en/meeting/283/` |
+| busca | `/busca/?q=petróleo` | `/en/search/?q=oil` |
+| glossário | `/glossario/` | `/en/glossary/` |
+| como ler | `/como-ler/` | `/en/how-to-read/` |
+| dados e API | `/dados/` | `/en/data/` |
+| sobre | `/sobre/` | `/en/about/` |
+
+Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. No início, com JavaScript, as linhas do mapa abrem no lugar e a busca mostra o resultado dentro do mapa, guardando a busca no endereço (`/?q=`); sem JavaScript, cada linha leva ao verbete e a busca vai para `/busca/` (`site/assets/home.js`). CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
 
 ## API
 
@@ -15,14 +29,23 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 
 | Arquivo | Campos |
 |---|---|
-| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, sentences |
+| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, text_en_status (available, pending), sentences, votes_for, votes_against |
+| `votes` (.json, .csv) | meeting, member, name_as_published, role (chair, member), vote (with_decision, other), selic_change_pp (variação proposta, em pontos percentuais) |
 | `sentences` (.json, .csv) | id, meeting, date, paragraph, sentence, unit, text_pt, text_en |
 | `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url |
 | `terms/index.json` | slug, name_pt, name_en, related, file |
 | `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
+| `terms/<slug>.csv` | meeting, date, selic_rate, state_pt, wordings_pt, state_en, wordings_en, sentence_ids, url_pt, url_en (formulações de uma reunião separadas por " \| ") |
+| `changes/<n>.json` | meeting, date, previous_meeting, previous_date, language (pt), similarity, threshold, restructured, counts (sentences, previous_sentences, same, changed, new, removed), pairs (status, sentence_id, part, previous_sentence_id, previous_part, similarity, text_en_changed) |
+| `meta.json` | versão, data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
+| `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url, example_sentence (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, a busca que acha o termo que não é verbete e, quando a mais recente não serve, a frase do exemplo). Sem fonte, o build avisa |
+| `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
+| `annexes` (.json, .csv) | id, meeting, date, type (table, note, translation_note, other), order (só no JSON), caption_pt, caption_en, text_pt, text_en, rows_pt, rows_en (só no JSON). O que vem depois dos votantes: tabela, notas, aviso de tradução e, em 200 e 223, aviso da ata e contato da assessoria. Fica fora da busca, das linhas do tempo e da contagem de frases. No CSV, a tabela vem em `text_*`, uma linha por linha, células separadas por " \| " |
 
-Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent.
+Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent e, só em inglês, pending_translation.
+**Inglês atrasado.** O Banco Central publica a tradução depois do original. Enquanto ela não sai, a reunião entra só em português: `text_en_status` vale `pending`, `url_en` e `text_en` ficam vazios (null), e a linha do tempo em inglês marca `pending_translation`, que não conta como ausência nem quebra a sequência. **Enquanto `text_en_status` for `pending`, os identificadores de frase dessa reunião são provisórios**, em `sentences`, `changes` e `terms`. Eles seguem só a divisão do português. Quando o inglês chega, podem mudar, se as duas versões dividirem as frases de modo diferente (`unit: paragraph`) ou se o par entrar em `alignment.csv`. Não guarde nem cite um identificador dessa reunião antes da tradução. Os identificadores das reuniões com `available` são fixos.
+`changes/<n>.json` compara cada comunicado com o anterior, frase a frase (`compare` em `timeline.js`). Há uma só classificação, a do português, que vale também para a página em inglês. Essa página mostra o texto em inglês das mesmas frases. `text_en_changed` diz se o inglês dessas frases também mudou: em parágrafo inteiro, compara o parágrafo inglês inteiro; null quando não dá para saber. Mudança só no inglês não é contada. Em português, as frases são divididas só pelo português: um parágrafo que fica inteiro em `sentences.json` para alinhar os idiomas (`unit: paragraph`) é comparado frase a frase, cada uma identificada por `sentence_id` e `part` (1, 2…; null quando a frase é a entrada inteira). Por isso `counts.sentences` pode ser maior que o número de frases da reunião em `sentences.json`. `status` vale `same` (igual: o comunicado anterior tem o mesmo texto, em qualquer posição), `changed` (mudou: pareada com a frase anterior mais parecida, se a semelhança for de pelo menos `threshold`), `new` (nova: sem par) ou `removed` (retirada: frase anterior sem par, com `sentence_id` null). `similarity` é o coeficiente de Dice sobre as palavras, sem acento nem maiúscula: 1 nas iguais, null nas novas e retiradas. `restructured` é verdadeiro quando mais da metade das frases do comunicado é nova (`new > sentences / 2`) ou quando mais da metade das frases do anterior foi retirada (`removed > previous_sentences / 2`). As duas não se somam; a página da reunião então não mostra o antes e depois frase a frase. Na primeira reunião, `restructured` e `counts` são null e `pairs` é vazia; `text_en_changed` é null enquanto falta a tradução.
 `unit` vale `paragraph` quando as duas versões dividem as frases de modo diferente e o parágrafo fica inteiro.
 Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo.
 `changed_only_in_translation` e `changed_only_in_original` trazem só as mudanças em um idioma revisadas à mão e aprovadas em `reviewed.csv`.
@@ -30,15 +53,16 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 ## Publicar
 
 A pasta `site/` é estática. Envie-a para Vercel, Cloudflare Pages ou GitHub Pages, sem etapa de build. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
-No lançamento, retire de `site/index.html` o aviso de que o endereço ainda não está no ar.
+No lançamento, retire de `pages.mjs` (página de dados) o aviso de que o endereço ainda não está no ar.
 Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-Allow-Origin: *`) em `/v1/`.
 
 ## Atualizar
 
-1. `python collect.py --from 200` busca os comunicados que faltam. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
+1. `python collect.py --from 200` busca os comunicados que faltam. Se o inglês ainda não saiu, grava só o português e avisa com `CONFERIR`. A próxima execução busca o inglês. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
+   O coletor também refaz `votes.csv` (de `raw/pt`) e `annexes.json` (tabelas e notas de `raw/`, nos dois idiomas). `python collect.py --votes` faz só isso, sem rede. Trecho depois dos votantes sem tipo conhecido também vira `CONFERIR`. Frase de votação em formato desconhecido, presidente ausente ou repetido e duas formas do mesmo nome viram `CONFERIR`; a forma única de cada nome fica em `NOMES`, no `collect.py`.
    O coletor avisa se um texto já salvo em `texts/` for diferente do original. `python collect.py --reextract` refaz `texts/` a partir de `raw/`, sem rede, e lista o que mudou.
 2. Acrescente os indicadores da reunião em `context.csv`, com o valor e a data da divulgação original do IBGE. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025.
-3. `node build.mjs` gera os arquivos de `site/v1/`. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
+3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
 4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
 
 Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
@@ -49,9 +73,12 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
     .venv/bin/python tools/check-raw-coverage.py [reunião]   # texto de raw/ que não chegou a texts/
 
 - `check-decimals.mjs` compara os números com decimal de cada frase alinhada ("6,25" e "6.25") em `site/v1/sentences.json`. Só aceita a diferença se o identificador da frase estiver em `docs/translation-differences.md`. Para aceitar uma diferença nova, registre-a ali.
-- `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto. As exceções são o cabeçalho em inglês de 200 a 205, pontuação, tabelas, notas iniciadas por `*` e tudo o que vem depois da lista de votantes. Um parágrafo do corpo que viesse depois dos votantes passaria sem aviso. Usa o Python de `.venv/`, porque importa `collect.py`.
+- `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto antes dos votantes, salvo o cabeçalho em inglês de 200 a 205, pontuação, tabelas e notas iniciadas por `*`. Depois dos parágrafos de votos, tudo deve estar em `annexes.json` (títulos, células e textos, na mesma ordem): sobrou letra ou algarismo, é erro. Na página em inglês, só conta o contêiner do texto, sem a barra lateral. Usa o Python de `.venv/`, porque importa `collect.py`. Lê `annexes.json`: rode `collect.py --votes` antes, se `raw/` mudou.
 
-Ao incluir anos anteriores, ajuste na página os textos que citam 2026 e mostre o ano no eixo.
+
+Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png` e `share-en.png`, 1200 × 630, com as faixas reais do mapa, a partir de `site/share/`) e os ícones (`site/favicon.ico` e `site/assets/apple-touch-icon.png`, a partir de `site/favicon.svg`). Rode depois do gerador, quando o mapa mudar:
+
+    .venv/bin/python tools/share-image.py
 
 ## Reuso e licença
 

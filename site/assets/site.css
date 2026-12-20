@@ -1,0 +1,420 @@
+/* Macrolexicon. Measures, colors and type from design/DESIGN.md and the models in design/. */
+@font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken-grotesk-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Newsreader';src:url(../fonts/newsreader-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#0a2540;--paper:#fff;--sky:#8fd3ff;--sky2:#1f7fb8;--pink:#ff5c8a;--hl:#cfecff;--hl2:#ffd0dd;--tx2:#bcd3e6;--tx2w:#3f5a73;--line:#1d4163;--linew:#c5d3df;--outline:#5487b3;--base:#2d5376;--serif:'Newsreader',Georgia,serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sky)}a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+h1,h2,h3{margin:0}
+p{margin:0}
+code{font-size:.95em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:#fff;color:var(--bg);padding:10px 14px;border-radius:8px;z-index:9}.skip:focus{top:8px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:16px;padding-right:16px}
+/* The reading column (760 px) starts where the 1152 px area starts, so headers, bands and text line up. */
+.col{max-width:792px;margin:0 auto;padding-left:16px;padding-right:16px}
+.wrap.col{max-width:792px}
+@media(min-width:760px){.wrap,.col{padding-left:24px;padding-right:24px}.col,.wrap.col{max-width:808px;margin-left:max(0px,calc((100% - 1200px) / 2));margin-right:auto}}
+
+/* Top bar and language switch */
+.top{border-bottom:1px solid var(--line)}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "menu menu";align-items:center;column-gap:12px;padding-top:14px;padding-bottom:4px}
+.brand{grid-area:brand;color:#fff;text-decoration:none;line-height:1.25}
+.brand b{display:block;font-size:20px;font-weight:600}
+.brand span{display:block;font-size:14px;color:var(--tx2)}
+.brand:hover b{color:var(--sky)}
+/* Phone: the menu is one line that scrolls sideways; no hidden menu. */
+.menu{grid-area:menu;display:flex;gap:10px;overflow-x:auto;margin:6px -16px 0;padding:0 0 0 16px;scrollbar-width:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-decoration:none;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:2px}
+.menu a:hover{color:var(--sky)}
+.menu a[aria-current]{text-decoration-line:underline}
+.lang{grid-area:lang;display:flex}
+@media(min-width:960px){
+ .topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand menu lang";column-gap:28px;padding-top:14px;padding-bottom:14px}
+ .brand span{font-size:15px}
+ .menu{margin:0;padding:0;gap:0 24px;overflow:visible}
+ .menu a{font-size:16px}
+}
+.lang a{min-width:48px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #4a7196;color:#fff;text-decoration:none;font-size:15px}
+.lang a:first-child{border-radius:8px 0 0 8px}.lang a:last-child{border-radius:0 8px 8px 0;border-left:0}.lang a:only-child{border-radius:8px;border-left:1px solid #4a7196}
+.lang a[aria-current]{background:#fff;color:var(--bg);border-color:#fff;font-weight:600}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:8px;font:600 16px 'Hanken Grotesk',sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.dark{background:var(--bg);color:#fff}.btn.dark:hover{color:var(--sky)}
+.btn.sky{background:var(--sky);color:var(--bg)}
+.btn.line{background:none;border:1px solid var(--sky);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Hero and search */
+.hero{padding-top:28px}
+.hero h1{font-weight:300;font-size:36px;line-height:1.08;margin-bottom:18px}
+.search label{display:block;font-size:15px;color:var(--tx2);margin-bottom:6px}
+.search div{display:flex;gap:8px}
+.search input{flex:1;min-width:0;height:52px;border:0;border-radius:8px;background:#fff;color:var(--bg);padding:0 16px;font:400 18px 'Hanken Grotesk',sans-serif}
+.search input::placeholder{color:#5b6f82}
+.search button{height:52px;border:0;border-radius:8px;background:var(--pink);color:var(--bg);padding:0 18px;font:600 16px 'Hanken Grotesk',sans-serif;cursor:pointer}
+@media(min-width:760px){
+ .hero{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;padding-top:36px;padding-bottom:36px}
+ .hero h1{flex:1 1 420px;max-width:620px;font-size:56px;line-height:1.04;margin:0}
+ .hero .search,.hero .finder{flex:1 1 340px;max-width:470px}
+ .hero .finder .search{max-width:none}
+ .hero .sum,.hero .band,.hero .meta{flex:1 1 100%}
+}
+
+/* Year ticks and bands */
+.ticks{position:relative;height:22px;font-size:14px;color:var(--tx2)}
+.ticks span{position:absolute;top:0;white-space:nowrap}
+@media(max-width:759px){.ticks .odd{display:none}}
+.strip{position:relative;display:block;height:12px;background:linear-gradient(var(--base),var(--base)) 0 50%/100% 1px no-repeat}
+.strip .seg{position:absolute;top:0;height:100%;background:var(--sky);border-radius:2px;min-width:2px}
+.strip .exit{position:absolute;top:-3px;height:calc(100% + 6px);width:3px;background:var(--pink)}
+.strip.big{height:20px}
+
+/* Home: suggestions under the search box */
+.tries{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px;color:var(--tx2)}
+.tries a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Home map. Phone: no inner scroll; the years stick to the top of the screen while the map goes by. */
+.map{padding-top:16px;padding-bottom:28px}
+.map .lead{color:var(--tx2);font-size:15px;margin-bottom:10px}
+.map .lead.click{display:none}
+.map .note{color:var(--tx2);font-size:15px;margin-top:12px;max-width:80ch}
+.mhead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 16px 4px;border-bottom:1px solid var(--base)}
+.mhead h2,.mhead .sit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name leg" "strip strip";column-gap:10px;align-items:baseline;width:100%;min-height:44px;padding:9px 0 11px;border:0;border-top:1px solid var(--line);background:none;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+.row .name{grid-area:name;font-weight:600;margin-bottom:6px}
+.row .leg{grid-area:leg;font-size:14px;color:var(--tx2);margin-bottom:6px;text-align:right}
+.row .leg.hot{color:#fff;font-weight:600}
+.row .strip{grid-area:strip}
+.row:hover .name{color:var(--sky)}
+/* An open row and the search result: white, in place in the map. */
+.trow.is-open,.found{background:#fff;color:var(--bg);margin:0 -16px;padding:0 16px 16px}
+.trow.is-open .row{color:var(--bg);border-top-color:transparent;padding-top:12px}
+.trow.is-open .row:hover .name{color:var(--sky2)}
+.trow.is-open .row .leg{color:var(--bg)}
+.trow.is-open .strip,.found .strip{background-image:linear-gradient(var(--linew),var(--linew))}
+.trow.is-open .seg,.found .seg{background:var(--sky2)}
+.wrow{padding:9px 0 11px;border-top:1px solid #dbe5ec}
+.wrow .quote{display:block;font-family:var(--serif);font-size:18px;line-height:1.25}
+.wrow .leg{display:block;font-size:14px;color:var(--tx2w);margin-bottom:5px}
+.wrow .strip{height:10px;background-image:linear-gradient(#e4ecf1,#e4ecf1)}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:8px}
+.more .btn{min-height:44px}
+.more .btn.line{border-color:var(--bg);color:var(--bg);font-weight:400}
+.more span{font-size:15px;color:var(--tx2w)}
+.found{padding-top:12px}
+.found .fname{display:block;font-size:20px;font-weight:600;line-height:1.25}
+.found .fcount{display:block;font-size:14px;color:var(--tx2w);margin-bottom:8px}
+.found .fband{display:block;margin-bottom:12px}
+.found .fband .exit{background:var(--pink)}
+.found .ex{padding:9px 0 11px;border-top:1px solid #dbe5ec}
+.found .ex .when{display:block;font-size:14px;color:var(--tx2w)}
+.found .ex .quote{display:block;font-family:var(--serif);font-size:19px;line-height:1.3}
+.found .hl{font-weight:600;background:var(--hl);padding:0 3px}
+.found .none{padding:2px 0 0}
+.found .more .fc{display:none}
+.selic{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.selic h3{font-size:16px;font-weight:600}
+.chart{position:relative;height:128px}
+.chart svg{position:absolute;top:18px;left:0;width:100%;height:calc(100% - 38px);overflow:visible}
+.chart span{position:absolute;font-size:14px}
+.chart .v0{left:0;top:0}.chart .vlast{right:0;top:0}.chart .vmin{bottom:0;transform:translateX(-50%)}
+/* Between 760 and 959 px the map keeps the phone layout, with the page's 24 px margins. */
+@media(min-width:760px) and (max-width:959px){.mhead,.trow.is-open,.found{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+/* Computer (from 960 px): the map is 600 px tall and scrolls inside, with the years stuck on top and the Selic at the bottom. */
+@media(min-width:960px){
+ .map{padding-top:0;padding-bottom:36px}
+ .map .lead.tap{display:none}.map .lead.click{display:block;margin:12px 0 0}
+ .box{border:1px solid var(--base);border-radius:8px;overflow:hidden}
+ .scroll{height:600px;overflow:auto}
+ .inner{min-width:880px}
+ .mhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:12px 20px 8px}
+ .mhead h2,.mhead .sit{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
+ .mhead h2{font-size:16px;font-weight:600;line-height:1.25}
+ .mhead .sit{font-size:15px;color:var(--tx2)}
+ .row{grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0 20px}
+ .row .name,.row .leg{margin:0;text-align:left}
+ .row .leg{font-size:15px}
+ .row .strip{height:14px}
+ .trow.is-open,.found{margin:0;padding:0 20px 16px}
+ .found{padding-top:8px}
+ .trow.is-open .row{padding:0;min-height:48px}
+ .trow.is-open .row .name{font-size:20px}
+ .wrow{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"q strip leg";column-gap:24px;align-items:center;min-height:40px;padding:4px 0}
+ .wrow .quote{grid-area:q}.wrow .leg{grid-area:leg;margin:0;font-size:15px}.wrow .strip{grid-area:strip;height:14px}
+ .found .fhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name band stat";column-gap:24px;align-items:center;min-height:44px}
+ .found .fname{grid-area:name}.found .fband{grid-area:band}.found .fcount{grid-area:stat;margin:0;font-size:15px;font-weight:600;color:var(--bg)}
+ .found .fcount .c{display:none}.found .more .fc{display:inline}
+ .found .fband{margin:0}.found .fband .strip{height:14px}
+ .found .ex{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:24px;align-items:baseline}
+ .found .ex .when{font-size:15px}
+ .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:8px 20px 10px;border-top:1px solid var(--base)}
+ .chart{height:84px}
+ .chart svg{top:16px;height:calc(100% - 34px)}
+}
+
+/* Latest statement call */
+.latest{background:#fff;color:var(--bg)}
+.latest .wrap{padding-top:28px;padding-bottom:32px}
+.latest h2{font-size:24px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.latest p{margin-bottom:18px;max-width:64ch}
+.latest a:not(.btn){color:var(--bg)}
+@media(min-width:760px){.latest .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-top:36px;padding-bottom:36px}.latest .wrap>div{flex:1 1 480px}.latest h2{font-size:28px}.latest p{margin:0}}
+
+/* Term and meeting headers (blue) */
+.head{padding-top:24px;padding-bottom:26px}
+.head h1{font-weight:300;font-size:36px;line-height:1.08;margin-bottom:12px}
+.head .sum,.hero .sum{font-size:20px;line-height:1.35;margin-bottom:20px}
+.head .meta,.hero .meta{font-size:15px;color:var(--tx2);margin-top:14px;max-width:70ch}
+.head .meta a{color:var(--sky)}
+.band .strip{margin-top:0}
+.head .note{color:var(--tx2);font-size:15px;margin-top:8px}
+@media(min-width:760px){.head h1{font-size:48px}}
+/* A term's band takes the full width (up to 1152 px); its text stays in the reading column. */
+.head.wrap:not(.col) h1,.head.wrap:not(.col) .sum,.head.wrap:not(.col) .meta{max-width:760px}
+
+/* White reading area */
+.paper{background:#fff;color:var(--bg)}
+.paper .col{padding-top:24px;padding-bottom:28px}
+.paper a{color:var(--bg)}
+.paper h2{font-size:24px;font-weight:600;line-height:1.2;margin:10px 0 4px}
+.paper h2:first-child{margin-top:0}
+.paper .note{color:var(--tx2w);margin-bottom:12px}
+.block{border-top:1px solid var(--linew);padding:16px 0 18px}
+.bhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.bhead h3{font-size:16px;font-weight:600;line-height:1.3}
+.bhead span{flex:none;font-size:15px;color:var(--tx2w)}
+.block>p,.bq>p{margin-top:8px}
+.squares{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0}
+.squares span{width:14px;height:14px;background:var(--sky2);border-radius:2px}
+.quote{font-family:var(--serif);overflow-wrap:anywhere}
+.block .quote{font-size:21px;line-height:1.35;margin:0 0 6px}
+.hl{font-weight:600;background:var(--hl);padding:0 3px}
+.ctx{color:var(--tx2w)}
+.block .sel{margin-top:10px;font-size:15px;color:var(--tx2w)}
+.tag{display:inline-block;background:var(--pink);color:var(--bg);font-weight:600;padding:4px 10px;border-radius:4px}
+.src{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
+.src a{min-height:44px;display:inline-flex;align-items:center}
+
+/* Use this data */
+.use .col{padding-top:24px;padding-bottom:32px}
+.use h2{font-size:20px;font-weight:600;margin-bottom:8px}
+.use h3{font-size:16px;font-weight:600;margin:22px 0 4px}
+.use p{color:var(--tx2);margin-bottom:14px}
+.use p a{min-height:44px;display:inline-flex;align-items:center}
+.rel{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:0 18px}
+.rel a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+
+/* Meeting */
+.ind{margin:0 0 6px;display:grid;gap:4px;font-size:15px}
+.ind div{display:flex;flex-wrap:wrap;gap:0 6px}
+.ind dt{color:var(--tx2)}.ind dt::after{content:":"}
+.ind dd{margin:0}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:10px 0 18px}
+.pager a{min-height:44px;display:inline-flex;align-items:center}
+.head>h2{font-size:20px;font-weight:600;line-height:1.3;margin:8px 0 4px}
+.head>.tag{margin-top:8px}
+.pmap{margin-top:14px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 84px 88px;gap:10px;align-items:center;min-height:32px;padding:6px 0;border-top:1px solid var(--line)}
+.prow .quote{font-size:17px;line-height:1.2}
+.blocks{display:flex;flex-wrap:wrap;gap:3px}
+.blocks span{width:26px;height:16px;border-radius:2px;border:1px solid var(--outline)}
+.blocks span.on{background:var(--pink);border-color:var(--pink)}
+.prow .st{font-size:14px;color:var(--tx2);text-align:right;white-space:nowrap}
+.gone{background:var(--pink);color:var(--bg)}
+.gone .col{padding-top:24px;padding-bottom:26px}
+.gone .item+.item{margin-top:28px;padding-top:24px;border-top:1px solid var(--bg)}
+.gone h2{font-size:24px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.gone p{margin-bottom:14px}
+.gone .quote{font-size:20px;line-height:1.35}
+.gone s{text-decoration-thickness:2px}
+.gone .btn{margin-top:2px}
+.paper .item{border-top:1px solid var(--linew);padding:14px 0 18px}
+.paper h2+.item{margin-top:10px}
+.paper .item h2{border:0;margin:0 0 8px}
+.paper .item>p{margin-bottom:10px}
+.paper .item h3{font-size:16px;font-weight:600;margin-bottom:10px}
+.paper .item .btn{margin-top:4px}
+.when{font-size:14px;color:var(--tx2w);margin-bottom:2px!important}
+.item .quote{font-size:20px;line-height:1.35}
+.quote.before{color:var(--tx2w)}
+.del{text-decoration:underline;text-decoration-color:#7d96ab;text-underline-offset:4px}
+.ins{font-weight:600;background:var(--hl2);padding:0 3px}
+.cont{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 12px;min-height:48px;border-top:1px solid var(--linew);text-decoration:none}
+.cont span:first-child{font-weight:600}.cont span:last-child{font-size:15px;color:var(--tx2w)}
+.paper #comunicado{margin-top:28px}
+.statement p{font-family:var(--serif);font-size:18px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.statement span:target{background:var(--hl)}
+
+/* Search results */
+.results-meeting{border-top:1px solid var(--linew);padding:14px 0 16px}
+.results-meeting h3{font-size:16px;font-weight:600;margin-bottom:6px}
+.results-meeting h3 a{min-height:44px;display:inline-flex;align-items:center}
+.results-meeting .quote{font-size:19px;line-height:1.4;margin-bottom:8px}
+.results-meeting mark{background:var(--hl);color:inherit;font-weight:600;padding:0 2px}
+.hero .band{margin-top:6px}
+
+/* Data and API: files table and code */
+.files{padding-top:28px;padding-bottom:8px}
+.files h2{font-size:28px;font-weight:600;margin:0 0 10px}
+.files h2:not(:first-child){margin-top:32px}
+.api{width:100%;border-collapse:collapse;margin:0 0 8px}
+.api thead th{font-size:15px;font-weight:400;color:var(--tx2w);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--bg)}
+.api tbody th,.api td{text-align:left;vertical-align:baseline;padding:8px 12px 8px 0;border-bottom:1px solid #dbe5ec}
+.api tbody th{font-weight:600;overflow-wrap:anywhere}
+.api .dl{white-space:nowrap}
+.api .dl a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;margin-right:10px}
+@media(max-width:759px){
+ .api thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .api,.api tbody{display:block}
+ .api tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:10px 0;border-bottom:1px solid #dbe5ec}
+ .api tbody th,.api td{display:block;padding:0;border:0}
+ .api td:not(.dl){grid-column:1/-1;grid-row:2;color:var(--tx2w)}
+ .api .dl{grid-column:2;grid-row:1;text-align:right}
+ .api .dl a{min-height:32px}
+}
+pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-size:15px;line-height:1.6;margin:0 0 12px;overflow-x:auto;max-width:760px}
+.files>p{margin:12px 0;max-width:68ch}
+
+/* Text pages: a label on the left, our text on the right */
+.qas{padding-top:8px;padding-bottom:36px}
+.qa{border-top:1px solid var(--linew);padding:20px 0 22px}
+.qa h2{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 8px}
+.qa p{max-width:66ch;margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.qa a{color:var(--bg)}
+.demo{display:inline-block;background:var(--bg);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.demo .strip{width:292px;max-width:60vw}
+@media(min-width:760px){.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px}.qa h2{margin:0}}
+
+/* Footer */
+.foot{font-size:15px;color:var(--tx2);padding:28px 0 36px;border-top:1px solid var(--line)}
+.foot p{max-width:80ch;margin-bottom:8px}
+#status{margin-top:18px}
+@media(max-width:759px){.hero>.meta:last-child{margin-bottom:26px}}
+
+/* Tables and notes after the voters: the Copom's words, set apart from the statement */
+.annexes{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--linew)}
+.annexes h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.annexes figure{margin:16px 0}
+.annexes figcaption span{display:block;font-family:var(--serif);font-size:17px;line-height:1.4}
+.annexes figcaption span:first-child{font-weight:600}
+.tscroll{overflow-x:auto;margin-top:8px}
+.annexes table{border-collapse:collapse;font-family:var(--serif);font-size:17px;font-variant-numeric:tabular-nums}
+.annexes th,.annexes td{border-top:1px solid var(--linew);padding:8px 16px 8px 0;text-align:right;white-space:nowrap}
+.annexes th:first-child,.annexes td:first-child{text-align:left}
+.annexes th{font-weight:600}
+.annexes p[data-type]{font-family:var(--serif);font-size:16px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.otype{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--tx2w)}
+
+/* Our own note on an entry (notes.csv): sans, never serif */
+.enote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--sky2);background:#f2f7fb;color:#0a2540;font-size:16px}
+.enote b{display:block;font-size:14px;font-weight:600;color:var(--tx2w)}
+
+/* Meetings list. Computer: one table per year. Phone: each meeting is a stacked block, without sideways scroll. */
+.years{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.years a{min-height:44px;display:inline-flex;align-items:center}
+.mlist{padding-top:28px;padding-bottom:36px}
+.mlist h2{font-size:28px;font-weight:600;margin:0 0 8px;scroll-margin-top:12px}
+.mlist h2:not(:first-child){margin-top:36px}
+.meetings{width:100%;border-collapse:collapse}
+/* Same column widths in every year's table */
+@media(min-width:760px){.meetings{table-layout:fixed}.meetings thead th:nth-child(1){width:15%}.meetings thead th:nth-child(2){width:8%}.meetings thead th:nth-child(3){width:15%}.meetings thead th:nth-child(4){width:8%}.meetings thead th:nth-child(5){width:20%}.meetings thead th:nth-child(6){width:34%}.meetings .ch{white-space:normal}}
+.meetings th,.meetings td{text-align:left;vertical-align:top;font-weight:400}
+.meetings thead th{font-size:15px;color:var(--tx2w);padding:0 12px 10px 0;border-bottom:1px solid var(--bg)}
+.meetings tbody th,.meetings td{padding:11px 12px 11px 0;border-bottom:1px solid #dbe5ec}
+.meetings tbody th a{font-weight:600}
+.meetings .n{color:var(--tx2w)}
+.meetings .rate b{font-weight:600}.meetings .rate span{color:var(--tx2w)}
+.meetings .vt strong{font-weight:600;background:var(--hl2);padding:1px 6px;border-radius:3px;white-space:nowrap}
+.meetings .ch{white-space:nowrap}
+.cbar{display:inline-block;vertical-align:-1px;width:84px;height:10px;margin-right:10px;border:1px solid #8ba3b8;border-radius:2px;background:#fff;overflow:hidden}
+.cbar span{display:block;height:100%;background:var(--pink)}
+.meetings .mv{display:block}.meetings .mv b{font-weight:600}
+.meetings .na{color:var(--tx2w)}
+.meetings .m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:759px){
+ .meetings thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .meetings,.meetings tbody{display:block}
+ .meetings tr{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;padding:12px 0 14px;border-bottom:1px solid #dbe5ec}
+ .meetings tbody th,.meetings td{display:block;padding:0;border:0}
+ .meetings tbody th{grid-column:1}.meetings .n{grid-column:2;text-align:right}
+ .meetings .rate{grid-column:1}.meetings .vt{grid-column:2;text-align:right}
+ .meetings .ch,.meetings .tm{grid-column:1/-1}
+ .meetings .ch{margin-top:4px;white-space:normal}
+ .meetings .n{align-self:center}
+ .meetings .m{position:static;width:auto;height:auto;overflow:visible;clip-path:none;color:var(--tx2w)}
+ .meetings .n .m{display:none}
+ .meetings .tm:empty{display:none}
+}
+@media(max-width:759px){.meetings tbody th a{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Votes block on a meeting page */
+.votes{margin-top:28px;padding-top:4px}
+.votes .note{margin-bottom:14px}
+.vsq{display:flex;gap:4px;margin:0 0 16px}
+.vsq span{flex:1;max-width:40px;height:18px;border-radius:2px;border:2px solid var(--pink);background:#fff}
+.vsq span.on{background:var(--sky2);border-color:var(--sky2)}
+.votes h3{font-size:17px;font-weight:600;margin:16px 0 6px}
+.members{list-style:none;margin:0;padding:0}
+.members li{padding:7px 0;border-top:1px solid #dbe5ec}
+.members span{font-size:15px;color:var(--tx2w)}
+
+/* From 1000 px. Entry: period, squares, Selic and links in a 280 px column, the sentences in the other.
+   Meeting: before and after side by side. The rest of the text keeps the reading width. */
+.ba>div+div{margin-top:10px}
+/* Block of an entry or a search. The links sit inside the sentences' column (.bq), right under the sentences; on
+   phones the block is one column with the Selic before the links. */
+@media(max-width:999px){
+ .block{display:flex;flex-direction:column}
+ .block>.bq{display:contents}
+ .block>.squares,.block>.tag{align-self:flex-start}
+ .block>.sel{order:1}.block .bq>.src{order:2}
+}
+@media(min-width:1000px){
+ .paper .col.wide{max-width:1200px;margin-left:auto;margin-right:auto}
+ .col.wide>*{max-width:760px}
+ .col.wide>.block,.col.wide>.item.pair{max-width:none}
+ .block{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"head q" "sq q" "sel q";column-gap:40px;align-items:start}
+ .block>.bhead{grid-area:head;display:block}.block>.bhead span{display:block;margin-top:2px}
+ .block>.squares,.block>.tag{grid-area:sq;justify-self:start}
+ .block>.sel{grid-area:sel}
+ .block .bq>.src{margin-top:4px}
+ .block>.bq{grid-area:q;max-width:760px}
+ .block>.bq>p:first-child{margin-top:0}
+ .ba{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+ .ba>div+div{margin-top:0}
+}
+
+/* Glossary. Phone: stacked. Computer: term and status, definition and source, example. */
+.glist{padding-top:8px;padding-bottom:36px}
+.gitem{border-top:1px solid var(--linew);padding:18px 0 20px;scroll-margin-top:12px}
+.gitem:first-child{border-top:0}
+.gterm h2{font-size:19px;font-weight:600;line-height:1.3;margin:0}
+.gterm h2 a{min-height:44px;display:inline-flex;align-items:center}
+.gterm p{font-size:15px;color:var(--tx2w);margin-bottom:8px}
+.gdef p{margin-bottom:6px;max-width:62ch}
+.gsrc{font-size:15px;color:var(--tx2w)}
+.gsrc a{color:var(--tx2w)!important}
+.gex{margin-top:10px}
+.gex .quote{font-size:18px;line-height:1.35}
+.gex .when a{color:var(--tx2w)!important}
+.glist>.note{margin-top:16px}
+:target.gitem{background:#f2f7fb}
+@media(min-width:1000px){
+ .gitem{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);column-gap:36px;align-items:start}
+ .gex{margin-top:0}
+ .gterm h2 a{min-height:0}
+}
+/* Entry: the glossary definition, under the title */
+.head .def{font-size:16px;color:var(--tx2);max-width:68ch;margin:-4px 0 14px}
+
+/* Share card (site/share/, 1200 x 630, turned into a PNG by tools/share-image.py) */
+.card{width:1200px;height:630px;overflow:hidden;padding:56px 64px;display:flex;flex-direction:column}
+.card .cbrand b{display:block;font-size:30px;font-weight:600}.card .cbrand span{font-size:22px;color:var(--tx2)}
+.card h1{font-weight:300;font-size:64px;line-height:1.05;margin:28px 0 30px}
+.card .cmap .ticks{font-size:17px;height:26px}.card .cmap .ticks .odd{display:inline}
+.card .cmap .strip{height:12px;margin-bottom:6px}
+.card .curl{margin-top:auto;font-size:20px;color:var(--tx2)}

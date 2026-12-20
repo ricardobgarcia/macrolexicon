@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Busca | Macrolexicon</title>
+<meta name="description" content="Busca nas frases dos comunicados do Copom.">
+<meta name="robots" content="noindex">
+<link rel="alternate" hreflang="pt-BR" href="https://macrolexicon.org/busca/">
+<link rel="alternate" hreflang="en" href="https://macrolexicon.org/en/search/">
+<link rel="alternate" hreflang="x-default" href="https://macrolexicon.org/busca/">
+<meta property="og:title" content="Busca | Macrolexicon">
+<meta property="og:description" content="Busca nas frases dos comunicados do Copom.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://macrolexicon.org/assets/share-pt.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header class="top"><div class="wrap topbar"><a class="brand" href="../"><b>Macrolexicon</b><span>A linguagem da política monetária, frase por frase</span></a>
+<nav class="menu" aria-label="Principal"><a href="../reuniao/">Reuniões</a><a href="../glossario/">Glossário</a><a href="../como-ler/">Como ler</a><a href="../dados/">Dados e API</a><a href="../sobre/">Sobre</a></nav><nav class="lang" aria-label="Idioma / Language"><a href="../busca/" hreflang="pt-BR" lang="pt-BR" aria-current="page">PT<span class="sr"> – Português</span></a><a href="../en/search/" hreflang="en" lang="en">EN<span class="sr"> – English</span></a></nav></div></header>
+<main id="main">
+<div class="hero wrap"><h1>Busca</h1>
+<form class="search" role="search" method="get"><label for="q">Palavra ou expressão</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="petróleo, reformas" required minlength="2"><button type="submit">Buscar</button></div></form>
+<p id="status" class="sum" aria-live="polite"><noscript>A busca precisa de JavaScript. Os verbetes e as reuniões funcionam sem ele.</noscript></p>
+<div id="band" class="band"></div><p class="meta">A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural: “choque de oferta” acha “choques de oferta”. A lista de votantes, a tabela e as notas ficam fora.</p></div>
+<section class="paper" id="results-wrap" hidden><div class="col wide" id="results"></div></section>
+<script type="application/json" id="cfg">{"lang":"pt","terms":[{"name":"hiato do produto","href":"verbete/hiato-do-produto/"},{"name":"mercado de trabalho","href":"verbete/mercado-de-trabalho/"},{"name":"calibração","href":"verbete/calibracao/"},{"name":"ambiente externo","href":"verbete/ambiente-externo/"},{"name":"serenidade","href":"verbete/serenidade/"},{"name":"desancoragem","href":"verbete/desancoragem/"},{"name":"ociosidade","href":"verbete/ociosidade/"},{"name":"balanço de riscos","href":"verbete/balanco-de-riscos/"},{"name":"estimulativa","href":"verbete/estimulativa/"},{"name":"contracionista","href":"verbete/contracionista/"},{"name":"reformas","href":"verbete/reformas/"},{"name":"política fiscal","href":"verbete/politica-fiscal/"},{"name":"cautela","href":"verbete/cautela/"},{"name":"vigilante","href":"verbete/vigilante/"}],"meeting":"reuniao/{n}/","home":"","root":"../"}</script>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.</p>
+</div></footer>
+<script src="../timeline.js"></script>
+<script src="../assets/search.js"></script>
+</body>
+</html>

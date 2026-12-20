@@ -7,7 +7,10 @@
   "selic_rate": 14.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15960",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2200",
-  "sentences": 15
+  "text_en_status": "available",
+  "sentences": 15,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 201,
@@ -17,7 +20,10 @@
   "selic_rate": 14.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15961",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2201",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 202,
@@ -27,7 +33,10 @@
   "selic_rate": 14,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15966",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2202",
-  "sentences": 23
+  "text_en_status": "available",
+  "sentences": 23,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 203,
@@ -37,7 +46,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16023",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2203",
-  "sentences": 21
+  "text_en_status": "available",
+  "sentences": 21,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 204,
@@ -47,7 +59,10 @@
   "selic_rate": 13,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16054",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2195",
-  "sentences": 23
+  "text_en_status": "available",
+  "sentences": 23,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 205,
@@ -57,7 +72,10 @@
   "selic_rate": 12.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16088",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2204",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 206,
@@ -67,7 +85,10 @@
   "selic_rate": 11.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16130",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2205",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 207,
@@ -77,7 +98,10 @@
   "selic_rate": 10.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16180",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2215",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 208,
@@ -87,7 +111,10 @@
   "selic_rate": 9.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16217",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2225",
-  "sentences": 20
+  "text_en_status": "available",
+  "sentences": 20,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 209,
@@ -97,7 +124,10 @@
   "selic_rate": 8.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16260",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2232",
-  "sentences": 22
+  "text_en_status": "available",
+  "sentences": 22,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 210,
@@ -107,7 +137,10 @@
   "selic_rate": 7.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16298",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2236",
-  "sentences": 22
+  "text_en_status": "available",
+  "sentences": 22,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 211,
@@ -117,7 +150,10 @@
   "selic_rate": 7,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16340",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2239",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 212,
@@ -127,7 +163,10 @@
   "selic_rate": 6.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16381",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2242",
-  "sentences": 23
+  "text_en_status": "available",
+  "sentences": 23,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 213,
@@ -137,7 +176,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16417",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2244",
-  "sentences": 25
+  "text_en_status": "available",
+  "sentences": 25,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 214,
@@ -147,7 +189,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16475",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2246",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 215,
@@ -157,7 +202,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16512",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2250",
-  "sentences": 31
+  "text_en_status": "available",
+  "sentences": 31,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 216,
@@ -167,7 +215,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16538",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2252",
-  "sentences": 31
+  "text_en_status": "available",
+  "sentences": 31,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 217,
@@ -177,7 +228,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16569",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2255",
-  "sentences": 29
+  "text_en_status": "available",
+  "sentences": 29,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 218,
@@ -187,7 +241,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16595",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2257",
-  "sentences": 30
+  "text_en_status": "available",
+  "sentences": 30,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 219,
@@ -197,7 +254,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16633",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2260",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 220,
@@ -207,7 +267,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16675",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2265",
-  "sentences": 25
+  "text_en_status": "available",
+  "sentences": 25,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 221,
@@ -217,7 +280,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16703",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2267",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 222,
@@ -227,7 +293,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16745",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2269",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 223,
@@ -237,7 +306,10 @@
   "selic_rate": 6.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16780",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2273",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 224,
@@ -247,7 +319,10 @@
   "selic_rate": 6,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16812",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2278",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 225,
@@ -257,7 +332,10 @@
   "selic_rate": 5.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16857",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2287",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 226,
@@ -267,7 +345,10 @@
   "selic_rate": 5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16888",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2294",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 227,
@@ -277,7 +358,10 @@
   "selic_rate": 4.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16924",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2303",
-  "sentences": 21
+  "text_en_status": "available",
+  "sentences": 21,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 228,
@@ -287,7 +371,10 @@
   "selic_rate": 4.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16964",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2311",
-  "sentences": 20
+  "text_en_status": "available",
+  "sentences": 20,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 229,
@@ -297,7 +384,10 @@
   "selic_rate": 3.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17003",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2317",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 230,
@@ -307,7 +397,10 @@
   "selic_rate": 3,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17067",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2329",
-  "sentences": 27
+  "text_en_status": "available",
+  "sentences": 27,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 231,
@@ -317,7 +410,10 @@
   "selic_rate": 2.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17095",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2336",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 232,
@@ -327,7 +423,10 @@
   "selic_rate": 2,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17148",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2345",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 233,
@@ -337,7 +436,10 @@
   "selic_rate": 2,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17188",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2355",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 234,
@@ -347,7 +449,10 @@
   "selic_rate": 2,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17224",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2358",
-  "sentences": 27
+  "text_en_status": "available",
+  "sentences": 27,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 235,
@@ -357,7 +462,10 @@
   "selic_rate": 2,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17268",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2364",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 236,
@@ -367,7 +475,10 @@
   "selic_rate": 2,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17297",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2374",
-  "sentences": 27
+  "text_en_status": "available",
+  "sentences": 27,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 237,
@@ -377,7 +488,10 @@
   "selic_rate": 2.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17341",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2381",
-  "sentences": 32
+  "text_en_status": "available",
+  "sentences": 32,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 238,
@@ -387,7 +501,10 @@
   "selic_rate": 3.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17388",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2392",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 239,
@@ -397,7 +514,10 @@
   "selic_rate": 4.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17422",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2399",
-  "sentences": 31
+  "text_en_status": "available",
+  "sentences": 31,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 240,
@@ -407,7 +527,10 @@
   "selic_rate": 5.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17461",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2407",
-  "sentences": 31
+  "text_en_status": "available",
+  "sentences": 31,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 241,
@@ -417,7 +540,10 @@
   "selic_rate": 6.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17510",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2413",
-  "sentences": 31
+  "text_en_status": "available",
+  "sentences": 31,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 242,
@@ -427,7 +553,10 @@
   "selic_rate": 7.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17545",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2418",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 243,
@@ -437,7 +566,10 @@
   "selic_rate": 9.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17585",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2423",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 244,
@@ -447,7 +579,10 @@
   "selic_rate": 10.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17614",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2429",
-  "sentences": 27
+  "text_en_status": "available",
+  "sentences": 27,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 245,
@@ -457,7 +592,10 @@
   "selic_rate": 11.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17637",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2434",
-  "sentences": 33
+  "text_en_status": "available",
+  "sentences": 33,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 246,
@@ -467,7 +605,10 @@
   "selic_rate": 12.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17663",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2436",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 247,
@@ -477,7 +618,10 @@
   "selic_rate": 13.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17683",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2440",
-  "sentences": 29
+  "text_en_status": "available",
+  "sentences": 29,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 248,
@@ -487,7 +631,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17704",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2444",
-  "sentences": 33
+  "text_en_status": "available",
+  "sentences": 33,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 249,
@@ -497,7 +644,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17731",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2449",
-  "sentences": 26
+  "text_en_status": "available",
+  "sentences": 26,
+  "votes_for": 7,
+  "votes_against": 2
  },
  {
   "meeting": 250,
@@ -507,7 +657,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17753",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2451",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 251,
@@ -517,7 +670,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17794",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2456",
-  "sentences": 28
+  "text_en_status": "available",
+  "sentences": 28,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 252,
@@ -527,7 +683,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17825",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2463",
-  "sentences": 25
+  "text_en_status": "available",
+  "sentences": 25,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 253,
@@ -537,7 +696,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17857",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2467",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 254,
@@ -547,7 +709,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17886",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2475",
-  "sentences": 23
+  "text_en_status": "available",
+  "sentences": 23,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 255,
@@ -557,7 +722,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17920",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2483",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 8,
+  "votes_against": 0
  },
  {
   "meeting": 256,
@@ -567,7 +735,10 @@
   "selic_rate": 13.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17942",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2486",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 5,
+  "votes_against": 4
  },
  {
   "meeting": 257,
@@ -577,7 +748,10 @@
   "selic_rate": 12.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17981",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2493",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 258,
@@ -587,7 +761,10 @@
   "selic_rate": 12.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18012",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2500",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 259,
@@ -597,7 +774,10 @@
   "selic_rate": 11.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18047",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2506",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 260,
@@ -607,7 +787,10 @@
   "selic_rate": 11.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18075",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2512",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 261,
@@ -617,7 +800,10 @@
   "selic_rate": 10.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18114",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2519",
-  "sentences": 21
+  "text_en_status": "available",
+  "sentences": 21,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 262,
@@ -627,7 +813,10 @@
   "selic_rate": 10.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18160",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2532",
-  "sentences": 20
+  "text_en_status": "available",
+  "sentences": 20,
+  "votes_for": 5,
+  "votes_against": 4
  },
  {
   "meeting": 263,
@@ -637,7 +826,10 @@
   "selic_rate": 10.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20178",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2545",
-  "sentences": 21
+  "text_en_status": "available",
+  "sentences": 21,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 264,
@@ -647,7 +839,10 @@
   "selic_rate": 10.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20242",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2551",
-  "sentences": 21
+  "text_en_status": "available",
+  "sentences": 21,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 265,
@@ -657,7 +852,10 @@
   "selic_rate": 10.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20325",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2565",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 266,
@@ -667,7 +865,10 @@
   "selic_rate": 11.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20393",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2576",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 267,
@@ -677,7 +878,10 @@
   "selic_rate": 12.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20457",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2584",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 268,
@@ -687,7 +891,10 @@
   "selic_rate": 13.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20516",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2594",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 269,
@@ -697,7 +904,10 @@
   "selic_rate": 14.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20581",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2603",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 270,
@@ -707,7 +917,10 @@
   "selic_rate": 14.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20655",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2608",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 271,
@@ -717,7 +930,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20733",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2615",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 272,
@@ -727,7 +943,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20779",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2622",
-  "sentences": 19
+  "text_en_status": "available",
+  "sentences": 19,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 273,
@@ -737,7 +956,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20840",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2631",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 274,
@@ -747,7 +969,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20912",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2636",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 275,
@@ -757,7 +982,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20960",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2642",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 9,
+  "votes_against": 0
  },
  {
   "meeting": 276,
@@ -767,7 +995,10 @@
   "selic_rate": 15,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21008",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2648",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 277,
@@ -777,7 +1008,10 @@
   "selic_rate": 14.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21055",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2653",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 278,
@@ -787,7 +1021,10 @@
   "selic_rate": 14.5,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21107",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2658",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 6,
+  "votes_against": 0
  },
  {
   "meeting": 279,
@@ -797,7 +1034,10 @@
   "selic_rate": 14.25,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21165",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2673",
-  "sentences": 24
+  "text_en_status": "available",
+  "sentences": 24,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 280,
@@ -807,7 +1047,10 @@
   "selic_rate": 14,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21215",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2680",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 281,
@@ -817,7 +1060,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21261",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2689",
-  "sentences": 17
+  "text_en_status": "available",
+  "sentences": 17,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 282,
@@ -827,7 +1073,10 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2695",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 7,
+  "votes_against": 0
  },
  {
   "meeting": 283,
@@ -837,6 +1086,9 @@
   "selic_rate": 13.75,
   "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
   "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2699",
-  "sentences": 18
+  "text_en_status": "available",
+  "sentences": 18,
+  "votes_for": 7,
+  "votes_against": 0
  }
 ]

@@ -1,0 +1,85 @@
+meeting,date,selic_rate,state_pt,wordings_pt,state_en,wordings_en,sentence_ids,url_pt,url_en
+200,2016-07-20,14.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15960,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2200
+201,2016-08-31,14.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15961,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2201
+202,2016-10-19,14,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/15966,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2202
+203,2016-11-30,13.75,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16023,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2203
+204,2017-01-11,13,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16054,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2195
+205,2017-02-22,12.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16088,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2204
+206,2017-04-12,11.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16130,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2205
+207,2017-05-31,10.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16180,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2215
+208,2017-07-26,9.25,not_yet,,not_yet,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16217,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2225
+209,2017-09-06,8.25,entered,econômica prescreve política monetária estimulativa,entered,economic conditions prescribe accommodative monetary policy,st209-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16260,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2232
+210,2017-10-25,7.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st210-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16298,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2236
+211,2017-12-06,7,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st211-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16340,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2239
+212,2018-02-07,6.75,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st212-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16381,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2242
+213,2018-03-21,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st213-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16417,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2244
+214,2018-05-16,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st214-p11-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16475,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2246
+215,2018-06-20,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st215-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16512,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2250
+216,2018-08-01,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe accommodative monetary policy,st216-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16538,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2252
+217,2018-09-19,6.5,changed,ainda prescreve política monetária estimulativa,changed,economic conditions still prescribe stimulative monetary policy,st217-p12-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16569,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2255
+218,2018-10-31,6.5,same,ainda prescreve política monetária estimulativa,same,economic conditions still prescribe stimulative monetary policy,st218-p12-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16595,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2257
+219,2018-12-12,6.5,changed,econômica prescreve política monetária estimulativa,changed,economic conditions prescribe stimulative monetary policy,st219-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16633,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2260
+220,2019-02-06,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st220-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16675,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2265
+221,2019-03-20,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st221-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16703,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2267
+222,2019-05-08,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st222-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16745,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2269
+223,2019-06-19,6.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st223-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16780,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2273
+224,2019-07-31,6,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st224-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16812,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2278
+225,2019-09-18,5.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st225-p10-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16857,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2287
+226,2019-10-30,5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st226-p11-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16888,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2294
+227,2019-12-11,4.5,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st227-p11-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16924,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2303
+228,2020-02-05,4.25,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st228-p11-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/16964,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2311
+229,2020-03-18,3.75,same,econômica prescreve política monetária estimulativa,same,economic conditions prescribe stimulative monetary policy,st229-p13-s01,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17003,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2317
+230,2020-05-06,3,left,,left,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17067,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2329
+231,2020-06-17,2.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17095,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2336
+232,2020-08-05,2,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17148,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2345
+233,2020-09-16,2,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17188,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2355
+234,2020-10-28,2,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17224,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2358
+235,2020-12-09,2,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17268,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2364
+236,2021-01-20,2,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17297,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2374
+237,2021-03-17,2.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17341,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2381
+238,2021-05-05,3.5,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17388,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2392
+239,2021-06-16,4.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17422,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2399
+240,2021-08-04,5.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17461,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2407
+241,2021-09-22,6.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17510,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2413
+242,2021-10-27,7.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17545,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2418
+243,2021-12-08,9.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17585,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2423
+244,2022-02-02,10.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17614,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2429
+245,2022-03-16,11.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17637,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2434
+246,2022-05-04,12.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17663,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2436
+247,2022-06-15,13.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17683,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2440
+248,2022-08-03,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17704,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2444
+249,2022-09-21,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17731,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2449
+250,2022-10-26,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17753,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2451
+251,2022-12-07,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17794,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2456
+252,2023-02-01,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17825,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2463
+253,2023-03-22,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17857,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2467
+254,2023-05-03,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17886,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2475
+255,2023-06-21,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17920,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2483
+256,2023-08-02,13.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17942,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2486
+257,2023-09-20,12.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/17981,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2493
+258,2023-11-01,12.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18012,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2500
+259,2023-12-13,11.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18047,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2506
+260,2024-01-31,11.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18075,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2512
+261,2024-03-20,10.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18114,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2519
+262,2024-05-08,10.5,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/18160,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2532
+263,2024-06-19,10.5,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20178,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2545
+264,2024-07-31,10.5,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20242,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2551
+265,2024-09-18,10.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20325,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2565
+266,2024-11-06,11.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20393,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2576
+267,2024-12-11,12.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20457,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2584
+268,2025-01-29,13.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20516,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2594
+269,2025-03-19,14.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20581,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2603
+270,2025-05-07,14.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20655,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2608
+271,2025-06-18,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20733,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2615
+272,2025-07-30,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20779,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2622
+273,2025-09-17,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20840,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2631
+274,2025-11-05,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20912,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2636
+275,2025-12-10,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/20960,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2642
+276,2026-01-28,15,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21008,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2648
+277,2026-03-18,14.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21055,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2653
+278,2026-04-29,14.5,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21107,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2658
+279,2026-06-17,14.25,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21165,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2673
+280,2026-08-05,14,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21215,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2680
+281,2026-09-16,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21261,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2689
+282,2026-11-04,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21309,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2695
+283,2026-12-09,13.75,absent,,absent,,,https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352,https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2699
