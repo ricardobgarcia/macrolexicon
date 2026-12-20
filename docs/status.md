@@ -51,7 +51,7 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 
 ## Limitações conhecidas
 
-- **Identificador de frase com inglês atrasado.** Enquanto falta o inglês, as frases seguem só a divisão do português. Se, quando o inglês chegar, um parágrafo ficar inteiro (`unit: paragraph`) ou entrar em `alignment.csv`, os identificadores dessa reunião mudam. Desde 2020, isso só aconteceu na 270.
+- **Identificador de frase com inglês atrasado.** Os identificadores são provisórios enquanto `text_en_status` for `pending`, como está documentado no README e na página de dados. Enquanto falta o inglês, as frases seguem só a divisão do português. Se, quando o inglês chegar, um parágrafo ficar inteiro (`unit: paragraph`) ou entrar em `alignment.csv`, os identificadores dessa reunião mudam. Desde 2020, isso só aconteceu na 270.
 - **Comparação entre reuniões é por palavra.** Uma vírgula a mais muda a palavra ("econômica," e "econômica"). Em reescritas grandes (229→230, 241→242), muitas frases ficam sem par e aparecem como novas ou retiradas.
 
 - **As regras de corte não são simétricas.**
