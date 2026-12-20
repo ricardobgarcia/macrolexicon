@@ -24,7 +24,17 @@
   // ---- Rows: the link becomes a button that opens the panel in place. One open at a time.
   let openRow = null;
   const set = (tr, on) => { tr.classList.toggle('is-open', on); tr.querySelector('.panel').hidden = !on; tr.querySelector('.row').setAttribute('aria-expanded', String(on)); };
-  const toggle = (tr, on = !tr.classList.contains('is-open')) => { if (openRow && openRow !== tr) set(openRow, false); set(tr, on); openRow = on ? tr : null; if (on) tr.scrollIntoView({ block: 'nearest' }); };
+  const toggle = (tr, on = !tr.classList.contains('is-open')) => { if (openRow && openRow !== tr) set(openRow, false); set(tr, on); openRow = on ? tr : null; if (on) reveal(tr); };
+  // Brings an opened row into view between the stuck years and, in the box, the stuck Selic. If the whole panel fits,
+  // its buttons end up visible; if not, its top does.
+  function reveal(tr) {
+    const box = scroller && scroller.scrollHeight > scroller.clientHeight && getComputedStyle(scroller).overflowY === 'auto';
+    const head = document.querySelector('.mhead').getBoundingClientRect(), r = tr.getBoundingClientRect(), gap = 4;
+    const top = head.bottom + gap, bottom = (box ? document.querySelector('.selic').getBoundingClientRect().top : window.innerHeight) - gap;
+    let dy = 0;
+    if (r.height > bottom - top || r.top < top) dy = r.top - top; else if (r.bottom > bottom) dy = r.bottom - bottom;
+    if (dy) box ? scroller.scrollBy(0, dy) : window.scrollBy(0, dy);
+  }
   for (const tr of document.querySelectorAll('.trow')) {
     const a = tr.querySelector('a.row'), panel = tr.querySelector('.panel'), b = document.createElement('button');
     b.type = 'button'; b.className = 'row'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', panel.id);

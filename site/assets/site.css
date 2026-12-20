@@ -94,8 +94,6 @@ code{font-size:.95em}
 .trow.is-open .row{color:var(--bg);border-top-color:transparent;padding-top:12px}
 .trow.is-open .row:hover .name{color:var(--sky2)}
 .trow.is-open .row .leg{color:var(--bg)}
-/* An opened row scrolls into view clear of the stuck years (and, on computers, of the stuck Selic). */
-.trow{scroll-margin-top:44px;scroll-margin-bottom:12px}
 .trow.is-open .strip,.found .strip{background-image:linear-gradient(var(--linew),var(--linew))}
 .trow.is-open .seg,.found .seg{background:var(--sky2)}
 .wrow{padding:9px 0 11px;border-top:1px solid #dbe5ec}
@@ -123,35 +121,36 @@ code{font-size:.95em}
 .chart svg{position:absolute;top:18px;left:0;width:100%;height:calc(100% - 38px);overflow:visible}
 .chart span{position:absolute;font-size:14px}
 .chart .v0{left:0;top:0}.chart .vlast{right:0;top:0}.chart .vmin{bottom:0;transform:translateX(-50%)}
-/* Computer: the map is 600 px tall and scrolls inside, with the years stuck on top and the Selic at the bottom. */
-@media(min-width:760px){
+/* Between 760 and 959 px the map keeps the phone layout, with the page's 24 px margins. */
+@media(min-width:760px) and (max-width:959px){.mhead,.trow.is-open,.found{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
+/* Computer (from 960 px): the map is 600 px tall and scrolls inside, with the years stuck on top and the Selic at the bottom. */
+@media(min-width:960px){
  .map{padding-top:0;padding-bottom:36px}
  .map .lead.tap{display:none}.map .lead.click{display:block;margin:12px 0 0}
  .box{border:1px solid var(--base);border-radius:8px;overflow:hidden}
  .scroll{height:600px;overflow:auto}
- .inner{min-width:860px}
- .mhead{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:12px 20px 8px}
+ .inner{min-width:880px}
+ .mhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:12px 20px 8px}
  .mhead h2,.mhead .sit{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
  .mhead h2{font-size:16px;font-weight:600;line-height:1.25}
  .mhead .sit{font-size:15px;color:var(--tx2)}
- .row{grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0 20px}
+ .row{grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0 20px}
  .row .name,.row .leg{margin:0;text-align:left}
  .row .leg{font-size:15px}
  .row .strip{height:14px}
  .trow.is-open,.found{margin:0;padding:0 20px 16px}
- .trow{scroll-margin-top:48px;scroll-margin-bottom:112px}
  .found{padding-top:8px}
  .trow.is-open .row{padding:0;min-height:48px}
  .trow.is-open .row .name{font-size:20px}
- .wrow{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"q strip leg";column-gap:24px;align-items:center;min-height:40px;padding:4px 0}
+ .wrow{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"q strip leg";column-gap:24px;align-items:center;min-height:40px;padding:4px 0}
  .wrow .quote{grid-area:q}.wrow .leg{grid-area:leg;margin:0;font-size:15px}.wrow .strip{grid-area:strip;height:14px}
- .found .fhead{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;grid-template-areas:"name band stat";column-gap:24px;align-items:center;min-height:44px}
+ .found .fhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name band stat";column-gap:24px;align-items:center;min-height:44px}
  .found .fname{grid-area:name}.found .fband{grid-area:band}.found .fcount{grid-area:stat;margin:0;font-size:15px;font-weight:600;color:var(--bg)}
  .found .fcount .c{display:none}.found .more .fc{display:inline}
  .found .fband{margin:0}.found .fband .strip{height:14px}
- .found .ex{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;align-items:baseline}
+ .found .ex{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:24px;align-items:baseline}
  .found .ex .when{font-size:15px}
- .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:200px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:8px 20px 10px;border-top:1px solid var(--base)}
+ .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:8px 20px 10px;border-top:1px solid var(--base)}
  .chart{height:84px}
  .chart svg{top:16px;height:calc(100% - 34px)}
 }

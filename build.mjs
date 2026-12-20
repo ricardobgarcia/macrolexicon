@@ -21,7 +21,8 @@ function parseCsv(t) {
 }
 const csv = f => { const [h, ...l] = parseCsv(fs.readFileSync(f, 'utf8')); for (const c of l) if (c.length !== h.length) throw Error(`${f}: ${c.length} fields, expected ${h.length}: ${c.join(',')}`); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
-const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
+// cols: the columns of an empty list (only the header is written).
+const toCsv = (l, cols) => { const k = l.length ? Object.keys(l[0]) : cols; return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
 const out = 'site/v1/', json = (f, o) => fs.writeFileSync(out + f, JSON.stringify(o, null, 1) + '\n');
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { recursive: true }); fs.mkdirSync(out + 'changes');
 const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', en: 'https://www.bcb.gov.br/en/monetarypolicy/copomstatements/', api: 'https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=' };
@@ -109,7 +110,9 @@ for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved
 const notes = fs.existsSync('notes.csv') ? csv('notes.csv').map(n => ({ slug: n.slug, from: +n.from, to: +n.to, note_pt: n.note_pt, note_en: n.note_en })) : [];
 for (const n of notes) if (!TERMS.some(t => t.slug === n.slug) || !meetings.some(m => m.meeting === n.from) || !meetings.some(m => m.meeting === n.to) || n.from > n.to || !n.note_pt || !n.note_en) throw Error('notes.csv: bad row ' + JSON.stringify(n));
 const pending = [], seen = new Set(), built = [];
-for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes, notes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+// An empty list (no reviewed case, no note yet) keeps the header of its source file in the root.
+const header = n => fs.readFileSync(n + '.csv', 'utf8').split(/\r?\n/)[0].split(',');
+for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes, notes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l, l.length ? null : header(n))); }
 // The CSV has no rows (the table is in text, one line per row, cells split by " | "); captions are one line each.
 json('annexes.json', annexes);
 fs.writeFileSync(out + 'annexes.csv', toCsv(annexes.map(({ rows_pt, rows_en, ...x }) => ({ ...x, order: undefined, caption_pt: x.caption_pt?.join('\n'), caption_en: x.caption_en?.join('\n') })).map(({ order, ...x }) => x)));

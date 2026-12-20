@@ -304,16 +304,26 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     if (ent.length) clauses.push(L(l, ent.length > 1 ? 'passou a usar as expressões ' : 'passou a usar a expressão ', ent.length > 1 ? 'started using the expressions ' : 'started using the expression ') + list(ent.map(T => name(T, l)), l));
     if (ret.length) clauses.push(L(l, ret.length > 1 ? 'voltou a usar as expressões ' : 'voltou a usar a expressão ', ret.length > 1 ? 'used again the expressions ' : 'used again the expression ') + list(ret.map(T => name(T, l)), l));
     const latestEn = prevPending ? 'In the latest statement with an English translation' : 'In the latest statement';
-    const headline = !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : changed ? L(l, `No comunicado mais recente, ${changedText(changed, total, c, l)}`, `${latestEn}, ${changedText(changed, total, c, l)}`) : L(l, `No comunicado mais recente, nenhuma das ${total} frases mudou`, `${latestEn}, none of the ${total} sentences changed`);
+    // Title: the entries that left, entered or returned in the latest statement ("Na última reunião, saiu “hiato do
+    // produto”"); without any, the sentence count, which otherwise goes into the text below.
+    const q = T => L(l, `“${name(T, l)}”`, `“${name(T, l)}”`), qs = xs => list(xs.map(q), l);
+    const moved = [[mv.left, 'saiu', 'saíram', 'left'], [ent, 'entrou', 'entraram', 'entered'], [ret, 'voltou', 'voltaram', 'returned']].filter(x => x[0].length)
+      .map(([xs, one, many, en]) => L(l, `${xs.length > 1 ? many : one} ${qs(xs)}`, `${qs(xs)} ${en}`));
+    const countText = !c ? '' : changed ? changedText(changed, total, c, l) : L(l, `nenhuma das ${total} frases mudou`, `none of the ${total} sentences changed`);
+    const latestMeeting = prevPending ? 'In the latest meeting with an English translation' : 'In the latest meeting';
+    const headline = moved.length ? L(l, `Na última reunião, ${list(moved, l)}`, `${latestMeeting}, ${list(moved, l)}`)
+      : !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : L(l, `No comunicado mais recente, ${countText}`, `${latestEn}, ${countText}`);
+    const countAfter = moved.length && countText ? ' ' + cap(countText) + '.' : '';
     const pendingNote = root => prevPending && l === 'en' ? `<p>The statement of ${fullDate(ms[last].date, l)} is awaiting the official English translation. <a href="${root + PATH.meeting('pt', ms[last].meeting)}" hreflang="pt-BR">Read it in Portuguese</a>.</p>` : '';
     // Rows of the map. Without JavaScript each row is a link to the entry; with it (assets/home.js), a button that opens
-    // the panel in place: up to 6 wordings, the most recent ones, in order of first appearance. None comes open.
+    // the panel in place: up to 6 wordings, most recent first. None comes open.
     // The status of a term that entered, returned or left in the latest statement is shown in bold.
     const segsOf = ix => { const s = []; for (const i of ix) { const z = s.at(-1); if (z && z.b === i - 1) z.b = i; else s.push({ a: i, b: i }); } return s; };
     const row = (o, root) => {
       const { X } = o, href = root + PATH.term(l, o.T.t), slug = o.T.t.slug, hot = ['entered', 'returned', 'left'].includes(X.P[iL].state);
       const W = TL[slug + l].wordings.map(w => ({ ...w, ix: w.meetings.map(m => ms.findIndex(r => r.meeting === m)) }));
-      const shown = [...W].sort((a, b) => b.ix.at(-1) - a.ix.at(-1)).slice(0, 6).sort((a, b) => a.ix[0] - b.ix[0]);
+      // The 6 most recent wordings, most recent first (by last appearance, then by first).
+      const shown = [...W].sort((a, b) => b.ix.at(-1) - a.ix.at(-1) || b.ix[0] - a.ix[0]).slice(0, 6);
       const wr = w => `<div class="wrow"><span class="quote">${h(w.text)}</span><span class="leg">${w.ix.length > 1 ? shortMY(ms[w.ix[0]].date, l) + L(l, ' a ', ' to ') + shortMY(ms[w.ix.at(-1)].date, l) : shortMY(ms[w.ix[0]].date, l)}</span><span class="strip" aria-hidden="true">${segsOf(w.ix).map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}</span></div>`;
       const count = L(l, `Em ${X.present} dos ${X.total} comunicados`, `In ${X.present} of the ${X.total} statements`);
       return `<div class="trow" id="t-${slug}" data-count="${h(count)}"><a class="row" href="${href}"><span class="name">${h(o.name)}</span>${strip(X)}<span class="leg${hot ? ' hot' : ''}"><span class="sr">${L(l, `${X.present} de ${X.total} comunicados; `, `${X.present} of ${X.total} statements; `)}</span>${legend(X, ms, l)}</span></a>
@@ -341,7 +351,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
 ${rows.map(o => row(o, root)).join('\n')}
 ${selic(l)}
 </div></div></div><p class="lead click">${lead(false)}</p>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}<p class="sr" id="map-status" aria-live="polite"></p></section>
-<section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
+<section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.${countAfter}</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
 <script type="application/json" id="home-cfg">${JSON.stringify(homeCfg(root))}</script>
 <script type="application/json" id="old-links">${JSON.stringify({ lang: l, terms: terms_, search: { pt: PATH.search('pt'), en: PATH.search('en') } })}</script>
 <script>
