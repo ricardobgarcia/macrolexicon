@@ -10,15 +10,17 @@ const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) +
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const pc = x => (x * 100).toFixed(3) + '%';
 
-// ---- Addresses. One page per language; the other language is linked with hreflang.
+// ---- Addresses. One page per language; the other language is linked with hreflang. Portuguese, the original, has no prefix.
+// GENERATED lists the top folders of site/ that only this file writes; they are emptied on each build.
 const termSlug = (t, l) => l === 'pt' ? norm(t.pt.name).replace(/\s+/g, '-') : t.slug;
 const PATH = {
   home: l => L(l, '', 'en/'),
-  term: (l, t) => L(l, `pt/verbete/${termSlug(t, 'pt')}/`, `en/term/${t.slug}/`),
-  meeting: (l, n) => L(l, `pt/reuniao/${n}/`, `en/meeting/${n}/`),
-  search: l => L(l, 'pt/busca/', 'en/search/'),
-  data: l => L(l, 'pt/dados/', 'en/data/')
+  term: (l, t) => L(l, `verbete/${termSlug(t, 'pt')}/`, `en/term/${t.slug}/`),
+  meeting: (l, n) => L(l, `reuniao/${n}/`, `en/meeting/${n}/`),
+  search: l => L(l, 'busca/', 'en/search/'),
+  data: l => L(l, 'dados/', 'en/data/')
 };
+const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'pt'];
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
 
@@ -181,7 +183,7 @@ export function buildPages({ meetings, sentences, context, terms, generated }) {
   const lastOf = l => { let i = last; while (!has(ms[i], l)) i--; return i; };
   let count = 0;
   const write = (path, html) => { fs.mkdirSync(SITE + path, { recursive: true }); fs.writeFileSync(SITE + path + 'index.html', html); count++; };
-  for (const d of ['pt', 'en']) fs.rmSync(SITE + d, { recursive: true, force: true });
+  for (const d of GENERATED) fs.rmSync(SITE + d, { recursive: true, force: true });
 
   // Selic in steps, on the same horizontal positions as the statements. Labels: first value, minimum and last.
   function selic(l) {

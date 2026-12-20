@@ -13,7 +13,7 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
    - Não foi testado contra o site real com uma reunião de fato sem tradução: isso só acontece na noite de uma decisão.
 5. **84 reuniões na tela: feita (branch `pages`).** O início segue `design/home-*`: mapa dos 14 verbetes, eixo com anos (no celular, um ano sim, um não), Selic em degraus e chamada para a reunião mais recente. Os textos que citavam 2026 agora saem dos dados.
    - "Zoom" foi lido como o caminho dos modelos aprovados. Do mapa de dez anos se vai ao verbete (blocos por formulação, um quadrado por comunicado) e à reunião (frase por frase). No computador, a linha do verbete que saiu na reunião mais recente abre em branco com as formulações. Não há controle de zoom no eixo.
-6. **Páginas próprias: feita (branch `pages`).** HTML gerado por `pages.mjs`, chamado pelo `build.mjs`, com os endereços do README, `hreflang`, `canonical`, `sitemap.xml`, `robots.txt` e `404.html`. Os endereços antigos com `#` redirecionam.
+6. **Páginas próprias: feita (branch `pages`).** HTML gerado por `pages.mjs`, chamado pelo `build.mjs`, com os endereços do README (português sem prefixo), `hreflang`, `canonical`, `sitemap.xml`, `robots.txt` e `404.html`. Os endereços antigos com `#` redirecionam.
    - A página da reunião compara com a anterior: frase igual é o mesmo texto em qualquer posição; frase mudada é pareada com a mais parecida (Dice ≥ 0,5 nas palavras) ou conta como nova. A lógica está em `compare` e `diffWords`, no `timeline.js`.
    - Na 283, dá 6 de 18 frases, como no modelo.
 7. a 9.: não começadas.
@@ -39,7 +39,7 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 
 ## Decisões das tarefas 4 a 6 (branch `pages`)
 
-- **Endereços.** O início em português fica em `/`, e o resto do português em `/pt/`, com caminho em português (`verbete`, `reuniao`, `busca`, `dados`). O inglês fica em `/en/` (`term`, `meeting`, `search`, `data`). Slug do verbete: o nome sem acento em português, e o `slug` da API em inglês. Não há redirecionamento automático pela língua do navegador, porque o robô de busca seria levado para o inglês.
+- **Endereços** (aprovados com ajuste em 19/12/2026). O português, que é o original, não tem prefixo: `/`, `/verbete/<slug>/`, `/reuniao/<n>/`, `/busca/` e `/dados/`. O inglês fica em `/en/`: `/en/term/<slug>/`, `/en/meeting/<n>/`, `/en/search/` e `/en/data/`. Slug do verbete: o nome sem acento em português, e o `slug` da API em inglês. Não há redirecionamento automático pela língua do navegador, porque o robô de busca seria levado para o inglês. Os endereços antigos com `#` levam às páginas novas.
 - **Arquivos novos na API**, sem mudar os existentes: `terms/<slug>.csv` (botão Baixar CSV), `text_en_status` em `meetings`, `awaiting_translation` em `meta.json` e o estado `pending_translation`.
 - **Linha do tempo em inglês.** O mapa e o verbete em inglês usam a linha do tempo em inglês, como a página antiga. Por isso o ambiente externo aparece com uma saída na 207 em inglês. A página em inglês avisa que vale o original.
 - **Ordem do mapa, desempate por "mais ocorrências".** Contamos os comunicados em que o verbete aparece, não as ocorrências. Assim a ordem bate com o modelo: política fiscal, desancoragem, mercado de trabalho.
