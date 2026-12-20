@@ -131,20 +131,22 @@ function struck(s, o) {
   const c = cut(s, o), w = s.slice(0, c.a).trim().split(' ').filter(Boolean), k = 10;
   return (w.length > k ? '…' : '') + h(w.slice(-k).join(' ')) + (w.length ? ' ' : '') + '<s>' + h(s.slice(c.a, c.b)) + '</s>' + (c.post ? '…' : '');
 }
-// One side of a word-level difference, with long unchanged stretches shortened to "…".
+// One side of a word-level difference, with long unchanged stretches shortened to "…". Punctuation is a token of its
+// own, so a mark never takes in a comma or period that did not change; spaces follow the side's own text.
 function side(ops, keep) {
-  const K = 6, n = ops.length, d = new Array(n).fill(Infinity);
-  for (let i = 0, k = Infinity; i < n; i++) { k = ops[i].op === '=' ? k + 1 : 0; d[i] = k; }
-  for (let i = n - 1, k = Infinity; i >= 0; i--) { k = ops[i].op === '=' ? k + 1 : 0; d[i] = Math.min(d[i], k); }
+  const K = 6, n = ops.length, d = new Array(n).fill(Infinity), sp = keep === '-' ? 'sa' : 'sb', word = o => /[\p{L}\p{N}]/u.test(o.w);
+  for (let i = 0, k = Infinity; i < n; i++) { k = ops[i].op === '=' ? k + word(ops[i]) : 0; d[i] = k; }
+  for (let i = n - 1, k = Infinity; i >= 0; i--) { k = ops[i].op === '=' ? k + word(ops[i]) : 0; d[i] = Math.min(d[i], k); }
   let out = '', gap = false, open = false;
   const close = () => { if (open) { out += keep === '-' ? '</span>' : '</strong>'; open = false; } };
   ops.forEach((o, i) => {
     if (o.op !== '=' && o.op !== keep) return;
     if (o.op === '=' && d[i] > K) { close(); if (!gap) { out += ' …'; gap = true; } return; }
+    const space = o[sp] || gap ? ' ' : '';
     gap = false;
-    if (o.op === keep && !open) { out += ' ' + (keep === '-' ? '<span class="del">' : '<strong class="ins">'); open = true; out += h(o.w); return; }
+    if (o.op === keep && !open) { out += space + (keep === '-' ? '<span class="del">' : '<strong class="ins">'); open = true; out += h(o.w); return; }
     if (o.op === '=') close();
-    out += ' ' + h(o.w);
+    out += space + h(o.w);
   });
   close();
   return out.trim().replace(/^… /, '…').replace(/ …$/, '…');

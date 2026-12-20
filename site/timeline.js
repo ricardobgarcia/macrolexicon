@@ -151,13 +151,19 @@
     const counts = { sentences: cur.length, previous_sentences: prev.length, same: k('same'), changed: k('changed'), new: k('new'), removed: removed.length };
     return { items, removed, counts, restructured: counts.new > cur.length / 2 || counts.removed > prev.length / 2 };
   }
-  // Word-level difference between two sentences: [{op: '=' | '-' | '+', w}], from the longest common subsequence.
+  // Tokens for marking only (compare and dice keep tokens): words and punctuation apart, so "projetada;" is "projetada" and ";".
+  // A comma or period between digits stays in the number ("13,75"). sp: whether a space came before the token.
+  const MARK = /(\s*)([\p{L}\p{N}]+(?:(?:['’\/-]|(?<=\p{N})[.,](?=\p{N}))[\p{L}\p{N}]+)*|\S)/gu;
+  const markTokens = s => Array.from(plain(s).matchAll(MARK), m => ({ w: m[2], sp: m[1].length > 0 }));
+  // Word-level difference between two sentences, from the longest common subsequence: [{op: '=' | '-' | '+', w, sa, sb}],
+  // where sa and sb say whether the token had a space before it in a (old) and in b (new).
   function diffWords(a, b) {
-    const x = tokens(a), y = tokens(b), n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+    const x = markTokens(a), y = markTokens(b), n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i].w === y[j].w ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
     const out = []; let i = 0, j = 0;
-    while (i < n && j < m) { if (x[i] === y[j]) { out.push({ op: '=', w: x[i] }); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) out.push({ op: '-', w: x[i++] }); else out.push({ op: '+', w: y[j++] }); }
-    while (i < n) out.push({ op: '-', w: x[i++] }); while (j < m) out.push({ op: '+', w: y[j++] });
+    const del = () => { out.push({ op: '-', w: x[i].w, sa: x[i].sp }); i++; }, ins = () => { out.push({ op: '+', w: y[j].w, sb: y[j].sp }); j++; };
+    while (i < n && j < m) { if (x[i].w === y[j].w) { out.push({ op: '=', w: x[i].w, sa: x[i].sp, sb: y[j].sp }); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) del(); else ins(); }
+    while (i < n) del(); while (j < m) ins();
     return out;
   }
   g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, dice, tokens };
