@@ -1,0 +1,727 @@
+meeting,member,name_as_published,role,vote,selic_change_pp
+200,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+200,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,0.0
+200,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+200,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,0.0
+200,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,0.0
+200,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+200,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+200,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+200,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+201,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+201,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,0.0
+201,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+201,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,0.0
+201,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,0.0
+201,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+201,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+201,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+201,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+202,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.25
+202,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-0.25
+202,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.25
+202,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.25
+202,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-0.25
+202,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+202,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.25
+202,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.25
+202,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.25
+203,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.25
+203,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-0.25
+203,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.25
+203,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.25
+203,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-0.25
+203,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+203,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.25
+203,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.25
+203,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.25
+204,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.75
+204,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-0.75
+204,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.75
+204,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.75
+204,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-0.75
+204,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.75
+204,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.75
+204,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.75
+204,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.75
+205,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.75
+205,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-0.75
+205,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.75
+205,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.75
+205,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-0.75
+205,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.75
+205,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.75
+205,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.75
+205,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.75
+206,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-1.0
+206,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-1.0
+206,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-1.0
+206,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-1.0
+206,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-1.0
+206,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-1.0
+206,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-1.0
+206,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-1.0
+206,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-1.0
+207,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-1.0
+207,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-1.0
+207,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-1.0
+207,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-1.0
+207,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-1.0
+207,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-1.0
+207,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-1.0
+207,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-1.0
+207,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-1.0
+208,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-1.0
+208,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-1.0
+208,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-1.0
+208,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-1.0
+208,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-1.0
+208,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-1.0
+208,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-1.0
+208,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-1.0
+208,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-1.0
+209,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-1.0
+209,Anthero de Moraes Meirelles,Anthero de Moraes Meirelles,member,with_decision,-1.0
+209,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-1.0
+209,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-1.0
+209,Luiz Edson Feltrim,Luiz Edson Feltrim,member,with_decision,-1.0
+209,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-1.0
+209,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-1.0
+209,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-1.0
+209,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-1.0
+210,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.75
+210,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.75
+210,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.75
+210,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.75
+210,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.75
+210,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.75
+210,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.75
+210,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.75
+210,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.75
+211,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.5
+211,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.5
+211,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.5
+211,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+211,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+211,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+211,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.5
+211,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.5
+211,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.5
+212,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.25
+212,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.25
+212,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.25
+212,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.25
+212,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+212,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.25
+212,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.25
+212,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.25
+212,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.25
+213,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,-0.25
+213,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.25
+213,Isaac Sidney Menezes Ferreira,Isaac Sidney Menezes Ferreira,member,with_decision,-0.25
+213,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.25
+213,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+213,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.25
+213,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,-0.25
+213,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,-0.25
+213,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,-0.25
+214,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+214,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+214,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+214,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+214,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+214,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+214,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+214,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+214,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+215,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+215,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+215,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+215,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+215,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+215,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+215,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+215,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+215,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+216,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+216,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+216,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+216,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+216,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+216,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+216,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+216,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+216,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+217,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+217,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+217,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+217,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+217,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+217,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+217,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+217,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+217,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+218,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+218,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+218,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+218,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+218,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+218,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+218,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+218,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+218,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+219,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+219,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+219,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+219,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+219,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+219,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+219,Reinaldo Le Grazie,Reinaldo Le Grazie,member,with_decision,0.0
+219,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+219,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+220,Ilan Goldfajn,Ilan Goldfajn,chair,with_decision,0.0
+220,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+220,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+220,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+220,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+220,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+220,Sidnei Corrêa Marques,Sidnei Corrêa Marques,member,with_decision,0.0
+220,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+221,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+221,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+221,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+221,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+221,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+221,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+221,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+221,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+221,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+222,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+222,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+222,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+222,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+222,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+222,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+222,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+222,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+222,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+223,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+223,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+223,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,0.0
+223,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+223,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+223,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+223,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+223,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+223,Tiago Couto Berriel,Tiago Couto Berriel,member,with_decision,0.0
+224,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.5
+224,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.5
+224,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.5
+224,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+224,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.5
+224,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.5
+224,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+224,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+224,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+225,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.5
+225,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.5
+225,Carlos Viana de Carvalho,Carlos Viana de Carvalho,member,with_decision,-0.5
+225,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+225,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.5
+225,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.5
+225,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+225,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+225,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+226,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.5
+226,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.5
+226,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+226,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.5
+226,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.5
+226,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+226,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+226,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+227,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.5
+227,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.5
+227,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+227,Fábio Kanczuk,Fábio Kanczuk,member,with_decision,-0.5
+227,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.5
+227,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.5
+227,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+227,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+227,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+228,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.25
+228,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.25
+228,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.25
+228,Fábio Kanczuk,Fábio Kanczuk,member,with_decision,-0.25
+228,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.25
+228,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.25
+228,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.25
+228,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+228,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.25
+229,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.5
+229,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.5
+229,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+229,Fábio Kanczuk,Fábio Kanczuk,member,with_decision,-0.5
+229,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.5
+229,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.5
+229,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+229,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+229,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.5
+230,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.75
+230,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.75
+230,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.75
+230,Fábio Kanczuk,Fábio Kanczuk,member,with_decision,-0.75
+230,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.75
+230,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.75
+230,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.75
+230,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.75
+231,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.75
+231,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.75
+231,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.75
+231,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.75
+231,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.75
+231,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.75
+231,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.75
+231,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.75
+232,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,-0.25
+232,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,-0.25
+232,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.25
+232,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,-0.25
+232,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,-0.25
+232,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,-0.25
+232,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.25
+232,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+232,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,-0.25
+233,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+233,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+233,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+233,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.0
+233,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.0
+233,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+233,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+233,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+233,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+234,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+234,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+234,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+234,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.0
+234,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.0
+234,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+234,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+234,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+234,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+235,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+235,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+235,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+235,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.0
+235,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.0
+235,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+235,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+235,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+235,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+236,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.0
+236,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+236,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+236,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.0
+236,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.0
+236,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.0
+236,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+236,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+236,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+237,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.75
+237,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.75
+237,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.75
+237,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.75
+237,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.75
+237,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.75
+237,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.75
+237,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.75
+237,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.75
+238,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.75
+238,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.75
+238,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.75
+238,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.75
+238,Fernanda Feitosa Nechio,Fernanda Feitosa Nechio,member,with_decision,0.75
+238,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.75
+238,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.75
+238,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.75
+238,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.75
+239,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,0.75
+239,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.75
+239,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.75
+239,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,0.75
+239,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,0.75
+239,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.75
+239,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.75
+239,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.75
+240,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.0
+240,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.0
+240,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,1.0
+240,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.0
+240,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,1.0
+240,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.0
+240,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.0
+240,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.0
+241,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.0
+241,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.0
+241,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.0
+241,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,1.0
+241,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.0
+241,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,1.0
+241,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.0
+241,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.0
+241,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.0
+242,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.5
+242,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.5
+242,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.5
+242,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,1.5
+242,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.5
+242,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,1.5
+242,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.5
+242,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.5
+242,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.5
+243,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.5
+243,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.5
+243,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.5
+243,Fábio Kanczuk,Fabio Kanczuk,member,with_decision,1.5
+243,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.5
+243,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,1.5
+243,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.5
+243,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.5
+243,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.5
+244,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.5
+244,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.5
+244,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.5
+244,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.5
+244,João Manoel Pinho de Mello,João Manoel Pinho de Mello,member,with_decision,1.5
+244,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.5
+244,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.5
+244,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.5
+245,Roberto de Oliveira Campos Neto,Roberto Oliveira Campos Neto,chair,with_decision,1.0
+245,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.0
+245,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.0
+245,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.0
+245,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.0
+245,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.0
+245,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.0
+246,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,1.0
+246,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,1.0
+246,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.0
+246,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,1.0
+246,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,1.0
+246,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,1.0
+246,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.0
+246,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,1.0
+246,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,1.0
+247,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.5
+247,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.5
+247,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.5
+247,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.5
+247,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.5
+247,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.5
+247,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.5
+247,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.5
+247,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.5
+248,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.5
+248,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.5
+248,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.5
+248,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.5
+248,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.5
+248,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.5
+248,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.5
+248,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.5
+248,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.5
+249,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+249,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+249,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+249,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+249,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+249,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+249,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+249,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,other,0.25
+249,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,other,0.25
+250,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+250,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+250,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+250,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+250,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+250,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+250,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+250,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+250,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+251,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+251,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+251,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+251,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+251,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+251,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+251,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+251,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+252,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+252,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+252,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+252,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+252,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+252,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+252,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+252,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+252,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+253,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+253,Bruno Serra Fernandes,Bruno Serra Fernandes,member,with_decision,0.0
+253,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+253,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+253,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+253,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+253,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+253,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+253,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+254,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+254,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+254,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+254,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+254,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+254,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+254,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+255,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+255,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+255,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+255,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,0.0
+255,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,0.0
+255,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+255,Paulo Sérgio Neves de Souza,Paulo Sérgio Neves de Souza,member,with_decision,0.0
+255,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+256,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+256,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+256,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+256,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+256,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+256,Diogo Abry Guillen,Diogo Abry Guillen,member,other,-0.25
+256,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,other,-0.25
+256,Maurício Costa de Moura,Maurício Costa de Moura,member,other,-0.25
+256,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,other,-0.25
+257,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+257,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+257,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+257,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.5
+257,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,-0.5
+257,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+257,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+257,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+257,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.5
+258,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+258,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+258,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+258,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.5
+258,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,-0.5
+258,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+258,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+258,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+258,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.5
+259,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+259,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+259,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+259,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.5
+259,Fernanda Magalhães Rumenos Guardado,Fernanda Magalhães Rumenos Guardado,member,with_decision,-0.5
+259,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+259,Maurício Costa de Moura,Maurício Costa de Moura,member,with_decision,-0.5
+259,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+259,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.5
+260,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+260,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+260,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+260,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.5
+260,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+260,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+260,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.5
+260,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.5
+260,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.5
+261,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.5
+261,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.5
+261,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.5
+261,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.5
+261,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,-0.5
+261,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.5
+261,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.5
+261,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.5
+261,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.5
+262,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,-0.25
+262,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,-0.25
+262,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,-0.25
+262,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,-0.25
+262,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,-0.25
+262,Ailton de Aquino Santos,Ailton de Aquino Santos,member,other,-0.5
+262,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,other,-0.5
+262,Paulo Picchetti,Paulo Picchetti,member,other,-0.5
+262,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,other,-0.5
+263,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+263,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+263,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+263,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+263,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,0.0
+263,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+263,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+263,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+263,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+264,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.0
+264,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+264,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.0
+264,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+264,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,0.0
+264,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.0
+264,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+264,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+264,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+265,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.25
+265,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.25
+265,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.25
+265,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.25
+265,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,0.25
+265,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.25
+265,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.25
+265,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.25
+265,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.25
+266,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,0.5
+266,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.5
+266,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,0.5
+266,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.5
+266,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,0.5
+266,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,0.5
+266,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.5
+266,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.5
+266,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.5
+267,Roberto de Oliveira Campos Neto,Roberto de Oliveira Campos Neto,chair,with_decision,1.0
+267,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,1.0
+267,Carolina de Assis Barros,Carolina de Assis Barros,member,with_decision,1.0
+267,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,1.0
+267,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,member,with_decision,1.0
+267,Otávio Ribeiro Damaso,Otávio Ribeiro Damaso,member,with_decision,1.0
+267,Paulo Picchetti,Paulo Picchetti,member,with_decision,1.0
+267,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,1.0
+267,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,1.0
+268,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,1.0
+268,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,1.0
+268,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,1.0
+268,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,1.0
+268,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,1.0
+268,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,1.0
+268,Paulo Picchetti,Paulo Picchetti,member,with_decision,1.0
+268,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,1.0
+268,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,1.0
+269,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,1.0
+269,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,1.0
+269,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,1.0
+269,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,1.0
+269,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,1.0
+269,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,1.0
+269,Paulo Picchetti,Paulo Picchetti,member,with_decision,1.0
+269,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,1.0
+269,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,1.0
+270,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.5
+270,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.5
+270,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.5
+270,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.5
+270,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.5
+270,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.5
+270,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.5
+270,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.5
+270,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.5
+271,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.25
+271,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.25
+271,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.25
+271,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.25
+271,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.25
+271,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.25
+271,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.25
+271,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.25
+271,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.25
+272,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+272,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+272,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+272,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+272,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+272,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+272,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+272,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+272,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+273,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+273,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+273,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+273,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+273,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+273,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+273,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+273,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+273,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+274,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+274,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+274,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+274,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+274,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+274,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+274,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+274,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+274,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+275,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+275,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+275,Diogo Abry Guillen,Diogo Abry Guillen,member,with_decision,0.0
+275,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+275,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+275,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+275,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+275,Renato Dias de Brito Gomes,Renato Dias de Brito Gomes,member,with_decision,0.0
+275,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+276,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+276,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+276,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+276,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+276,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+276,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+276,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+277,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,-0.25
+277,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.25
+277,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,-0.25
+277,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,-0.25
+277,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,-0.25
+277,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.25
+277,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.25
+278,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,-0.25
+278,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.25
+278,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,-0.25
+278,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,-0.25
+278,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,-0.25
+278,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.25
+279,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,-0.25
+279,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.25
+279,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,-0.25
+279,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,-0.25
+279,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,-0.25
+279,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.25
+279,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.25
+280,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,-0.25
+280,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.25
+280,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,-0.25
+280,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,-0.25
+280,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,-0.25
+280,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.25
+280,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.25
+281,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,-0.25
+281,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,-0.25
+281,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,-0.25
+281,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,-0.25
+281,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,-0.25
+281,Paulo Picchetti,Paulo Picchetti,member,with_decision,-0.25
+281,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,-0.25
+282,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+282,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+282,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+282,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+282,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+282,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+282,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0
+283,Gabriel Muricca Galípolo,Gabriel Muricca Galípolo,chair,with_decision,0.0
+283,Ailton de Aquino Santos,Ailton de Aquino Santos,member,with_decision,0.0
+283,Gilneu Francisco Astolfi Vivan,Gilneu Francisco Astolfi Vivan,member,with_decision,0.0
+283,Izabela Moreira Correa,Izabela Moreira Correa,member,with_decision,0.0
+283,Nilton José Schneider David,Nilton José Schneider David,member,with_decision,0.0
+283,Paulo Picchetti,Paulo Picchetti,member,with_decision,0.0
+283,Rodrigo Alves Teixeira,Rodrigo Alves Teixeira,member,with_decision,0.0

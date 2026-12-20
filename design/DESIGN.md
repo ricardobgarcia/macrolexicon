@@ -1,15 +1,17 @@
 # Desenho do Macrolexicon
 
-Referência aprovada: os quatro `.html` desta pasta (abra no navegador) e os `.png` ao lado.
-São modelos com dados escritos à mão. Copie deles medidas, cores e hierarquia. **Números, listas e frases vêm sempre de `site/v1/`.**
+Referência aprovada: os `.html` desta pasta, abertos no navegador. Copie deles medidas, cores, hierarquia e comportamento. **Números, listas e frases vêm sempre de `site/v1/`.** O código dos modelos é só de demonstração: não o reaproveite.
 
 | Modelo | Página |
 |---|---|
-| `home-mobile`, `home-desktop` | início |
+| `home-desktop`, `home-mobile` | início, com mapa, busca e linhas que abrem (funcionam) |
+| `meetings-desktop` | lista das reuniões |
+| `glossary-desktop` | glossário; textos em `glossary.csv` |
+| `how-to-read-desktop`, `data-desktop` | como ler; dados e API |
+| `votes-mobile` | bloco de votos numa decisão dividida |
+| `about-desktop` | sobre |
 | `term-mobile` | verbete |
-| `meeting-mobile` | reunião |
-
-Verbete e reunião no computador não têm modelo: use a mesma ordem, em coluna de até 760 px, com a faixa de dez anos na largura toda (até 1152 px).
+| `meeting-mobile` | uma reunião |
 
 ## Ideia
 
@@ -39,13 +41,22 @@ Um mapa de dez anos. O eixo horizontal são os comunicados, um por posição, co
 - Arquivos em `fonts/`, licença OFL incluída. Sirva do próprio site, sem chamar o Google Fonts.
 - Texto mínimo de 14 px. Nada de rótulo em maiúsculas.
 
+## Cabeçalho, em todas as páginas
+
+- Nome e subtítulo: "A linguagem da política monetária, frase por frase". Em inglês, "The language of Brazil's monetary policy, sentence by sentence".
+- Menu: Reuniões, Glossário, Como ler, Dados e API, Sobre. Em inglês: Meetings, Glossary, How to read, Data and API, About. A página atual fica sublinhada.
+- No celular, o menu é uma linha que rola para o lado. Sem menu escondido.
+
 ## Início
 
-1. Pergunta, busca, mapa, Selic, e a chamada para a reunião mais recente.
-2. O mapa mostra **todos** os verbetes.
-3. Ordem do mapa: primeiro os que saíram, pela data da última saída, do mais antigo ao mais recente; depois os que estão no texto, pelo início da sequência atual, do mais antigo ao mais recente. Empate: mais ocorrências, depois ordem alfabética.
-4. No computador, a linha aberta em branco é o verbete que entrou, voltou ou saiu na reunião mais recente. Se forem vários, o que tinha ou tem a sequência mais longa. Se nenhum, nenhuma linha abre.
-5. A Selic usa a mesma posição horizontal dos comunicados, em degraus. Rotule o primeiro valor, o mínimo e o último.
+1. Pergunta, busca, mapa com a Selic, e a faixa da última reunião.
+2. Nenhuma linha vem aberta. Clicar abre a linha no lugar, com até 6 formulações, "Ler todas as frases" e "Fechar". Uma aberta por vez. Sem JavaScript, a linha é um link para o verbete.
+3. Computador: o mapa tem altura de 600 px e rola por dentro. **Anos presos no topo, Selic presa embaixo.** A área recebe foco pelo teclado.
+4. Celular: sem rolagem interna. Os anos ficam presos no topo da tela enquanto o mapa passa.
+5. Busca: o resultado entra como primeira linha do mapa, em branco, com a faixa, a situação e os 3 trechos mais recentes. Se a busca for o nome de um verbete, mostra as formulações dele. "Ler todas as frases" leva ao verbete ou a `/busca/?q=`. O endereço guarda a busca (`/?q=`).
+6. A situação do verbete que entrou, voltou ou saiu na última reunião aparece em destaque.
+7. Ordem: primeiro os que saíram, pela data da última saída, do mais antigo ao mais recente; depois os que estão no texto, pelo início da sequência atual. Empate: mais comunicados, depois ordem alfabética.
+8. A Selic usa a mesma posição horizontal dos comunicados, em degraus. Rotule o primeiro valor, o mínimo e o último.
 
 Legenda de cada verbete:
 
@@ -73,6 +84,28 @@ Legenda de cada verbete:
 - Depois, nesta ordem: saiu, entrou ou voltou, o que foi reescrito (antes e depois), o que continua, o comunicado completo.
 - Indicadores conhecidos no dia (IPCA e desemprego) ficam junto do cabeçalho, com a data de publicação. Sem dado, escreva "sem dado".
 - Nenhuma frase interpreta a mudança. O texto nosso só conta: quantas, quais, desde quando.
+
+## Reuniões
+
+- Uma tabela por ano, do mais recente ao mais antigo, com atalhos para os anos.
+- Colunas: data (link), reunião, Selic e decisão, votos, frases novas ou alteradas (barra e número), verbetes que saíram, entraram ou voltaram.
+- No celular, cada reunião vira um bloco empilhado com os mesmos dados, sem rolagem lateral.
+
+## Votos
+
+- O placar aparece no cabeçalho da reunião ("por 5 votos a 4"), na lista de reuniões e num bloco próprio, com o nome de cada membro. O presidente é identificado.
+- Primeiro quem votou com a decisão, depois quem votou por outra, com o que cada grupo propôs.
+- O site não diz por que alguém divergiu, nem classifica membros.
+- Nomes no site: uma só forma por pessoa. A forma publicada fica nos dados (`name_as_published`).
+- `votes-check.csv` traz os 84 placares já extraídos, para conferir o coletor. Só três decisões foram divididas: 249 (7 a 2), 256 (5 a 4) e 262 (5 a 4).
+
+## Glossário
+
+- Só termos técnicos de economia. Serenidade, cautela, vigilante, calibração e outras palavras comuns ficam fora.
+- Textos em `glossary.csv`. `tracked` igual a 1 leva ao verbete; 0 leva à busca.
+- Cada item traz a situação ou a contagem, a definição, a fonte e um exemplo do Copom.
+- Sem fonte, a página não mostra a linha de fonte e o build avisa.
+- Nos verbetes que estão no glossário, a definição aparece no alto, com link.
 
 ## Acessibilidade e desempenho
 
