@@ -84,6 +84,22 @@ function quote(s, o) {
   const c = cut(s, o);
   return (c.pre ? '…' : '') + h(s.slice(c.a, o.start)) + `<strong class="hl">${h(s.slice(o.start, o.end))}</strong>` + h(s.slice(o.end, c.b)) + (c.post ? '…' : '');
 }
+// Context around a wording, for display only (the wording, the blocks and the API do not change): up to 8 words before and
+// after, stopping at punctuation (a comma or period between digits, as in "13,75", does not stop). In a block of several
+// statements, only the context they all share is shown, and "…" marks where any of them goes on.
+const STOP = /(?<!\d)[,.](?!\d)|[;:()·–—!?]/, wordy = w => /[\p{L}\p{N}]/u.test(w), CTX = 8;
+function shared(list) {
+  const parts = list.map(({ s, o }) => { const c = cut(s, o), pre = s.slice(0, c.a), post = s.slice(c.b);
+    return { s, o, c, pre, post, bw: pre.split(STOP).pop().trim().split(' ').filter(Boolean).slice(-CTX), aw: post.split(STOP)[0].trim().split(' ').filter(Boolean).slice(0, CTX) }; });
+  let kb = Math.min(...parts.map(x => x.bw.length)), ka = Math.min(...parts.map(x => x.aw.length));
+  while (kb && parts.some(x => x.bw.slice(-kb).join(' ') !== parts[0].bw.slice(-kb).join(' '))) kb--;
+  while (ka && parts.some(x => x.aw.slice(0, ka).join(' ') !== parts[0].aw.slice(0, ka).join(' '))) ka--;
+  const x = parts[0], bw = kb ? x.bw.slice(-kb) : [], aw = x.aw.slice(0, ka);
+  const more = (t, k) => t.trim().split(' ').filter(wordy).length > k;
+  return (parts.some(y => more(y.pre, bw.filter(wordy).length)) ? '…' : '') + (bw.length ? `<span class="ctx">${h(bw.join(' '))} </span>` : '')
+    + h(x.s.slice(x.c.a, x.o.start)) + `<strong class="hl">${h(x.s.slice(x.o.start, x.o.end))}</strong>` + h(x.s.slice(x.o.end, x.c.b))
+    + (aw.length ? `<span class="ctx"> ${h(aw.join(' '))}</span>` : '') + (parts.some(y => more(y.post, aw.filter(wordy).length)) ? '…' : '');
+}
 // The words before the wording, then the wording struck through: what left the text.
 function struck(s, o) {
   const c = cut(s, o), w = s.slice(0, c.a).trim().split(' ').filter(Boolean), k = 10;
@@ -289,7 +305,12 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
         return `<div class="block">${head}${now ? `<p class="tag">${L(l, 'Saiu do texto', 'Left the text')}</p>` : ''}<p>${L(l, `A expressão não aparece em ${statements(n, l)}.`, `The expression does not appear in ${statements(n, l)}.`)}</p><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
       }
       const p = P[k.a], r = ms[k.a], seen = new Set(), qs = [];
-      for (const o of p.occurrences) { const w = joinW(o); if (seen.has(norm(w))) continue; seen.add(norm(w)); qs.push(`<p class="quote">${quote(text(sent.get(o.sentence_id), l), o)}</p>`); }
+      for (const o of p.occurrences) {
+        const w = norm(joinW(o)); if (seen.has(w)) continue; seen.add(w);
+        // The same wording in every statement of the block (each has it: a block is a run with the same set of wordings).
+        const all = P.slice(k.a, k.b + 1).map(q => q.occurrences.find(x => norm(joinW(x)) === w)).map(x => ({ s: text(sent.get(x.sentence_id), l), o: x }));
+        qs.push(`<p class="quote">${shared(all)}</p>`);
+      }
       const only = d.changed_only_in_translation.includes(r.meeting) ? L(l, 'A formulação mudou só na tradução oficial.', 'The wording changed only in the official translation.') : d.changed_only_in_original.includes(r.meeting) ? L(l, 'A formulação mudou só no original em português.', 'The wording changed only in the Portuguese original.') : '';
       return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0].sentence_id}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
     };
@@ -304,7 +325,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
 <div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 <p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
 ${l === 'en' ? `<p class="meta">Official English translation. An occurrence counts only if the aligned Portuguese sentence has the term too; if the two differ, the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a> prevails.</p>` : ''}</div>
-<section class="paper"><div class="col"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro.', 'Each square is a statement with the same wording. Most recent first.')}</p>
+<section class="paper"><div class="col"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. In grey, the text around the wording that is the same in every statement of the block.')}</p>
 ${[...X.blocks].reverse().map(k => block(k, root)).join('\n')}</div></section>
 <section class="use"><div class="col"><h2>${L(l, 'Usar estes dados', 'Use this data')}</h2><p>${quoteText(l)} ${L(l, 'Cada citação leva ao comunicado original.', 'Each quote links to the original statement.')}</p>
 <div class="btns"><button type="button" class="btn sky" hidden data-copy="${h(cite)}" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar citação', 'Copy citation')}</button><a class="btn line" href="${root}v1/terms/${T.t.slug}.csv" download>${L(l, 'Baixar CSV', 'Download CSV')}</a><a class="btn line" href="${root}v1/terms/${T.t.slug}.json">JSON</a></div>

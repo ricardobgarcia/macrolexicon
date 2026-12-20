@@ -147,6 +147,7 @@ code{font-size:.95em}
 .quote{font-family:var(--serif);overflow-wrap:anywhere}
 .block .quote{font-size:21px;line-height:1.35;margin:0 0 6px}
 .hl{font-weight:600;background:var(--hl);padding:0 3px}
+.ctx{color:var(--tx2w)}
 .block .sel{margin-top:10px;font-size:15px;color:var(--tx2w)}
 .tag{display:inline-block;background:var(--pink);color:var(--bg);font-weight:600;padding:4px 10px;border-radius:4px}
 .src{display:flex;flex-wrap:wrap;gap:0 18px;font-size:15px}
