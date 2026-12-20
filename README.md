@@ -32,7 +32,7 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, text_en_status (available, pending), sentences, votes_for, votes_against |
 | `votes` (.json, .csv) | meeting, member, name_as_published, role (chair, member), vote (with_decision, other), selic_change_pp (variação proposta, em pontos percentuais) |
 | `sentences` (.json, .csv) | id, meeting, date, paragraph, sentence, unit, text_pt, text_en |
-| `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url |
+| `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url, value_source_url. Fonte dos dois: IBGE. `source_url` é a divulgação do IBGE, que dá `published_on`; `value_source_url` é de onde veio o número: no IPCA, a tabela 1737 (acumulado em 12 meses) pela API de agregados do IBGE; no desemprego, a própria divulgação, com o número publicado na época |
 | `terms/index.json` | slug, name_pt, name_en, related, file |
 | `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
 | `terms/<slug>.csv` | meeting, date, selic_rate, state_pt, wordings_pt, state_en, wordings_en, sentence_ids, url_pt, url_en (formulações de uma reunião separadas por " \| ") |
@@ -58,10 +58,16 @@ Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-A
 
 ## Atualizar
 
+Na noite da decisão, nesta ordem: `python collect.py --from 200`, `python indicators.py`, `node build.mjs`.
+
 1. `python collect.py --from 200` busca os comunicados que faltam. Se o inglês ainda não saiu, grava só o português e avisa com `CONFERIR`. A próxima execução busca o inglês. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
    O coletor também refaz `votes.csv` (de `raw/pt`) e `annexes.json` (tabelas e notas de `raw/`, nos dois idiomas). `python collect.py --votes` faz só isso, sem rede. Trecho depois dos votantes sem tipo conhecido também vira `CONFERIR`. Frase de votação em formato desconhecido, presidente ausente ou repetido e duas formas do mesmo nome viram `CONFERIR`; a forma única de cada nome fica em `NOMES`, no `collect.py`.
    O coletor avisa se um texto já salvo em `texts/` for diferente do original. `python collect.py --reextract` refaz `texts/` a partir de `raw/`, sem rede, e lista o que mudou.
-2. Acrescente os indicadores da reunião em `context.csv`, com o valor e a data da divulgação original do IBGE. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025.
+2. `python indicators.py` reescreve `context.csv` com o IPCA em 12 meses e o desemprego conhecidos em cada reunião de `meetings.csv`. Por isso roda depois do coletor. Antes da reunião, `python indicators.py --next AAAA-MM-DD` mostra o que ela vai receber, sem gravar.
+   Vale a última divulgação com data até o dia da reunião, inclusive. A data e o link vêm da API de notícias do IBGE (`servicodados.ibge.gov.br/api/v3/noticias/`, releases), reconhecidos pelo título, porque o filtro por produto não funciona. Ficam de fora o IPCA-15, o IPCA-E, a PNAD trimestral por UF, a anual e a PNAD COVID19. Cada mês de referência deve aparecer uma vez, sem buraco.
+   O IPCA vem da tabela 1737 (variável 2265), pela API de agregados. Quando o título ou a introdução da divulgação traz o acumulado em 12 meses (em dezembro, o acumulado no ano), o número é comparado com o da tabela. Se algum não bater, o comando para sem gravar.
+   O desemprego vem só do título e da introdução da divulgação original, com o número publicado na época. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025. `--check` lista as diferenças para a tabela 6381 de hoje (em 20/12/2026, 43 das 84 reuniões, todas até a 243).
+   O que faltar ou deixar dúvida não entra em `context.csv` (a página mostra "sem dado") e sai como `CONFERIR`. As páginas da Agência de Notícias do IBGE não são abertas. As respostas das APIs ficam em `raw/ibge/`, com data e SHA-256 em `raw/ibge/manifest.csv`. `--offline` refaz `context.csv` só a partir delas.
 3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
 4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
 
