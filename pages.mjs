@@ -630,57 +630,125 @@ ${l === 'en' ? '<p class="note">Counts and examples read the official English tr
     }));
   }
 
-  // ---- Open data and how to read.
+  // ---- Text pages (how to read, data and API, about): rows with a label on the left and our text on the right.
+  const qa = rows => `<section class="paper"><div class="wrap qas">${rows.map(([k, ...ps]) => `<div class="qa"><h2>${k}</h2><div>${ps.join('')}</div></div>`).join('')}</div></section>`;
+  const P_ = s => `<p>${s}</p>`;
+  const first = ms[0], citeText = l => L(l, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: a linguagem da política monetária, frase por frase. macrolexicon.org`, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence. macrolexicon.org`);
+
+  // ---- How to read.
+  function howPage(l) {
+    const path = PATH.how(l);
+    // Example of a split decision: the most recent one.
+    const sp = [...ms].reverse().find(r => r.votes_against > 0);
+    let voteEx = '';
+    if (sp) {
+      const vs = votes.filter(v => v.meeting === sp.meeting), xs = [...new Set([...vs.filter(v => v.vote === 'with_decision'), ...vs.filter(v => v.vote !== 'with_decision')].map(v => v.selic_change_pp))];
+      const parts = xs.map(x => { const k = vs.filter(v => v.selic_change_pp === x).length, p = proposal(x, l); return L(l, `${words(k, l)} votaram por ${p.charAt(0).toLowerCase() + p.slice(1)}`, `${words(k, l)} voted to ${p.charAt(0).toLowerCase() + p.slice(1)}`); });
+      voteEx = L(l, ` Em ${monthYear(sp.date, l)}, ${score(sp, l)}: ${list(parts, l)}.`, ` In ${monthYear(sp.date, l)}, ${score(sp, l)}: ${list(parts, l)}.`);
+    }
+    const demoBand = `<div class="demo" aria-hidden="true"><span class="strip"><span class="seg" style="left:0;width:22%"></span><span class="seg" style="left:23%;width:46%"></span><span class="exit" style="left:70%"></span></span></div>`;
+    const demoBlocks = `<div class="demo" aria-hidden="true"><span class="blocks"><span class="on"></span><span></span><span></span><span class="on"></span></span></div>`;
+    write(path, layout({
+      l, path, alt: PATH.how(other(l)), section: 'how',
+      title: L(l, 'Como ler | Macrolexicon', 'How to read | Macrolexicon'),
+      desc: L(l, 'O que cada cor, faixa e número do Macrolexicon quer dizer, e como os comunicados do Copom são comparados.', 'What each color, band and number on Macrolexicon means, and how Copom statements are compared.'),
+      body: root => `<div class="head wrap"><h1>${L(l, 'Como ler', 'How to read')}</h1><p class="sum">${L(l, 'O que cada cor, faixa e número quer dizer.', 'What each color, band and number means.')}</p></div>
+${qa([
+  [L(l, 'A faixa', 'The band'), demoBand,
+    P_(L(l, `Cada posição é um comunicado, de ${monthYear(first.date, l)} até hoje, todos com a mesma largura: não é uma escala de dias. Azul: a expressão aparece. Traço rosa: ela saiu.`, `Each position is a statement, from ${monthYear(first.date, l)} to today, all the same width: it is not a scale of days. Blue: the expression appears. Pink mark: it left.`)),
+    P_(L(l, 'No mapa, as que saíram primeiro ficam no topo e as que estão no texto ficam embaixo. “Saiu em” traz a data do primeiro comunicado sem a expressão.', 'On the map, those that left first are at the top and those still in the text are at the bottom. “Left in” gives the date of the first statement without the expression.')),
+    P_(L(l, `Esta base começa em ${monthYear(first.date, l)}, na ${ordinal(first.meeting, l)} reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.`, `This database starts in ${monthYear(first.date, l)}, at the ${ordinal(first.meeting, l)} meeting. An expression already in the first statement may be older.`))],
+  [L(l, 'A formulação', 'The wording'),
+    P_(L(l, 'É a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Quando ela muda de um comunicado para o outro, começa um novo bloco na página do verbete. Em cinza, o trecho em volta que é igual em todos os comunicados do bloco.', 'It is the expression with up to four words before and five after, without crossing punctuation. When it changes from one statement to the next, a new block starts on the entry page. In grey, the text around it that is the same in every statement of the block.')),
+    P_(L(l, 'Alguns verbetes reúnem variações. “Ambiente externo”, por exemplo, inclui “cenário externo”, “âmbito externo” e “cenário global”.', 'Some entries group variations. “Global environment”, for example, also counts “external environment” and “global outlook”.'))],
+  [L(l, 'O que mudou no texto', 'What changed in the text'), demoBlocks,
+    P_(L(l, 'Cada bloco é uma frase. Preenchido: ela é nova ou mudou. Vazio: está igual à do comunicado anterior.', 'Each block is a sentence. Filled: it is new or changed. Empty: it is the same as in the previous statement.')),
+    P_(L(l, 'A comparação é automática, por semelhança de palavras, sem leitura humana. Pode errar quando o Copom divide uma frase em duas ou junta duas em uma.', 'The comparison is automatic, by word similarity, with no human reading. It can go wrong when the Copom splits one sentence into two or joins two into one.')),
+    P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')),
+    P_(L(l, 'A classificação é feita no português e vale também para a página em inglês. A lista de votantes, as tabelas e as notas ficam fora da busca, das linhas do tempo e da contagem de frases.', 'The classification is made on the Portuguese and also applies to the English page. The list of voters, tables and notes are kept out of search, timelines and sentence counts.'))],
+  [L(l, 'Os votos', 'The votes'),
+    P_(L(l, `O placar conta primeiro quem votou com a decisão e depois quem preferia outra.${voteEx}`, `The score counts first those who voted with the decision, then those who preferred another.${voteEx}`)),
+    P_(L(l, 'O total varia, porque nem sempre os nove lugares do comitê estão ocupados ou presentes. O site não diz por que alguém votou de outro modo.', 'The total varies, because the committee’s nine seats are not always filled or present. The site does not say why anyone voted otherwise.'))],
+  [L(l, 'Inflação e desemprego', 'Inflation and unemployment'),
+    P_(L(l, 'Cada reunião mostra o último IPCA e a última taxa de desemprego já publicados naquele dia, com o valor da época, e a data de publicação. Estar lado a lado não significa que um causou o outro. Sem dado, a página escreve “sem dado”.', 'Each meeting shows the latest IPCA inflation and unemployment rate already published on that day, with the value released at the time, and the publication date. Appearing side by side does not mean one caused the other. Without data, the page says “no data”.')),
+    P_(L(l, 'O desemprego não tem ajuste sazonal. Ele costuma subir no começo do ano e cair no segundo semestre.', 'Unemployment is not seasonally adjusted. It usually rises early in the year and falls in the second half.'))],
+  [L(l, 'Os idiomas', 'The languages'),
+    P_(L(l, 'O original é em português. O inglês é a tradução oficial do Banco Central, que costuma sair depois. Enquanto ela não sai, a página avisa, e os identificadores de frase dessa reunião são provisórios.', 'The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later. Until it does, the page says so, and the sentence identifiers of that meeting are provisional.')),
+    P_(L(l, 'Se a expressão está ou não num comunicado, quem diz é o português, que prevalece. Quando a tradução usa outras palavras, o verbete em inglês mostra a frase alinhada e avisa. Uma formulação que mudou em só um dos idiomas só é apontada depois de revisada contra o original.', 'Whether an expression is in a statement follows the Portuguese, which prevails. Where the translation uses other words, the English entry shows the aligned sentence and says so. A wording that changed in only one language is flagged only after it has been checked against the original.'))],
+  [L(l, 'A busca', 'Search'),
+    P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. On the English pages, it reads the official translation.'))],
+  [L(l, 'Os textos', 'The texts'),
+    P_(L(l, 'Coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'))]
+])}`
+    }));
+  }
+
+  // ---- Data and API.
   function dataPage(l) {
-    const files = [['meetings.json', L(l, 'Datas, decisões, Selic, links e situação da tradução', 'Dates, decisions, Selic rate, links and translation status')], ['sentences.csv', L(l, 'Cada frase em português e inglês, com identificador fixo', 'Every sentence in Portuguese and English, with a fixed identifier')], ['context.csv', L(l, 'Indicadores, data de publicação e fonte', 'Indicators, publication date and source')], ['votes.csv', L(l, 'Voto de cada membro em cada reunião', 'Each member’s vote at each meeting')], ['annexes.json', L(l, 'Tabelas e notas dos comunicados, fora da busca e da contagem de frases', 'Statement tables and notes, outside search and sentence counts')], ['terms/index.json', L(l, 'Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)', 'Ready-made timelines, one per entry, in both languages (also as CSV)')], [`changes/${ms[last].meeting}.json`, L(l, 'Comparação de cada comunicado com o anterior, frase a frase: igual, mudou, nova, retirada (um arquivo por reunião)', 'Each statement compared with the previous one, sentence by sentence: same, changed, new, removed (one file per meeting)')], ['meta.json', L(l, 'Data de geração, cobertura e licença', 'Generation date, coverage and license')]];
-    const how = L(l, [
-      '<b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda de um comunicado para o seguinte, começa um novo bloco na página do verbete.',
-      `Esta base começa em ${monthYear(ms[0].date, l)}, na ${ordinal(ms[0].meeting, l)} reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.`,
-      'A versão em inglês usa a tradução oficial do Banco Central. Se a expressão está ou não num comunicado, quem diz é o original em português, que prevalece. Quando a tradução usa outras palavras, o verbete em inglês mostra a frase alinhada e avisa. Na API, <code>timeline_en</code> só conta uma ocorrência em inglês se a frase alinhada em português também tiver o termo.',
-      'Quando o comunicado em inglês ainda não saiu, a reunião é publicada em português e marcada como “aguardando tradução oficial”. As linhas do tempo em inglês não contam essa reunião como ausência. Até a tradução sair, os identificadores de frase dessa reunião (<code>text_en_status: pending</code>) são provisórios: podem mudar quando o inglês chegar.',
-      'Avisamos quando a formulação de um verbete mudou em só um dos idiomas apenas depois de revisar o caso contra o original.',
-      'Na página da reunião, cada frase do português é comparada com o comunicado anterior, e essa classificação vale também para a página em inglês, que mostra o texto em inglês das mesmas frases. Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a frase mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases do comunicado for nova, ou se mais da metade das frases do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.',
-      'Esse pareamento é automático, feito só pela semelhança das palavras, sem leitura humana. Ele pode errar quando o Copom divide uma frase em duas ou une duas em uma.',
-      'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”.',
-      'A lista de votantes, a tabela de projeções e suas notas ficam fora da busca e das contagens.',
-      'Os indicadores mostram só o que já estava publicado no dia de cada decisão, com o valor divulgado na época. Estar lado a lado não significa que um causou o outro.',
-      'O desemprego não tem ajuste sazonal. Ele costuma subir no começo do ano e cair no segundo semestre.',
-      'Os textos foram coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.'
-    ], [
-      'A <b>wording</b> is the expression with up to four words before and five after, without crossing punctuation. When it changes from one statement to the next, a new block starts on the entry page.',
-      `This database starts in ${monthYear(ms[0].date, l)}, at the ${ordinal(ms[0].meeting, l)} meeting. An expression in the first statement may be older.`,
-      'The English version uses the central bank’s official translation. Whether an expression is in a statement follows the Portuguese original, which prevails. Where the translation uses other words, the English entry shows the aligned English sentence and says so. In the API, <code>timeline_en</code> counts an English occurrence only if the aligned Portuguese sentence has the term too.',
-      'When the English statement is not out yet, the meeting is published in Portuguese and marked “awaiting the official translation”. English timelines do not count that meeting as an absence. Until the translation is out, the sentence identifiers of that meeting (<code>text_en_status: pending</code>) are provisional: they may change when the English arrives.',
-      'We flag wording that changed in only one language only after checking the case against the original.',
-      'On a meeting page, each Portuguese sentence is compared with the previous statement, and that classification also applies to the English page, which shows the English text of the same sentences. A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar sentence of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the statement’s sentences are new, or more than half of the previous statement’s sentences were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.',
-      'This pairing is automatic, based only on word similarity, with no human reading. It can go wrong when the Copom splits one sentence into two or joins two into one.',
-      'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”.',
-      'The list of voters, the projections table and its notes are not searched or counted.',
-      'Indicators show only what had been published by the day of each decision, with the value released at the time. Appearing side by side does not mean one caused the other.',
-      'Unemployment is not seasonally adjusted. It usually rises early in the year and falls in the second half.',
-      'Texts were collected from the central bank’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'
-    ]);
-    write(PATH.data(l), layout({
-      l, path: PATH.data(l), alt: PATH.data(other(l)), section: 'data',
+    const path = PATH.data(l), J = ['JSON'], JC = ['JSON', 'CSV'];
+    const files = [
+      ['meetings', JC, L(l, 'Data, decisão, Selic, placar e ligação para o original', 'Date, decision, Selic rate, score and link to the original')],
+      ['votes', JC, L(l, 'Voto de cada membro em cada reunião', 'Each member’s vote at each meeting')],
+      ['sentences', JC, L(l, 'Todas as frases, em português e inglês, com identificador fixo', 'Every sentence, in Portuguese and English, with a fixed identifier')],
+      ['terms/index', J, L(l, 'Linha do tempo de cada expressão; cada verbete também em <code>terms/</code>, em JSON e CSV', 'Timeline of each expression; each entry also in <code>terms/</code>, as JSON and CSV')],
+      [`changes/${ms[last].meeting}`, J, L(l, 'Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião', 'Each statement compared with the previous one, sentence by sentence, one file per meeting')],
+      ['context', JC, L(l, 'IPCA e desemprego conhecidos em cada reunião, com data e fonte', 'IPCA inflation and unemployment known at each meeting, with date and source')],
+      ['glossary', JC, L(l, 'Definições e fontes do glossário', 'Glossary definitions and sources')],
+      ['annexes', JC, L(l, 'Tabelas e notas dos comunicados, fora da busca e da contagem de frases', 'Statement tables and notes, outside search and sentence counts')],
+      ['notes', JC, L(l, 'Notas do Macrolexicon sobre um verbete', 'Macrolexicon notes on an entry')],
+      ['reviewed', JC, L(l, 'Mudanças num só idioma, revisadas contra o original', 'One-language changes, checked against the original')],
+      ['meta', J, L(l, 'Data de atualização, cobertura e licença', 'Update date, coverage and license')]];
+    const code = l === 'pt' ? `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nfrases = pd.read_csv(base + "sentences.csv")\nfrases[frases.text_pt.str.contains("hiato do produto")]` : `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nsentences = pd.read_csv(base + "sentences.csv")\nsentences[sentences.text_en.str.contains("output gap", na=False)]`;
+    write(path, layout({
+      l, path, alt: PATH.data(other(l)), section: 'data',
       title: L(l, 'Dados abertos e API | Macrolexicon', 'Open data and API | Macrolexicon'),
-      desc: L(l, 'Arquivos estáticos com as frases, reuniões, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, indicators and timelines of Copom statements, under the ODbL license.'),
+      desc: L(l, 'Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, votes, indicators and timelines of Copom statements, under the ODbL license.'),
       scripts: ['assets/copy.js'],
-      body: root => `<div class="head wrap col"><h1>${L(l, 'Dados abertos e API', 'Open data and API')}</h1><p class="sum">${L(l, 'O site lê os mesmos arquivos que você pode usar. São arquivos estáticos, sem chave de acesso. O caminho <code>/v1/</code> só muda se o formato mudar.', 'This site reads the same files you can use. They are static files, with no access key. The <code>/v1/</code> path changes only if the format does.')}</p></div>
-<section class="paper"><div class="col"><table class="api"><tbody>${files.map(([f, t]) => `<tr><td><a href="${root}v1/${f}">/v1/${f}</a></td><td>${t}</td></tr>`).join('')}</tbody></table>
-<pre id="code">import pandas as pd
-base = "${ORIGIN}/v1/"
-s = pd.read_csv(base + "sentences.csv")
-s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]]</pre>
+      body: root => `<div class="head wrap"><h1>${L(l, 'Dados e API', 'Data and API')}</h1><p class="sum">${L(l, 'Os mesmos arquivos que o site usa, abertos e sem cadastro. Baixe ou leia direto do seu código.', 'The same files the site uses, open and with no sign-up. Download them or read them straight from your code.')}</p></div>
+<section class="paper"><div class="wrap files"><h2>${L(l, 'Arquivos', 'Files')}</h2>
+<table class="api"><thead><tr><th scope="col">${L(l, 'Arquivo', 'File')}</th><th scope="col">${L(l, 'O que traz', 'What it has')}</th><th scope="col">${L(l, 'Baixar', 'Download')}</th></tr></thead><tbody>${files.map(([f, fmt, t]) => `<tr><th scope="row">${f}</th><td>${t}</td><td class="dl">${fmt.map(x => `<a href="${root}v1/${f}.${x.toLowerCase()}" aria-label="${f}.${x.toLowerCase()}">${x}</a>`).join('')}</td></tr>`).join('')}</tbody></table>
+<h2>${L(l, 'Usar no código', 'Use it in code')}</h2>
+<pre id="code">${h(code)}</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
-<p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p>
-<p>${L(l, `Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. A base é aberta, sob a licença <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. Não use a logomarca do Banco Central.`, `Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. The database is open under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> license: use it freely, credit the source and keep open any derived database you publish. Do not use the central bank’s logo.`)}</p>
-<h2 id="como-ler">${L(l, 'Como ler', 'How to read this')}</h2><ul class="how">${how.map(x => `<li>${x}</li>`).join('')}</ul>
-<p>${L(l, `Gerado em ${fullDate(generated, l)}.`, `Generated on ${fullDate(generated, l)}.`)}</p></div></section>`
+<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key.')}</p>
+<p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p></div></section>
+${qa([
+  [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
+  [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
+  [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
+  [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`))]
+])}`
+    }));
+  }
+
+  // ---- About.
+  function aboutPage(l) {
+    const path = PATH.about(l);
+    write(path, layout({
+      l, path, alt: PATH.about(other(l)), section: 'about',
+      title: L(l, 'Sobre | Macrolexicon', 'About | Macrolexicon'),
+      desc: L(l, 'O que é o Macrolexicon, de onde vêm os textos, quem faz e como citar.', 'What Macrolexicon is, where the texts come from, who makes it and how to cite it.'),
+      body: root => `<div class="head wrap"><h1>${L(l, 'Sobre', 'About')}</h1><p class="sum">${L(l, 'O Macrolexicon mostra quando cada expressão entrou, mudou e saiu dos comunicados do Copom.', 'Macrolexicon shows when each expression entered, changed and left the Copom’s statements.')}</p></div>
+${qa([
+  [L(l, 'Para que serve', 'What it is for'),
+    P_(L(l, `Quem acompanha juros no Brasil lê cada comunicado procurando o que mudou. O site guarda essa memória: são ${N} comunicados, de ${monthYear(first.date, l)} até hoje, em português e na tradução oficial em inglês.`, `People who follow Brazilian interest rates read each statement looking for what changed. This site keeps that memory: ${N} statements, from ${monthYear(first.date, l)} to today, in Portuguese and in the official English translation.`)),
+    P_(L(l, 'É gratuito e pensado para jornalistas, pesquisadores e investidores.', 'It is free and made for journalists, researchers and investors.'))],
+  [L(l, `Por que desde ${first.date.slice(0, 4)}?`, `Why from ${first.date.slice(0, 4)}?`),
+    P_(L(l, `Em ${monthYear(first.date, l)}, na ${ordinal(first.meeting, l)} reunião, o comunicado deixou de ser uma nota de poucas frases e passou a trazer cenário, projeções e riscos. É a partir daí que os textos podem ser comparados.`, `In ${monthYear(first.date, l)}, at the ${ordinal(first.meeting, l)} meeting, the statement stopped being a note of a few sentences and began to set out the outlook, projections and risks. From then on, the texts can be compared.`)),
+    P_(L(l, 'Uma expressão que já estava no primeiro comunicado pode ser mais antiga.', 'An expression already in the first statement may be older.'))],
+  [L(l, 'De onde vêm os textos', 'Where the texts come from'),
+    P_(L(l, 'Do Banco Central do Brasil, sem correção. Cada reunião traz o comunicado completo, a decisão e os votos, com ligação para o original. Se houver diferença entre os idiomas, vale o português.', 'From the Banco Central do Brasil, uncorrected. Each meeting has the full statement, the decision and the votes, with a link to the original. Where the languages differ, the Portuguese prevails.'))],
+  [L(l, 'Quem faz', 'Who makes it'),
+    P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador em inteligência artificial. Bacharel e mestre em Linguística (Unicamp) e doutor em Ciências (USP), tem formação em ciência de dados voltada para o mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is an artificial intelligence researcher. He holds a bachelor’s and a master’s degree in Linguistics (Unicamp) and a doctorate in Sciences (USP), and has training in data science for the financial market. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
+    P_(L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil.', 'An independent project, not affiliated with the Banco Central do Brasil.'))],
+  [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
+  [L(l, 'Encontrou um erro?', 'Found a mistake?'), P_(L(l, 'Escreva para <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, com a data da reunião e a frase.', 'Write to <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, with the meeting date and the sentence.'))]
+])}`
     }));
   }
 
   for (const l of LANGS) {
-    home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l);
+    home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
   }
@@ -688,7 +756,7 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
   fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
     body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
   // Sitemap with the language pairs. The search page is left out.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

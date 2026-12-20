@@ -13,9 +13,13 @@ Abra http://localhost:8000. As páginas são HTML estático gerado por `node bui
 |---|---|---|
 | início | `/` | `/en/` |
 | verbete | `/verbete/hiato-do-produto/` | `/en/term/output-gap/` |
+| reuniões (lista) | `/reuniao/` | `/en/meeting/` |
 | reunião | `/reuniao/283/` | `/en/meeting/283/` |
 | busca | `/busca/?q=petróleo` | `/en/search/?q=oil` |
-| dados abertos e como ler | `/dados/` | `/en/data/` |
+| glossário | `/glossario/` | `/en/glossary/` |
+| como ler | `/como-ler/` | `/en/how-to-read/` |
+| dados e API | `/dados/` | `/en/data/` |
+| sobre | `/sobre/` | `/en/about/` |
 
 Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. No início, com JavaScript, as linhas do mapa abrem no lugar e a busca mostra o resultado dentro do mapa, guardando a busca no endereço (`/?q=`); sem JavaScript, cada linha leva ao verbete e a busca vai para `/busca/` (`site/assets/home.js`). CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
 
@@ -35,6 +39,7 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `changes/<n>.json` | meeting, date, previous_meeting, previous_date, language (pt), similarity, threshold, restructured, counts (sentences, previous_sentences, same, changed, new, removed), pairs (status, sentence_id, part, previous_sentence_id, previous_part, similarity, text_en_changed) |
 | `meta.json` | versão, data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
+| `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, e a busca que conta o termo que não é verbete). Sem fonte, o build avisa |
 | `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
 | `annexes` (.json, .csv) | id, meeting, date, type (table, note, translation_note, other), order (só no JSON), caption_pt, caption_en, text_pt, text_en, rows_pt, rows_en (só no JSON). O que vem depois dos votantes: tabela, notas, aviso de tradução e, em 200 e 223, aviso da ata e contato da assessoria. Fica fora da busca, das linhas do tempo e da contagem de frases. No CSV, a tabela vem em `text_*`, uma linha por linha, células separadas por " \| " |
 

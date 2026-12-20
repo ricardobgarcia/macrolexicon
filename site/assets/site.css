@@ -256,14 +256,37 @@ code{font-size:.95em}
 .results-meeting mark{background:var(--hl);color:inherit;font-weight:600;padding:0 2px}
 .hero .band{margin-top:6px}
 
-/* Open data page */
-.api{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:16px}
-.api td{border-top:1px solid var(--linew);padding:10px 12px 10px 0;vertical-align:top}
-.api td:first-child{width:44%;overflow-wrap:anywhere}
-.api a{min-height:44px;display:inline-flex;align-items:center}
-pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14px;line-height:1.5;margin:0 0 10px;overflow-x:auto}
-.paper>.col>p{margin:16px 0;max-width:68ch}
-.how{padding-left:20px}.how li{margin-bottom:10px;max-width:70ch}
+/* Data and API: files table and code */
+.files{padding-top:28px;padding-bottom:8px}
+.files h2{font-size:28px;font-weight:600;margin:0 0 10px}
+.files h2:not(:first-child){margin-top:32px}
+.api{width:100%;border-collapse:collapse;margin:0 0 8px}
+.api thead th{font-size:15px;font-weight:400;color:var(--tx2w);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--bg)}
+.api tbody th,.api td{text-align:left;vertical-align:baseline;padding:8px 12px 8px 0;border-bottom:1px solid #dbe5ec}
+.api tbody th{font-weight:600;overflow-wrap:anywhere}
+.api .dl{white-space:nowrap}
+.api .dl a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;margin-right:10px}
+@media(max-width:759px){
+ .api thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .api,.api tbody{display:block}
+ .api tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:10px 0;border-bottom:1px solid #dbe5ec}
+ .api tbody th,.api td{display:block;padding:0;border:0}
+ .api td:not(.dl){grid-column:1/-1;grid-row:2;color:var(--tx2w)}
+ .api .dl{grid-column:2;grid-row:1;text-align:right}
+ .api .dl a{min-height:32px}
+}
+pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-size:15px;line-height:1.6;margin:0 0 12px;overflow-x:auto;max-width:760px}
+.files>p{margin:12px 0;max-width:68ch}
+
+/* Text pages: a label on the left, our text on the right */
+.qas{padding-top:8px;padding-bottom:36px}
+.qa{border-top:1px solid var(--linew);padding:20px 0 22px}
+.qa h2{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 8px}
+.qa p{max-width:66ch;margin:0 0 12px}.qa p:last-child{margin-bottom:0}
+.qa a{color:var(--bg)}
+.demo{display:inline-block;background:var(--bg);border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.demo .strip{width:292px;max-width:60vw}
+@media(min-width:760px){.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px}.qa h2{margin:0}}
 
 /* Footer */
 .foot{font-size:15px;color:var(--tx2);padding:28px 0 36px;border-top:1px solid var(--line)}
