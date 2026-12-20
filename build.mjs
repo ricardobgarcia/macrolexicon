@@ -4,7 +4,22 @@ import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages } from './pages.mjs';
 const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE } = globalThis.Timeline;
-const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
+// CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
+function parseCsv(t) {
+  const rows = [[]]; let f = '', i = 0, quoted = false;
+  for (t = t.replace(/^\uFEFF/, ''); i < t.length; i++) {
+    const c = t[i];
+    if (quoted) { if (c === '"' && t[i + 1] === '"') { f += '"'; i++; } else if (c === '"') quoted = false; else f += c; }
+    else if (c === '"' && f === '') quoted = true;
+    else if (c === ',') { rows.at(-1).push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; rows.at(-1).push(f); f = ''; rows.push([]); }
+    else f += c;
+  }
+  if (quoted) throw Error('CSV: unclosed quote');
+  if (f !== '' || rows.at(-1).length) rows.at(-1).push(f);
+  return rows.filter(r => r.length > 1 || (r.length === 1 && r[0] !== ''));
+}
+const csv = f => { const [h, ...l] = parseCsv(fs.readFileSync(f, 'utf8')); for (const c of l) if (c.length !== h.length) throw Error(`${f}: ${c.length} fields, expected ${h.length}: ${c.join(',')}`); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
 const out = 'site/v1/', json = (f, o) => fs.writeFileSync(out + f, JSON.stringify(o, null, 1) + '\n');
@@ -89,8 +104,12 @@ for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting)
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.
 const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({ term: r.term, meeting: +r.meeting, status: r.status })) : [];
 for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
+// notes.csv: our own notes on an entry, for a run of meetings (slug, from, to, note_pt, note_en). Shown on the entry page;
+// the timeline does not change.
+const notes = fs.existsSync('notes.csv') ? csv('notes.csv').map(n => ({ slug: n.slug, from: +n.from, to: +n.to, note_pt: n.note_pt, note_en: n.note_en })) : [];
+for (const n of notes) if (!TERMS.some(t => t.slug === n.slug) || !meetings.some(m => m.meeting === n.from) || !meetings.some(m => m.meeting === n.to) || n.from > n.to || !n.note_pt || !n.note_en) throw Error('notes.csv: bad row ' + JSON.stringify(n));
 const pending = [], seen = new Set(), built = [];
-for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes, notes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
 // The CSV has no rows (the table is in text, one line per row, cells split by " | "); captions are one line each.
 json('omitted.json', omitted);
 fs.writeFileSync(out + 'omitted.csv', toCsv(omitted.map(({ rows_pt, rows_en, ...x }) => ({ ...x, order: undefined, caption_pt: x.caption_pt?.join('\n'), caption_en: x.caption_en?.join('\n') })).map(({ order, ...x }) => x)));
@@ -138,4 +157,4 @@ json('meta.json', { version: '1', status: 'preview', generated_on: generated, do
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, omitted }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, omitted, notes }), 'pages');

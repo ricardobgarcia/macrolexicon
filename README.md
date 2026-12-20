@@ -35,6 +35,7 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `changes/<n>.json` | meeting, date, previous_meeting, previous_date, language (pt), similarity, threshold, restructured, counts (sentences, previous_sentences, same, changed, new, removed), pairs (status, sentence_id, part, previous_sentence_id, previous_part, similarity, text_en_changed) |
 | `meta.json` | versão, data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
+| `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
 | `omitted` (.json, .csv) | id, meeting, date, type (table, note, translation_note, other), order (só no JSON), caption_pt, caption_en, text_pt, text_en, rows_pt, rows_en (só no JSON). O que vem depois dos votantes: tabela, notas, aviso de tradução e, em 200 e 223, aviso da ata e contato da assessoria. Fica fora da busca, das linhas do tempo e da contagem de frases. No CSV, a tabela vem em `text_*`, uma linha por linha, células separadas por " \| " |
 
 Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent e, só em inglês, pending_translation.

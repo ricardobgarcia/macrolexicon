@@ -241,3 +241,7 @@ pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14p
 .omitted th{font-weight:600}
 .omitted p[data-type]{font-family:var(--serif);font-size:16px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
 .otype{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--tx2w)}
+
+/* Our own note on an entry (notes.csv): sans, never serif */
+.enote{margin:12px 0;padding:10px 12px;border-left:3px solid var(--sky2);background:#f2f7fb;color:#0a2540;font-size:16px}
+.enote b{display:block;font-size:14px;font-weight:600;color:var(--tx2w)}

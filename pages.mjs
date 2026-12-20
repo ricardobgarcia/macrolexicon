@@ -234,7 +234,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, omitted }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, omitted, notes }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -353,6 +353,8 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       if (lo < Math.min(A, B)) extra.push(L(l, `mínimo de ${pct(lo, l)}`, `a low of ${pct(lo, l)}`));
       return L(l, `Selic de ${pct(A, l)} a ${pct(B, l)}`, `Selic from ${pct(A, l)} to ${pct(B, l)}`) + (extra.length ? L(l, ', com ', ', with ') + list(extra, l) : '');
     };
+    // Our notes (notes.csv) on every block that overlaps their meetings.
+    const noteFor = k => notes.filter(x => x.slug === T.t.slug && x.from <= ms[k.b].meeting && x.to >= ms[k.a].meeting).map(x => `<p class="enote"><b>${L(l, 'Nota do Macrolexicon', 'Macrolexicon note')}</b> ${h(x['note_' + l])}</p>`).join('');
     const block = (k, root) => {
       const n = k.b - k.a + 1, head = `<div class="bhead"><h3>${period(ms[k.a].date, ms[k.b].date, n, l)}</h3>${k.type === 'on' ? `<span>${statements(n, l)}</span>` : ''}</div>`;
       if (k.type === 'pending') return `<div class="block">${head}<p>${L(l, 'Aguardando tradução oficial.', 'Awaiting the official English translation.')}</p></div>`;
@@ -369,7 +371,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
         qs.push(`<p class="quote">${shared(all)}</p>`);
       }
       const only = d.changed_only_in_translation.includes(r.meeting) ? L(l, 'A formulação mudou só na tradução oficial.', 'The wording changed only in the official translation.') : d.changed_only_in_original.includes(r.meeting) ? L(l, 'A formulação mudou só no original em português.', 'The wording changed only in the Portuguese original.') : '';
-      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0]?.sentence_id ?? p.other[0]}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div>${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}<p class="sel">${selicNote(k.a, k.b)}</p><p class="src"><a href="${root + PATH.meeting(l, r.meeting)}#${p.occurrences[0]?.sentence_id ?? p.other[0]}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a><a href="${h(r['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
     };
     const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
     const related = T.t.related.map(s => terms.find(x => x.t.slug === s));
