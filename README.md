@@ -3,6 +3,9 @@
 Linha do tempo das expressões usadas nos comunicados do Copom, em português e inglês, com dados abertos em `site/v1/`.
 *Timeline of the expressions used in Copom statements, in Portuguese and English, with open data in `site/v1/`.*
 
+O código foi escrito com auxílio do Claude Code; os dados foram conferidos com as fontes originais.
+*The code was written with the help of Claude Code; the data were checked against the original sources.*
+
 ## Ver no computador
 
     python3 -m http.server -d site
