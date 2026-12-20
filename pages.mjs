@@ -191,7 +191,8 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   const has = (r, l) => l === 'pt' || r.text_en_status === 'available';
   const text = (s, l) => s['text_' + l].normalize('NFC');
   // The comparison published in /v1/changes/, made once by build.mjs.
-  const comparison = (i, l) => changes.get(ms[i].meeting)[l];
+  // One classification, the Portuguese one, for both languages. In English it needs the previous statement in English too.
+  const comparison = (i, l) => l === 'pt' || (i > 0 && has(ms[i - 1], 'en')) ? changes.get(ms[i].meeting) : null;
   const I = {};
   for (const T of terms) for (const l of LANGS) I[T.t.slug + l] = info(T[l]);
   const name = (T, l) => T.t[l].name;
@@ -339,7 +340,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const r = ms[i], prev = ms[i - 1], next = ms[i + 1], path = PATH.meeting(l, r.meeting), own = has(r, l), tl = own ? l : 'pt';
     const S = byMeeting.get(r.meeting), c = own ? comparison(i, l) : null;
     // Comparison units: Portuguese sentences split by the Portuguese alone (see units in timeline.js).
-    const U = c ? c.items.map(o => o.unit) : units(S, tl), total = U.length, changed = c ? total - c.counts.same : 0;
+    const U = c ? c.items.map(o => o.unit) : units(S, 'pt'), total = U.length, changed = c ? total - c.counts.same : 0;
     const dec = { hold: L(l, 'mantida em', 'held at'), cut: L(l, 'reduzida para', 'cut to'), raise: L(l, 'elevada para', 'raised to') }[r.decision];
     const since = prev && (prev.date.slice(0, 4) === r.date.slice(0, 4) ? month(prev.date, l) : monthYear(prev.date, l));
     const mon = d => cap(d.slice(0, 4) === r.date.slice(0, 4) || d === r.date ? month(d, l) : monthYear(d, l));
@@ -348,7 +349,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const flag = new Map(c ? c.items.map(o => [o.unit.key, o]) : []);
     // Paragraph name: its first words, up to about 18 letters, never ending on an article, preposition or conjunction.
     const SMALL = new Set('a o as os e de da do das dos em no na nos nas para por pelo pela com ao aos um uma que the of to and an in on for with by as at that'.split(' '));
-    const label = us => { const w = us[0].text.normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
+    const label = us => { const w = (l === 'pt' ? us[0].text : text(sent.get(us[0].sentence_id), tl)).normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
     const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
     const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}.`;
@@ -367,12 +368,21 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
         `O texto foi reestruturado: ${c.counts.new} das ${total} frases são novas e ${c.counts.removed} frases do comunicado de ${since} foram retiradas. Por isso, esta página não mostra o antes e depois frase a frase. Compare o <a href="#comunicado">comunicado completo</a> com o <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">de ${since}</a>.`,
         `The text was restructured: ${c.counts.new} of the ${total} sentences are new and ${c.counts.removed} sentences of the ${cap(since)} statement were removed. So this page does not show a sentence-by-sentence before and after. Compare the <a href="#comunicado">full statement</a> with <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">the one of ${cap(since)}</a>.`)}</p></div>`;
       const nth = p => L(l, `${p}º parágrafo`, `Paragraph ${p}`), out = [];
+      // Portuguese shows the compared sentences; English shows the English text of the same sentences, or the whole
+      // paragraph where the English divides it differently (each pair of entries once).
+      const tx = u => (l === 'pt' ? u.text : text(sent.get(u.sentence_id), 'en')).normalize('NFC').replace(/^·\s*/, '');
+      const whole = (...us) => l === 'en' && us.some(u => u?.part) ? `<p class="when">${'Whole paragraph: the English divides it differently from the Portuguese.'}</p>` : '';
+      const seen = new Set(), once = k => l === 'pt' || (!seen.has(k) && seen.add(k));
       for (const o of c.items.filter(o => o.changed)) {
         const cur = o.unit;
-        if (o.pair) { const ops = diffWords(o.pair.text, cur.text); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
-        else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p><p class="quote"><strong class="ins">${h(cur.text.normalize('NFC').replace(/^·\s*/, ''))}</strong></p></div>`);
+        if (!once(cur.sentence_id + '|' + (o.pair?.sentence_id ?? ''))) continue;
+        if (o.pair) {
+          const enSame = o.en_changed === false, note = enSame ? `<p class="when">${L(l, 'A tradução oficial em inglês desta frase não mudou.', 'The Portuguese original changed; the official English translation of this sentence did not.')}</p>` : '';
+          if (enSame && l === 'en') out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="quote">${h(tx(cur))}</p></div>`);
+          else { const ops = diffWords(tx(o.pair), tx(cur)); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
+        } else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p>${whole(cur)}<p class="quote">${whole(cur) ? h(tx(cur)) : `<strong class="ins">${h(tx(cur))}</strong>`}</p></div>`);
       }
-      for (const u of c.removed) out.push(`<div class="item"><h3>${nth(u.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p><p class="quote before"><span class="del">${h(u.text.normalize('NFC').replace(/^·\s*/, ''))}</span></p></div>`);
+      for (const u of c.removed) { if (!once('-' + u.sentence_id)) continue; out.push(`<div class="item"><h3>${nth(u.paragraph)} ${L(l, 'de', 'of')} ${since}</h3><p class="when">${mon(prev.date)}: ${L(l, 'frase retirada', 'sentence removed')}</p>${whole(u)}<p class="quote before">${whole(u) ? h(tx(u)) : `<span class="del">${h(tx(u))}</span>`}</p></div>`); }
       return out.length ? `<h2>${L(l, 'O que foi reescrito', 'What was rewritten')}</h2>${out.join('')}` : '';
     };
     const continued = root => { const xs = mv.continued.map(T => ({ T, n: I[T.t.slug + l].run(i), ch: I[T.t.slug + l].P[i].state === 'changed' })).sort((a, b) => b.n - a.n || name(a.T, l).localeCompare(name(b.T, l), l));

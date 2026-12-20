@@ -70,19 +70,31 @@ for (const t of TERMS) {
   built.push({ t, pt, en, d });
   if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d), p.length ? 'PENDING ' + p.map(x => x.meeting + ':' + x.side).join(' ') : ''); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
 }
-// changes/<meeting>.json: each statement compared with the previous one, sentence by sentence, in each language (compare in timeline.js).
-// Statuses: same, changed, new, removed. null where there is no previous statement or no text in that language yet.
-// Portuguese sentences are split by the Portuguese alone: a paragraph kept whole in sentences.json (unit: paragraph)
-// is compared sentence by sentence, each identified by its sentence_id and part (1, 2…).
+// changes/<meeting>.json: each statement compared with the previous one, sentence by sentence (compare in timeline.js).
+// One classification, the Portuguese one, for both languages: same, changed, new, removed. Portuguese sentences are split
+// by the Portuguese alone: a paragraph kept whole in sentences.json (unit: paragraph) is compared sentence by sentence,
+// each identified by its sentence_id and part (1, 2…). text_en_changed says whether the English text of the same
+// sentences changed too (for a whole paragraph, the whole English paragraph); null where it cannot be told.
 const byMeeting = new Map(meetings.map(r => [r.meeting, sentences.filter(f => f.meeting === r.meeting)])), changes = new Map();
+const sentById = new Map(sentences.map(f => [f.id, f])), plainEn = id => sentById.get(id).text_en?.normalize('NFC').replace(/^·\s*/, '').replace(/\s+/g, ' ').trim();
 meetings.forEach((r, i) => {
-  const p = meetings[i - 1], ok = (m, l) => l === 'pt' || m.text_en_status === 'available', c = {};
-  for (const l of ['pt', 'en']) c[l] = p && ok(p, l) && ok(r, l) ? compare(units(byMeeting.get(p.meeting), l), units(byMeeting.get(r.meeting), l)) : null;
+  const p = meetings[i - 1], c = p ? compare(units(byMeeting.get(p.meeting), 'pt'), units(byMeeting.get(r.meeting), 'pt')) : null;
+  if (c) {
+    const en = r.text_en_status === 'available' && p.text_en_status === 'available';
+    for (const o of c.items) {
+      if (!en || !o.pair) { o.en_changed = null; continue; }
+      const differ = plainEn(o.unit.sentence_id) !== plainEn(o.pair.sentence_id);
+      if (o.status === 'changed' || (!o.unit.part && !o.pair.part)) { o.en_changed = differ; continue; }
+      // A part of a whole paragraph: the English can be compared only if the whole entry is unchanged, part by part, from one entry.
+      const mine = c.items.filter(x => x.unit.sentence_id === o.unit.sentence_id), from = new Set(mine.map(x => x.pair?.sentence_id));
+      o.en_changed = mine.every(x => x.status === 'same') && from.size === 1 && c.removed.every(u => u.sentence_id !== o.pair.sentence_id) ? differ : null;
+    }
+  }
   changes.set(r.meeting, c);
-  const side = x => x && { restructured: x.restructured, counts: x.counts,
-    pairs: [...x.items.map(o => ({ status: o.status, sentence_id: o.unit.sentence_id, part: o.unit.part, previous_sentence_id: o.pair?.sentence_id ?? null, previous_part: o.pair?.part ?? null, similarity: o.similarity })),
-      ...x.removed.map(u => ({ status: 'removed', sentence_id: null, part: null, previous_sentence_id: u.sentence_id, previous_part: u.part, similarity: null }))] };
-  json(`changes/${r.meeting}.json`, { meeting: r.meeting, date: r.date, previous_meeting: p?.meeting ?? null, previous_date: p?.date ?? null, similarity: 'dice_words', threshold: SIMILARITY, pt: side(c.pt), en: side(c.en) });
+  json(`changes/${r.meeting}.json`, { meeting: r.meeting, date: r.date, previous_meeting: p?.meeting ?? null, previous_date: p?.date ?? null, language: 'pt', similarity: 'dice_words', threshold: SIMILARITY,
+    restructured: c ? c.restructured : null, counts: c ? c.counts : null,
+    pairs: c ? [...c.items.map(o => ({ status: o.status, sentence_id: o.unit.sentence_id, part: o.unit.part, previous_sentence_id: o.pair?.sentence_id ?? null, previous_part: o.pair?.part ?? null, similarity: o.similarity, text_en_changed: o.en_changed })),
+      ...c.removed.map(u => ({ status: 'removed', sentence_id: null, part: null, previous_sentence_id: u.sentence_id, previous_part: u.part, similarity: null, text_en_changed: null }))] : [] });
 });
 const generated = process.env.DATE || new Date().toISOString().slice(0, 10);
 json('meta.json', { version: '1', status: 'preview', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });

@@ -3,632 +3,360 @@
  "date": "2022-09-21",
  "previous_meeting": 248,
  "previous_date": "2022-08-03",
+ "language": "pt",
  "similarity": "dice_words",
  "threshold": 0.5,
- "pt": {
-  "restructured": true,
-  "counts": {
-   "sentences": 26,
-   "previous_sentences": 33,
-   "same": 6,
-   "changed": 15,
-   "new": 5,
-   "removed": 12
-  },
-  "pairs": [
-   {
-    "status": "changed",
-    "sentence_id": "st249-p01-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p01-s01",
-    "previous_part": null,
-    "similarity": 0.737
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p02-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p02-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p03-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p03-s01",
-    "previous_part": null,
-    "similarity": 0.651
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p03-s02",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p04-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p04-s01",
-    "previous_part": null,
-    "similarity": 0.667
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p05-s01",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p06-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p06-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p07-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p07-s01",
-    "previous_part": null,
-    "similarity": 0.87
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s01",
-    "previous_part": null,
-    "similarity": 0.971
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s03",
-    "previous_part": null,
-    "similarity": 0.955
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s04",
-    "previous_part": null,
-    "similarity": 0.85
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s04",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s05",
-    "previous_part": null,
-    "similarity": 0.9
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s05",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s06",
-    "previous_part": null,
-    "similarity": 0.85
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s06",
-    "part": null,
-    "previous_sentence_id": "st248-p10-s02",
-    "previous_part": null,
-    "similarity": 0.602
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p08-s07",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p08-s08",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s09",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p09-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s02",
-    "previous_part": null,
-    "similarity": 0.809
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s03",
-    "previous_part": null,
-    "similarity": 0.667
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s04",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s06",
-    "previous_part": null,
-    "similarity": 0.882
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p10-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s01",
-    "previous_part": null,
-    "similarity": 0.833
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p10-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s02",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p10-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s03",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p11-s01",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p11-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p12-s02",
-    "previous_part": null,
-    "similarity": 0.912
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p11-s03",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p03-s02",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p05-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s02",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s07",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s08",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p09-s04",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p09-s05",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p10-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p12-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s02",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s03",
-    "previous_part": null,
-    "similarity": null
-   }
-  ]
+ "restructured": true,
+ "counts": {
+  "sentences": 26,
+  "previous_sentences": 33,
+  "same": 6,
+  "changed": 15,
+  "new": 5,
+  "removed": 12
  },
- "en": {
-  "restructured": true,
-  "counts": {
-   "sentences": 26,
-   "previous_sentences": 33,
-   "same": 5,
-   "changed": 17,
-   "new": 4,
-   "removed": 11
+ "pairs": [
+  {
+   "status": "changed",
+   "sentence_id": "st249-p01-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p01-s01",
+   "previous_part": null,
+   "similarity": 0.737,
+   "text_en_changed": true
   },
-  "pairs": [
-   {
-    "status": "changed",
-    "sentence_id": "st249-p01-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p01-s01",
-    "previous_part": null,
-    "similarity": 0.774
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p02-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p02-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p03-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p03-s01",
-    "previous_part": null,
-    "similarity": 0.667
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p03-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p03-s02",
-    "previous_part": null,
-    "similarity": 0.512
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p04-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p04-s01",
-    "previous_part": null,
-    "similarity": 0.636
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p05-s01",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p06-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p06-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p07-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p07-s01",
-    "previous_part": null,
-    "similarity": 0.85
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s01",
-    "previous_part": null,
-    "similarity": 0.968
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p08-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s03",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s04",
-    "previous_part": null,
-    "similarity": 0.882
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s04",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s05",
-    "previous_part": null,
-    "similarity": 0.889
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s05",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s06",
-    "previous_part": null,
-    "similarity": 0.813
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p08-s06",
-    "part": null,
-    "previous_sentence_id": "st248-p10-s02",
-    "previous_part": null,
-    "similarity": 0.568
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p08-s07",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p08-s08",
-    "part": null,
-    "previous_sentence_id": "st248-p08-s09",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "same",
-    "sentence_id": "st249-p09-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s01",
-    "previous_part": null,
-    "similarity": 1
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s02",
-    "previous_part": null,
-    "similarity": 0.803
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s03",
-    "previous_part": null,
-    "similarity": 0.675
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p09-s04",
-    "part": null,
-    "previous_sentence_id": "st248-p09-s06",
-    "previous_part": null,
-    "similarity": 0.941
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p10-s01",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s01",
-    "previous_part": null,
-    "similarity": 0.793
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p10-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s02",
-    "previous_part": null,
-    "similarity": 0.982
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p10-s03",
-    "part": null,
-    "previous_sentence_id": "st248-p11-s03",
-    "previous_part": null,
-    "similarity": 0.927
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p11-s01",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "changed",
-    "sentence_id": "st249-p11-s02",
-    "part": null,
-    "previous_sentence_id": "st248-p12-s02",
-    "previous_part": null,
-    "similarity": 0.8
-   },
-   {
-    "status": "new",
-    "sentence_id": "st249-p11-s03",
-    "part": null,
-    "previous_sentence_id": null,
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p05-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s02",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s07",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p08-s08",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p09-s04",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p09-s05",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p10-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p12-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s01",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s02",
-    "previous_part": null,
-    "similarity": null
-   },
-   {
-    "status": "removed",
-    "sentence_id": null,
-    "part": null,
-    "previous_sentence_id": "st248-p13-s03",
-    "previous_part": null,
-    "similarity": null
-   }
-  ]
- }
+  {
+   "status": "same",
+   "sentence_id": "st249-p02-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p02-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p03-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p03-s01",
+   "previous_part": null,
+   "similarity": 0.651,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st249-p03-s02",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p04-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p04-s01",
+   "previous_part": null,
+   "similarity": 0.667,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st249-p05-s01",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "same",
+   "sentence_id": "st249-p06-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p06-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p07-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p07-s01",
+   "previous_part": null,
+   "similarity": 0.87,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s01",
+   "previous_part": null,
+   "similarity": 0.971,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s02",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s03",
+   "previous_part": null,
+   "similarity": 0.955,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s03",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s04",
+   "previous_part": null,
+   "similarity": 0.85,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s04",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s05",
+   "previous_part": null,
+   "similarity": 0.9,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s05",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s06",
+   "previous_part": null,
+   "similarity": 0.85,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p08-s06",
+   "part": null,
+   "previous_sentence_id": "st248-p10-s02",
+   "previous_part": null,
+   "similarity": 0.602,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st249-p08-s07",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "same",
+   "sentence_id": "st249-p08-s08",
+   "part": null,
+   "previous_sentence_id": "st248-p08-s09",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "same",
+   "sentence_id": "st249-p09-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p09-s01",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": false
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p09-s02",
+   "part": null,
+   "previous_sentence_id": "st248-p09-s02",
+   "previous_part": null,
+   "similarity": 0.809,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p09-s03",
+   "part": null,
+   "previous_sentence_id": "st248-p09-s03",
+   "previous_part": null,
+   "similarity": 0.667,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p09-s04",
+   "part": null,
+   "previous_sentence_id": "st248-p09-s06",
+   "previous_part": null,
+   "similarity": 0.882,
+   "text_en_changed": true
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p10-s01",
+   "part": null,
+   "previous_sentence_id": "st248-p11-s01",
+   "previous_part": null,
+   "similarity": 0.833,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st249-p10-s02",
+   "part": null,
+   "previous_sentence_id": "st248-p11-s02",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": true
+  },
+  {
+   "status": "same",
+   "sentence_id": "st249-p10-s03",
+   "part": null,
+   "previous_sentence_id": "st248-p11-s03",
+   "previous_part": null,
+   "similarity": 1,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st249-p11-s01",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "changed",
+   "sentence_id": "st249-p11-s02",
+   "part": null,
+   "previous_sentence_id": "st248-p12-s02",
+   "previous_part": null,
+   "similarity": 0.912,
+   "text_en_changed": true
+  },
+  {
+   "status": "new",
+   "sentence_id": "st249-p11-s03",
+   "part": null,
+   "previous_sentence_id": null,
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p03-s02",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p05-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p08-s02",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p08-s07",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p08-s08",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p09-s04",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p09-s05",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p10-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p12-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p13-s01",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p13-s02",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  },
+  {
+   "status": "removed",
+   "sentence_id": null,
+   "part": null,
+   "previous_sentence_id": "st248-p13-s03",
+   "previous_part": null,
+   "similarity": null,
+   "text_en_changed": null
+  }
+ ]
 }
