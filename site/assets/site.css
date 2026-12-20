@@ -399,3 +399,11 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 }
 /* Entry: the glossary definition, under the title */
 .head .def{font-size:16px;color:var(--tx2);max-width:68ch;margin:-4px 0 14px}
+
+/* Share card (site/share/, 1200 x 630, turned into a PNG by tools/share-image.py) */
+.card{width:1200px;height:630px;overflow:hidden;padding:56px 64px;display:flex;flex-direction:column}
+.card .cbrand b{display:block;font-size:30px;font-weight:600}.card .cbrand span{font-size:22px;color:var(--tx2)}
+.card h1{font-weight:300;font-size:64px;line-height:1.05;margin:28px 0 30px}
+.card .cmap .ticks{font-size:17px;height:26px}.card .cmap .ticks .odd{display:inline}
+.card .cmap .strip{height:12px;margin-bottom:6px}
+.card .curl{margin-top:auto;font-size:20px;color:var(--tx2)}

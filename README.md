@@ -76,6 +76,10 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
 - `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto antes dos votantes, salvo o cabeçalho em inglês de 200 a 205, pontuação, tabelas e notas iniciadas por `*`. Depois dos parágrafos de votos, tudo deve estar em `annexes.json` (títulos, células e textos, na mesma ordem): sobrou letra ou algarismo, é erro. Na página em inglês, só conta o contêiner do texto, sem a barra lateral. Usa o Python de `.venv/`, porque importa `collect.py`. Lê `annexes.json`: rode `collect.py --votes` antes, se `raw/` mudou.
 
 
+Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png` e `share-en.png`, 1200 × 630, com as faixas reais do mapa, a partir de `site/share/`) e os ícones (`site/favicon.ico` e `site/assets/apple-touch-icon.png`, a partir de `site/favicon.svg`). Rode depois do gerador, quando o mapa mudar:
+
+    .venv/bin/python tools/share-image.py
+
 ## Reuso e licença
 
 - O Banco Central permite reproduzir o conteúdo do site no todo ou em parte, com integridade preservada e fonte citada ([termos](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade)). Não use a logomarca.

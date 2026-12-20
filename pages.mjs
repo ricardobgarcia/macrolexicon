@@ -31,7 +31,8 @@ const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
-const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'pt'];
+const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'share', 'pt'];
+const SHARE_ALT = { pt: 'Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.', en: 'Macrolexicon: since when has the Copom said that? Bands with the expressions in Copom statements since 2016.' };
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
 
@@ -208,7 +209,7 @@ const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.
 function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false }) {
   const root = abs ? '/' : '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
   const menu = MENU.map(([k, pt, en]) => { const p = PATH[k](l), cur = k === section ? (p === path ? ' aria-current="page"' : ' aria-current="true"') : ''; return `<a href="${root + p}"${cur}>${L(l, pt, en)}</a>`; }).join('');
-  const langLink = k => { const p = k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}" aria-label="${k === 'pt' ? 'Português' : 'English'}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`; };
+  const langLink = k => { const p = k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}<span class="sr"> – ${k === 'pt' ? 'Português' : 'English'}</span></a>`; };
   const alts = alt == null ? '' : LANGS.map(k => `<link rel="alternate" hreflang="${HTML_LANG[k]}" href="${url(k === l ? path : alt)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${url(l === 'pt' ? path : alt)}">`;
   return `<!DOCTYPE html>
 <html lang="${HTML_LANG[l]}">
@@ -223,6 +224,14 @@ ${alts}
 <meta property="og:description" content="${h(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${L(l, 'pt_BR', 'en_US')}">
+<meta property="og:image" content="${ORIGIN}/assets/share-${l}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${h(SHARE_ALT[l])}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${root}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preload" href="${root}fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css">
 </head>
@@ -708,7 +717,7 @@ ${qa([
 <section class="paper"><div class="wrap files"><h2>${L(l, 'Arquivos', 'Files')}</h2>
 <table class="api"><thead><tr><th scope="col">${L(l, 'Arquivo', 'File')}</th><th scope="col">${L(l, 'O que traz', 'What it has')}</th><th scope="col">${L(l, 'Baixar', 'Download')}</th></tr></thead><tbody>${files.map(([f, fmt, t]) => `<tr><th scope="row">${f}</th><td>${t}</td><td class="dl">${fmt.map(x => `<a href="${root}v1/${f}.${x.toLowerCase()}" aria-label="${f}.${x.toLowerCase()}">${x}</a>`).join('')}</td></tr>`).join('')}</tbody></table>
 <h2>${L(l, 'Usar no código', 'Use it in code')}</h2>
-<pre id="code">${h(code)}</pre>
+<pre id="code" tabindex="0" role="region" aria-label="${L(l, 'Exemplo em Python', 'Python example')}">${h(code)}</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
 <p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key.')}</p>
 <p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p></div></section>
@@ -752,6 +761,16 @@ ${qa([
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
   }
+  // Share image source: a 1200 x 630 card per language with the real bands of the map, turned into
+  // site/assets/share-<lang>.png by tools/share-image.py. Not indexed, not in the sitemap.
+  for (const l of LANGS) {
+    const rows = terms.map(T => ({ T, X: I[T.t.slug + l] })), g = X => X.status === 'left' ? 0 : 1, k = X => X.status === 'left' ? X.exit : X.since ?? 0;
+    rows.sort((a, b) => g(a.X) - g(b.X) || k(a.X) - k(b.X) || b.X.present - a.X.present);
+    fs.mkdirSync(SITE + 'share/' + l, { recursive: true });
+    fs.writeFileSync(SITE + `share/${l}/index.html`, `<!DOCTYPE html><html lang="${HTML_LANG[l]}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Macrolexicon</title><link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="card"><div class="cbrand"><b>Macrolexicon</b><span>${SUBTITLE[l]}</span></div><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
+<div class="cmap">${ticks(ms)}${rows.map(o => strip(o.X)).join('')}</div><p class="curl">macrolexicon.org</p></body></html>\n`);
+  }
   // Not found, for static hosts that serve /404.html.
   fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
     body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
@@ -759,6 +778,6 @@ ${qa([
   const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
-  fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   return count;
 }
