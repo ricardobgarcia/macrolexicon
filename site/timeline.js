@@ -168,5 +168,24 @@
     while (i < n) del(); while (j < m) ins();
     return out;
   }
-  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, dice, tokens, plain };
+  // Blocks of a timeline, as the entry page and the search page show them: runs of statements with the same wording
+  // ("on"), absences before the first appearance ("not_yet") or after an exit ("gone"), and statements awaiting the
+  // official English translation ("pending"). has(i): whether point i counts as having the term. [{type, a, b}].
+  function blocks(points, has = i => points[i].occurrences.length > 0) {
+    const out = []; let cur = null, seen = false;
+    points.forEach((p, i) => {
+      const on = p.state !== 'pending_translation' && has(i);
+      const type = p.state === 'pending_translation' ? 'pending' : on ? 'on' : seen ? 'gone' : 'not_yet';
+      if (on) seen = true;
+      if (!cur || cur.type !== type || (type === 'on' && p.state !== 'same')) out.push(cur = { type, a: i, b: i }); else cur.b = i;
+    });
+    return out;
+  }
+  // A short excerpt for the searches (map and search page): k words on each side of a match, "…" where the sentence
+  // goes on. s is the sentence (NFC), start and end the match, as find gives them. A list marker "·" is left out.
+  function excerpt(s, start, end, k = 6) {
+    const a = s.slice(0, start).split(' '), b = s.slice(end).split(' ');
+    return { pre: ((a.length > k ? '…' : '') + a.slice(-k).join(' ')).replace(/^·\s*/, ''), match: s.slice(start, end), post: b.slice(0, k).join(' ') + (b.length > k ? '…' : '') };
+  }
+  g.Timeline = { TERMS, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, dice, tokens, plain };
 })(globalThis);

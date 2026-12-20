@@ -2,7 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
-const { diffWords, norm, units, plain } = globalThis.Timeline;
+const { diffWords, norm, units, plain } = globalThis.Timeline, Timeline = globalThis.Timeline;
 
 const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
 // Rewritten sentences: word marks only for pairs at least this similar (the pairing threshold itself is SIMILARITY, 0.5).
@@ -97,12 +97,8 @@ function info(tl) {
   if (!present) status = 'never';
   else if (has(last)) { since = runStart(last); len = run(last); status = present === idx.length ? 'all' : idx.some(i => i < since && has(i)) ? 'back' : 'since'; }
   else { const lp = idx.filter(has).at(-1); exit = idx[idx.indexOf(lp) + 1]; len = run(lp); status = 'left'; }
-  // Blocks: runs of statements with the same wording, absences before the first appearance ("not_yet") or after an exit ("gone").
-  const blocks = []; let cur = null;
-  P.forEach((p, i) => {
-    const type = p.state === 'pending_translation' ? 'pending' : has(i) ? 'on' : idx.some(j => j < i && has(j)) ? 'gone' : 'not_yet';
-    if (!cur || cur.type !== type || (type === 'on' && p.state !== 'same')) blocks.push(cur = { type, a: i, b: i }); else cur.b = i;
-  });
+  // Blocks: runs of statements with the same wording and absences (blocks in timeline.js, shared with the search page).
+  const blocks = Timeline.blocks(P, has);
   return { P, N, has, idx, last, segs, present, total: idx.length, status, since, exit, len, run, runStart, blocks };
 }
 
@@ -598,7 +594,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
 <form class="search" role="search" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form>
 <p id="status" class="sum" aria-live="polite"><noscript>${L(l, 'A busca precisa de JavaScript. Os verbetes e as reuniões funcionam sem ele.', 'Search needs JavaScript. Entries and meetings work without it.')}</noscript></p>
 <div id="band" class="band"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
-<section class="paper" id="results-wrap" hidden><div class="col" id="results"></div></section>
+<section class="paper" id="results-wrap" hidden><div class="col wide" id="results"></div></section>
 <script type="application/json" id="cfg">${JSON.stringify({ ...cfg, root })}</script>`
     }));
   }

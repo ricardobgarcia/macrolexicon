@@ -85,8 +85,8 @@
     else { let j = ok.indexOf(lastOn); while (j > 0 && has(ok[j - 1])) j--; status = (on[0] < ok[j] ? T.back : T.since) + my(R[ok[j]].date); }
     const byId = new Map(F.map(f => [f.id, f])), ex = [];
     for (const i of on.slice().reverse()) {
-      const o = P[i].occurrences[0], s = byId.get(o.sentence_id)['text_' + l].normalize('NFC'), a = s.slice(0, o.start).split(' '), b = s.slice(o.end).split(' ');
-      const e = { pre: (a.length > 6 ? '…' : '') + a.slice(-6).join(' '), m: s.slice(o.start, o.end), post: b.slice(0, 6).join(' ') + (b.length > 6 ? '…' : '') }, key = e.pre + e.m + e.post, z = ex.at(-1);
+      const o = P[i].occurrences[0], x = Timeline.excerpt(byId.get(o.sentence_id)['text_' + l].normalize('NFC'), o.start, o.end);
+      const e = { pre: x.pre, m: x.match, post: x.post }, key = e.pre + e.m + e.post, z = ex.at(-1);
       if (z && z.key === key) z.ms.unshift(i); else { if (ex.length === 3) break; ex.push({ ...e, key, ms: [i] }); }
     }
     const when = x => x.ms.length > 1 ? my(R[x.ms[0]].date) + T.to + my(R[x.ms.at(-1)].date) : my(R[x.ms[0]].date);
