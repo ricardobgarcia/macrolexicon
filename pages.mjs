@@ -5,6 +5,8 @@ import fs from 'node:fs';
 const { diffWords, norm, units } = globalThis.Timeline;
 
 const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
+// Rewritten sentences: word marks only for pairs at least this similar (the pairing threshold itself is SIMILARITY, 0.5).
+const MARK_FROM = 0.65;
 const L = (l, pt, en) => l === 'pt' ? pt : en;
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -379,6 +381,8 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
         if (o.pair) {
           const enSame = o.en_changed === false, note = enSame ? `<p class="when">${L(l, 'A tradução oficial em inglês desta frase não mudou.', 'The Portuguese original changed; the official English translation of this sentence did not.')}</p>` : '';
           if (enSame && l === 'en') out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="quote">${h(tx(cur))}</p></div>`);
+          // Below MARK_FROM the two sentences share too little for word marks to help: both are shown whole, unmarked.
+          else if (o.similarity < MARK_FROM) out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="when">${mon(prev.date)}</p><p class="quote before">${h(tx(o.pair))}</p><p class="when">${mon(r.date)}</p><p class="quote">${h(tx(cur))}</p></div>`);
           else { const ops = diffWords(tx(o.pair), tx(cur)); out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="when">${mon(prev.date)}</p><p class="quote before">${side(ops, '-')}</p><p class="when">${mon(r.date)}</p><p class="quote">${side(ops, '+')}</p></div>`); }
         } else out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3><p class="when">${mon(r.date)}: ${L(l, 'frase nova', 'new sentence')}</p>${whole(cur)}<p class="quote">${whole(cur) ? h(tx(cur)) : `<strong class="ins">${h(tx(cur))}</strong>`}</p></div>`);
       }
