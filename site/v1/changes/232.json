@@ -6,7 +6,7 @@
  "language": "pt",
  "similarity": "dice_words",
  "threshold": 0.5,
- "restructured": true,
+ "restructured": false,
  "counts": {
   "sentences": 26,
   "previous_sentences": 28,

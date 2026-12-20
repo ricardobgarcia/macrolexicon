@@ -126,8 +126,8 @@
   //   changed  paired with the most similar previous unit not already used, if their word similarity
   //            (Dice coefficient on words, accents and case ignored) is at least SIMILARITY;
   //   new      no such unit.
-  // Previous units left without a pair are removed. The statement is restructured when new and removed
-  // units together are more than half of its units.
+  // Previous units left without a pair are removed. The statement is restructured when more than half of its units
+  // are new, or more than half of the previous statement's units were removed (the two are not added up).
   const SIMILARITY = 0.5;
   const plain = s => s.normalize('NFC').replace(/^·\s*/, '').replace(/\s+/g, ' ').trim();
   const tokens = s => plain(s).split(' ').filter(Boolean);
@@ -149,7 +149,7 @@
     for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.u.key)) { Object.assign(c.o, { status: 'changed', pair: c.u, similarity: Math.round(c.d * 1000) / 1000 }); used.add(c.u.key); }
     const removed = free.filter(u => !used.has(u.key)), k = st => items.filter(o => o.status === st).length;
     const counts = { sentences: cur.length, previous_sentences: prev.length, same: k('same'), changed: k('changed'), new: k('new'), removed: removed.length };
-    return { items, removed, counts, restructured: counts.new + counts.removed > cur.length / 2 };
+    return { items, removed, counts, restructured: counts.new > cur.length / 2 || counts.removed > prev.length / 2 };
   }
   // Word-level difference between two sentences: [{op: '=' | '-' | '+', w}], from the longest common subsequence.
   function diffWords(a, b) {
