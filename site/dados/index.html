@@ -18,7 +18,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
-<header class="top wrap"><a class="brand" href="../">Macrolexicon</a><nav class="lang" aria-label="Idioma / Language"><a href="../dados/" hreflang="pt-BR" lang="pt-BR" aria-label="Português" aria-current="page">PT</a><a href="../en/data/" hreflang="en" lang="en" aria-label="English">EN</a></nav></header>
+<header class="top"><div class="wrap topbar"><a class="brand" href="../"><b>Macrolexicon</b><span>A linguagem da política monetária, frase por frase</span></a>
+<nav class="menu" aria-label="Principal"><a href="../reuniao/">Reuniões</a><a href="../glossario/">Glossário</a><a href="../como-ler/">Como ler</a><a href="../dados/" aria-current="page">Dados e API</a><a href="../sobre/">Sobre</a></nav><nav class="lang" aria-label="Idioma / Language"><a href="../dados/" hreflang="pt-BR" lang="pt-BR" aria-label="Português" aria-current="page">PT</a><a href="../en/data/" hreflang="en" lang="en" aria-label="English">EN</a></nav></div></header>
 <main id="main">
 <div class="head wrap col"><h1>Dados abertos e API</h1><p class="sum">O site lê os mesmos arquivos que você pode usar. São arquivos estáticos, sem chave de acesso. O caminho <code>/v1/</code> só muda se o formato mudar.</p></div>
 <section class="paper"><div class="col"><table class="api"><tbody><tr><td><a href="../v1/meetings.json">/v1/meetings.json</a></td><td>Datas, decisões, Selic, links e situação da tradução</td></tr><tr><td><a href="../v1/sentences.csv">/v1/sentences.csv</a></td><td>Cada frase em português e inglês, com identificador fixo</td></tr><tr><td><a href="../v1/context.csv">/v1/context.csv</a></td><td>Indicadores, data de publicação e fonte</td></tr><tr><td><a href="../v1/votes.csv">/v1/votes.csv</a></td><td>Voto de cada membro em cada reunião</td></tr><tr><td><a href="../v1/annexes.json">/v1/annexes.json</a></td><td>Tabelas e notas dos comunicados, fora da busca e da contagem de frases</td></tr><tr><td><a href="../v1/terms/index.json">/v1/terms/index.json</a></td><td>Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)</td></tr><tr><td><a href="../v1/changes/283.json">/v1/changes/283.json</a></td><td>Comparação de cada comunicado com o anterior, frase a frase: igual, mudou, nova, retirada (um arquivo por reunião)</td></tr><tr><td><a href="../v1/meta.json">/v1/meta.json</a></td><td>Data de geração, cobertura e licença</td></tr></tbody></table>
@@ -34,7 +35,6 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
 </main>
 <footer class="foot"><div class="wrap">
 <p>Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.</p>
-<nav class="links" aria-label="Sobre os dados"><a href="../dados/">Dados abertos e API</a><a href="../dados/#como-ler">Como ler</a></nav>
 </div></footer>
 <script src="../assets/copy.js"></script>
 </body>

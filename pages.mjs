@@ -20,8 +20,16 @@ const PATH = {
   term: (l, t) => L(l, `verbete/${termSlug(t, 'pt')}/`, `en/term/${t.slug}/`),
   meeting: (l, n) => L(l, `reuniao/${n}/`, `en/meeting/${n}/`),
   search: l => L(l, 'busca/', 'en/search/'),
-  data: l => L(l, 'dados/', 'en/data/')
+  data: l => L(l, 'dados/', 'en/data/'),
+  // Menu pages. meetings, glossary, how and about are written in stage C (docs/status.md).
+  meetings: l => L(l, 'reuniao/', 'en/meeting/'),
+  glossary: l => L(l, 'glossario/', 'en/glossary/'),
+  how: l => L(l, 'como-ler/', 'en/how-to-read/'),
+  about: l => L(l, 'sobre/', 'en/about/')
 };
+// Header menu, in this order on every page (DESIGN.md).
+const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
+const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
 const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'pt'];
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
@@ -196,8 +204,11 @@ const changedText = (k, n, c, l) => c.counts.new ? (k === 1 ? L(l, `1 de ${n} fr
   : L(l, `${k} de ${n} frases ${k === 1 ? 'mudou' : 'mudaram'}`, `${k} of ${n} sentences changed`);
 const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.', 'Serif type is always the Copom’s own words.');
 
-function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [] }) {
-  const root = '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
+// section: the menu item this page belongs to (underlined; aria-current="page" on its own page). abs: links from the
+// site root (404.html, served at any address).
+function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false }) {
+  const root = abs ? '/' : '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
+  const menu = MENU.map(([k, pt, en]) => { const p = PATH[k](l), cur = k === section ? (p === path ? ' aria-current="page"' : ' aria-current="true"') : ''; return `<a href="${root + p}"${cur}>${L(l, pt, en)}</a>`; }).join('');
   const langLink = k => { const p = k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}" aria-label="${k === 'pt' ? 'Português' : 'English'}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}</a>`; };
   const alts = alt == null ? '' : LANGS.map(k => `<link rel="alternate" hreflang="${HTML_LANG[k]}" href="${url(k === l ? path : alt)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${url(l === 'pt' ? path : alt)}">`;
   return `<!DOCTYPE html>
@@ -218,14 +229,14 @@ ${alts}
 </head>
 <body>
 <a class="skip" href="#main">${L(l, 'Pular para o conteúdo', 'Skip to content')}</a>
-<header class="top wrap"><a class="brand" href="${root + PATH.home(l) || './'}">Macrolexicon</a><nav class="lang" aria-label="Idioma / Language">${LANGS.map(langLink).join('')}</nav></header>
+<header class="top"><div class="wrap topbar"><a class="brand" href="${root + PATH.home(l) || './'}"><b>Macrolexicon</b><span>${SUBTITLE[l]}</span></a>
+<nav class="menu" aria-label="${L(l, 'Principal', 'Main')}">${menu}</nav><nav class="lang" aria-label="Idioma / Language">${LANGS.map(langLink).join('')}</nav></div></header>
 <main id="main">
 ${body(root)}
 </main>
 <footer class="foot"><div class="wrap">
 <p>${L(l, `Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.`,
   `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>. Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.`)}</p>
-<nav class="links" aria-label="${L(l, 'Sobre os dados', 'About the data')}"><a href="${root + PATH.data(l)}">${L(l, 'Dados abertos e API', 'Open data and API')}</a><a href="${root + PATH.data(l)}#como-ler">${L(l, 'Como ler', 'How to read this')}</a></nav>
 </div></footer>
 ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 </body>
@@ -479,7 +490,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const full = `<h2 id="comunicado">${L(l, 'Comunicado completo', 'Full statement')}</h2>${!own ? `<p class="note">${L(l, '', 'The official English translation of this statement is not out yet. Below, the Portuguese original.')}</p>` : ''}<div class="statement"${!own ? ' lang="pt-BR"' : ''}>${paras.map(ss => `<p id="p${String(ss[0].paragraph).padStart(2, '0')}">${ss.map(s => `<span id="${s.id}">${h(text(s, tl))}</span>`).join(' ')}</p>`).join('')}</div>${omHtml}
 <p class="src"><a href="${h(own ? r['url_' + l] : r.url_pt)}">${L(l, 'Comunicado no site do Banco Central', 'Statement on the Banco Central website')}</a>${l === 'en' && own ? `<a href="${h(r.url_pt)}" hreflang="pt-BR">Portuguese original</a>` : ''}</p>`;
     write(path, layout({
-      l, path, alt: PATH.meeting(other(l), r.meeting), title,
+      l, path, alt: PATH.meeting(other(l), r.meeting), title, section: 'meetings',
       desc: `${head}${c ? ' ' + mapH + '.' : ''}`,
       body: root => `<div class="head wrap col"><h1>${cap(fullDate(r.date, l))}</h1><p class="meta">${head}</p>
 <dl class="ind">${ind('ipca_12m', L(l, 'IPCA em 12 meses', '12-month IPCA inflation'), x => `${pct(x.value, l)} ${L(l, 'até', 'to')} ${shortMY(x.reference_period, l)}`)}${ind('unemployment_3m', L(l, 'Desemprego', 'Unemployment'), x => `${num(x.value, 1, l)}% ${L(l, 'no trimestre até', 'in the 3 months to')} ${shortMY(x.reference_period, l)}`)}</dl>
@@ -539,7 +550,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       'Texts were collected from the central bank’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'
     ]);
     write(PATH.data(l), layout({
-      l, path: PATH.data(l), alt: PATH.data(other(l)),
+      l, path: PATH.data(l), alt: PATH.data(other(l)), section: 'data',
       title: L(l, 'Dados abertos e API | Macrolexicon', 'Open data and API | Macrolexicon'),
       desc: L(l, 'Arquivos estáticos com as frases, reuniões, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, indicators and timelines of Copom statements, under the ODbL license.'),
       scripts: ['assets/copy.js'],
@@ -563,8 +574,8 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
     ms.forEach((_, i) => meetingPage(i, l));
   }
   // Not found, for static hosts that serve /404.html.
-  fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
-    body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }).replace(/href="\.\/"/, 'href="/"').replaceAll('href="assets/', 'href="/assets/').replaceAll('href="fonts/', 'href="/fonts/'));
+  fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
+    body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
   // Sitemap with the language pairs. The search page is left out.
   const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;

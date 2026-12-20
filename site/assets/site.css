@@ -19,9 +19,23 @@ code{font-size:.95em}
 @media(min-width:760px){.wrap,.col{padding-left:24px;padding-right:24px}.col,.wrap.col{max-width:808px;margin-left:max(0px,calc((100% - 1200px) / 2));margin-right:auto}}
 
 /* Top bar and language switch */
-.top{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
-.brand{color:#fff;text-decoration:none;font-size:20px;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-.lang{display:flex}
+.top{border-bottom:1px solid var(--line)}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand lang" "menu menu";align-items:center;column-gap:12px;padding-top:14px;padding-bottom:4px}
+.brand{grid-area:brand;color:#fff;text-decoration:none;line-height:1.25}
+.brand b{display:block;font-size:20px;font-weight:600}
+.brand span{display:block;font-size:14px;color:var(--tx2)}
+.brand:hover b{color:var(--sky)}
+/* Phone: the menu is one line that scrolls sideways; no hidden menu. */
+.menu{grid-area:menu;display:flex;gap:20px;overflow-x:auto;margin:6px -16px 0;padding:0 16px;scrollbar-width:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px;text-decoration:none;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:2px}
+.menu a:hover{color:var(--sky)}
+.menu a[aria-current]{text-decoration-line:underline}
+.lang{grid-area:lang;display:flex}
+@media(min-width:960px){
+ .topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand menu lang";column-gap:28px;padding-top:14px;padding-bottom:14px}
+ .brand span{font-size:15px}
+ .menu{margin:0;padding:0;gap:0 24px;overflow:visible}
+}
 .lang a{min-width:48px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #4a7196;color:#fff;text-decoration:none;font-size:15px}
 .lang a:first-child{border-radius:8px 0 0 8px}.lang a:last-child{border-radius:0 8px 8px 0;border-left:0}.lang a:only-child{border-radius:8px;border-left:1px solid #4a7196}
 .lang a[aria-current]{background:#fff;color:var(--bg);border-color:#fff;font-weight:600}
@@ -223,8 +237,6 @@ pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14p
 /* Footer */
 .foot{font-size:15px;color:var(--tx2);padding:28px 0 36px;border-top:1px solid var(--line)}
 .foot p{max-width:80ch;margin-bottom:8px}
-.foot .links{display:flex;flex-wrap:wrap;gap:0 20px}
-.foot .links a{min-height:44px;display:inline-flex;align-items:center}
 #status{margin-top:18px}
 @media(max-width:759px){.hero>.meta:last-child{margin-bottom:26px}}
 
