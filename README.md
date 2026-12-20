@@ -25,7 +25,8 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 
 | Arquivo | Campos |
 |---|---|
-| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, text_en_status (available, pending), sentences |
+| `meetings` (.json, .csv) | meeting, date, document, decision (hold, cut, raise), selic_rate, url_pt, url_en, text_en_status (available, pending), sentences, votes_for, votes_against |
+| `votes` (.json, .csv) | meeting, member, name_as_published, role (chair, member), vote (with_decision, other), selic_change_pp (variação proposta, em pontos percentuais) |
 | `sentences` (.json, .csv) | id, meeting, date, paragraph, sentence, unit, text_pt, text_en |
 | `context` (.json, .csv) | meeting, indicator (unemployment_3m, ipca_12m), value, unit, reference_period, published_on, source_url |
 | `terms/index.json` | slug, name_pt, name_en, related, file |
@@ -51,6 +52,7 @@ Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-A
 ## Atualizar
 
 1. `python collect.py --from 200` busca os comunicados que faltam. Se o inglês ainda não saiu, grava só o português e avisa com `CONFERIR`. A próxima execução busca o inglês. O português vem da [API aberta do Banco Central](https://dadosabertos.bcb.gov.br/dataset/atas-comunicados-copom) e o inglês, das páginas públicas. O original recebido fica em `raw/`, com data e SHA-256 em `raw/manifest.csv`.
+   O coletor também refaz `votes.csv` a partir de `raw/pt` (`python collect.py --votes` faz só isso, sem rede). Frase de votação em formato desconhecido, presidente ausente ou repetido e duas formas do mesmo nome viram `CONFERIR`; a forma única de cada nome fica em `NOMES`, no `collect.py`.
    O coletor avisa se um texto já salvo em `texts/` for diferente do original. `python collect.py --reextract` refaz `texts/` a partir de `raw/`, sem rede, e lista o que mudou.
 2. Acrescente os indicadores da reunião em `context.csv`, com o valor e a data da divulgação original do IBGE. Não use a série atual: a PNAD Contínua foi recalculada desde 2012 em julho de 2025.
 3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).

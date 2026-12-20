@@ -3,6 +3,7 @@
 Uso:  pip install playwright && playwright install chromium
       python collect.py --from 200
       python collect.py --reextract [reunião ...]   refaz texts/ a partir de raw/, sem rede
+      python collect.py --votes                     refaz votes.csv a partir de raw/pt, sem rede
       node build.mjs
 
 Grava, sem sobrescrever o que já existe:
@@ -10,10 +11,11 @@ Grava, sem sobrescrever o que já existe:
   raw/manifest.csv                                endereço, data de captura e SHA-256 de cada cópia
   texts/pt/<reunião>.txt e texts/en/<reunião>.txt texto limpo, um parágrafo por bloco
   meetings.csv                                    data, decisão, taxa e identificadores
+  votes.csv                                       voto de cada membro, do original em português (refeito a cada execução)
 Se o inglês ainda não saiu, grava só o português (bcb_id_en vazio) e avisa; a próxima execução busca o inglês.
 Com --reextract, reescreve texts/ a partir das cópias em raw/ e lista o que mudou; não toca em raw/ nem em meetings.csv.
 """
-import argparse, csv, datetime, hashlib, html.parser, json, pathlib, re, sys, time, urllib.request, zoneinfo
+import argparse, csv, datetime, hashlib, html.parser, json, pathlib, re, sys, time, unicodedata, urllib.request, zoneinfo
 from playwright.sync_api import sync_playwright
 
 BASE = "https://www.bcb.gov.br"
@@ -27,6 +29,56 @@ DECISAO = [("hold", r"mant[ée]m|manter|manuten"), ("cut", r"redu[zç]"), ("rais
 CORPO_EN = "main [class^='ExternalClass']"  # contêiner do texto nas páginas em inglês
 BRASILIA = zoneinfo.ZoneInfo("America/Sao_Paulo")  # horário das datas geradas; as linhas antigas do manifesto ficam em UTC
 CAMPOS = ["meeting", "date", "decision", "selic_rate", "bcb_id_pt", "bcb_id_en"]
+
+# Votos, do original em português. Cada frase do trecho de votação deve ter um destes formatos; o resto vira CONFERIR.
+VOTO_DECISAO = re.compile(r"Votaram por essa decisão os seguintes membros do Comitê: (.+?)\.?[\"”]?")
+VOTO_PROPOSTA = re.compile(r"Votaram por uma (redução|elevação)(?: residual)? de (\d+,\d+) ponto percentual os seguintes membros(?: do Comitê)?: (.+?)\.?")
+VOTO_OUTROS = re.compile(r"Os seguintes membros votaram por uma (redução|elevação)(?: residual)? de (\d+,\d+) ponto percentual: (.+?)\.?")
+# Uma só forma por pessoa no site; a forma publicada fica em name_as_published.
+NOMES = {"Roberto Oliveira Campos Neto": "Roberto de Oliveira Campos Neto", "Fabio Kanczuk": "Fábio Kanczuk"}
+CAMPOS_VOTOS = ["meeting", "member", "name_as_published", "role", "vote", "selic_change_pp"]
+
+def votos(n, html_, mudanca):
+    """Votos de uma reunião: linhas de votes.csv e avisos. mudanca é a variação da Selic decidida, em pontos (None se desconhecida)."""
+    b = Blocos(); b.feed(html_); b.close()
+    trecho = " ".join(re.sub(r"\s+", " ", t).strip() for t in b.out if re.search(r"votaram", t, re.I))
+    if not trecho: return [], ["trecho de votação não encontrado"]
+    linhas, avisos = [], []
+    for frase in re.split(r"(?<=\.)\s+(?=[A-Z])", trecho.strip()):
+        if m := VOTO_DECISAO.fullmatch(frase): proposta, lista = mudanca, m[1]
+        elif m := VOTO_PROPOSTA.fullmatch(frase) or VOTO_OUTROS.fullmatch(frase): proposta, lista = (-1 if m[1] == "redução" else 1) * float(m[2].replace(",", ".")), m[3]
+        else: avisos.append(f"frase de votação não reconhecida: {frase[:80]}"); continue
+        if proposta is None: avisos.append("variação da Selic desconhecida"); continue
+        for nome in re.split(r",\s*(?:e\s+)?|\s+e\s+", lista):
+            pres = re.fullmatch(r"(.+?)\s*\(presidente\)", nome.strip(), re.I); publicado = (pres[1] if pres else nome).strip()
+            linhas.append(dict(zip(CAMPOS_VOTOS, [n, NOMES.get(publicado, publicado), publicado, "chair" if pres else "member",
+                                                   "with_decision" if mudanca is not None and abs(proposta - mudanca) < 1e-9 else "other", round(proposta, 2) + 0.0])))
+    membros = [r["member"] for r in linhas]
+    if sum(r["role"] == "chair" for r in linhas) != 1: avisos.append("votação sem exatamente um presidente")
+    if len(set(membros)) != len(membros): avisos.append("membro repetido na votação")
+    if linhas and sum(r["vote"] == "with_decision" for r in linhas) * 2 <= len(linhas): avisos.append("menos da metade dos votos com a decisão")
+    return linhas, avisos
+
+def gravar_votos():
+    """Reescreve votes.csv a partir de raw/pt e meetings.csv. Avisa com CONFERIR o formato que não reconhecer."""
+    reunioes = [r for r in csv.DictReader(open("meetings.csv", encoding="utf8"))]; linhas, avisos, anterior = [], [], None
+    for r in sorted(reunioes, key=lambda r: int(r["meeting"])):
+        n, taxa = int(r["meeting"]), float(r["selic_rate"])
+        mudanca = 0.0 if r["decision"] == "hold" else (taxa - anterior if anterior is not None else None)
+        anterior = taxa; bruto = brutos_de(n)["pt"]
+        if not bruto.exists(): avisos.append((n, "sem cópia em raw/pt para os votos")); continue
+        l, a = votos(n, json.loads(bruto.read_bytes())["conteudo"][0]["textoComunicado"], mudanca)
+        linhas += l; avisos += [(n, x) for x in a]
+    # A mesma pessoa com duas formas que não estão em NOMES: nomes iguais sem acento, maiúscula e partículas.
+    sem_acento = lambda x: "".join(c for c in unicodedata.normalize("NFD", x) if not unicodedata.combining(c))
+    chave = lambda x: " ".join(w for w in sem_acento(x).lower().split() if w not in ("de", "da", "do", "dos", "das", "e"))
+    formas = {}
+    for x in {r["member"] for r in linhas}: formas.setdefault(chave(x), set()).add(x)
+    avisos += [(0, f"possível mesma pessoa com duas formas, acrescente a NOMES: {' / '.join(sorted(v))}") for v in formas.values() if len(v) > 1]
+    with open("votes.csv", "w", encoding="utf8", newline="") as f:
+        w = csv.DictWriter(f, CAMPOS_VOTOS, lineterminator="\n"); w.writeheader(); w.writerows(linhas)
+    for n, motivo in avisos: print("CONFERIR:", n or "votos", "-", motivo, file=sys.stderr)
+    print(f"votes.csv: {len({r['meeting'] for r in linhas})} reuniões, {len(linhas)} votos, {len({r['meeting'] for r in linhas if r['vote'] == 'other'})} divididas")
 
 class Blocos(html.parser.HTMLParser):
     """Texto de um trecho de HTML, quebrado a cada elemento de bloco. Tabelas ficam só no original."""
@@ -96,6 +148,7 @@ def reextrair(desde, so):
         nav.close()
     print(f"{len(numeros)} reuniões relidas de raw/; {len(mudou)} arquivos de texts/ reescritos" + (":" if mudou else "."))
     for x in mudou: print("  ", x)
+    gravar_votos()
 
 def guardar(arquivo, dados, url):
     """Arquiva a cópia original e registra no manifesto. Nunca altera uma cópia existente."""
@@ -163,10 +216,13 @@ def coletar(desde, pausa, base=BASE, executavel=None):
     with arq.open("w", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, CAMPOS, lineterminator="\n"); w.writeheader(); w.writerows(linhas[k] for k in sorted(linhas))
     for n, motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
+    gravar_votos()
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--from", dest="desde", type=int, default=200); a.add_argument("--pause", type=float, default=3)
     a.add_argument("--reextract", nargs="*", type=int, metavar="MEETING", help="refaz texts/ a partir de raw/, sem rede (todas desde --from, ou só as reuniões dadas)")
+    a.add_argument("--votes", action="store_true", help="só refaz votes.csv a partir de raw/pt e meetings.csv, sem rede")
     o = a.parse_args()
-    if o.reextract is not None: reextrair(o.desde, o.reextract)
+    if o.votes: gravar_votos()
+    elif o.reextract is not None: reextrair(o.desde, o.reextract)
     else: coletar(o.desde, o.pause)

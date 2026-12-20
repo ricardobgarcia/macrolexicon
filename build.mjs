@@ -52,13 +52,23 @@ for (const r of meetings) {
   pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(nums[i])}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: nums[i], sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
   r.sentences = pt.flat().length;
 }
+// votes.csv, written by collect.py from raw/pt: one row per member and meeting. meetings gets the score.
+const votes = csv('votes.csv').map(v => ({ meeting: +v.meeting, member: v.member, name_as_published: v.name_as_published, role: v.role, vote: v.vote, selic_change_pp: +v.selic_change_pp }));
+for (const v of votes) if (!meetings.some(r => r.meeting === v.meeting) || !['chair', 'member'].includes(v.role) || !['with_decision', 'other'].includes(v.vote) || !Number.isFinite(v.selic_change_pp)) throw Error('votes.csv: bad row ' + JSON.stringify(v));
+for (const r of meetings) {
+  const vs = votes.filter(v => v.meeting === r.meeting);
+  if (!vs.length) console.warn(`Meeting ${r.meeting}: no votes in votes.csv; run collect.py --votes`);
+  else if (vs.filter(v => v.role === 'chair').length !== 1) throw Error(`votes.csv: meeting ${r.meeting} needs exactly one chair`);
+  r.votes_for = vs.length ? vs.filter(v => v.vote === 'with_decision').length : null;
+  r.votes_against = vs.length ? vs.length - r.votes_for : null;
+}
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
 for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.
 const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({ term: r.term, meeting: +r.meeting, status: r.status })) : [];
 for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
 const pending = [], seen = new Set(), built = [];
-for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
 json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
   const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), raw = divergence(pt, en), { pending: p, ...d } = review(raw, t.slug, reviewed);

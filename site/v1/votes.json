@@ -1,0 +1,5810 @@
+[
+ {
+  "meeting": 200,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 200,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 201,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 202,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 202,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 203,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 204,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 204,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 205,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 206,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 206,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 207,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 208,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Anthero de Moraes Meirelles",
+  "name_as_published": "Anthero de Moraes Meirelles",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Luiz Edson Feltrim",
+  "name_as_published": "Luiz Edson Feltrim",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 209,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -1
+ },
+ {
+  "meeting": 210,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 210,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 211,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 211,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 212,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 212,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Isaac Sidney Menezes Ferreira",
+  "name_as_published": "Isaac Sidney Menezes Ferreira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 213,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 214,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 214,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 215,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 216,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 217,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 218,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Reinaldo Le Grazie",
+  "name_as_published": "Reinaldo Le Grazie",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 219,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Ilan Goldfajn",
+  "name_as_published": "Ilan Goldfajn",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Sidnei Corrêa Marques",
+  "name_as_published": "Sidnei Corrêa Marques",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 220,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 221,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 222,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 223,
+  "member": "Tiago Couto Berriel",
+  "name_as_published": "Tiago Couto Berriel",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 224,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 224,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Carlos Viana de Carvalho",
+  "name_as_published": "Carlos Viana de Carvalho",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 225,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 226,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fábio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 227,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 228,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fábio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 228,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 229,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fábio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 229,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 230,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fábio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 230,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 231,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.75
+ },
+ {
+  "meeting": 232,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 232,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 233,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 233,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 234,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 235,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 236,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 237,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 237,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Fernanda Feitosa Nechio",
+  "name_as_published": "Fernanda Feitosa Nechio",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 238,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 239,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.75
+ },
+ {
+  "meeting": 240,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 240,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 241,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 242,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 242,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Fábio Kanczuk",
+  "name_as_published": "Fabio Kanczuk",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 243,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "João Manoel Pinho de Mello",
+  "name_as_published": "João Manoel Pinho de Mello",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 244,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1.5
+ },
+ {
+  "meeting": 245,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 245,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 246,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 247,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 247,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 248,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 249,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 249,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 249,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 250,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 250,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 251,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 252,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Bruno Serra Fernandes",
+  "name_as_published": "Bruno Serra Fernandes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 253,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 254,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Paulo Sérgio Neves de Souza",
+  "name_as_published": "Paulo Sérgio Neves de Souza",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 255,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 256,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 256,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 256,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 256,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 256,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 256,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 256,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 256,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 256,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 257,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 257,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 258,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Fernanda Magalhães Rumenos Guardado",
+  "name_as_published": "Fernanda Magalhães Rumenos Guardado",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Maurício Costa de Moura",
+  "name_as_published": "Maurício Costa de Moura",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 259,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 260,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 261,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 262,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 262,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 262,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 262,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 262,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 262,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 262,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 262,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 262,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "other",
+  "selic_change_pp": -0.5
+ },
+ {
+  "meeting": 263,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 263,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 264,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 265,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 265,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 266,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 266,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 267,
+  "member": "Roberto de Oliveira Campos Neto",
+  "name_as_published": "Roberto de Oliveira Campos Neto",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Carolina de Assis Barros",
+  "name_as_published": "Carolina de Assis Barros",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Otávio Ribeiro Damaso",
+  "name_as_published": "Otávio Ribeiro Damaso",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 267,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 268,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 269,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 1
+ },
+ {
+  "meeting": 270,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 270,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.5
+ },
+ {
+  "meeting": 271,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 271,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0.25
+ },
+ {
+  "meeting": 272,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 272,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 273,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 274,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Diogo Abry Guillen",
+  "name_as_published": "Diogo Abry Guillen",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Renato Dias de Brito Gomes",
+  "name_as_published": "Renato Dias de Brito Gomes",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 275,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 276,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 277,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 277,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 278,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 279,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 280,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 281,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": -0.25
+ },
+ {
+  "meeting": 282,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 282,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Gabriel Muricca Galípolo",
+  "name_as_published": "Gabriel Muricca Galípolo",
+  "role": "chair",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Ailton de Aquino Santos",
+  "name_as_published": "Ailton de Aquino Santos",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Gilneu Francisco Astolfi Vivan",
+  "name_as_published": "Gilneu Francisco Astolfi Vivan",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Izabela Moreira Correa",
+  "name_as_published": "Izabela Moreira Correa",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Nilton José Schneider David",
+  "name_as_published": "Nilton José Schneider David",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Paulo Picchetti",
+  "name_as_published": "Paulo Picchetti",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ },
+ {
+  "meeting": 283,
+  "member": "Rodrigo Alves Teixeira",
+  "name_as_published": "Rodrigo Alves Teixeira",
+  "role": "member",
+  "vote": "with_decision",
+  "selic_change_pp": 0
+ }
+]
