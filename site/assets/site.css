@@ -227,3 +227,17 @@ pre{background:var(--bg);color:#fff;padding:16px;border-radius:8px;font-size:14p
 .foot .links a{min-height:44px;display:inline-flex;align-items:center}
 #status{margin-top:18px}
 @media(max-width:759px){.hero>.meta:last-child{margin-bottom:26px}}
+
+/* Tables and notes after the voters: the Copom's words, set apart from the statement */
+.omitted{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--linew)}
+.omitted h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.omitted figure{margin:16px 0}
+.omitted figcaption span{display:block;font-family:var(--serif);font-size:17px;line-height:1.4}
+.omitted figcaption span:first-child{font-weight:600}
+.tscroll{overflow-x:auto;margin-top:8px}
+.omitted table{border-collapse:collapse;font-family:var(--serif);font-size:17px;font-variant-numeric:tabular-nums}
+.omitted th,.omitted td{border-top:1px solid var(--linew);padding:8px 16px 8px 0;text-align:right;white-space:nowrap}
+.omitted th:first-child,.omitted td:first-child{text-align:left}
+.omitted th{font-weight:600}
+.omitted p[data-type]{font-family:var(--serif);font-size:16px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
+.otype{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--tx2w)}

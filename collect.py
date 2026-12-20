@@ -3,7 +3,7 @@
 Uso:  pip install playwright && playwright install chromium
       python collect.py --from 200
       python collect.py --reextract [reunião ...]   refaz texts/ a partir de raw/, sem rede
-      python collect.py --votes                     refaz votes.csv a partir de raw/pt, sem rede
+      python collect.py --votes                     refaz votes.csv e omitted.json a partir de raw/, sem rede
       node build.mjs
 
 Grava, sem sobrescrever o que já existe:
@@ -12,6 +12,7 @@ Grava, sem sobrescrever o que já existe:
   texts/pt/<reunião>.txt e texts/en/<reunião>.txt texto limpo, um parágrafo por bloco
   meetings.csv                                    data, decisão, taxa e identificadores
   votes.csv                                       voto de cada membro, do original em português (refeito a cada execução)
+  omitted.json                                    tabelas e notas depois dos votantes, por idioma (refeito a cada execução)
 Se o inglês ainda não saiu, grava só o português (bcb_id_en vazio) e avisa; a próxima execução busca o inglês.
 Com --reextract, reescreve texts/ a partir das cópias em raw/ e lista o que mudou; não toca em raw/ nem em meetings.csv.
 """
@@ -110,6 +111,87 @@ def ler_en(pg, arquivo):
     # algumas páginas antigas (ex.: 207, 209) usam <div> e <br>, às vezes com um <p> vazio
     b = Blocos(); b.feed(pg.eval_on_selector(CORPO_EN, "x => x.innerHTML")); b.close(); return paragrafos(b.out)
 
+class Partes(html.parser.HTMLParser):
+    """Blocos na ordem do original: ("p", texto, em <sub>) e ("table", linhas de células). Com container, só o que está
+    dentro do primeiro elemento cuja classe começa com esse nome (o texto das páginas em inglês, sem a barra lateral)."""
+    BLOCO = {"p", "div", "br", "li", "ul", "ol", "h1", "h2", "h3", "h4"}
+    VAZIAS = {"br", "img", "hr", "meta", "input", "col", "wbr"}
+    def __init__(self, container=None):
+        super().__init__(convert_charrefs=True); self.out, self.cur, self.sub = [], "", False
+        self.linhas = self.linha = self.celula = None; self.container, self.nivel = container, 0 if container is None else -1
+    def limpo(self, x): return re.sub(r"\s+", " ", x.replace("\u200b", "")).strip()
+    def fecha(self):
+        if t := self.limpo(self.cur): self.out.append(("p", t, self.sub))
+        self.cur, self.sub = "", False
+    def handle_starttag(self, t, a):
+        if self.nivel < 0:
+            if self.nivel == -1 and any(k == "class" and (v or "").startswith(self.container) for k, v in a): self.nivel = 1
+            return
+        if t not in self.VAZIAS: self.nivel += 1
+        if t == "sub": self.sub = True
+        if t == "table": self.fecha(); self.linhas = []
+        elif self.linhas is not None:
+            if t == "tr": self.linha = []
+            elif t in ("td", "th"): self.celula = ""
+        elif t in self.BLOCO: self.fecha()
+    def handle_endtag(self, t):
+        if self.nivel <= 0: return
+        self.nivel -= 1
+        if self.nivel == 0: self.fecha(); self.nivel = -2; return
+        if self.linhas is not None:
+            if t in ("td", "th") and self.celula is not None: self.linha.append(self.limpo(self.celula)); self.celula = None
+            elif t == "tr" and self.linha is not None: self.linhas.append(self.linha); self.linha = None
+            elif t == "table": self.out.append(("table", self.linhas, False)); self.linhas = None
+        elif t in self.BLOCO: self.fecha()
+    def handle_data(self, x):
+        if self.nivel <= 0: return
+        if self.linhas is not None:
+            if self.celula is not None: self.celula += x
+        else: self.cur += x
+
+# Trechos fora de texts/, depois da lista de votantes: tabelas (com as linhas de título logo antes) e notas.
+VOTANTES = re.compile(r"\s*[\"“]?\s*(Votaram|The following members)")
+AVISO_TRADUCAO = re.compile(r"\W*(Note: )?This press release represents")
+OUTROS_CONHECIDOS = {200: "aviso da ata", 223: "contato da assessoria de imprensa"}  # só no inglês; tipo other
+
+def omitidos(n, lang):
+    """Trechos depois dos votantes, em ordem: dicts com type (table, note, translation_note, other), caption, rows e text."""
+    if lang == "pt": h, p = json.loads(brutos_de(n)["pt"].read_bytes())["conteudo"][0]["textoComunicado"], Partes()
+    else: h, p = brutos_de(n)["en"].read_text(encoding="utf8"), Partes("ExternalClass")
+    p.feed(h); p.close(); p.fecha()
+    k = next((i for i, x in enumerate(p.out) if x[0] == "p" and VOTANTES.match(x[1])), None)
+    if k is None: return [], ["lista de votantes não encontrada; tabelas e notas não lidas"]
+    # Os votos podem ocupar mais de um parágrafo.
+    while k + 1 < len(p.out) and p.out[k + 1][0] == "p" and re.match(r"\s*(Votaram|Os seguintes membros)", p.out[k + 1][1]): k += 1
+    itens, titulo, avisos = [], [], []
+    for tipo, x, sub in p.out[k + 1:]:
+        if tipo == "table": itens.append({"type": "table", "caption": titulo, "rows": x, "text": None}); titulo = []
+        elif AVISO_TRADUCAO.match(x): itens.append({"type": "translation_note", "caption": [], "rows": None, "text": x})
+        elif x.startswith("*") or sub: itens.append({"type": "note", "caption": [], "rows": None, "text": x})
+        else: titulo.append(x)
+    if titulo:
+        if n in OUTROS_CONHECIDOS and lang == "en": itens.append({"type": "other", "caption": [], "rows": None, "text": "\n".join(titulo)})
+        else: avisos.append(f"trecho depois dos votantes sem tipo ({lang}): {titulo[0][:60]}")
+    return itens, avisos
+
+def gravar_omitidos():
+    """Reescreve omitted.json a partir de raw/: tabelas e notas de cada reunião, por idioma."""
+    todos, avisos = [], []
+    for f in sorted(pathlib.Path("raw/pt").glob("*.json"), key=lambda f: int(f.stem)):
+        n = int(f.stem)
+        for lang in ("pt", "en"):
+            if lang == "en" and not brutos_de(n)["en"].exists(): continue
+            itens, a = omitidos(n, lang); avisos += [(n, x) for x in a]
+            todos += [{"meeting": n, "lang": lang, "order": i + 1, **x} for i, x in enumerate(itens)]
+        conta = lambda lang, t: sum(1 for x in todos if x["meeting"] == n and x["lang"] == lang and x["type"] == t)
+        if brutos_de(n)["en"].exists():
+            for t in ("table", "note"):
+                if conta("pt", t) != conta("en", t): avisos.append((n, f"{conta('pt', t)} {t} em português e {conta('en', t)} em inglês"))
+    pathlib.Path("omitted.json").write_text(json.dumps(todos, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
+    for n, motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
+    tipos = sorted({x["type"] for x in todos})
+    print("omitted.json: " + ", ".join(f"{sum(1 for x in todos if x['type'] == t)} {t}" for t in tipos))
+
 def brutos_de(n): return {"pt": pathlib.Path("raw/pt", f"{n}.json"), "en": pathlib.Path("raw/en", f"{n}.html")}
 
 def extrair(pg, n):
@@ -148,7 +230,7 @@ def reextrair(desde, so):
         nav.close()
     print(f"{len(numeros)} reuniões relidas de raw/; {len(mudou)} arquivos de texts/ reescritos" + (":" if mudou else "."))
     for x in mudou: print("  ", x)
-    gravar_votos()
+    gravar_votos(); gravar_omitidos()
 
 def guardar(arquivo, dados, url):
     """Arquiva a cópia original e registra no manifesto. Nunca altera uma cópia existente."""
@@ -216,13 +298,13 @@ def coletar(desde, pausa, base=BASE, executavel=None):
     with arq.open("w", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, CAMPOS, lineterminator="\n"); w.writeheader(); w.writerows(linhas[k] for k in sorted(linhas))
     for n, motivo in avisos: print("CONFERIR:", n, "-", motivo, file=sys.stderr)
-    gravar_votos()
+    gravar_votos(); gravar_omitidos()
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--from", dest="desde", type=int, default=200); a.add_argument("--pause", type=float, default=3)
     a.add_argument("--reextract", nargs="*", type=int, metavar="MEETING", help="refaz texts/ a partir de raw/, sem rede (todas desde --from, ou só as reuniões dadas)")
-    a.add_argument("--votes", action="store_true", help="só refaz votes.csv a partir de raw/pt e meetings.csv, sem rede")
+    a.add_argument("--votes", action="store_true", help="só refaz votes.csv e omitted.json a partir de raw/ e meetings.csv, sem rede")
     o = a.parse_args()
-    if o.votes: gravar_votos()
+    if o.votes: gravar_votos(); gravar_omitidos()
     elif o.reextract is not None: reextrair(o.desde, o.reextract)
     else: coletar(o.desde, o.pause)

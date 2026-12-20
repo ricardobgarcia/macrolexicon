@@ -62,6 +62,28 @@ for (const r of meetings) {
   r.votes_for = vs.length ? vs.filter(v => v.vote === 'with_decision').length : null;
   r.votes_against = vs.length ? vs.length - r.votes_for : null;
 }
+// omitted.json, written by collect.py from raw/: what comes after the voters (tables, notes), per language. Published
+// as /v1/omitted, one row per item with both languages, paired by type and order. Not in sentences, so not in search,
+// timelines or sentence counts.
+const OMITTED_TYPES = ['table', 'note', 'translation_note', 'other'];
+const omittedRaw = JSON.parse(fs.readFileSync('omitted.json', 'utf8'));
+for (const x of omittedRaw) if (!OMITTED_TYPES.includes(x.type) || !['pt', 'en'].includes(x.lang) || !meetings.some(r => r.meeting === x.meeting)) throw Error('omitted.json: bad item ' + JSON.stringify(x).slice(0, 200));
+const tableText = rows => rows.map(r => r.join(' | ')).join('\n');
+const omitted = meetings.flatMap(r => {
+  const of = lang => omittedRaw.filter(x => x.meeting === r.meeting && x.lang === lang);
+  const pt = of('pt'), en = r.text_en_status === 'available' ? of('en') : [], out = [];
+  for (const type of OMITTED_TYPES) {
+    const a = pt.filter(x => x.type === type), b = en.filter(x => x.type === type);
+    if (a.length && b.length && a.length !== b.length) console.warn(`Meeting ${r.meeting}: ${a.length} ${type} in Portuguese, ${b.length} in English`);
+    for (let k = 0; k < Math.max(a.length, b.length); k++) {
+      const x = a[k], y = b[k];
+      out.push({ id: `om${r.meeting}-${type}-${k + 1}`, meeting: r.meeting, date: r.date, type, order: (x ?? y).order,
+        caption_pt: x?.caption.length ? x.caption : null, caption_en: y?.caption.length ? y.caption : null,
+        text_pt: x ? x.text ?? tableText(x.rows) : null, text_en: y ? y.text ?? tableText(y.rows) : null, rows_pt: x?.rows ?? null, rows_en: y?.rows ?? null });
+    }
+  }
+  return out.sort((a, b) => a.order - b.order);
+});
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
 for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.
@@ -69,6 +91,9 @@ const reviewed = fs.existsSync('reviewed.csv') ? csv('reviewed.csv').map(r => ({
 for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved', 'rejected'].includes(r.status) || !meetings.some(m => m.meeting === r.meeting)) throw Error('reviewed.csv: bad row ' + JSON.stringify(r));
 const pending = [], seen = new Set(), built = [];
 for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l)); }
+// The CSV has no rows (the table is in text, one line per row, cells split by " | "); captions are one line each.
+json('omitted.json', omitted);
+fs.writeFileSync(out + 'omitted.csv', toCsv(omitted.map(({ rows_pt, rows_en, ...x }) => ({ ...x, order: undefined, caption_pt: x.caption_pt?.join('\n'), caption_en: x.caption_en?.join('\n') })).map(({ order, ...x }) => x)));
 json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
   const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), raw = divergence(pt, en), { pending: p, ...d } = review(raw, t.slug, reviewed);
@@ -113,4 +138,4 @@ json('meta.json', { version: '1', status: 'preview', generated_on: generated, do
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, omitted }), 'pages');
