@@ -1,75 +1,1523 @@
 [
  {
-  "meeting": 276,
+  "meeting": 200,
+  "indicator": "ipca_12m",
+  "value": 8.84,
+  "unit": "percent",
+  "reference_period": "2016-06",
+  "published_on": "2016-07-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9536-em-junho-ipca-fica-em-0-35.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201606/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 200,
   "indicator": "unemployment_3m",
+  "value": 11.2,
+  "unit": "percent",
+  "reference_period": "2016-05",
+  "published_on": "2016-06-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9884-pnad-continua-taxa-de-desocupacao-fica-em-11-2-no-trimestre-encerrado-em-maio-de-2016.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9884-pnad-continua-taxa-de-desocupacao-fica-em-11-2-no-trimestre-encerrado-em-maio-de-2016.html"
+ },
+ {
+  "meeting": 201,
+  "indicator": "ipca_12m",
+  "value": 8.74,
+  "unit": "percent",
+  "reference_period": "2016-07",
+  "published_on": "2016-08-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9511-em-julho-ipca-fica-em-0-52.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201607/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 201,
+  "indicator": "unemployment_3m",
+  "value": 11.6,
+  "unit": "percent",
+  "reference_period": "2016-07",
+  "published_on": "2016-08-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9495-pnad-continua-taxa-de-desocupacao-e-de-11-6-no-trimestre-encerrado-em-julho-de-2016.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9495-pnad-continua-taxa-de-desocupacao-e-de-11-6-no-trimestre-encerrado-em-julho-de-2016.html"
+ },
+ {
+  "meeting": 202,
+  "indicator": "ipca_12m",
+  "value": 8.48,
+  "unit": "percent",
+  "reference_period": "2016-09",
+  "published_on": "2016-10-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9918-ipca-fica-em-0-08-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201609/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 202,
+  "indicator": "unemployment_3m",
+  "value": 11.8,
+  "unit": "percent",
+  "reference_period": "2016-08",
+  "published_on": "2016-09-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15152-pnad-continua-taxa-de-desocupacao-e-de-11-8-no-trimestre-encerrado-em-agosto-de-2016.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15152-pnad-continua-taxa-de-desocupacao-e-de-11-8-no-trimestre-encerrado-em-agosto-de-2016.html"
+ },
+ {
+  "meeting": 203,
+  "indicator": "ipca_12m",
+  "value": 7.87,
+  "unit": "percent",
+  "reference_period": "2016-10",
+  "published_on": "2016-11-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9492-ipca-fica-em-0-26-em-outubro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201610/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 203,
+  "indicator": "unemployment_3m",
+  "value": 11.8,
+  "unit": "percent",
+  "reference_period": "2016-10",
+  "published_on": "2016-11-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9442-pnad-continua-taxa-de-desocupacao-fica-em-11-8-no-trimestre-encerrado-em-outubro-de-2016.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9442-pnad-continua-taxa-de-desocupacao-fica-em-11-8-no-trimestre-encerrado-em-outubro-de-2016.html"
+ },
+ {
+  "meeting": 204,
+  "indicator": "ipca_12m",
+  "value": 6.29,
+  "unit": "percent",
+  "reference_period": "2016-12",
+  "published_on": "2017-01-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9734-em-dezembro-ipca-sobe-0-30-e-acumula-6-29-em-2016.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201612/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 204,
+  "indicator": "unemployment_3m",
+  "value": 11.9,
+  "unit": "percent",
+  "reference_period": "2016-11",
+  "published_on": "2016-12-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9437-pnad-continua-em-novembro-taxa-de-desocupacao-foi-de-11-9.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9437-pnad-continua-em-novembro-taxa-de-desocupacao-foi-de-11-9.html"
+ },
+ {
+  "meeting": 205,
+  "indicator": "ipca_12m",
+  "value": 5.35,
+  "unit": "percent",
+  "reference_period": "2017-01",
+  "published_on": "2017-02-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9866-ipca-fica-em-0-38-em-janeiro-2.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201701/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 205,
+  "indicator": "unemployment_3m",
+  "value": 12,
+  "unit": "percent",
+  "reference_period": "2016-12",
+  "published_on": "2017-01-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9659-pnad-continua-taxa-de-desocupacao-foi-de-12-0-no-quarto-trimestre-de-2016-e-media-do-ano-fecha-em-11-5.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9659-pnad-continua-taxa-de-desocupacao-foi-de-12-0-no-quarto-trimestre-de-2016-e-media-do-ano-fecha-em-11-5.html"
+ },
+ {
+  "meeting": 206,
+  "indicator": "ipca_12m",
+  "value": 4.57,
+  "unit": "percent",
+  "reference_period": "2017-03",
+  "published_on": "2017-04-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9423-ipca-fica-em-0-25-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201703/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 206,
+  "indicator": "unemployment_3m",
+  "value": 13.2,
+  "unit": "percent",
+  "reference_period": "2017-02",
+  "published_on": "2017-03-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15156-pnad-continua-taxa-de-desocupacao-chega-a-13-2-no-trimestre-encerrado-em-fevereiro-de-2017.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15156-pnad-continua-taxa-de-desocupacao-chega-a-13-2-no-trimestre-encerrado-em-fevereiro-de-2017.html"
+ },
+ {
+  "meeting": 207,
+  "indicator": "ipca_12m",
+  "value": 4.08,
+  "unit": "percent",
+  "reference_period": "2017-04",
+  "published_on": "2017-05-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/15143-ipca-fica-em-0-14-em-abril.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201704/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 207,
+  "indicator": "unemployment_3m",
+  "value": 13.6,
+  "unit": "percent",
+  "reference_period": "2017-04",
+  "published_on": "2017-05-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9990-pnad-continua-taxa-de-desocupacao-fica-em-13-6-no-trimestre-encerrado-em-abril-de-2017.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/9990-pnad-continua-taxa-de-desocupacao-fica-em-13-6-no-trimestre-encerrado-em-abril-de-2017.html"
+ },
+ {
+  "meeting": 208,
+  "indicator": "ipca_12m",
+  "value": 3,
+  "unit": "percent",
+  "reference_period": "2017-06",
+  "published_on": "2017-07-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/10726-ipca-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201706/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 208,
+  "indicator": "unemployment_3m",
+  "value": 13.3,
+  "unit": "percent",
+  "reference_period": "2017-05",
+  "published_on": "2017-06-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/10552-release-pnad-c-maio.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/10552-release-pnad-c-maio.html"
+ },
+ {
+  "meeting": 209,
+  "indicator": "ipca_12m",
+  "value": 2.46,
+  "unit": "percent",
+  "reference_period": "2017-08",
+  "published_on": "2017-09-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/16455-ipca-fica-em-0-19-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201708/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 209,
+  "indicator": "unemployment_3m",
+  "value": 12.8,
+  "unit": "percent",
+  "reference_period": "2017-07",
+  "published_on": "2017-08-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/16153-pnad-continua-taxa-de-desocupacao-foi-de-12-8-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/16153-pnad-continua-taxa-de-desocupacao-foi-de-12-8-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 210,
+  "indicator": "ipca_12m",
+  "value": 2.54,
+  "unit": "percent",
+  "reference_period": "2017-09",
+  "published_on": "2017-10-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/17082-ipca-fica-em-0-16-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201709/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 210,
+  "indicator": "unemployment_3m",
+  "value": 12.6,
+  "unit": "percent",
+  "reference_period": "2017-08",
+  "published_on": "2017-09-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/17005-pnad-continua-taxa-de-desocupacao-e-de-12-6-no-trimestre-encerrado-em-agosto.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/17005-pnad-continua-taxa-de-desocupacao-e-de-12-6-no-trimestre-encerrado-em-agosto.html"
+ },
+ {
+  "meeting": 211,
+  "indicator": "ipca_12m",
+  "value": 2.7,
+  "unit": "percent",
+  "reference_period": "2017-10",
+  "published_on": "2017-11-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/17909-ipca-fica-em-0-42-em-outubro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201710/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 211,
+  "indicator": "unemployment_3m",
+  "value": 12.2,
+  "unit": "percent",
+  "reference_period": "2017-10",
+  "published_on": "2017-11-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/18437-pnad-continua-taxa-de-desocupacao-foi-de-12-2-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/18437-pnad-continua-taxa-de-desocupacao-foi-de-12-2-no-trimestre-encerrado-em-outubro.html"
+ },
+ {
+  "meeting": 212,
+  "indicator": "ipca_12m",
+  "value": 2.95,
+  "unit": "percent",
+  "reference_period": "2017-12",
+  "published_on": "2018-01-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/19447-ipca-sobe-0-44-em-dezembro-e-fecha-2017-em-2-95.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201712/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 212,
+  "indicator": "unemployment_3m",
+  "value": 11.8,
+  "unit": "percent",
+  "reference_period": "2017-12",
+  "published_on": "2018-01-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/19756-pnad-continua-taxa-de-desocupacao-e-de-11-8-no-trimestre-encerrado-em-dezembro-e-a-media-de-2017-fecha-em-12-7.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/19756-pnad-continua-taxa-de-desocupacao-e-de-11-8-no-trimestre-encerrado-em-dezembro-e-a-media-de-2017-fecha-em-12-7.html"
+ },
+ {
+  "meeting": 213,
+  "indicator": "ipca_12m",
+  "value": 2.84,
+  "unit": "percent",
+  "reference_period": "2018-02",
+  "published_on": "2018-03-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/20333-ipca-fica-em-0-32-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201802/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 213,
+  "indicator": "unemployment_3m",
+  "value": 12.2,
+  "unit": "percent",
+  "reference_period": "2018-01",
+  "published_on": "2018-02-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/20150-pnad-continua-taxa-de-desocupacao-e-de-12-2-no-trimestre-encerrado-em-janeiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/20150-pnad-continua-taxa-de-desocupacao-e-de-12-2-no-trimestre-encerrado-em-janeiro.html"
+ },
+ {
+  "meeting": 214,
+  "indicator": "ipca_12m",
+  "value": 2.76,
+  "unit": "percent",
+  "reference_period": "2018-04",
+  "published_on": "2018-05-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21153-ipca-foi-de-0-22-em-abril.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201804/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 214,
+  "indicator": "unemployment_3m",
+  "value": 13.1,
+  "unit": "percent",
+  "reference_period": "2018-03",
+  "published_on": "2018-04-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/20994-pnad-continua-taxa-de-desocupacao-e-de-13-1-no-trimestre-encerrado-em-marco.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/20994-pnad-continua-taxa-de-desocupacao-e-de-13-1-no-trimestre-encerrado-em-marco.html"
+ },
+ {
+  "meeting": 215,
+  "indicator": "ipca_12m",
+  "value": 2.86,
+  "unit": "percent",
+  "reference_period": "2018-05",
+  "published_on": "2018-06-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21391-ipca-foi-de-0-40-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201805/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 215,
+  "indicator": "unemployment_3m",
+  "value": 12.9,
+  "unit": "percent",
+  "reference_period": "2018-04",
+  "published_on": "2018-05-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21293-pnad-continua-taxa-de-desocupacao-e-de-12-9-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21293-pnad-continua-taxa-de-desocupacao-e-de-12-9-no-trimestre-encerrado-em-abril.html"
+ },
+ {
+  "meeting": 216,
+  "indicator": "ipca_12m",
+  "value": 4.39,
+  "unit": "percent",
+  "reference_period": "2018-06",
+  "published_on": "2018-07-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21674-ipca-foi-de-1-26-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201806/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 216,
+  "indicator": "unemployment_3m",
+  "value": 12.4,
+  "unit": "percent",
+  "reference_period": "2018-06",
+  "published_on": "2018-07-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21943-pnad-continua-taxa-de-desocupacao-foi-de-12-4-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/21943-pnad-continua-taxa-de-desocupacao-foi-de-12-4-no-trimestre-encerrado-em-junho.html"
+ },
+ {
+  "meeting": 217,
+  "indicator": "ipca_12m",
+  "value": 4.19,
+  "unit": "percent",
+  "reference_period": "2018-08",
+  "published_on": "2018-09-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22477-ipca-varia-0-09-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201808/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 217,
+  "indicator": "unemployment_3m",
+  "value": 12.3,
+  "unit": "percent",
+  "reference_period": "2018-07",
+  "published_on": "2018-08-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22389-pnad-continua-taxa-de-desocupacao-e-de-12-3-e-taxa-de-subutilizacao-e-de-24-5-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22389-pnad-continua-taxa-de-desocupacao-e-de-12-3-e-taxa-de-subutilizacao-e-de-24-5-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 218,
+  "indicator": "ipca_12m",
+  "value": 4.53,
+  "unit": "percent",
+  "reference_period": "2018-09",
+  "published_on": "2018-10-05",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22735-ipca-varia-0-48-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201809/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 218,
+  "indicator": "unemployment_3m",
+  "value": 11.9,
+  "unit": "percent",
+  "reference_period": "2018-09",
+  "published_on": "2018-10-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22850-pnad-continua-taxa-de-desocupacao-e-de-11-9-e-taxa-de-subutilizacao-e-de-24-2-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/22850-pnad-continua-taxa-de-desocupacao-e-de-11-9-e-taxa-de-subutilizacao-e-de-24-2-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 219,
+  "indicator": "ipca_12m",
+  "value": 4.05,
+  "unit": "percent",
+  "reference_period": "2018-11",
+  "published_on": "2018-12-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23327-ipca-foi-de-0-21-em-novembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201811/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 219,
+  "indicator": "unemployment_3m",
+  "value": 11.7,
+  "unit": "percent",
+  "reference_period": "2018-10",
+  "published_on": "2018-11-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23181-pnad-continua-taxa-de-desocupacao-e-de-11-7-e-taxa-de-subutilizacao-e-de-24-1-no-trimestre-encerrado-em-outubro-de-2018.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23181-pnad-continua-taxa-de-desocupacao-e-de-11-7-e-taxa-de-subutilizacao-e-de-24-1-no-trimestre-encerrado-em-outubro-de-2018.html"
+ },
+ {
+  "meeting": 220,
+  "indicator": "ipca_12m",
+  "value": 3.75,
+  "unit": "percent",
+  "reference_period": "2018-12",
+  "published_on": "2019-01-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23558-ipca-varia-0-15-em-dezembro-e-fecha-2018-em-3-75.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201812/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 220,
+  "indicator": "unemployment_3m",
+  "value": 11.6,
+  "unit": "percent",
+  "reference_period": "2018-12",
+  "published_on": "2019-01-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23651-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-e-de-23-9-no-trimestre-encerrado-em-dezembro-de-2018.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23651-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-e-de-23-9-no-trimestre-encerrado-em-dezembro-de-2018.html"
+ },
+ {
+  "meeting": 221,
+  "indicator": "ipca_12m",
+  "value": 3.89,
+  "unit": "percent",
+  "reference_period": "2019-02",
+  "published_on": "2019-03-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23935-release-ipca-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201902/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 221,
+  "indicator": "unemployment_3m",
+  "value": 12,
+  "unit": "percent",
+  "reference_period": "2019-01",
+  "published_on": "2019-02-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23865-pnad-continua-taxa-de-desocupacao-e-de-12-0-e-taxa-de-subutilizacao-e-de-24-3-no-trimestre-encerrado-em-janeiro-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/23865-pnad-continua-taxa-de-desocupacao-e-de-12-0-e-taxa-de-subutilizacao-e-de-24-3-no-trimestre-encerrado-em-janeiro-de-2019.html"
+ },
+ {
+  "meeting": 222,
+  "indicator": "ipca_12m",
+  "value": 4.58,
+  "unit": "percent",
+  "reference_period": "2019-03",
+  "published_on": "2019-04-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24183-ipca-foi-de-0-75-em-marco-de-2019.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201903/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 222,
+  "indicator": "unemployment_3m",
+  "value": 12.7,
+  "unit": "percent",
+  "reference_period": "2019-03",
+  "published_on": "2019-04-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24284-pnad-continua-taxa-de-desocupacao-e-de-12-7-e-taxa-de-subutilizacao-e-de-25-0-no-trimestre-encerrado-em-marco-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24284-pnad-continua-taxa-de-desocupacao-e-de-12-7-e-taxa-de-subutilizacao-e-de-25-0-no-trimestre-encerrado-em-marco-de-2019.html"
+ },
+ {
+  "meeting": 223,
+  "indicator": "ipca_12m",
+  "value": 4.66,
+  "unit": "percent",
+  "reference_period": "2019-05",
+  "published_on": "2019-06-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24747-em-maio-ipca-fica-em-0-13.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201905/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 223,
+  "indicator": "unemployment_3m",
+  "value": 12.5,
+  "unit": "percent",
+  "reference_period": "2019-04",
+  "published_on": "2019-05-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24691-pnad-continua-taxa-de-desocupacao-e-de-12-5-e-taxa-de-subutilizacao-e-24-9-no-trimestre-encerrado-em-abril-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24691-pnad-continua-taxa-de-desocupacao-e-de-12-5-e-taxa-de-subutilizacao-e-24-9-no-trimestre-encerrado-em-abril-de-2019.html"
+ },
+ {
+  "meeting": 224,
+  "indicator": "ipca_12m",
+  "value": 3.37,
+  "unit": "percent",
+  "reference_period": "2019-06",
+  "published_on": "2019-07-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/24990-ipca-de-junho-fica-em-0-01.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201906/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 224,
+  "indicator": "unemployment_3m",
+  "value": 12,
+  "unit": "percent",
+  "reference_period": "2019-06",
+  "published_on": "2019-07-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25092-pnad-continua-taxa-de-desocupacao-e-de-12-0-e-taxa-de-subutilizacao-e-24-8-no-trimestre-encerrado-em-junho-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25092-pnad-continua-taxa-de-desocupacao-e-de-12-0-e-taxa-de-subutilizacao-e-24-8-no-trimestre-encerrado-em-junho-de-2019.html"
+ },
+ {
+  "meeting": 225,
+  "indicator": "ipca_12m",
+  "value": 3.43,
+  "unit": "percent",
+  "reference_period": "2019-08",
+  "published_on": "2019-09-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25382-em-agosto-ipca-fica-em-0-11.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201908/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 225,
+  "indicator": "unemployment_3m",
+  "value": 11.8,
+  "unit": "percent",
+  "reference_period": "2019-07",
+  "published_on": "2019-08-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25315-pnad-continua-taxa-de-desocupacao-e-de-11-8-e-taxa-de-subutilizacao-e-de-24-6-no-trimestre-encerrado-em-julho-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25315-pnad-continua-taxa-de-desocupacao-e-de-11-8-e-taxa-de-subutilizacao-e-de-24-6-no-trimestre-encerrado-em-julho-de-2019.html"
+ },
+ {
+  "meeting": 226,
+  "indicator": "ipca_12m",
+  "value": 2.89,
+  "unit": "percent",
+  "reference_period": "2019-09",
+  "published_on": "2019-10-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25643-ipca-de-setembro-fica-em-0-04.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201909/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 226,
+  "indicator": "unemployment_3m",
+  "value": 11.8,
+  "unit": "percent",
+  "reference_period": "2019-08",
+  "published_on": "2019-09-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25533-pnad-continua-taxa-de-desocupacao-e-de-11-8-e-taxa-de-subutilizacao-e-24-3-no-trimestre-encerrado-em-agosto-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25533-pnad-continua-taxa-de-desocupacao-e-de-11-8-e-taxa-de-subutilizacao-e-24-3-no-trimestre-encerrado-em-agosto-de-2019.html"
+ },
+ {
+  "meeting": 227,
+  "indicator": "ipca_12m",
+  "value": 3.27,
+  "unit": "percent",
+  "reference_period": "2019-11",
+  "published_on": "2019-12-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26250-em-novembro-ipca-foi-de-0-51.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201911/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 227,
+  "indicator": "unemployment_3m",
+  "value": 11.6,
+  "unit": "percent",
+  "reference_period": "2019-10",
+  "published_on": "2019-11-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26119-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-e-23-8-no-trimestre-encerrado-em-outubro-de-2019.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26119-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-e-23-8-no-trimestre-encerrado-em-outubro-de-2019.html"
+ },
+ {
+  "meeting": 228,
+  "indicator": "ipca_12m",
+  "value": 4.31,
+  "unit": "percent",
+  "reference_period": "2019-12",
+  "published_on": "2020-01-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26619-em-dezembro-ipca-foi-de-1-15-e-acumulou-alta-de-4-31-em-2019.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/201912/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 228,
+  "indicator": "unemployment_3m",
+  "value": 11,
+  "unit": "percent",
+  "reference_period": "2019-12",
+  "published_on": "2020-01-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26740-pnad-continua-taxa-de-desocupacao-e-de-11-0-e-taxa-de-subutilizacao-e-de-23-0-no-trimestre-encerrado-em-dezembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26740-pnad-continua-taxa-de-desocupacao-e-de-11-0-e-taxa-de-subutilizacao-e-de-23-0-no-trimestre-encerrado-em-dezembro.html"
+ },
+ {
+  "meeting": 229,
+  "indicator": "ipca_12m",
+  "value": 4.01,
+  "unit": "percent",
+  "reference_period": "2020-02",
+  "published_on": "2020-03-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27088-ipca-vai-a-0-25-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202002/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 229,
+  "indicator": "unemployment_3m",
+  "value": 11.2,
+  "unit": "percent",
+  "reference_period": "2020-01",
+  "published_on": "2020-02-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26978-taxa-de-desocupacao-e-de-11-2-e-taxa-de-subutilizacao-e-23-2-no-trimestre-encerrado-em-janeiro-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/26978-taxa-de-desocupacao-e-de-11-2-e-taxa-de-subutilizacao-e-23-2-no-trimestre-encerrado-em-janeiro-de-2020.html"
+ },
+ {
+  "meeting": 230,
+  "indicator": "ipca_12m",
+  "value": 3.3,
+  "unit": "percent",
+  "reference_period": "2020-03",
+  "published_on": "2020-04-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27382-ipca-varia-0-07-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202003/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 230,
+  "indicator": "unemployment_3m",
+  "value": 12.2,
+  "unit": "percent",
+  "reference_period": "2020-03",
+  "published_on": "2020-04-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27534-pnad-continua-taxa-de-desocupacao-e-de-12-2-e-taxa-de-subutilizacao-e-de-24-4-no-trimestre-encerrado-em-marco-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27534-pnad-continua-taxa-de-desocupacao-e-de-12-2-e-taxa-de-subutilizacao-e-de-24-4-no-trimestre-encerrado-em-marco-de-2020.html"
+ },
+ {
+  "meeting": 231,
+  "indicator": "ipca_12m",
+  "value": 1.88,
+  "unit": "percent",
+  "reference_period": "2020-05",
+  "published_on": "2020-06-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27925-ipca-foi-de-0-38-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202005/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 231,
+  "indicator": "unemployment_3m",
+  "value": 12.6,
+  "unit": "percent",
+  "reference_period": "2020-04",
+  "published_on": "2020-05-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27820-pnad-continua-taxa-de-desocupacao-e-de-12-6-e-taxa-de-subutilizacao-e-de-25-6-no-trimestre-encerrado-em-abril-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/27820-pnad-continua-taxa-de-desocupacao-e-de-12-6-e-taxa-de-subutilizacao-e-de-25-6-no-trimestre-encerrado-em-abril-de-2020.html"
+ },
+ {
+  "meeting": 232,
+  "indicator": "ipca_12m",
+  "value": 2.13,
+  "unit": "percent",
+  "reference_period": "2020-06",
+  "published_on": "2020-07-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28248-ipca-varia-0-26-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202006/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 232,
+  "indicator": "unemployment_3m",
+  "value": 12.9,
+  "unit": "percent",
+  "reference_period": "2020-05",
+  "published_on": "2020-06-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28110-pnad-continua-taxa-de-desocupacao-e-de-12-9-e-taxa-de-subutilizacao-e-de-27-5-no-trimestre-encerrado-em-maio-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28110-pnad-continua-taxa-de-desocupacao-e-de-12-9-e-taxa-de-subutilizacao-e-de-27-5-no-trimestre-encerrado-em-maio-de-2020.html"
+ },
+ {
+  "meeting": 233,
+  "indicator": "ipca_12m",
+  "value": 2.44,
+  "unit": "percent",
+  "reference_period": "2020-08",
+  "published_on": "2020-09-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28815-ipca-sobe-0-24-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202008/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 233,
+  "indicator": "unemployment_3m",
+  "value": 13.3,
+  "unit": "percent",
+  "reference_period": "2020-06",
+  "published_on": "2020-08-06",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28478-pnad-continua-taxa-de-desocupacao-e-de-13-3-e-taxa-de-subutilizacao-e-de-29-1-no-trimestre-encerrado-em-junho-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28478-pnad-continua-taxa-de-desocupacao-e-de-13-3-e-taxa-de-subutilizacao-e-de-29-1-no-trimestre-encerrado-em-junho-de-2020.html"
+ },
+ {
+  "meeting": 234,
+  "indicator": "ipca_12m",
+  "value": 3.14,
+  "unit": "percent",
+  "reference_period": "2020-09",
+  "published_on": "2020-10-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29129-ipca-de-setembro-sobe-0-64.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202009/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 234,
+  "indicator": "unemployment_3m",
+  "value": 13.8,
+  "unit": "percent",
+  "reference_period": "2020-07",
+  "published_on": "2020-09-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28998-pnad-continua-taxa-de-desocupacao-e-de-13-8-e-taxa-de-subutilizacao-e-de-30-1-no-trimestre-encerrado-em-julho-de-2020.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/28998-pnad-continua-taxa-de-desocupacao-e-de-13-8-e-taxa-de-subutilizacao-e-de-30-1-no-trimestre-encerrado-em-julho-de-2020.html"
+ },
+ {
+  "meeting": 235,
+  "indicator": "ipca_12m",
+  "value": 4.31,
+  "unit": "percent",
+  "reference_period": "2020-11",
+  "published_on": "2020-12-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29617-ipca-foi-de-0-89-em-novembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202011/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 235,
+  "indicator": "unemployment_3m",
+  "value": 14.6,
+  "unit": "percent",
+  "reference_period": "2020-09",
+  "published_on": "2020-11-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29521-pnad-continua-taxa-de-desocupacao-e-de-14-6-e-taxa-de-subutilizacao-e-de-30-3-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29521-pnad-continua-taxa-de-desocupacao-e-de-14-6-e-taxa-de-subutilizacao-e-de-30-3-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 236,
+  "indicator": "ipca_12m",
+  "value": 4.52,
+  "unit": "percent",
+  "reference_period": "2020-12",
+  "published_on": "2021-01-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29870-em-dezembro-ipca-sobe-1-35-e-fecha-2020-em-4-52.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202012/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 236,
+  "indicator": "unemployment_3m",
+  "value": 14.3,
+  "unit": "percent",
+  "reference_period": "2020-10",
+  "published_on": "2020-12-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29781-pnad-continua-taxa-de-desocupacao-e-de-14-3-e-taxa-de-subutilizacao-e-de-29-5-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/29781-pnad-continua-taxa-de-desocupacao-e-de-14-3-e-taxa-de-subutilizacao-e-de-29-5-no-trimestre-encerrado-em-outubro.html"
+ },
+ {
+  "meeting": 237,
+  "indicator": "ipca_12m",
   "value": 5.2,
+  "unit": "percent",
+  "reference_period": "2021-02",
+  "published_on": "2021-03-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30261-ipca-foi-de-0-86-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202102/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 237,
+  "indicator": "unemployment_3m",
+  "value": 13.9,
+  "unit": "percent",
+  "reference_period": "2020-12",
+  "published_on": "2021-02-26",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30125-pnad-continua-taxa-de-desocupacao-e-de-13-9-e-taxa-de-subutilizacao-e-de-28-7-no-trimestre-encerrado-em-dezembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30125-pnad-continua-taxa-de-desocupacao-e-de-13-9-e-taxa-de-subutilizacao-e-de-28-7-no-trimestre-encerrado-em-dezembro.html"
+ },
+ {
+  "meeting": 238,
+  "indicator": "ipca_12m",
+  "value": 6.1,
+  "unit": "percent",
+  "reference_period": "2021-03",
+  "published_on": "2021-04-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30488-ipca-foi-de-0-93-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202103/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 238,
+  "indicator": "unemployment_3m",
+  "value": 14.4,
+  "unit": "percent",
+  "reference_period": "2021-02",
+  "published_on": "2021-04-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30599-pnad-continua-taxa-de-desocupacao-e-de-14-4-e-taxa-de-subutilizacao-e-de-29-2-no-trimestre-encerrado-em-fevereiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30599-pnad-continua-taxa-de-desocupacao-e-de-14-4-e-taxa-de-subutilizacao-e-de-29-2-no-trimestre-encerrado-em-fevereiro.html"
+ },
+ {
+  "meeting": 239,
+  "indicator": "ipca_12m",
+  "value": 8.06,
+  "unit": "percent",
+  "reference_period": "2021-05",
+  "published_on": "2021-06-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30873-ipca-vai-a-0-83-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202105/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 239,
+  "indicator": "unemployment_3m",
+  "value": 14.7,
+  "unit": "percent",
+  "reference_period": "2021-03",
+  "published_on": "2021-05-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30792-pnad-continua-taxa-de-desocupacao-e-de-14-7-e-taxa-de-subutilizacao-e-de-29-7-no-trimestre-encerrado-em-marco.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/30792-pnad-continua-taxa-de-desocupacao-e-de-14-7-e-taxa-de-subutilizacao-e-de-29-7-no-trimestre-encerrado-em-marco.html"
+ },
+ {
+  "meeting": 240,
+  "indicator": "ipca_12m",
+  "value": 8.35,
+  "unit": "percent",
+  "reference_period": "2021-06",
+  "published_on": "2021-07-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31137-ipca-fica-em-0-53-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202106/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 240,
+  "indicator": "unemployment_3m",
+  "value": 14.6,
+  "unit": "percent",
+  "reference_period": "2021-05",
+  "published_on": "2021-07-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31254-pnad-continua-taxa-de-desocupacao-e-de-14-6-e-taxa-de-subutilizacao-e-de-29-3-no-trimestre-encerrado-em-maio.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31254-pnad-continua-taxa-de-desocupacao-e-de-14-6-e-taxa-de-subutilizacao-e-de-29-3-no-trimestre-encerrado-em-maio.html"
+ },
+ {
+  "meeting": 241,
+  "indicator": "ipca_12m",
+  "value": 9.68,
+  "unit": "percent",
+  "reference_period": "2021-08",
+  "published_on": "2021-09-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31581-ipca-foi-de-0-87-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202108/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 241,
+  "indicator": "unemployment_3m",
+  "value": 14.1,
+  "unit": "percent",
+  "reference_period": "2021-06",
+  "published_on": "2021-08-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31479-pnad-continua-mensal-taxa-de-desocupacao-e-de-14-1-e-taxa-de-subutilizacao-e-de-28-6-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31479-pnad-continua-mensal-taxa-de-desocupacao-e-de-14-1-e-taxa-de-subutilizacao-e-de-28-6-no-trimestre-encerrado-em-junho.html"
+ },
+ {
+  "meeting": 242,
+  "indicator": "ipca_12m",
+  "value": 10.25,
+  "unit": "percent",
+  "reference_period": "2021-09",
+  "published_on": "2021-10-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31842-ipca-sobe-1-16-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202109/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 242,
+  "indicator": "unemployment_3m",
+  "value": 13.2,
+  "unit": "percent",
+  "reference_period": "2021-08",
+  "published_on": "2021-10-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31990-pnad-continua-taxa-de-desocupacao-e-de-13-2-e-taxa-de-subutilizacao-e-de-27-4-no-trimestre-encerrado-em-agosto.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/31990-pnad-continua-taxa-de-desocupacao-e-de-13-2-e-taxa-de-subutilizacao-e-de-27-4-no-trimestre-encerrado-em-agosto.html"
+ },
+ {
+  "meeting": 243,
+  "indicator": "ipca_12m",
+  "value": 10.67,
+  "unit": "percent",
+  "reference_period": "2021-10",
+  "published_on": "2021-11-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32153-ipca-sobe-1-25-em-outubro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202110/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 243,
+  "indicator": "unemployment_3m",
+  "value": 12.6,
+  "unit": "percent",
+  "reference_period": "2021-09",
+  "published_on": "2021-11-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32357-pnad-continua-taxa-de-desocupacao-e-de-12-6-e-taxa-de-subutilizacao-de-26-5-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32357-pnad-continua-taxa-de-desocupacao-e-de-12-6-e-taxa-de-subutilizacao-de-26-5-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 244,
+  "indicator": "ipca_12m",
+  "value": 10.06,
+  "unit": "percent",
+  "reference_period": "2021-12",
+  "published_on": "2022-01-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32724-ipca-sobe-0-73-em-dezembro-e-fecha-2021-em-10-06.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202112/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 244,
+  "indicator": "unemployment_3m",
+  "value": 11.6,
+  "unit": "percent",
+  "reference_period": "2021-11",
+  "published_on": "2022-01-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32823-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-de-25-0-no-trimestre-encerrado-em-novembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/32823-pnad-continua-taxa-de-desocupacao-e-de-11-6-e-taxa-de-subutilizacao-de-25-0-no-trimestre-encerrado-em-novembro.html"
+ },
+ {
+  "meeting": 245,
+  "indicator": "ipca_12m",
+  "value": 10.54,
+  "unit": "percent",
+  "reference_period": "2022-02",
+  "published_on": "2022-03-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33177-ipca-foi-de-1-01-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202202/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 245,
+  "indicator": "unemployment_3m",
+  "value": 11.1,
+  "unit": "percent",
+  "reference_period": "2021-12",
+  "published_on": "2022-02-24",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33037-pnad-continua-taxa-de-desocupacao-e-de-11-1-e-taxa-de-subutilizacao-de-24-3-no-trimestre-encerrado-em-dezembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33037-pnad-continua-taxa-de-desocupacao-e-de-11-1-e-taxa-de-subutilizacao-de-24-3-no-trimestre-encerrado-em-dezembro.html"
+ },
+ {
+  "meeting": 246,
+  "indicator": "ipca_12m",
+  "value": 11.3,
+  "unit": "percent",
+  "reference_period": "2022-03",
+  "published_on": "2022-04-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33436-ipca-foi-de-1-62-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202203/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 246,
+  "indicator": "unemployment_3m",
+  "value": 11.1,
+  "unit": "percent",
+  "reference_period": "2022-03",
+  "published_on": "2022-04-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33541-pnad-continua-taxa-de-desocupacao-e-de-11-1-e-taxa-de-subutilizacao-de-23-2-no-trimestre-encerrado-em-marco.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33541-pnad-continua-taxa-de-desocupacao-e-de-11-1-e-taxa-de-subutilizacao-de-23-2-no-trimestre-encerrado-em-marco.html"
+ },
+ {
+  "meeting": 247,
+  "indicator": "ipca_12m",
+  "value": 11.73,
+  "unit": "percent",
+  "reference_period": "2022-05",
+  "published_on": "2022-06-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34026-ipca-foi-de-0-47-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202205/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 247,
+  "indicator": "unemployment_3m",
+  "value": 10.5,
+  "unit": "percent",
+  "reference_period": "2022-04",
+  "published_on": "2022-05-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33917-pnad-continua-taxa-de-desocupacao-e-de-10-5-e-taxa-de-subutilizacao-e-de-22-5-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/33917-pnad-continua-taxa-de-desocupacao-e-de-10-5-e-taxa-de-subutilizacao-e-de-22-5-no-trimestre-encerrado-em-abril.html"
+ },
+ {
+  "meeting": 248,
+  "indicator": "ipca_12m",
+  "value": 11.89,
+  "unit": "percent",
+  "reference_period": "2022-06",
+  "published_on": "2022-07-08",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34253-ipca-foi-de-0-67-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202206/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 248,
+  "indicator": "unemployment_3m",
+  "value": 9.3,
+  "unit": "percent",
+  "reference_period": "2022-06",
+  "published_on": "2022-07-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34497-pnad-continua-taxa-de-desocupacao-e-de-9-3-e-taxa-de-subutilizacao-e-de-21-2-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34497-pnad-continua-taxa-de-desocupacao-e-de-9-3-e-taxa-de-subutilizacao-e-de-21-2-no-trimestre-encerrado-em-junho.html"
+ },
+ {
+  "meeting": 249,
+  "indicator": "ipca_12m",
+  "value": 8.73,
+  "unit": "percent",
+  "reference_period": "2022-08",
+  "published_on": "2022-09-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34847-ipca-foi-de-0-36-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202208/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 249,
+  "indicator": "unemployment_3m",
+  "value": 9.1,
+  "unit": "percent",
+  "reference_period": "2022-07",
+  "published_on": "2022-08-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34735-pnad-continua-taxa-de-desocupacao-e-de-9-1-e-taxa-de-subutilizacao-e-de-20-9-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/34735-pnad-continua-taxa-de-desocupacao-e-de-9-1-e-taxa-de-subutilizacao-e-de-20-9-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 250,
+  "indicator": "ipca_12m",
+  "value": 7.17,
+  "unit": "percent",
+  "reference_period": "2022-09",
+  "published_on": "2022-10-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35163-ipca-foi-de-0-29-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202209/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 250,
+  "indicator": "unemployment_3m",
+  "value": 8.9,
+  "unit": "percent",
+  "reference_period": "2022-08",
+  "published_on": "2022-09-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35063-pnad-continua-taxa-de-desocupacao-e-de-8-9-e-taxa-de-subutilizacao-e-de-20-5-no-trimestre-encerrado-em-agosto.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35063-pnad-continua-taxa-de-desocupacao-e-de-8-9-e-taxa-de-subutilizacao-e-de-20-5-no-trimestre-encerrado-em-agosto.html"
+ },
+ {
+  "meeting": 251,
+  "indicator": "ipca_12m",
+  "value": 6.47,
+  "unit": "percent",
+  "reference_period": "2022-10",
+  "published_on": "2022-11-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35438-ipca-foi-de-0-59-em-outubro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202210/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 251,
+  "indicator": "unemployment_3m",
+  "value": 8.3,
+  "unit": "percent",
+  "reference_period": "2022-10",
+  "published_on": "2022-11-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35631-pnad-continua-taxa-de-desocupacao-e-de-8-3-e-taxa-de-subutilizacao-e-de-19-5-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/35631-pnad-continua-taxa-de-desocupacao-e-de-8-3-e-taxa-de-subutilizacao-e-de-19-5-no-trimestre-encerrado-em-outubro.html"
+ },
+ {
+  "meeting": 252,
+  "indicator": "ipca_12m",
+  "value": 5.79,
+  "unit": "percent",
+  "reference_period": "2022-12",
+  "published_on": "2023-01-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36047-ipca-vai-a-0-62-em-dezembro-e-fecha-2022-em-5-79.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202212/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 252,
+  "indicator": "unemployment_3m",
+  "value": 8.1,
+  "unit": "percent",
+  "reference_period": "2022-11",
+  "published_on": "2023-01-19",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36113-pnad-continua-taxa-de-desocupacao-e-de-8-1-e-taxa-de-subutilizacao-e-de-18-9-no-trimestre-encerrado-em-novembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36113-pnad-continua-taxa-de-desocupacao-e-de-8-1-e-taxa-de-subutilizacao-e-de-18-9-no-trimestre-encerrado-em-novembro.html"
+ },
+ {
+  "meeting": 253,
+  "indicator": "ipca_12m",
+  "value": 5.6,
+  "unit": "percent",
+  "reference_period": "2023-02",
+  "published_on": "2023-03-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36410-ipca-foi-de-0-84-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202302/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 253,
+  "indicator": "unemployment_3m",
+  "value": 8.4,
+  "unit": "percent",
+  "reference_period": "2023-01",
+  "published_on": "2023-03-17",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36465-pnad-continua-taxa-de-desocupacao-e-de-8-4-e-taxa-de-subutilizacao-e-de-18-7-no-trimestre-encerrado-em-janeiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36465-pnad-continua-taxa-de-desocupacao-e-de-8-4-e-taxa-de-subutilizacao-e-de-18-7-no-trimestre-encerrado-em-janeiro.html"
+ },
+ {
+  "meeting": 254,
+  "indicator": "ipca_12m",
+  "value": 4.65,
+  "unit": "percent",
+  "reference_period": "2023-03",
+  "published_on": "2023-04-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36634-ipca-foi-de-0-71-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202303/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 254,
+  "indicator": "unemployment_3m",
+  "value": 8.8,
+  "unit": "percent",
+  "reference_period": "2023-03",
+  "published_on": "2023-04-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36778-pnad-continua-taxa-de-desocupacao-e-de-8-8-e-taxa-de-subutilizacao-e-de-18-9-no-trimestre-encerrado-em-marco.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/36778-pnad-continua-taxa-de-desocupacao-e-de-8-8-e-taxa-de-subutilizacao-e-de-18-9-no-trimestre-encerrado-em-marco.html"
+ },
+ {
+  "meeting": 255,
+  "indicator": "ipca_12m",
+  "value": 3.94,
+  "unit": "percent",
+  "reference_period": "2023-05",
+  "published_on": "2023-06-07",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37076-ipca-foi-de-0-23-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202305/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 255,
+  "indicator": "unemployment_3m",
+  "value": 8.5,
+  "unit": "percent",
+  "reference_period": "2023-04",
+  "published_on": "2023-05-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37021-pnad-continua-taxa-de-desocupacao-e-de-8-5-e-taxa-de-subutilizacao-e-de-18-4-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37021-pnad-continua-taxa-de-desocupacao-e-de-8-5-e-taxa-de-subutilizacao-e-de-18-4-no-trimestre-encerrado-em-abril.html"
+ },
+ {
+  "meeting": 256,
+  "indicator": "ipca_12m",
+  "value": 3.16,
+  "unit": "percent",
+  "reference_period": "2023-06",
+  "published_on": "2023-07-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37337-ipca-foi-de-0-08-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202306/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 256,
+  "indicator": "unemployment_3m",
+  "value": 8,
+  "unit": "percent",
+  "reference_period": "2023-06",
+  "published_on": "2023-07-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37481-pnad-continua-taxa-de-desocupacao-e-de-8-0-e-taxa-de-subutilizacao-e-de-17-8-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37481-pnad-continua-taxa-de-desocupacao-e-de-8-0-e-taxa-de-subutilizacao-e-de-17-8-no-trimestre-encerrado-em-junho.html"
+ },
+ {
+  "meeting": 257,
+  "indicator": "ipca_12m",
+  "value": 4.61,
+  "unit": "percent",
+  "reference_period": "2023-08",
+  "published_on": "2023-09-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37864-ipca-foi-de-0-23-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202308/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 257,
+  "indicator": "unemployment_3m",
+  "value": 7.9,
+  "unit": "percent",
+  "reference_period": "2023-07",
+  "published_on": "2023-08-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37750-pnad-continua-taxa-de-desocupacao-e-de-7-9-e-taxa-de-subutilizacao-e-de-17-8-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/37750-pnad-continua-taxa-de-desocupacao-e-de-7-9-e-taxa-de-subutilizacao-e-de-17-8-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 258,
+  "indicator": "ipca_12m",
+  "value": 5.19,
+  "unit": "percent",
+  "reference_period": "2023-09",
+  "published_on": "2023-10-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38092-ipca-foi-de-0-26-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202309/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 258,
+  "indicator": "unemployment_3m",
+  "value": 7.7,
+  "unit": "percent",
+  "reference_period": "2023-09",
+  "published_on": "2023-10-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38195-pnad-continua-taxa-de-desocupacao-e-de-7-7-e-taxa-de-subutilizacao-e-de-17-6-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38195-pnad-continua-taxa-de-desocupacao-e-de-7-7-e-taxa-de-subutilizacao-e-de-17-6-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 259,
+  "indicator": "ipca_12m",
+  "value": 4.68,
+  "unit": "percent",
+  "reference_period": "2023-11",
+  "published_on": "2023-12-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38622-ipca-foi-de-0-28-em-novembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202311/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 259,
+  "indicator": "unemployment_3m",
+  "value": 7.6,
+  "unit": "percent",
+  "reference_period": "2023-10",
+  "published_on": "2023-11-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38472-pnad-continua-taxa-de-desocupacao-e-de-7-6-e-taxa-de-subutilizacao-e-de-17-5-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38472-pnad-continua-taxa-de-desocupacao-e-de-7-6-e-taxa-de-subutilizacao-e-de-17-5-no-trimestre-encerrado-em-outubro.html"
+ },
+ {
+  "meeting": 260,
+  "indicator": "ipca_12m",
+  "value": 4.62,
+  "unit": "percent",
+  "reference_period": "2023-12",
+  "published_on": "2024-01-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/38884-ipca-chega-a-0-56-em-dezembro-e-fecha-o-ano-em-4-62.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202312/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 260,
+  "indicator": "unemployment_3m",
+  "value": 7.4,
+  "unit": "percent",
+  "reference_period": "2023-12",
+  "published_on": "2024-01-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39021-pnad-continua-taxa-de-desocupacao-e-de-7-4-e-taxa-de-subutilizacao-e-de-17-3-no-trimestre-encerrado-em-dezembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39021-pnad-continua-taxa-de-desocupacao-e-de-7-4-e-taxa-de-subutilizacao-e-de-17-3-no-trimestre-encerrado-em-dezembro.html"
+ },
+ {
+  "meeting": 261,
+  "indicator": "ipca_12m",
+  "value": 4.5,
+  "unit": "percent",
+  "reference_period": "2024-02",
+  "published_on": "2024-03-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39384-ipca-foi-de-0-83-em-fevereiro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202402/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 261,
+  "indicator": "unemployment_3m",
+  "value": 7.6,
+  "unit": "percent",
+  "reference_period": "2024-01",
+  "published_on": "2024-02-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39283-pnad-continua-taxa-de-desocupacao-e-de-7-6-e-taxa-de-subutilizacao-e-de-17-6-no-trimestre-encerrado-em-janeiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39283-pnad-continua-taxa-de-desocupacao-e-de-7-6-e-taxa-de-subutilizacao-e-de-17-6-no-trimestre-encerrado-em-janeiro.html"
+ },
+ {
+  "meeting": 262,
+  "indicator": "ipca_12m",
+  "value": 3.93,
+  "unit": "percent",
+  "reference_period": "2024-03",
+  "published_on": "2024-04-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39716-ipca-foi-de-0-16-em-marco.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202403/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 262,
+  "indicator": "unemployment_3m",
+  "value": 7.9,
+  "unit": "percent",
+  "reference_period": "2024-03",
+  "published_on": "2024-04-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39883-pnad-continua-taxa-de-desocupacao-e-de-7-9-e-taxa-de-subutilizacao-e-de-17-9-no-trimestre-encerrado-em-marc.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/39883-pnad-continua-taxa-de-desocupacao-e-de-7-9-e-taxa-de-subutilizacao-e-de-17-9-no-trimestre-encerrado-em-marc.html"
+ },
+ {
+  "meeting": 263,
+  "indicator": "ipca_12m",
+  "value": 3.93,
+  "unit": "percent",
+  "reference_period": "2024-05",
+  "published_on": "2024-06-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40340-ipca-foi-de-0-46-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202405/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 263,
+  "indicator": "unemployment_3m",
+  "value": 7.5,
+  "unit": "percent",
+  "reference_period": "2024-04",
+  "published_on": "2024-05-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40198-pnad-continua-taxa-de-desocupacao-e-de-7-5-e-taxa-de-subutilizacao-e-de-17-4-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40198-pnad-continua-taxa-de-desocupacao-e-de-7-5-e-taxa-de-subutilizacao-e-de-17-4-no-trimestre-encerrado-em-abril.html"
+ },
+ {
+  "meeting": 264,
+  "indicator": "ipca_12m",
+  "value": 4.23,
+  "unit": "percent",
+  "reference_period": "2024-06",
+  "published_on": "2024-07-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40625-ipca-foi-de-0-21-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202406/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 264,
+  "indicator": "unemployment_3m",
+  "value": 6.9,
+  "unit": "percent",
+  "reference_period": "2024-06",
+  "published_on": "2024-07-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40811-pnad-continua-taxa-de-desocupacao-e-de-6-9-e-taxa-de-subutilizacao-e-de-16-4-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/40811-pnad-continua-taxa-de-desocupacao-e-de-6-9-e-taxa-de-subutilizacao-e-de-16-4-no-trimestre-encerrado-em-junho.html"
+ },
+ {
+  "meeting": 265,
+  "indicator": "ipca_12m",
+  "value": 4.24,
+  "unit": "percent",
+  "reference_period": "2024-08",
+  "published_on": "2024-09-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41258-ipca-foi-de-0-02-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202408/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 265,
+  "indicator": "unemployment_3m",
+  "value": 6.8,
+  "unit": "percent",
+  "reference_period": "2024-07",
+  "published_on": "2024-08-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41117-pnad-continua-taxa-de-desocupacao-e-de-6-8-e-taxa-de-subutilizacao-e-de-16-2-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41117-pnad-continua-taxa-de-desocupacao-e-de-6-8-e-taxa-de-subutilizacao-e-de-16-2-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 266,
+  "indicator": "ipca_12m",
+  "value": 4.42,
+  "unit": "percent",
+  "reference_period": "2024-09",
+  "published_on": "2024-10-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41536-ipca-foi-de-0-44-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202409/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 266,
+  "indicator": "unemployment_3m",
+  "value": 6.4,
+  "unit": "percent",
+  "reference_period": "2024-09",
+  "published_on": "2024-10-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41697-pnad-continua-taxa-de-desocupacao-e-de-6-4-e-taxa-de-subutilizacao-e-de-15-7-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/41697-pnad-continua-taxa-de-desocupacao-e-de-6-4-e-taxa-de-subutilizacao-e-de-15-7-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 267,
+  "indicator": "ipca_12m",
+  "value": 4.87,
+  "unit": "percent",
+  "reference_period": "2024-11",
+  "published_on": "2024-12-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42144-ipca-foi-de-0-39-em-novembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202411/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 267,
+  "indicator": "unemployment_3m",
+  "value": 6.2,
+  "unit": "percent",
+  "reference_period": "2024-10",
+  "published_on": "2024-11-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42009-pnad-continua-taxa-de-desocupacao-e-de-6-2-e-taxa-de-subutilizacao-e-de-15-4-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42009-pnad-continua-taxa-de-desocupacao-e-de-6-2-e-taxa-de-subutilizacao-e-de-15-4-no-trimestre-encerrado-em-outubro.html"
+ },
+ {
+  "meeting": 268,
+  "indicator": "ipca_12m",
+  "value": 4.83,
+  "unit": "percent",
+  "reference_period": "2024-12",
+  "published_on": "2025-01-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42414-ipca-vai-a-0-52-em-dezembro-e-fecha-o-ano-em-4-83.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202412/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 268,
+  "indicator": "unemployment_3m",
+  "value": 6.1,
+  "unit": "percent",
+  "reference_period": "2024-11",
+  "published_on": "2024-12-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42298-pnad-continua-taxa-de-desocupacao-e-de-6-1-e-taxa-de-subutilizacao-e-de-15-2-no-trimestre-encerrado-em-novembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42298-pnad-continua-taxa-de-desocupacao-e-de-6-1-e-taxa-de-subutilizacao-e-de-15-2-no-trimestre-encerrado-em-novembro.html"
+ },
+ {
+  "meeting": 269,
+  "indicator": "ipca_12m",
+  "value": 5.06,
+  "unit": "percent",
+  "reference_period": "2025-02",
+  "published_on": "2025-03-12",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42829-em-fevereiro-ipca-fica-em-1-31.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202502/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 269,
+  "indicator": "unemployment_3m",
+  "value": 6.5,
+  "unit": "percent",
+  "reference_period": "2025-01",
+  "published_on": "2025-02-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42747-pnad-continua-taxa-de-desocupacao-e-de-6-5-e-taxa-de-subutilizacao-e-de-15-5-no-trimestre-encerrado-em-janeiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/42747-pnad-continua-taxa-de-desocupacao-e-de-6-5-e-taxa-de-subutilizacao-e-de-15-5-no-trimestre-encerrado-em-janeiro.html"
+ },
+ {
+  "meeting": 270,
+  "indicator": "ipca_12m",
+  "value": 5.48,
+  "unit": "percent",
+  "reference_period": "2025-03",
+  "published_on": "2025-04-11",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43116-em-marco-ipca-fica-em-0-56.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202503/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 270,
+  "indicator": "unemployment_3m",
+  "value": 7,
+  "unit": "percent",
+  "reference_period": "2025-03",
+  "published_on": "2025-04-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43222-pnad-continua-taxa-de-desocupacao-e-de-7-0-e-taxa-de-subutilizacao-e-de-15-9-no-trimestre-encerrado-em-marco.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43222-pnad-continua-taxa-de-desocupacao-e-de-7-0-e-taxa-de-subutilizacao-e-de-15-9-no-trimestre-encerrado-em-marco.html"
+ },
+ {
+  "meeting": 271,
+  "indicator": "ipca_12m",
+  "value": 5.32,
+  "unit": "percent",
+  "reference_period": "2025-05",
+  "published_on": "2025-06-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43615-ipca-fica-em-0-26-em-maio.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202505/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 271,
+  "indicator": "unemployment_3m",
+  "value": 6.6,
+  "unit": "percent",
+  "reference_period": "2025-04",
+  "published_on": "2025-05-29",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43501-pnad-continua-taxa-de-desocupacao-e-de-6-6-e-taxa-de-subutilizacao-e-de-15-4-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43501-pnad-continua-taxa-de-desocupacao-e-de-6-6-e-taxa-de-subutilizacao-e-de-15-4-no-trimestre-encerrado-em-abril.html"
+ },
+ {
+  "meeting": 272,
+  "indicator": "ipca_12m",
+  "value": 5.35,
+  "unit": "percent",
+  "reference_period": "2025-06",
+  "published_on": "2025-07-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43953-ipca-fica-em-0-24-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202506/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 272,
+  "indicator": "unemployment_3m",
+  "value": 6.2,
+  "unit": "percent",
+  "reference_period": "2025-05",
+  "published_on": "2025-06-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43832-pnad-continua-taxa-de-desocupacao-e-de-6-2-e-taxa-de-subutilizacao-e-de-14-9-no-trimestre-encerrado-em-maio.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/43832-pnad-continua-taxa-de-desocupacao-e-de-6-2-e-taxa-de-subutilizacao-e-de-14-9-no-trimestre-encerrado-em-maio.html"
+ },
+ {
+  "meeting": 273,
+  "indicator": "ipca_12m",
+  "value": 5.13,
+  "unit": "percent",
+  "reference_period": "2025-08",
+  "published_on": "2025-09-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44428-ipca-fica-em-0-11-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202508/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 273,
+  "indicator": "unemployment_3m",
+  "value": 5.6,
+  "unit": "percent",
+  "reference_period": "2025-07",
+  "published_on": "2025-09-16",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44523-pnad-continua-taxa-de-desocupacao-e-de-5-6-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44523-pnad-continua-taxa-de-desocupacao-e-de-5-6-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-julho.html"
+ },
+ {
+  "meeting": 274,
+  "indicator": "ipca_12m",
+  "value": 5.17,
+  "unit": "percent",
+  "reference_period": "2025-09",
+  "published_on": "2025-10-09",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44690-ipca-fica-em-0-48-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202509/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 274,
+  "indicator": "unemployment_3m",
+  "value": 5.6,
+  "unit": "percent",
+  "reference_period": "2025-09",
+  "published_on": "2025-10-31",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44879-pnad-continua-taxa-de-desocupacao-e-de-5-6-e-taxa-de-subutilizacao-e-de-13-9-no-trimestre-encerrado-em-setembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/44879-pnad-continua-taxa-de-desocupacao-e-de-5-6-e-taxa-de-subutilizacao-e-de-13-9-no-trimestre-encerrado-em-setembro.html"
+ },
+ {
+  "meeting": 275,
+  "indicator": "ipca_12m",
+  "value": 4.46,
   "unit": "percent",
   "reference_period": "2025-11",
-  "published_on": "2025-12-30",
-  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/45581-no-trimestre-encerrado-em-novembro-desocupacao-cai-para-5-2-a-menor-taxa-desde-2012"
+  "published_on": "2025-12-10",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45420-ipca-fica-em-0-18-em-novembro-2.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202511/variaveis/2265?localidades=N1[all]"
  },
  {
-  "meeting": 277,
+  "meeting": 275,
   "indicator": "unemployment_3m",
   "value": 5.4,
   "unit": "percent",
-  "reference_period": "2026-01",
-  "published_on": "2026-03-05",
-  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45989-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-janeiro"
- },
- {
-  "meeting": 278,
-  "indicator": "unemployment_3m",
-  "value": 5.8,
-  "unit": "percent",
-  "reference_period": "2026-02",
-  "published_on": "2026-03-27",
-  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46206-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-fevereiro"
- },
- {
-  "meeting": 279,
-  "indicator": "unemployment_3m",
-  "value": 5.8,
-  "unit": "percent",
-  "reference_period": "2026-04",
-  "published_on": "2026-05-28",
-  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46888-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-abril"
- },
- {
-  "meeting": 280,
-  "indicator": "unemployment_3m",
-  "value": 5.4,
-  "unit": "percent",
-  "reference_period": "2026-06",
-  "published_on": "2026-07-30",
-  "source_url": "https://www.metropoles.com/brasil/ibge-desemprego-recua-no-trimestre-encerrado-em-junho-e-fica-em-54"
- },
- {
-  "meeting": 281,
-  "indicator": "unemployment_3m",
-  "value": 5.3,
-  "unit": "percent",
-  "reference_period": "2026-07",
-  "published_on": "2026-08-27",
-  "source_url": "https://www.folhavitoria.com.br/economia/pnad-continua-desemprego-no-pais-fica-em-53-no-trimestre-encerrado-em-julho-diz-ibge/"
- },
- {
-  "meeting": 282,
-  "indicator": "unemployment_3m",
-  "value": 5.2,
-  "unit": "percent",
-  "reference_period": "2026-09",
-  "published_on": "2026-10-30",
-  "source_url": "https://www.ibge.gov.br/estatisticas/sociais/trabalho/9173-pesquisa-nacional-por-amostra-de-domicilios-continua-trimestral.html"
- },
- {
-  "meeting": 283,
-  "indicator": "unemployment_3m",
-  "value": 5.1,
-  "unit": "percent",
-  "reference_period": "2026-10",
-  "published_on": "2026-11-27",
-  "source_url": "https://agenciagov.ebc.com.br/noticias/202611/desemprego-cai-no-pais-e-iguala-menor-patamar-da-serie"
+  "reference_period": "2025-10",
+  "published_on": "2025-11-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45271-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-9-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45271-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-9-no-trimestre-encerrado-em-outubro.html"
  },
  {
   "meeting": 276,
@@ -78,7 +1526,18 @@
   "unit": "percent",
   "reference_period": "2025-12",
   "published_on": "2026-01-09",
-  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45612-ipca-vai-a-0-33-em-dezembro-e-fecha-o-ano-em-4-26.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202512/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 276,
+  "indicator": "unemployment_3m",
+  "value": 5.2,
+  "unit": "percent",
+  "reference_period": "2025-11",
+  "published_on": "2025-12-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45580-pnad-continua-taxa-de-desocupacao-e-de-5-2-e-taxa-de-subutilizacao-e-de-13-5-no-trimestre-encerrado-em-novembro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45580-pnad-continua-taxa-de-desocupacao-e-de-5-2-e-taxa-de-subutilizacao-e-de-13-5-no-trimestre-encerrado-em-novembro.html"
  },
  {
   "meeting": 277,
@@ -87,7 +1546,18 @@
   "unit": "percent",
   "reference_period": "2026-02",
   "published_on": "2026-03-12",
-  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_fev.pdf"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46059-em-fevereiro-ipca-fica-em-0-70.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202602/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 277,
+  "indicator": "unemployment_3m",
+  "value": 5.4,
+  "unit": "percent",
+  "reference_period": "2026-01",
+  "published_on": "2026-03-05",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45989-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-janeiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/45989-pnad-continua-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-janeiro.html"
  },
  {
   "meeting": 278,
@@ -96,7 +1566,18 @@
   "unit": "percent",
   "reference_period": "2026-03",
   "published_on": "2026-04-10",
-  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46377-em-marco-ipca-vai-a-0-88.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202603/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 278,
+  "indicator": "unemployment_3m",
+  "value": 5.8,
+  "unit": "percent",
+  "reference_period": "2026-02",
+  "published_on": "2026-03-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46206-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-fevereiro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46206-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-14-1-no-trimestre-encerrado-em-fevereiro.html"
  },
  {
   "meeting": 279,
@@ -105,7 +1586,18 @@
   "unit": "percent",
   "reference_period": "2026-05",
   "published_on": "2026-06-12",
-  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47088-em-maio-ipca-fica-em-0-58.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202605/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 279,
+  "indicator": "unemployment_3m",
+  "value": 5.8,
+  "unit": "percent",
+  "reference_period": "2026-04",
+  "published_on": "2026-05-28",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46888-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-abril.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/46888-pnad-continua-taxa-de-desocupacao-e-de-5-8-e-taxa-de-subutilizacao-e-de-13-8-no-trimestre-encerrado-em-abril.html"
  },
  {
   "meeting": 280,
@@ -114,7 +1606,18 @@
   "unit": "percent",
   "reference_period": "2026-06",
   "published_on": "2026-07-10",
-  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_jun.pdf"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47534-ipca-fica-em-0-16-em-junho.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202606/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 280,
+  "indicator": "unemployment_3m",
+  "value": 5.4,
+  "unit": "percent",
+  "reference_period": "2026-06",
+  "published_on": "2026-07-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47643-a-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-12-9-no-trimestre-encerrado-em-junho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47643-a-taxa-de-desocupacao-e-de-5-4-e-taxa-de-subutilizacao-e-de-12-9-no-trimestre-encerrado-em-junho.html"
  },
  {
   "meeting": 281,
@@ -123,7 +1626,18 @@
   "unit": "percent",
   "reference_period": "2026-08",
   "published_on": "2026-09-11",
-  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48015-ipca-fica-em-0-32-em-agosto.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202608/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 281,
+  "indicator": "unemployment_3m",
+  "value": 5.3,
+  "unit": "percent",
+  "reference_period": "2026-07",
+  "published_on": "2026-08-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47849-pnad-continua-desocupacao-e-de-5-3-e-subutilizacao-e-de-13-0-no-trimestre-encerrado-em-julho.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/47849-pnad-continua-desocupacao-e-de-5-3-e-subutilizacao-e-de-13-0-no-trimestre-encerrado-em-julho.html"
  },
  {
   "meeting": 282,
@@ -132,7 +1646,18 @@
   "unit": "percent",
   "reference_period": "2026-09",
   "published_on": "2026-10-09",
-  "source_url": "https://www.ibge.gov.br/estatisticas/economicas/precos-e-custos/9256-indice-nacional-de-precos-ao-consumidor-amplo.html"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48246-ipca-fica-em-0-82-em-setembro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202609/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 282,
+  "indicator": "unemployment_3m",
+  "value": 5.2,
+  "unit": "percent",
+  "reference_period": "2026-09",
+  "published_on": "2026-10-30",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48409-30-10-release.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48409-30-10-release.html"
  },
  {
   "meeting": 283,
@@ -141,6 +1666,17 @@
   "unit": "percent",
   "reference_period": "2026-10",
   "published_on": "2026-11-12",
-  "source_url": "https://biblioteca.ibge.gov.br/visualizacao/periodicos/236/inpc_ipca_2026_out.pdf"
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48568-ipca-fica-em-0-14-em-outubro.html",
+  "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202610/variaveis/2265?localidades=N1[all]"
+ },
+ {
+  "meeting": 283,
+  "indicator": "unemployment_3m",
+  "value": 5.1,
+  "unit": "percent",
+  "reference_period": "2026-10",
+  "published_on": "2026-11-27",
+  "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html",
+  "value_source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48778-pnad-continua-taxa-de-desocupacao-e-de-5-1-e-taxa-de-subutilizacao-e-de-12-7-no-trimestre-encerrado-em-outubro.html"
  }
 ]
