@@ -2,7 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
-const { compare, diffWords, norm } = globalThis.Timeline;
+const { diffWords, norm } = globalThis.Timeline;
 
 const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
 const L = (l, pt, en) => l === 'pt' ? pt : en;
@@ -183,15 +183,15 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, generated }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
   const sent = new Map(sentences.map(s => [s.id, s]));
   const has = (r, l) => l === 'pt' || r.text_en_status === 'available';
   const text = (s, l) => s['text_' + l].normalize('NFC');
-  const cmp = {};
-  const comparison = (i, l) => (cmp[i + l] ??= i > 0 && has(ms[i], l) && has(ms[i - 1], l) ? compare(byMeeting.get(ms[i - 1].meeting), byMeeting.get(ms[i].meeting), l) : null);
+  // The comparison published in /v1/changes/, made once by build.mjs.
+  const comparison = (i, l) => changes.get(ms[i].meeting)[l];
   const I = {};
   for (const T of terms) for (const l of LANGS) I[T.t.slug + l] = info(T[l]);
   const name = (T, l) => T.t[l].name;
@@ -358,8 +358,12 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
       return `<div class="item"><h2>${L(l, 'Saiu', 'Left')}: ${h(name(T, l))}</h2><p>${n === 1 ? L(l, `Estava no comunicado anterior, de ${monthYear(prev.date, l)}.`, `It was in the previous statement, of ${monthYear(prev.date, l)}.`) : L(l, `Estava em todos os ${n} comunicados desde ${monthYear(st.date, l)}.`, `It had been in all ${n} statements since ${monthYear(st.date, l)}.`)}</p>${occQuotes(T, j, struck)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
     const entered = root => mv.entered.map(T => { const X = I[T.t.slug + l], st = X.P[i].state; let g = X.idx.indexOf(i) - 1, gone = 0; while (g >= 0 && !X.has(X.idx[g])) { g--; gone++; } const from = ms[X.idx[g + 1]];
       return `<div class="item"><h2>${st === 'entered' ? L(l, 'Entrou', 'Entered') : L(l, 'Voltou', 'Returned')}: ${h(name(T, l))}</h2><p>${st === 'entered' ? L(l, `Primeira vez nesta base, que começa em ${monthYear(ms[0].date, l)}.`, `First time in this database, which starts in ${monthYear(ms[0].date, l)}.`) : L(l, `Estava fora do texto desde ${monthYear(from.date, l)}, por ${statements(gone, l)}.`, `It had been out of the text since ${monthYear(from.date, l)}, for ${statements(gone, l)}.`)}</p>${occQuotes(T, i, quote)}<a class="btn dark" href="${root + PATH.term(l, T.t)}">${L(l, 'Ver a história da expressão', 'See the history of the expression')}</a></div>`; }).join('');
-    const rewritten = () => {
+    const rewritten = root => {
       if (!c) return '';
+      // Restructured text: too many new or removed sentences for a sentence-by-sentence before and after.
+      if (c.restructured) return `<h2>${L(l, 'O que foi reescrito', 'What was rewritten')}</h2><div class="item"><p>${L(l,
+        `O texto foi reestruturado: ${c.counts.new} das ${total} frases são novas e ${c.counts.removed} frases do comunicado de ${since} foram retiradas. Por isso, esta página não mostra o antes e depois frase a frase. Compare o <a href="#comunicado">comunicado completo</a> com o <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">de ${since}</a>.`,
+        `The text was restructured: ${c.counts.new} of the ${total} sentences are new and ${c.counts.removed} sentences of the ${cap(since)} statement were removed. So this page does not show a sentence-by-sentence before and after. Compare the <a href="#comunicado">full statement</a> with <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">the one of ${cap(since)}</a>.`)}</p></div>`;
       const nth = p => L(l, `${p}º parágrafo`, `Paragraph ${p}`), out = [];
       for (const s of c.sentences.filter(s => s.changed)) {
         const cur = sent.get(s.id);
@@ -383,7 +387,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${paras.map(ss => { const k = ss.filter(s => flag.get(s.id)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(s => `<span${flag.get(s.id)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
-<section class="paper"><div class="col">${entered(root)}${rewritten()}${continued(root)}${full}</div></section>`
+<section class="paper"><div class="col">${entered(root)}${rewritten(root)}${continued(root)}${full}</div></section>`
     }));
   }
 
@@ -405,14 +409,14 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
 
   // ---- Open data and how to read.
   function dataPage(l) {
-    const files = [['meetings.json', L(l, 'Datas, decisões, Selic, links e situação da tradução', 'Dates, decisions, Selic rate, links and translation status')], ['sentences.csv', L(l, 'Cada frase em português e inglês, com identificador fixo', 'Every sentence in Portuguese and English, with a fixed identifier')], ['context.csv', L(l, 'Indicadores, data de publicação e fonte', 'Indicators, publication date and source')], ['terms/index.json', L(l, 'Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)', 'Ready-made timelines, one per entry, in both languages (also as CSV)')], ['meta.json', L(l, 'Data de geração, cobertura e licença', 'Generation date, coverage and license')]];
+    const files = [['meetings.json', L(l, 'Datas, decisões, Selic, links e situação da tradução', 'Dates, decisions, Selic rate, links and translation status')], ['sentences.csv', L(l, 'Cada frase em português e inglês, com identificador fixo', 'Every sentence in Portuguese and English, with a fixed identifier')], ['context.csv', L(l, 'Indicadores, data de publicação e fonte', 'Indicators, publication date and source')], ['terms/index.json', L(l, 'Linhas do tempo prontas, uma por verbete, nos dois idiomas (também em CSV)', 'Ready-made timelines, one per entry, in both languages (also as CSV)')], [`changes/${ms[last].meeting}.json`, L(l, 'Comparação de cada comunicado com o anterior, frase a frase: igual, mudou, nova, retirada (um arquivo por reunião)', 'Each statement compared with the previous one, sentence by sentence: same, changed, new, removed (one file per meeting)')], ['meta.json', L(l, 'Data de geração, cobertura e licença', 'Generation date, coverage and license')]];
     const how = L(l, [
       '<b>Formulação</b> é a expressão com até quatro palavras antes e cinco depois, sem atravessar pontuação. Se ela muda de um comunicado para o seguinte, começa um novo bloco na página do verbete.',
       `Esta base começa em ${monthYear(ms[0].date, l)}, na ${ordinal(ms[0].meeting, l)} reunião. Uma expressão presente no primeiro comunicado pode ser mais antiga.`,
       'A versão em inglês usa a tradução oficial do Banco Central. Em inglês, uma ocorrência só conta se a frase alinhada em português também tiver o termo. Se houver diferença, vale o original em português.',
       'Quando o comunicado em inglês ainda não saiu, a reunião é publicada em português e marcada como “aguardando tradução oficial”. As linhas do tempo em inglês não contam essa reunião como ausência.',
       'Avisamos quando a formulação de um verbete mudou em só um dos idiomas apenas depois de revisar o caso contra o original.',
-      'Na página da reunião, uma frase não mudou se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é comparada com a frase mais parecida do comunicado anterior, se tiverem pelo menos metade das palavras em comum. Sem par, ela é nova.',
+      'Na página da reunião, uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é comparada com a frase mais parecida do comunicado anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se as novas e as retiradas somam mais da metade das frases do comunicado, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.',
       'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”.',
       'A lista de votantes, a tabela de projeções e suas notas ficam fora da busca e das contagens.',
       'Os indicadores mostram só o que já estava publicado no dia de cada decisão, com o valor divulgado na época. Estar lado a lado não significa que um causou o outro.',
@@ -424,7 +428,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       'The English version uses the central bank’s official translation. In English, an occurrence counts only if the aligned Portuguese sentence has the term too. If the two differ, the Portuguese original prevails.',
       'When the English statement is not out yet, the meeting is published in Portuguese and marked “awaiting the official translation”. English timelines do not count that meeting as an absence.',
       'We flag wording that changed in only one language only after checking the case against the original.',
-      'On a meeting page, a sentence did not change if the previous statement has the same text, anywhere. A sentence that changed is compared with the most similar sentence of the previous statement, if they share at least half of their words. Without a match, it is new.',
+      'On a meeting page, a sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is compared with the most similar sentence of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5. Without a match, it is new; a previous sentence without a match was removed. If new and removed sentences add up to more than half of the statement’s sentences, the text was restructured and the page does not show a sentence-by-sentence before and after.',
       'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”.',
       'The list of voters, the projections table and its notes are not searched or counted.',
       'Indicators show only what had been published by the day of each decision, with the value released at the time. Appearing side by side does not mean one caused the other.',

@@ -1,0 +1,10 @@
+{
+ "meeting": 200,
+ "date": "2016-07-20",
+ "previous_meeting": null,
+ "previous_date": null,
+ "similarity": "dice_words",
+ "threshold": 0.5,
+ "pt": null,
+ "en": null
+}

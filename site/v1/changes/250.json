@@ -1,0 +1,366 @@
+{
+ "meeting": 250,
+ "date": "2022-10-26",
+ "previous_meeting": 249,
+ "previous_date": "2022-09-21",
+ "similarity": "dice_words",
+ "threshold": 0.5,
+ "pt": {
+  "restructured": false,
+  "counts": {
+   "same": 15,
+   "changed": 11,
+   "new": 2,
+   "removed": 0
+  },
+  "pairs": [
+   {
+    "status": "changed",
+    "sentence_id": "st250-p01-s01",
+    "previous_sentence_id": "st249-p01-s01",
+    "similarity": 0.944
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p02-s01",
+    "previous_sentence_id": "st249-p02-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p03-s01",
+    "previous_sentence_id": "st249-p03-s01",
+    "similarity": 0.605
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p03-s02",
+    "previous_sentence_id": "st249-p03-s02",
+    "similarity": 0.84
+   },
+   {
+    "status": "new",
+    "sentence_id": "st250-p03-s03",
+    "previous_sentence_id": null,
+    "similarity": null
+   },
+   {
+    "status": "new",
+    "sentence_id": "st250-p03-s04",
+    "previous_sentence_id": null,
+    "similarity": null
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p04-s01",
+    "previous_sentence_id": "st249-p04-s01",
+    "similarity": 0.69
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p05-s01",
+    "previous_sentence_id": "st249-p05-s01",
+    "similarity": 0.718
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p06-s01",
+    "previous_sentence_id": "st249-p06-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p07-s01",
+    "previous_sentence_id": "st249-p07-s01",
+    "similarity": 0.913
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s01",
+    "previous_sentence_id": "st249-p08-s01",
+    "similarity": 0.971
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s02",
+    "previous_sentence_id": "st249-p08-s02",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s03",
+    "previous_sentence_id": "st249-p08-s03",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s04",
+    "previous_sentence_id": "st249-p08-s04",
+    "similarity": 0.9
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s05",
+    "previous_sentence_id": "st249-p08-s05",
+    "similarity": 0.85
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s06",
+    "previous_sentence_id": "st249-p08-s06",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s07",
+    "previous_sentence_id": "st249-p08-s07",
+    "similarity": 0.895
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s08",
+    "previous_sentence_id": "st249-p08-s08",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s01",
+    "previous_sentence_id": "st249-p09-s01",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s02",
+    "previous_sentence_id": "st249-p09-s02",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s03",
+    "previous_sentence_id": "st249-p09-s03",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s04",
+    "previous_sentence_id": "st249-p09-s04",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p10-s01",
+    "previous_sentence_id": "st249-p10-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p10-s02",
+    "previous_sentence_id": "st249-p10-s02",
+    "similarity": 0.919
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p10-s03",
+    "previous_sentence_id": "st249-p10-s03",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s01",
+    "previous_sentence_id": "st249-p11-s01",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s02",
+    "previous_sentence_id": "st249-p11-s02",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s03",
+    "previous_sentence_id": "st249-p11-s03",
+    "similarity": 1
+   }
+  ]
+ },
+ "en": {
+  "restructured": false,
+  "counts": {
+   "same": 14,
+   "changed": 12,
+   "new": 2,
+   "removed": 0
+  },
+  "pairs": [
+   {
+    "status": "changed",
+    "sentence_id": "st250-p01-s01",
+    "previous_sentence_id": "st249-p01-s01",
+    "similarity": 0.933
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p02-s01",
+    "previous_sentence_id": "st249-p02-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p03-s01",
+    "previous_sentence_id": "st249-p03-s01",
+    "similarity": 0.682
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p03-s02",
+    "previous_sentence_id": "st249-p03-s02",
+    "similarity": 0.889
+   },
+   {
+    "status": "new",
+    "sentence_id": "st250-p03-s03",
+    "previous_sentence_id": null,
+    "similarity": null
+   },
+   {
+    "status": "new",
+    "sentence_id": "st250-p03-s04",
+    "previous_sentence_id": null,
+    "similarity": null
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p04-s01",
+    "previous_sentence_id": "st249-p04-s01",
+    "similarity": 0.64
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p05-s01",
+    "previous_sentence_id": "st249-p05-s01",
+    "similarity": 0.634
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p06-s01",
+    "previous_sentence_id": "st249-p06-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p07-s01",
+    "previous_sentence_id": "st249-p07-s01",
+    "similarity": 0.9
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s01",
+    "previous_sentence_id": "st249-p08-s01",
+    "similarity": 0.968
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s02",
+    "previous_sentence_id": "st249-p08-s02",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s03",
+    "previous_sentence_id": "st249-p08-s03",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s04",
+    "previous_sentence_id": "st249-p08-s04",
+    "similarity": 0.889
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s05",
+    "previous_sentence_id": "st249-p08-s05",
+    "similarity": 0.813
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s06",
+    "previous_sentence_id": "st249-p08-s06",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p08-s07",
+    "previous_sentence_id": "st249-p08-s07",
+    "similarity": 0.889
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p08-s08",
+    "previous_sentence_id": "st249-p08-s08",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s01",
+    "previous_sentence_id": "st249-p09-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p09-s02",
+    "previous_sentence_id": "st249-p09-s02",
+    "similarity": 0.993
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s03",
+    "previous_sentence_id": "st249-p09-s03",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p09-s04",
+    "previous_sentence_id": "st249-p09-s04",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p10-s01",
+    "previous_sentence_id": "st249-p10-s01",
+    "similarity": 1
+   },
+   {
+    "status": "changed",
+    "sentence_id": "st250-p10-s02",
+    "previous_sentence_id": "st249-p10-s02",
+    "similarity": 0.943
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p10-s03",
+    "previous_sentence_id": "st249-p10-s03",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s01",
+    "previous_sentence_id": "st249-p11-s01",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s02",
+    "previous_sentence_id": "st249-p11-s02",
+    "similarity": 1
+   },
+   {
+    "status": "same",
+    "sentence_id": "st250-p11-s03",
+    "previous_sentence_id": "st249-p11-s03",
+    "similarity": 1
+   }
+  ]
+ }
+}

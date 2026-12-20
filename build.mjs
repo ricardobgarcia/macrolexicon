@@ -3,12 +3,12 @@
 import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages } from './pages.mjs';
-const { TERMS, timeline, divergence, review } = globalThis.Timeline;
+const { TERMS, timeline, divergence, review, compare, SIMILARITY } = globalThis.Timeline;
 const csv = f => { const [h, ...l] = fs.readFileSync(f, 'utf8').trim().split('\n').map(x => x.split(',')); return l.map(c => Object.fromEntries(h.map((k, i) => [k, c[i]]))); };
 const q = v => /[",\n]/.test(v = String(v ?? '')) ? '"' + v.replace(/"/g, '""') + '"' : v;
 const toCsv = l => { const k = Object.keys(l[0]); return [k.join(','), ...l.map(o => k.map(c => q(o[c])).join(','))].join('\n') + '\n'; };
 const out = 'site/v1/', json = (f, o) => fs.writeFileSync(out + f, JSON.stringify(o, null, 1) + '\n');
-fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { recursive: true });
+fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out + 'terms', { recursive: true }); fs.mkdirSync(out + 'changes');
 const URL = { pt: 'https://www.bcb.gov.br/controleinflacao/comunicadoscopom/', en: 'https://www.bcb.gov.br/en/monetarypolicy/copomstatements/', api: 'https://www.bcb.gov.br/api/servico/sitebcb/copom/comunicados_detalhes?nro_reuniao=' };
 const hasEn = n => fs.existsSync(`texts/en/${n}.txt`);
 const meetings = csv('meetings.csv').map(r => ({ meeting: +r.meeting, date: r.date, document: 'statement', decision: r.decision, selic_rate: +r.selic_rate, url_pt: r.bcb_id_pt ? URL.pt + r.bcb_id_pt : URL.api + r.meeting, url_en: r.bcb_id_en && hasEn(r.meeting) ? URL.en + r.bcb_id_en : null, text_en_status: hasEn(r.meeting) ? 'available' : 'pending' }));
@@ -70,9 +70,20 @@ for (const t of TERMS) {
   built.push({ t, pt, en, d });
   if (process.argv.includes('-v')) { console.log('\n##', t.slug, JSON.stringify(d), p.length ? 'PENDING ' + p.map(x => x.meeting + ':' + x.side).join(' ') : ''); for (const l of [pt, en]) { console.log(l.points.map(p => p.meeting + ':' + p.state).join(' ')); l.wordings.forEach(v => console.log('  -', v.text, '|', v.meetings.join(','))); } }
 }
+// changes/<meeting>.json: each statement compared with the previous one, sentence by sentence, in each language (compare in timeline.js).
+// Statuses: same, changed, new, removed. null where there is no previous statement or no text in that language yet.
+const byMeeting = new Map(meetings.map(r => [r.meeting, sentences.filter(f => f.meeting === r.meeting)])), changes = new Map();
+meetings.forEach((r, i) => {
+  const p = meetings[i - 1], ok = (m, l) => l === 'pt' || m.text_en_status === 'available', c = {};
+  for (const l of ['pt', 'en']) c[l] = p && ok(p, l) && ok(r, l) ? compare(byMeeting.get(p.meeting), byMeeting.get(r.meeting), l) : null;
+  changes.set(r.meeting, c);
+  const side = x => x && { restructured: x.restructured, counts: x.counts,
+    pairs: [...x.sentences.map(o => ({ status: o.status, sentence_id: o.id, previous_sentence_id: o.pair, similarity: o.similarity })), ...x.removed.map(id => ({ status: 'removed', sentence_id: null, previous_sentence_id: id, similarity: null }))] };
+  json(`changes/${r.meeting}.json`, { meeting: r.meeting, date: r.date, previous_meeting: p?.meeting ?? null, previous_date: p?.date ?? null, similarity: 'dice_words', threshold: SIMILARITY, pt: side(c.pt), en: side(c.en) });
+});
 const generated = process.env.DATE || new Date().toISOString().slice(0, 10);
 json('meta.json', { version: '1', status: 'preview', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, generated }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated }), 'pages');

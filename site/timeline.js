@@ -110,9 +110,14 @@
     }
     return out;
   }
-  // Two consecutive statements, sentence by sentence, in one language. A sentence is unchanged if the previous
-  // statement has exactly the same text anywhere (the list marker "·" aside). A changed sentence is paired with the
-  // most similar previous sentence that is not unchanged, if at least half of their words are shared (Dice), or else counts as new.
+  // Two consecutive statements, sentence by sentence, in one language. Each sentence is:
+  //   same     the previous statement has exactly the same text, anywhere (the list marker "·" aside);
+  //   changed  paired with the most similar previous sentence not already used, if their word similarity
+  //            (Dice coefficient on words, accents and case ignored) is at least SIMILARITY;
+  //   new      no such sentence.
+  // Previous sentences left without a pair are removed. The statement is restructured when new and removed
+  // sentences together are more than half of its sentences.
+  const SIMILARITY = 0.5;
   const plain = s => s.normalize('NFC').replace(/^·\s*/, '').replace(/\s+/g, ' ').trim();
   const tokens = s => plain(s).split(' ').filter(Boolean);
   function dice(a, b) {
@@ -123,15 +128,17 @@
   function compare(prev, cur, lang) {
     const T = f => f['text_' + lang], same = new Map();
     for (const f of prev) same.set(plain(T(f)), f.id);
-    const kept = new Set(), out = cur.map(f => { const id = same.get(plain(T(f))); if (id) kept.add(id); return { id: f.id, changed: !id, pair: id || null }; });
+    const kept = new Set(), out = cur.map(f => { const id = same.get(plain(T(f))); if (id) kept.add(id); return id ? { id: f.id, status: 'same', changed: false, pair: id, similarity: 1 } : { id: f.id, status: 'new', changed: true, pair: null, similarity: null }; });
     const free = prev.filter(f => !kept.has(f.id)), low = s => tokens(s).map(norm), cand = [];
     for (const o of out.filter(o => o.changed)) {
       const a = low(T(cur.find(f => f.id === o.id)));
-      for (const f of free) { const d = dice(a, low(T(f))); if (d >= 0.5) cand.push({ o, id: f.id, d }); }
+      for (const f of free) { const d = dice(a, low(T(f))); if (d >= SIMILARITY) cand.push({ o, id: f.id, d }); }
     }
     const used = new Set();
-    for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.id)) { c.o.pair = c.id; used.add(c.id); }
-    return { sentences: out, removed: free.filter(f => !used.has(f.id)).map(f => f.id) };
+    for (const c of cand.sort((x, y) => y.d - x.d)) if (!c.o.pair && !used.has(c.id)) { Object.assign(c.o, { status: 'changed', pair: c.id, similarity: Math.round(c.d * 1000) / 1000 }); used.add(c.id); }
+    const removed = free.filter(f => !used.has(f.id)).map(f => f.id), k = st => out.filter(o => o.status === st).length;
+    const counts = { same: k('same'), changed: k('changed'), new: k('new'), removed: removed.length };
+    return { sentences: out, removed, counts, restructured: counts.new + counts.removed > cur.length / 2 };
   }
   // Word-level difference between two sentences: [{op: '=' | '-' | '+', w}], from the longest common subsequence.
   function diffWords(a, b) {
@@ -142,5 +149,5 @@
     while (i < n) out.push({ op: '-', w: x[i++] }); while (j < m) out.push({ op: '+', w: y[j++] });
     return out;
   }
-  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, diffWords };
+  g.Timeline = { TERMS, timeline, divergence, review, find, norm, regex, compare, diffWords, SIMILARITY, dice, tokens };
 })(globalThis);
