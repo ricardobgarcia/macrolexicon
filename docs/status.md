@@ -14,7 +14,13 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
 5. **84 reuniões na tela: feita (branch `pages`).** O início segue `design/home-*`: mapa dos 14 verbetes, eixo com anos (no celular, um ano sim, um não), Selic em degraus e chamada para a reunião mais recente. Os textos que citavam 2026 agora saem dos dados.
    - "Zoom" foi lido como o caminho dos modelos aprovados. Do mapa de dez anos se vai ao verbete (blocos por formulação, um quadrado por comunicado) e à reunião (frase por frase). No computador, a linha do verbete que saiu na reunião mais recente abre em branco com as formulações. Não há controle de zoom no eixo.
 6. **Páginas próprias: feita (branch `pages`).** HTML gerado por `pages.mjs`, chamado pelo `build.mjs`, com os endereços do README (português sem prefixo), `hreflang`, `canonical`, `sitemap.xml`, `robots.txt` e `404.html`. Os endereços antigos com `#` redirecionam.
-   - A página da reunião compara com a anterior: frase igual é o mesmo texto em qualquer posição; frase mudada é pareada com a mais parecida (Dice ≥ 0,5 nas palavras) ou conta como nova. A lógica está em `compare` e `diffWords`, no `timeline.js`.
+   - A página da reunião compara com a anterior. Há uma só classificação, a do português, para as duas páginas e para `/v1/changes/<n>.json`. Em português, as frases são divididas só pelo português, inclusive nos parágrafos inteiros.
+     - Igual: o mesmo texto, em qualquer posição.
+     - Mudou: pareada com a mais parecida, com Dice ≥ 0,5 nas palavras. Abaixo de 0,65, as duas frases aparecem inteiras, sem marcação.
+     - Nova: sem par. Retirada: frase anterior sem par.
+     - Reestruturada: mais da metade das frases atuais é nova ou mais da metade das anteriores foi retirada. Hoje, só a 205.
+     - A lógica está em `units`, `compare` e `diffWords`, no `timeline.js`.
+     - Mudança só no inglês não é contada nem mostrada (54 casos), mas fica em `text_en_changed`.
    - Na 283, dá 6 de 18 frases, como no modelo.
 7. a 9.: não começadas.
 
