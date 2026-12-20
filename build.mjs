@@ -109,10 +109,20 @@ for (const r of reviewed) if (!TERMS.some(t => t.slug === r.term) || !['approved
 // the timeline does not change.
 const notes = fs.existsSync('notes.csv') ? csv('notes.csv').map(n => ({ slug: n.slug, from: +n.from, to: +n.to, note_pt: n.note_pt, note_en: n.note_en })) : [];
 for (const n of notes) if (!TERMS.some(t => t.slug === n.slug) || !meetings.some(m => m.meeting === n.from) || !meetings.some(m => m.meeting === n.to) || n.from > n.to || !n.note_pt || !n.note_en) throw Error('notes.csv: bad row ' + JSON.stringify(n));
+// glossary.csv: technical terms with our definition and its source (copied from design/glossary.csv, plus term_en, the
+// Banco Central's own English for the term, and search_pt/search_en, the search that counts and finds an untracked
+// term). tracked = 1: the term is an entry (same name as in TERMS), and links to it; 0: it links to the search.
+const glossary = csv('glossary.csv').map(g => {
+  const t = TERMS.find(x => x.pt.name === g.term_pt), tracked = g.tracked === '1';
+  const o = { term_pt: g.term_pt, term_en: g.term_en, slug: tracked && t ? t.slug : null, search_pt: g.search_pt || null, search_en: g.search_en || null, definition_pt: g.definition_pt, definition_en: g.definition_en, source_title: g.source_title || null, source_url: g.source_url || null };
+  if (!['0', '1'].includes(g.tracked) || (tracked && (!t || t.en.name !== g.term_en)) || (!tracked && (!o.search_pt || !o.search_en)) || !o.term_en || !o.definition_pt || !o.definition_en || !o.source_title !== !o.source_url) throw Error('glossary.csv: bad row ' + JSON.stringify(g));
+  if (!o.source_title) console.warn(`glossary.csv: ${g.term_pt} has no source; the page leaves the source line out`);
+  return o;
+});
 const pending = [], seen = new Set(), built = [];
 // An empty list (no reviewed case, no note yet) keeps the header of its source file in the root.
 const header = n => fs.readFileSync(n + '.csv', 'utf8').split(/\r?\n/)[0].split(',');
-for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes, notes })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l, l.length ? null : header(n))); }
+for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, votes, notes, glossary })) { json(n + '.json', l); fs.writeFileSync(out + n + '.csv', toCsv(l, l.length ? null : header(n))); }
 // The CSV has no rows (the table is in text, one line per row, cells split by " | "); captions are one line each.
 json('annexes.json', annexes);
 fs.writeFileSync(out + 'annexes.csv', toCsv(annexes.map(({ rows_pt, rows_en, ...x }) => ({ ...x, order: undefined, caption_pt: x.caption_pt?.join('\n'), caption_en: x.caption_en?.join('\n') })).map(({ order, ...x }) => x)));
@@ -160,4 +170,4 @@ json('meta.json', { version: '1', status: 'preview', generated_on: generated, do
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, annexes, notes, votes }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, annexes, notes, votes, glossary }), 'pages');

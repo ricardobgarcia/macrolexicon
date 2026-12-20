@@ -26,6 +26,8 @@ const PATH = {
   how: l => L(l, 'como-ler/', 'en/how-to-read/'),
   about: l => L(l, 'sobre/', 'en/about/')
 };
+// Anchor of a glossary term on the glossary page: its Portuguese name, without accents.
+const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
@@ -242,7 +244,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, annexes, notes, votes }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, annexes, notes, votes, glossary }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -431,13 +433,13 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}</div><p class="sel">${selicNote(k.a, k.b)}</p><p class="src">${links}<a href="${h(z['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
     };
     const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
-    const related = T.t.related.map(s => terms.find(x => x.t.slug === s));
+    const related = T.t.related.map(s => terms.find(x => x.t.slug === s)), gl = glossary.find(g => g.slug === T.t.slug);
     write(path, layout({
       l, path, alt: PATH.term(other(l), T.t),
       title: L(l, `${cap(nm)} nos comunicados do Copom | Macrolexicon`, `${cap(nm)} in Copom statements | Macrolexicon`),
       desc: `${summary} ${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}`,
       scripts: ['assets/copy.js'],
-      body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1><p class="sum">${summary}</p>
+      body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1>${gl ? `<p class="def">${h(gl['definition_' + l])} <a href="${root + PATH.glossary(l)}#${glossId(gl)}">${L(l, 'Glossário', 'Glossary')}</a></p>` : ''}<p class="sum">${summary}</p>
 <div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 <p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
 ${l === 'en' ? `<p class="meta">Official English translation. Whether the expression is in a statement follows the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a>, which prevails. Where the translation uses other words, the entry shows the aligned English sentence.</p>` : ''}</div>
@@ -583,6 +585,35 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     }));
   }
 
+  // ---- Glossary (glossary.csv). Each term: its status (an entry) or count (the search), our definition and its source,
+  // and the most recent example from the Copom, 6 words on each side. An entry links to its page; any other term to the search.
+  function glossaryPage(l) {
+    const path = PATH.glossary(l), ok = ms.map((r, i) => i).filter(i => has(ms[i], l));
+    const items = glossary.map(g => {
+      const T = g.slug && terms.find(x => x.t.slug === g.slug), nm = g['term_' + l];
+      let st, P;
+      if (T) { const X = I[T.t.slug + l]; st = legend(X, ms, l); P = TL[T.t.slug + l].points; }
+      else {
+        P = Timeline.timeline(ms, sentences, { free: 1, pt: { name: g.search_pt }, en: { name: g.search_en } }, l).points;
+        const k = ok.filter(i => P[i].occurrences.length).length;
+        st = k === ok.length ? L(l, `em todos os ${k} comunicados`, `in all ${k} statements`) : k ? L(l, `em ${k} dos ${ok.length} comunicados`, `in ${k} of the ${ok.length} statements`) : L(l, 'não aparece nos comunicados', 'not in the statements');
+      }
+      const j = ok.filter(i => P[i].occurrences.length).at(-1);
+      return { g, T, nm, st, j, o: j == null ? null : P[j].occurrences[0] };
+    }).sort((a, b) => a.nm.localeCompare(b.nm, l));
+    const href = (x, root) => x.T ? root + PATH.term(l, x.T.t) : `${root + PATH.search(l)}?q=${encodeURIComponent(x.g['search_' + l])}`;
+    const example = (x, root) => { if (!x.o) return ''; const s = text(sent.get(x.o.sentence_id), l), e = Timeline.excerpt(s, x.o.start, x.o.end), r = ms[x.j];
+      return `<div class="gex"><p class="quote">${h(e.pre)}<strong class="hl">${h(e.match)}</strong>${h(e.post)}</p><p class="when"><a href="${root + PATH.meeting(l, r.meeting)}#${x.o.sentence_id}">${L(l, `Comunicado de ${shortMY(r.date, l)}`, `Statement of ${shortMY(r.date, l)}`)}</a></p></div>`; };
+    write(path, layout({
+      l, path, alt: PATH.glossary(other(l)), section: 'glossary',
+      title: L(l, 'Glossário | Macrolexicon', 'Glossary | Macrolexicon'),
+      desc: L(l, 'Os termos técnicos que aparecem nos comunicados do Copom, com a definição, a fonte e um exemplo de uso.', 'The technical terms in Copom statements, with a definition, its source and an example of use.'),
+      body: root => `<div class="head wrap"><h1>${L(l, 'Glossário', 'Glossary')}</h1><p class="sum">${L(l, 'Os termos técnicos que aparecem nos comunicados, com a definição e um exemplo de uso. Com serifa, as palavras do Copom.', 'The technical terms in the statements, with a definition and an example of use. In serif type, the Copom’s own words.')}</p></div>
+<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2><p>${x.st}</p></div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(x.g.source_title)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
+${l === 'en' ? '<p class="note">Counts and examples read the official English translation. Sources are Banco Central documents in Portuguese.</p>' : ''}</div></section>`
+    }));
+  }
+
   // ---- Search: runs in the browser, with the same engine. sentences.json is fetched only here.
   function searchPage(l) {
     const cfg = { lang: l, terms: terms.map(T => ({ name: name(T, l), href: PATH.term(l, T.t) })), meeting: PATH.meeting(l, '{n}'), home: PATH.home(l) };
@@ -649,7 +680,7 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
   }
 
   for (const l of LANGS) {
-    home(l); searchPage(l); dataPage(l); meetingsPage(l);
+    home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
   }
@@ -657,7 +688,7 @@ s[s.text_en.str.contains("output gap", na=False)][["date", "text_pt", "text_en"]
   fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
     body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
   // Sitemap with the language pairs. The search page is left out.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
