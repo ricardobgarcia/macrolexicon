@@ -26,8 +26,8 @@ code{font-size:.95em}
 .brand span{display:block;font-size:14px;color:var(--tx2)}
 .brand:hover b{color:var(--sky)}
 /* Phone: the menu is one line that scrolls sideways; no hidden menu. */
-.menu{grid-area:menu;display:flex;gap:20px;overflow-x:auto;margin:6px -16px 0;padding:0 16px;scrollbar-width:none}
-.menu a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:16px;text-decoration:none;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:2px}
+.menu{grid-area:menu;display:flex;gap:10px;overflow-x:auto;margin:6px -16px 0;padding:0 0 0 16px;scrollbar-width:none}
+.menu a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:15px;text-decoration:none;white-space:nowrap;text-underline-offset:6px;text-decoration-thickness:2px}
 .menu a:hover{color:var(--sky)}
 .menu a[aria-current]{text-decoration-line:underline}
 .lang{grid-area:lang;display:flex}
@@ -35,6 +35,7 @@ code{font-size:.95em}
  .topbar{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand menu lang";column-gap:28px;padding-top:14px;padding-bottom:14px}
  .brand span{font-size:15px}
  .menu{margin:0;padding:0;gap:0 24px;overflow:visible}
+ .menu a{font-size:16px}
 }
 .lang a{min-width:48px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #4a7196;color:#fff;text-decoration:none;font-size:15px}
 .lang a:first-child{border-radius:8px 0 0 8px}.lang a:last-child{border-radius:0 8px 8px 0;border-left:0}.lang a:only-child{border-radius:8px;border-left:1px solid #4a7196}
@@ -319,6 +320,8 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .mlist h2{font-size:28px;font-weight:600;margin:0 0 8px;scroll-margin-top:12px}
 .mlist h2:not(:first-child){margin-top:36px}
 .meetings{width:100%;border-collapse:collapse}
+/* Same column widths in every year's table */
+@media(min-width:760px){.meetings{table-layout:fixed}.meetings thead th:nth-child(1){width:15%}.meetings thead th:nth-child(2){width:8%}.meetings thead th:nth-child(3){width:15%}.meetings thead th:nth-child(4){width:8%}.meetings thead th:nth-child(5){width:20%}.meetings thead th:nth-child(6){width:34%}.meetings .ch{white-space:normal}}
 .meetings th,.meetings td{text-align:left;vertical-align:top;font-weight:400}
 .meetings thead th{font-size:15px;color:var(--tx2w);padding:0 12px 10px 0;border-bottom:1px solid var(--bg)}
 .meetings tbody th,.meetings td{padding:11px 12px 11px 0;border-bottom:1px solid #dbe5ec}
@@ -362,17 +365,25 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 /* From 1000 px. Entry: period, squares, Selic and links in a 280 px column, the sentences in the other.
    Meeting: before and after side by side. The rest of the text keeps the reading width. */
 .ba>div+div{margin-top:10px}
+/* Block of an entry or a search. The links sit inside the sentences' column (.bq), right under the sentences; on
+   phones the block is one column with the Selic before the links. */
+@media(max-width:999px){
+ .block{display:flex;flex-direction:column}
+ .block>.bq{display:contents}
+ .block>.squares,.block>.tag{align-self:flex-start}
+ .block>.sel{order:1}.block .bq>.src{order:2}
+}
 @media(min-width:1000px){
  .paper .col.wide{max-width:1200px;margin-left:auto;margin-right:auto}
  .col.wide>*{max-width:760px}
  .col.wide>.block,.col.wide>.item.pair{max-width:none}
- .block{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;grid-template-areas:"head q" "sq q" "sel q" "src q";column-gap:40px;align-items:start}
+ .block{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"head q" "sq q" "sel q";column-gap:40px;align-items:start}
  .block>.bhead{grid-area:head;display:block}.block>.bhead span{display:block;margin-top:2px}
  .block>.squares,.block>.tag{grid-area:sq;justify-self:start}
- .block>.sel{grid-area:sel}.block>.src{grid-area:src;flex-direction:column;align-items:flex-start}
+ .block>.sel{grid-area:sel}
+ .block .bq>.src{margin-top:4px}
  .block>.bq{grid-area:q;max-width:760px}
  .block>.bq>p:first-child{margin-top:0}
- .block .src a{min-height:36px}
  .ba{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
  .ba>div+div{margin-top:0}
 }

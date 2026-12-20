@@ -439,7 +439,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       const at = j => { const q = P[j]; return `${root + PATH.meeting(l, ms[j].meeting)}#${q.occurrences[0]?.sentence_id ?? q.other[0]}`; }, z = ms[k.b];
       const links = n === 1 ? `<a href="${at(k.a)}">${L(l, `Reunião de ${shortMY(r.date, l)}`, `Meeting of ${shortMY(r.date, l)}`)}</a>`
         : `<a href="${at(k.a)}">${L(l, `Primeira reunião, ${shortMY(r.date, l)}`, `First meeting, ${shortMY(r.date, l)}`)}</a><a href="${at(k.b)}">${L(l, `Última, ${shortMY(z.date, l)}`, `Last, ${shortMY(z.date, l)}`)}</a>`;
-      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}</div><p class="sel">${selicNote(k.a, k.b)}</p><p class="src">${links}<a href="${h(z['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div>`;
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs.join('')}${noteFor(k)}${only ? `<p class="sel">${only}</p>` : ''}<p class="src">${links}<a href="${h(z['url_' + l])}">${L(l, 'Comunicado original', 'Original statement')}</a></p></div><p class="sel">${selicNote(k.a, k.b)}</p></div>`;
     };
     const cite = L(l, `Macrolexicon. “${nm}” nos comunicados do Copom, ${monthYear(first, l)} a ${monthYear(end, l)}. Textos: Banco Central do Brasil. ${ORIGIN}/${path}`, `Macrolexicon. “${nm}” in Copom statements, ${monthYear(first, l)} to ${monthYear(end, l)}. Texts: Banco Central do Brasil, official English translation. ${ORIGIN}/${path}`);
     const related = T.t.related.map(s => terms.find(x => x.t.slug === s)), gl = glossary.find(g => g.slug === T.t.slug);
@@ -527,7 +527,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
         const cur = o.unit;
         if (!once(cur.sentence_id + '|' + (o.pair?.sentence_id ?? ''))) continue;
         if (o.pair) {
-          const enSame = o.en_changed === false, note = enSame ? `<p class="when">${L(l, 'A tradução oficial em inglês desta frase não mudou.', 'The Portuguese original changed; the official English translation of this sentence did not.')}</p>` : '';
+          const enSame = o.en_changed === false, note = enSame && l === 'en' ? '<p class="when">The Portuguese original changed; the official English translation of this sentence did not.</p>' : '';
           if (enSame && l === 'en') out.push(`<div class="item"><h3>${nth(cur.paragraph)}</h3>${note}${whole(cur, o.pair)}<p class="quote">${h(tx(cur))}</p></div>`);
           // Below MARK_FROM the two sentences share too little for word marks to help: both are shown whole, unmarked.
           // Before and after: one under the other on phones, side by side from 1000 px (site.css).
@@ -557,7 +557,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
-<section class="paper"><div class="col wide">${entered(root)}${rewritten(root)}${continued(root)}<div class="votes">${votesBlock(r, l)}</div>${full}</div></section>`
+<section class="paper"><div class="col wide">${entered(root)}<div class="votes">${votesBlock(r, l)}</div>${rewritten(root)}${continued(root)}${full}</div></section>`
     }));
   }
 
@@ -594,21 +594,22 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     }));
   }
 
-  // ---- Glossary (glossary.csv). Each term: its status (an entry) or count (the search), our definition and its source,
-  // and the most recent example from the Copom, 6 words on each side. An entry links to its page; any other term to the search.
+  // ---- Glossary (glossary.csv). Each term: its status (entries only: a term without an entry gets no count, because the
+  // search gives different numbers in Portuguese and English), our definition and its source, and an example from the
+  // Copom, 6 words on each side: the most recent one, or the sentence in example_sentence. An entry links to its page;
+  // any other term to the search.
   function glossaryPage(l) {
     const path = PATH.glossary(l), ok = ms.map((r, i) => i).filter(i => has(ms[i], l));
     const items = glossary.map(g => {
       const T = g.slug && terms.find(x => x.t.slug === g.slug), nm = g['term_' + l];
-      let st, P;
-      if (T) { const X = I[T.t.slug + l]; st = legend(X, ms, l); P = TL[T.t.slug + l].points; }
-      else {
-        P = Timeline.timeline(ms, sentences, { free: 1, pt: { name: g.search_pt }, en: { name: g.search_en } }, l).points;
-        const k = ok.filter(i => P[i].occurrences.length).length;
-        st = k === ok.length ? L(l, `em todos os ${k} comunicados`, `in all ${k} statements`) : k ? L(l, `em ${k} dos ${ok.length} comunicados`, `in ${k} of the ${ok.length} statements`) : L(l, 'não aparece nos comunicados', 'not in the statements');
+      const st = T ? legend(I[T.t.slug + l], ms, l) : '';
+      const P = T ? TL[T.t.slug + l].points : Timeline.timeline(ms, sentences, { free: 1, pt: { name: g.search_pt }, en: { name: g.search_en } }, l).points;
+      let j = ok.filter(i => P[i].occurrences.length).at(-1), o = j == null ? null : P[j].occurrences[0];
+      if (g.example_sentence) {
+        j = ms.findIndex(r => r.meeting === sent.get(g.example_sentence).meeting); o = P[j]?.occurrences.find(x => x.sentence_id === g.example_sentence);
+        if (!o) throw Error(`glossary.csv: ${g.term_pt}: the term is not in ${g.example_sentence} (${l})`);
       }
-      const j = ok.filter(i => P[i].occurrences.length).at(-1);
-      return { g, T, nm, st, j, o: j == null ? null : P[j].occurrences[0] };
+      return { g, T, nm, st, j, o };
     }).sort((a, b) => a.nm.localeCompare(b.nm, l));
     const href = (x, root) => x.T ? root + PATH.term(l, x.T.t) : `${root + PATH.search(l)}?q=${encodeURIComponent(x.g['search_' + l])}`;
     const example = (x, root) => { if (!x.o) return ''; const s = text(sent.get(x.o.sentence_id), l), e = Timeline.excerpt(s, x.o.start, x.o.end), r = ms[x.j];
@@ -618,8 +619,8 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       title: L(l, 'Glossário | Macrolexicon', 'Glossary | Macrolexicon'),
       desc: L(l, 'Os termos técnicos que aparecem nos comunicados do Copom, com a definição, a fonte e um exemplo de uso.', 'The technical terms in Copom statements, with a definition, its source and an example of use.'),
       body: root => `<div class="head wrap"><h1>${L(l, 'Glossário', 'Glossary')}</h1><p class="sum">${L(l, 'Os termos técnicos que aparecem nos comunicados, com a definição e um exemplo de uso. Com serifa, as palavras do Copom.', 'The technical terms in the statements, with a definition and an example of use. In serif type, the Copom’s own words.')}</p></div>
-<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2><p>${x.st}</p></div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(x.g.source_title)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
-${l === 'en' ? '<p class="note">Counts and examples read the official English translation. Sources are Banco Central documents in Portuguese.</p>' : ''}</div></section>`
+<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2>${x.st ? `<p>${x.st}</p>` : ''}</div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(x.g.source_title)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
+${l === 'en' ? '<p class="note">Examples are from the official English translation. Sources are Banco Central documents in Portuguese.</p>' : ''}</div></section>`
     }));
   }
 
@@ -633,14 +634,14 @@ ${l === 'en' ? '<p class="note">Counts and examples read the official English tr
       body: root => `<div class="hero wrap"><h1>${L(l, 'Busca', 'Search')}</h1>
 <form class="search" role="search" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form>
 <p id="status" class="sum" aria-live="polite"><noscript>${L(l, 'A busca precisa de JavaScript. Os verbetes e as reuniões funcionam sem ele.', 'Search needs JavaScript. Entries and meetings work without it.')}</noscript></p>
-<div id="band" class="band"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
+<div id="band" class="band"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural: “choque de oferta” acha “choques de oferta”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
 <section class="paper" id="results-wrap" hidden><div class="col wide" id="results"></div></section>
 <script type="application/json" id="cfg">${JSON.stringify({ ...cfg, root })}</script>`
     }));
   }
 
   // ---- Text pages (how to read, data and API, about): rows with a label on the left and our text on the right.
-  const qa = rows => `<section class="paper"><div class="wrap qas">${rows.map(([k, ...ps]) => `<div class="qa"><h2>${k}</h2><div>${ps.join('')}</div></div>`).join('')}</div></section>`;
+  const qa = rows => `<section class="paper"><div class="wrap qas">${rows.map(([k, ...ps]) => `<div class="qa" id="${norm(k).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><h2>${k}</h2><div>${ps.join('')}</div></div>`).join('')}</div></section>`;
   const P_ = s => `<p>${s}</p>`;
   const first = ms[0], citeText = l => L(l, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: a linguagem da política monetária, frase por frase. macrolexicon.org`, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence. macrolexicon.org`);
 
@@ -673,7 +674,7 @@ ${qa([
   [L(l, 'O que mudou no texto', 'What changed in the text'), demoBlocks,
     P_(L(l, 'Cada bloco é uma frase. Preenchido: ela é nova ou mudou. Vazio: está igual à do comunicado anterior.', 'Each block is a sentence. Filled: it is new or changed. Empty: it is the same as in the previous statement.')),
     P_(L(l, 'A comparação é automática, por semelhança de palavras, sem leitura humana. Pode errar quando o Copom divide uma frase em duas ou junta duas em uma.', 'The comparison is automatic, by word similarity, with no human reading. It can go wrong when the Copom splits one sentence into two or joins two into one.')),
-    P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')),
+    P_(L(l, `Quando o texto muda demais, a página não mostra o antes e depois frase a frase. O método está em <a href="${root + PATH.data(l)}#metodo">Dados e API</a>.`, `When the text changes too much, the page does not show a sentence-by-sentence before and after. The method is in <a href="${root + PATH.data(l)}#method">Data and API</a>.`)),
     P_(L(l, 'A classificação é feita no português e vale também para a página em inglês. A lista de votantes, as tabelas e as notas ficam fora da busca, das linhas do tempo e da contagem de frases.', 'The classification is made on the Portuguese and also applies to the English page. The list of voters, tables and notes are kept out of search, timelines and sentence counts.'))],
   [L(l, 'Os votos', 'The votes'),
     P_(L(l, `O placar conta primeiro quem votou com a decisão e depois quem preferia outra.${voteEx}`, `The score counts first those who voted with the decision, then those who preferred another.${voteEx}`)),
@@ -685,7 +686,7 @@ ${qa([
     P_(L(l, 'O original é em português. O inglês é a tradução oficial do Banco Central, que costuma sair depois. Enquanto ela não sai, a página avisa, e os identificadores de frase dessa reunião são provisórios.', 'The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later. Until it does, the page says so, and the sentence identifiers of that meeting are provisional.')),
     P_(L(l, 'Se a expressão está ou não num comunicado, quem diz é o português, que prevalece. Quando a tradução usa outras palavras, o verbete em inglês mostra a frase alinhada e avisa. Uma formulação que mudou em só um dos idiomas só é apontada depois de revisada contra o original.', 'Whether an expression is in a statement follows the Portuguese, which prevails. Where the translation uses other words, the English entry shows the aligned sentence and says so. A wording that changed in only one language is flagged only after it has been checked against the original.'))],
   [L(l, 'A busca', 'Search'),
-    P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. On the English pages, it reads the official translation.'))],
+    P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural das palavras de quatro letras ou mais: “choque de oferta” acha “choques de oferta”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural of words of four letters or more. On the English pages, it reads the official translation.'))],
   [L(l, 'Os textos', 'The texts'),
     P_(L(l, 'Coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'))]
 ])}`
@@ -722,7 +723,8 @@ ${qa([
 <p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key.')}</p>
 <p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p></div></section>
 ${qa([
-  [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
+  [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
+  [L(l, 'Método', 'Method'), P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')), P_(L(l, 'As frases são divididas em ponto seguido de maiúscula, no português.', 'Sentences are split at a period followed by a capital letter, in the Portuguese.'))],
   [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
   [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
   [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`))]
@@ -748,7 +750,7 @@ ${qa([
   [L(l, 'De onde vêm os textos', 'Where the texts come from'),
     P_(L(l, 'Do Banco Central do Brasil, sem correção. Cada reunião traz o comunicado completo, a decisão e os votos, com ligação para o original. Se houver diferença entre os idiomas, vale o português.', 'From the Banco Central do Brasil, uncorrected. Each meeting has the full statement, the decision and the votes, with a link to the original. Where the languages differ, the Portuguese prevails.'))],
   [L(l, 'Quem faz', 'Who makes it'),
-    P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador em inteligência artificial. Bacharel e mestre em Linguística (Unicamp) e doutor em Ciências (USP), tem formação em ciência de dados voltada para o mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is an artificial intelligence researcher, with a bachelor’s and a master’s degree in Linguistics (Unicamp), a doctorate in Sciences (USP) and training in data science for the financial market. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
+    P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador em inteligência artificial. Bacharel e mestre em Linguística (Unicamp) e doutor em Ciências (USP), tem formação em ciência de dados voltada para o mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is an artificial intelligence researcher, with a bachelor’s and a master’s degree in Linguistics (Unicamp), a doctorate in Sciences (USP) and training in data science for financial markets. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
     P_(L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil.', 'An independent project, not affiliated with the Banco Central do Brasil.'))],
   [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
   [L(l, 'Encontrou um erro?', 'Found a mistake?'), P_(L(l, 'Escreva para <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, com a data da reunião e a frase.', 'Write to <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, with the meeting date and the sentence.'))]

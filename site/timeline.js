@@ -34,8 +34,12 @@
     pt: { and: /(?:^|\s)(?:e|mas|em função)(?=\s)/i, stop: /\s(?=em função\b|enquanto\b|na medida\b)/, lead: set('e mas que enquanto ou particular a o as os um uma uns umas de da do das dos em no na nos nas num numa ao aos pelo pela pelos pelas por para com sobre entre'), tail: set('a o as os e ou de da do das dos em no na nos nas um uma que para por com ao') },
     en: { and: /(?:^|\s)(?:and|but|due (?:to|mainly))(?=\s)/i, stop: /\s(?=due (?:to|mainly)\b|while\b|insofar\b|amid\b|will\b)/, lead: set('especially a an the and but or of to that while whereas by due in on with be is for at from as about into over among'), tail: set('a an the and or of to that in on for with by as at from its be about') }
   };
+  // A search without a pattern (the search pages, the glossary) finds its last word by the beginning ("desaceler" finds
+  // "desaceleração") and, in the middle of the expression, the plural of words of 4 letters or more ("choque de oferta"
+  // finds "choques de oferta").
+  const PLURAL = 4;
   const regex = (t, lang) => {
-    const p = t[lang].pattern || norm(t[lang].name.trim()).split(/\s+/).map(esc).join('\\s+');
+    const p = t[lang].pattern || norm(t[lang].name.trim()).split(/\s+/).map((w, i, a) => esc(w) + (i < a.length - 1 && w.length >= PLURAL ? '(?:e?s)?' : '')).join('\\s+');
     return new RegExp('(?<!' + W + ')(?:' + p + ')' + W + '*', 'g');
   };
   const words = s => s.trim().split(/\s+/).filter(Boolean);

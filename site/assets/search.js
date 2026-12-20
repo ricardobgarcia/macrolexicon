@@ -67,7 +67,7 @@
       // One excerpt per distinct passage, from the most recent statement of the block.
       const seen = new Set(), qs = P[k.b].occurrences.map(excerpt).filter(q => !seen.has(q) && seen.add(q)).map(q => `<p class="quote">${q}</p>`).join('');
       const links = n === 1 ? `<a href="${at(k.a)}">${T.meeting(my(R[k.a].date))}</a>` : `<a href="${at(k.a)}">${T.first(my(R[k.a].date))}</a><a href="${at(k.b)}">${T.last(my(R[k.b].date))}</a>`;
-      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs}</div><p class="sel">${selic(k.a, k.b)}</p><p class="src">${links}<a href="${h(R[k.b]['url_' + l])}">${T.original}</a></p></div>`;
+      return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs}<p class="src">${links}<a href="${h(R[k.b]['url_' + l])}">${T.original}</a></p></div><p class="sel">${selic(k.a, k.b)}</p></div>`;
     };
     $('results').innerHTML = `<h2>${T.title}</h2><p class="note">${T.note}</p>` + B.slice(0, cap).map(block).join('') + (B.length > cap ? `<p class="note">${T.capped(cap)}</p>` : '');
     $('results-wrap').hidden = false;
