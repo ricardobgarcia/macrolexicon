@@ -13,7 +13,7 @@ Grava, sem sobrescrever o que já existe:
 Se o inglês ainda não saiu, grava só o português (bcb_id_en vazio) e avisa; a próxima execução busca o inglês.
 Com --reextract, reescreve texts/ a partir das cópias em raw/ e lista o que mudou; não toca em raw/ nem em meetings.csv.
 """
-import argparse, csv, datetime, hashlib, html.parser, json, pathlib, re, sys, time, urllib.request
+import argparse, csv, datetime, hashlib, html.parser, json, pathlib, re, sys, time, urllib.request, zoneinfo
 from playwright.sync_api import sync_playwright
 
 BASE = "https://www.bcb.gov.br"
@@ -25,6 +25,7 @@ PARE = re.compile(r"^\s*(Votaram|Tabela 1|Presentes|The following members|Table 
 CABECALHO = re.compile(r'The Copom released the following note to the public:|["“]?\d{3}(?:st|nd|rd|th) Meeting of the Monetary Policy Committee \(“Copom”\) of the Central Bank of Brazil Press Release\*?')
 DECISAO = [("hold", r"mant[ée]m|manter|manuten"), ("cut", r"redu[zç]"), ("raise", r"elev|aument")]
 CORPO_EN = "main [class^='ExternalClass']"  # contêiner do texto nas páginas em inglês
+BRASILIA = zoneinfo.ZoneInfo("America/Sao_Paulo")  # horário das datas geradas; as linhas antigas do manifesto ficam em UTC
 CAMPOS = ["meeting", "date", "decision", "selic_rate", "bcb_id_pt", "bcb_id_en"]
 
 class Blocos(html.parser.HTMLParser):
@@ -104,7 +105,7 @@ def guardar(arquivo, dados, url):
     with m.open("a", encoding="utf8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         if novo: w.writerow(["file", "url", "fetched_at", "sha256"])
-        w.writerow([arquivo.as_posix(), url, datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), hashlib.sha256(dados).hexdigest()])
+        w.writerow([arquivo.as_posix(), url, datetime.datetime.now(BRASILIA).isoformat(timespec="seconds"), hashlib.sha256(dados).hexdigest()])
     return dados
 
 def baixar(url):

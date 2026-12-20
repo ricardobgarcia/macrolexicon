@@ -96,7 +96,9 @@ meetings.forEach((r, i) => {
     pairs: c ? [...c.items.map(o => ({ status: o.status, sentence_id: o.unit.sentence_id, part: o.unit.part, previous_sentence_id: o.pair?.sentence_id ?? null, previous_part: o.pair?.part ?? null, similarity: o.similarity, text_en_changed: o.en_changed })),
       ...c.removed.map(u => ({ status: 'removed', sentence_id: null, part: null, previous_sentence_id: u.sentence_id, previous_part: u.part, similarity: null, text_en_changed: null }))] : [] });
 });
-const generated = process.env.DATE || new Date().toISOString().slice(0, 10);
+// Generation date in Brasília time (America/Sao_Paulo), as YYYY-MM-DD: after 21:00 it is still the same day there.
+const generated = process.env.DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+if (!/^\d{4}-\d{2}-\d{2}$/.test(generated)) throw Error('Bad generation date: ' + generated);
 json('meta.json', { version: '1', status: 'preview', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
