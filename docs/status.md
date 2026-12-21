@@ -4,6 +4,7 @@
 
 - **Domínio definitivo:** https://macrolexicon.org. Todas as páginas, menos as duas 404, têm `canonical` absoluto, `hreflang` (pt-BR, en e x-default, que aponta para o português) e `og:url` no .org, com `og:locale:alternate`. As 404 continuam com `noindex`, sem `canonical` nem `og:url`.
 - **Indexação:** saíram o aviso de que o endereço não estava no ar (página Dados, nas duas línguas, e README) e o `noindex` da busca (`/busca/`, `/en/search/`), que entrou no sitemap. O sitemap tem as 210 páginas, com `lastmod` (a data da geração, porque o build reescreve todas). O `robots.txt` libera tudo; os cartões de `site/share/` continuam com `noindex`, agora visível para os robôs.
+- **Bio (página Sobre):** "pesquisador e cientista de dados" / "a researcher and data scientist", com formação em ciência de dados aplicada ao mercado financeiro. A inglesa continua sem pronome. O modelo `design/about-desktop.html` tem a mesma bio em português; o `about-desktop.png` não foi refeito.
 - **Rodapé:** duas linhas, fontes e aviso. Em português, nenhuma quebra a partir de 760 px; em inglês, a linha das fontes só cabe inteira a partir de cerca de 960 px.
 
 **Fica para depois:**
@@ -81,7 +82,7 @@ Pedido do Ricardo em 20/12/2026, um commit por item, sem push nem merge. Parar n
   - Lista de reuniões: mesma largura de coluna em todos os anos (`table-layout: fixed`).
   - Menu no celular: 15 px e 10 px entre os itens; os cinco cabem a 390 px nos dois idiomas ("About" termina a 4 px da borda).
   - O parágrafo de método (Dice, 0,5 e 0,65, texto reestruturado) foi para "Dados e API", com o título "Método" (`#metodo`, `#method`). "Como ler" ficou com a explicação simples e um link para lá.
-  - Biografia em inglês: "data science for financial markets".
+  - Biografia em inglês: "data science for financial markets". Substituída na versão 1.0.0 (ver acima).
 - **Links.** Varredura de todos os `href` e `src` das 213 páginas geradas (5.754 links internos, com âncoras): nenhum quebrado. Os endereços absolutos (`canonical`, `hreflang`, sitemap) correspondem a arquivos gerados. Os 407 links externos (Banco Central, IBGE, fontes do glossário, ORCID) não foram abertos.
 
 ## Indicadores: decisões (20/12/2026)
