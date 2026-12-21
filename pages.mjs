@@ -249,8 +249,9 @@ ${alts}
 ${body(root)}
 </main>
 <footer class="foot"><div class="wrap">
-<p>${L(l, `Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>. Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.`,
-  `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>. Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.`)}</p>
+<p>${L(l, `Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>.`,
+  `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>.`)}</p>
+<p>${L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.', 'Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.')}</p>
 </div></footer>
 ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 </body>
@@ -774,7 +775,7 @@ ${qa([
     P_(L(l, 'IPCA e desemprego vêm do IBGE, como foram publicados na época de cada reunião.', 'IPCA inflation and unemployment come from IBGE, as first published at the time of each meeting.')),
     P_(L(l, 'O código foi escrito com auxílio do Claude Code; os dados foram conferidos com as fontes originais.', 'The code was written with the help of Claude Code; the data were checked against the original sources.'))],
   [L(l, 'Quem faz', 'Who makes it'),
-    P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador em inteligência artificial. Bacharel e mestre em Linguística (Unicamp) e doutor em Ciências (USP), tem formação em ciência de dados voltada para o mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is an artificial intelligence researcher, with a bachelor’s and a master’s degree in Linguistics (Unicamp), a doctorate in Sciences (USP) and training in data science for financial markets. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
+    P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador e cientista de dados. É bacharel e mestre em Linguística pela Unicamp, doutor em Ciências pela USP e tem formação em ciência de dados aplicada ao mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is a researcher and data scientist. He holds a BA and an MA in Linguistics from Unicamp and a PhD from the University of São Paulo (USP), and has training in data science applied to financial markets. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
     P_(L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil.', 'An independent project, not affiliated with the Banco Central do Brasil.'))],
   [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
   [L(l, 'Privacidade', 'Privacy'), P_(L(l, 'O site conta visitas, páginas e países com o Cloudflare Web Analytics, sem cookies e sem identificar quem visita. Mensagens enviadas ao contato servem só para respondê-las.', 'The site counts visits, pages and countries with Cloudflare Web Analytics, without cookies and without identifying visitors. Messages sent to the contact address are used only to reply to them.'))],
