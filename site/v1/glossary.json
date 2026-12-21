@@ -17,10 +17,10 @@
   "slug": null,
   "search_pt": "cenário de referência",
   "search_en": "reference scenario",
-  "definition_pt": "A projeção principal do Copom. Supõe que os juros seguem a pesquisa Focus e que o câmbio acompanha a diferença entre a inflação daqui e a de fora.",
-  "definition_en": "The Copom’s main projection. It assumes that interest rates follow the Focus survey and that the exchange rate tracks the gap between domestic and foreign inflation.",
-  "source_title": "Banco Central, Relatório de Política Monetária, set. 2026",
-  "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609p.pdf",
+  "definition_pt": "A projeção principal do Copom, cujas hipóteses mudaram. De julho de 2016 a janeiro de 2017, supunha juros e câmbio inalterados, ao lado de um “cenário de mercado” com as trajetórias da pesquisa Focus; de fevereiro de 2017 a dezembro de 2021, a expressão não aparece nos comunicados. Desde fevereiro de 2022, supõe os juros da pesquisa Focus e um câmbio que parte da cotação recente e segue a paridade do poder de compra.",
+  "definition_en": "The Copom’s main projection, whose assumptions have changed. From July 2016 to January 2017 it assumed unchanged interest and exchange rates, alongside a “market scenario” built on the Focus survey paths; from February 2017 to December 2021 the expression does not appear in the statements. Since February 2022 it has assumed the Focus survey interest rates and an exchange rate that starts from the recent rate and follows purchasing power parity.",
+  "source_title": "Banco Central, ata da 200ª reunião",
+  "source_url": "https://www.bcb.gov.br/content/copom/atascopom/COPOM200-not20160720200.PDF",
   "example_sentence": null
  },
  {
@@ -29,10 +29,22 @@
   "slug": null,
   "search_pt": "choque de oferta",
   "search_en": "supply shock",
-  "definition_pt": "Surpresa que afeta diretamente a produção, como uma seca ou uma alta do petróleo.",
-  "definition_en": "A surprise that directly affects production, such as a drought or a rise in oil prices.",
+  "definition_pt": "Surpresa que afeta diretamente a produção. Pode ser negativo, como uma quebra de safra ou uma alta do petróleo, que encarece os preços e freia a atividade, ou positivo, como um ganho de produtividade, que faz o contrário. Em qualquer caso, empurra atividade e inflação em direções opostas.",
+  "definition_en": "A surprise that directly affects production. It can be negative, such as a crop failure or a rise in oil prices, which raises prices and holds back activity, or positive, such as a productivity gain, which does the opposite. Either way, it pushes activity and inflation in opposite directions.",
   "source_title": "Banco Central, Relatório de Inflação, mar. 2011",
   "source_url": "https://bcb.gov.br/content/ri/relatorioinflacao/201103/RELINF201103-ri201103c6p.pdf",
+  "example_sentence": null
+ },
+ {
+  "term_pt": "componente subjacente da inflação de serviços",
+  "term_en": "underlying services inflation",
+  "slug": null,
+  "search_pt": "subjacente da inflação de serviços",
+  "search_en": "underlying services inflation",
+  "definition_pt": "A inflação de serviços sem os itens mais voláteis ou de reajuste pouco frequente. Desde dezembro de 2025, o Banco Central chama essa medida de EX3 Serviços.",
+  "definition_en": "Services inflation without the most volatile items or those with infrequent price adjustments. Since December 2025, the Banco Central has called this measure EX3 Serviços.",
+  "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
+  "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
   "example_sentence": null
  },
  {
@@ -53,8 +65,8 @@
   "slug": "deanchoring",
   "search_pt": null,
   "search_en": null,
-  "definition_pt": "Quando as expectativas de inflação para prazos mais longos se afastam da meta. O Banco Central olha em geral de dois ou três anos à frente, para descontar oscilações passageiras.",
-  "definition_en": "When longer-term inflation expectations move away from the target. The Central Bank usually looks two or three years ahead, to set aside passing swings.",
+  "definition_pt": "Quando as expectativas de inflação para prazos mais longos, em geral de dois ou três anos à frente, se afastam da meta. Se dura, abala a credibilidade da meta, e essas expectativas passam a reagir mais a choques de curto prazo.",
+  "definition_en": "When longer-term inflation expectations, usually two or three years ahead, move away from the target. If it lasts, it erodes the credibility of the target, and those expectations start reacting more to short-term shocks.",
   "source_title": "Banco Central, Relatório de Inflação, dez. 2024",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202412/ri202412c2p.pdf",
   "example_sentence": null
@@ -65,8 +77,8 @@
   "slug": null,
   "search_pt": "segunda ordem",
   "search_en": "second-round effects",
-  "definition_pt": "Quando uma alta inicial de preços, como a do petróleo, se espalha para outros preços e para os salários.",
-  "definition_en": "When an initial price rise, such as in oil, spreads to other prices and to wages.",
+  "definition_pt": "O efeito de primeira ordem de um choque é o impacto direto no índice, como o do reajuste da gasolina no IPCA. O de segunda ordem é o espalhamento dessa alta para outros preços e para os salários, por meio da formação de preços e salários e das expectativas.",
+  "definition_en": "The first-round effect of a shock is its direct impact on the index, such as a petrol price rise feeding into the IPCA. The second-round effect is the spread of that rise to other prices and to wages, through price and wage setting and expectations.",
   "source_title": "Banco Central, Relatório de Política Monetária, set. 2026",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609p.pdf",
   "example_sentence": null
@@ -113,10 +125,10 @@
   "slug": null,
   "search_pt": "medidas subjacentes",
   "search_en": "underlying inflation",
-  "definition_pt": "Também chamadas de núcleos. Medem a tendência da inflação sem os choques passageiros de alguns preços.",
-  "definition_en": "Also called core measures. They track the inflation trend without passing shocks to some prices.",
-  "source_title": "Banco Central, Relatório de Inflação, jun. 2000",
-  "source_url": "https://www.bcb.gov.br/htms/relinf/port/2000/06/ri200006b4p.pdf",
+  "definition_pt": "Também chamadas de núcleos. Medem a tendência da inflação sem os choques passageiros de alguns preços. Há dois tipos: as que excluem itens voláteis e as que reduzem o peso das maiores variações ou dos itens mais voláteis, como as médias aparadas e a dupla ponderação.",
+  "definition_en": "Also called core measures. They track the inflation trend without passing shocks to some prices. There are two kinds: those that leave out volatile items, and those that reduce the weight of the largest price changes or of the most volatile items, such as trimmed means and double weighting.",
+  "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
+  "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
   "example_sentence": null
  },
  {
@@ -165,6 +177,30 @@
   "definition_en": "Government decisions on spending, taxes and public debt.",
   "source_title": null,
   "source_url": null,
+  "example_sentence": null
+ },
+ {
+  "term_pt": "preços administrados",
+  "term_en": "administered prices",
+  "slug": null,
+  "search_pt": "preços administrados",
+  "search_en": "administered prices",
+  "definition_pt": "Preços do IPCA sob influência de órgão público ou agência reguladora, como as tarifas de energia elétrica e de transporte público e os planos de saúde. Os demais são os preços livres, mais sensíveis à oferta e à demanda.",
+  "definition_en": "IPCA prices under the influence of a government body or regulatory agency, such as electricity and public transport fares and health insurance plans. The rest are market prices, more sensitive to supply and demand.",
+  "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
+  "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
+  "example_sentence": null
+ },
+ {
+  "term_pt": "taxa de juros estrutural",
+  "term_en": "structural interest rate",
+  "slug": null,
+  "search_pt": "taxa de juros estrutural",
+  "search_en": "structural interest rate",
+  "definition_pt": "A taxa de juros real compatível, no médio prazo, com inflação na meta e com a economia crescendo no seu potencial. Não pode ser observada e muda com o tempo. Com o juro real acima dela, a política é contracionista; abaixo, estimulativa.",
+  "definition_en": "The real interest rate consistent, over the medium term, with inflation on target and the economy growing at its potential. It cannot be observed and changes over time. With the real rate above it, policy is contractionary; below it, stimulative.",
+  "source_title": "Banco Central, Estudo Especial nº 71, 2019",
+  "source_url": "https://www.bcb.gov.br/conteudo/relatorioinflacao/EstudosEspeciais/EE071_Proxy_da_taxa_de_juros_estrutural_implicita_nas_expectativas_da_pesquisa_Focus.pdf",
   "example_sentence": null
  },
  {
