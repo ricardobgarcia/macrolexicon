@@ -119,6 +119,12 @@ const glossary = csv('glossary.csv').map(g => {
   const t = TERMS.find(x => x.pt.name === g.term_pt), tracked = g.tracked === '1';
   const o = { term_pt: g.term_pt, term_en: g.term_en, slug: tracked && t ? t.slug : null, search_pt: g.search_pt || null, search_en: g.search_en || null, definition_pt: g.definition_pt, definition_en: g.definition_en, source_title: g.source_title || null, source_url: g.source_url || null, example_sentence: g.example_sentence || null, other_forms_pt: g.other_forms_pt ? g.other_forms_pt.split(';').map(s => s.trim()).filter(Boolean).join('; ') : null };
   if (!['0', '1'].includes(g.tracked) || (tracked && (!t || t.en.name !== g.term_en)) || (!tracked && (!o.search_pt || !o.search_en)) || !o.term_en || !o.definition_pt || !o.definition_en || !o.source_title !== !o.source_url) throw Error('glossary.csv: bad row ' + JSON.stringify(g));
+  // A wording already found by the search for another one (the term or another form, plural included) would be counted
+  // twice: "impacto secundário" also finds "impactos secundários". Checked both ways.
+  if (o.other_forms_pt) {
+    const ws = [o.search_pt ?? o.term_pt, ...o.other_forms_pt.split('; ')], finds = (a, b) => { const re = globalThis.Timeline.regex({ pt: { name: a } }, 'pt'); re.lastIndex = 0; return re.test(globalThis.Timeline.norm(b)); };
+    for (const [i, a] of ws.entries()) for (const [k, b] of ws.entries()) if (i !== k && finds(a, b)) throw Error(`glossary.csv: ${g.term_pt}: "${b}" is already counted by the search for "${a}"; leave it out of other_forms_pt`);
+  }
   if (o.example_sentence && !sentences.some(f => f.id === o.example_sentence)) throw Error(`glossary.csv: ${g.term_pt}: no sentence ${o.example_sentence}`);
   if (!o.source_title) console.warn(`glossary.csv: ${g.term_pt} has no source; the page leaves the source line out`);
   return o;
