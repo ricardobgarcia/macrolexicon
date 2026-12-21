@@ -49,6 +49,11 @@ const fullDate = (d, l) => L(l, `${+d.slice(8)} de ${month(d, l)} de ${ym(d)[0]}
 const shortDate = (d, l) => L(l, `${+d.slice(8)} ${MONTHS.pt.short[ym(d)[1]]} ${ym(d)[0]}`, `${MONTHS.en.short[ym(d)[1]]} ${+d.slice(8)}, ${ym(d)[0]}`);
 const num = (v, c, l) => L(l, v.toFixed(c).replace('.', ','), v.toFixed(c));
 const pct = (v, l) => num(v, 2, l) + '%';
+// Nouns that follow a count. In "k de n frases" / "k of n sentences" the noun agrees with n; the verb, in the caller, with k.
+const sentenceWord = (n, l) => L(l, n === 1 ? 'frase' : 'frases', n === 1 ? 'sentence' : 'sentences');
+const kOfN = (k, n, l) => L(l, `${k} de ${n} ${sentenceWord(n, l)}`, `${k} of ${n} ${sentenceWord(n, l)}`);
+// "Nenhuma das 18 frases mudou"; with a single sentence, "A única frase não mudou".
+const noneChanged = (n, l) => n === 1 ? L(l, 'a única frase não mudou', 'the only sentence did not change') : L(l, `nenhuma das ${n} frases mudou`, `none of the ${n} sentences changed`);
 const statements = (n, l) => L(l, n === 1 ? '1 comunicado' : `${n} comunicados`, n === 1 ? '1 statement' : `${n} statements`);
 const ordinal = (n, l) => L(l, `${n}ª`, n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'));
 // Small numbers in words, as the votes block writes them ("Os sete membros", "All seven members").
@@ -200,8 +205,8 @@ function legend(I, ms, l) {
 }
 const stripText = (I, ms, l) => L(l, `${I.present} de ${I.total} comunicados; `, `${I.present} of ${I.total} statements; `) + legend(I, ms, l);
 // "6 de 18 frases mudaram"; with new sentences among them, "16 de 18 frases são novas ou mudaram".
-const changedText = (k, n, c, l) => c.counts.new ? (k === 1 ? L(l, `1 de ${n} frases é nova`, `1 of ${n} sentences is new`) : L(l, `${k} de ${n} frases são novas ou mudaram`, `${k} of ${n} sentences are new or changed`))
-  : L(l, `${k} de ${n} frases ${k === 1 ? 'mudou' : 'mudaram'}`, `${k} of ${n} sentences changed`);
+const changedText = (k, n, c, l) => kOfN(k, n, l) + ' ' + (c.counts.new ? (k === 1 ? L(l, 'é nova', 'is new') : L(l, 'são novas ou mudaram', 'are new or changed'))
+  : L(l, k === 1 ? 'mudou' : 'mudaram', 'changed'));
 const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.', 'Serif type is always the Copom’s own words.');
 
 // section: the menu item this page belongs to (underlined; aria-current="page" on its own page). abs: links from the
@@ -276,7 +281,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   // ---- Votes (votes.csv). The score counts first those who voted with the decision, then the others. Nothing here
   // says why a member voted otherwise.
   const score = (r, l) => r.votes_for == null ? null : `${r.votes_for} ${L(l, 'a', 'to')} ${r.votes_against}`;
-  const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) === 1 ? 'percentage point' : 'percentage point')}`;
+  const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) > 1 ? 'percentage points' : 'percentage point')}`;
   // What a group of votes proposed: "Manter", "Reduzir 0,25 ponto".
   const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
   function votesBlock(r, l) {
@@ -294,7 +299,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     let sum;
     if (groups.length === 1) sum = L(l, `Os ${words(n, l)} membros votaram por ${act(groups[0].x, true)}.`, `All ${words(n, l)} members voted to ${act(groups[0].x, true)}.`);
     else if (groups.every(g => Math.sign(g.x) === Math.sign(groups[0].x) && g.x !== 0)) sum = L(l, `Os ${words(n, l)} votaram por ${groups[0].x < 0 ? 'reduzir' : 'elevar'} a Selic, em tamanhos diferentes.`, `All ${words(n, l)} voted to ${groups[0].x < 0 ? 'cut' : 'raise'} the Selic rate, by different amounts.`);
-    else sum = groups.map((g, k) => k === 0 ? L(l, `${cap(words(g.vs.length, l))} votaram por ${act(g.x, true)}`, `${cap(words(g.vs.length, l))} voted to ${act(g.x, true)}`) : L(l, `${words(g.vs.length, l)}, por ${act(g.x, false)}`, `${words(g.vs.length, l)} to ${act(g.x, false)}`)).join(L(l, ' e ', ', and ')) + '.';
+    else sum = groups.map((g, k) => k === 0 ? L(l, `${cap(words(g.vs.length, l))} ${g.vs.length === 1 ? 'votou' : 'votaram'} por ${act(g.x, true)}`, `${cap(words(g.vs.length, l))} voted to ${act(g.x, true)}`) : L(l, `${words(g.vs.length, l)}, por ${act(g.x, false)}`, `${words(g.vs.length, l)} to ${act(g.x, false)}`)).join(L(l, ' e ', ', and ')) + '.';
     const sq = groups.flatMap(g => g.vs.map(() => `<span${g.with ? ' class="on"' : ''}></span>`)).join('');
     return `<h2 id="votos">${L(l, 'Votos', 'Votes')}: ${score(r, l)}</h2><p class="note">${sum}</p><div class="vsq" aria-hidden="true">${sq}</div>`
       + groups.map(g => `<h3>${proposal(g.x, l)}</h3><ul class="members">${g.vs.map(v => `<li>${h(v.member)}${v.role === 'chair' ? ` <span>${L(l, 'presidente', 'chair')}</span>` : ''}</li>`).join('')}</ul>`).join('');
@@ -344,7 +349,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     const q = T => L(l, `“${name(T, l)}”`, `“${name(T, l)}”`), qs = xs => list(xs.map(q), l);
     const moved = [[mv.left, 'saiu', 'saíram', 'left'], [ent, 'entrou', 'entraram', 'entered'], [ret, 'voltou', 'voltaram', 'returned']].filter(x => x[0].length)
       .map(([xs, one, many, en]) => L(l, `${xs.length > 1 ? many : one} ${qs(xs)}`, `${qs(xs)} ${en}`));
-    const countText = !c ? '' : changed ? changedText(changed, total, c, l) : L(l, `nenhuma das ${total} frases mudou`, `none of the ${total} sentences changed`);
+    const countText = !c ? '' : changed ? changedText(changed, total, c, l) : noneChanged(total, l);
     const latestMeeting = prevPending ? 'In the latest meeting with an English translation' : 'In the latest meeting';
     const headline = moved.length ? L(l, `Na última reunião, ${list(moved, l)}`, `${latestMeeting}, ${list(moved, l)}`)
       : !c ? L(l, 'O comunicado mais recente', latestEn.replace('In the l', 'The l')) : L(l, `No comunicado mais recente, ${countText}`, `${latestEn}, ${countText}`);
@@ -478,9 +483,9 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const label = us => { const w = (l === 'pt' ? us[0].text : text(sent.get(us[0].sentence_id), tl)).normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
     const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
-    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}${r.votes_for == null ? '' : L(l, `, por ${r.votes_for} votos a ${r.votes_against}`, `, by ${r.votes_for} votes to ${r.votes_against}`)}.`;
+    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}${r.votes_for == null ? '' : L(l, `, por ${r.votes_for} ${r.votes_for === 1 ? 'voto' : 'votos'} a ${r.votes_against}`, `, by ${r.votes_for} ${r.votes_for === 1 ? 'vote' : 'votes'} to ${r.votes_against}`)}.`;
     const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
-      : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `Nenhuma das ${total} frases mudou desde ${since}`, `None of the ${total} sentences changed since ${cap(since)}`);
+      : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `${cap(noneChanged(total, l))} desde ${since}`, `${cap(noneChanged(total, l))} since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
     const occQuotes = (T, j, fn) => { const p = I[T.t.slug + l].P[j], seen = new Set(); if (p.other?.length) return otherWords(p.other, l); return p.occurrences.filter(o => !seen.has(norm(joinW(o))) && seen.add(norm(joinW(o)))).map(o => `<p class="quote">${fn(text(sent.get(o.sentence_id), l), o)}</p>`).join(''); };
     // For an expression that left: the sentence that took the place of the one that had it, in this page's language
@@ -515,8 +520,8 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
       if (!c) return '';
       // Restructured text: too many new or removed sentences for a sentence-by-sentence before and after.
       if (c.restructured) return `<h2>${L(l, 'O que foi reescrito', 'What was rewritten')}</h2><div class="item"><p>${L(l,
-        `O texto foi reestruturado: ${c.counts.new} das ${total} frases são novas e ${c.counts.removed} das ${c.counts.previous_sentences} frases do comunicado de ${since} foram retiradas. Por isso, esta página não mostra o antes e depois frase a frase. Compare o <a href="#comunicado">comunicado completo</a> com o <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">de ${since}</a>.`,
-        `The text was restructured: ${c.counts.new} of the ${total} sentences are new and ${c.counts.removed} of the ${c.counts.previous_sentences} sentences of the ${cap(since)} statement were removed. So this page does not show a sentence-by-sentence before and after. Compare the <a href="#comunicado">full statement</a> with <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">the one of ${cap(since)}</a>.`)}</p></div>`;
+        `O texto foi reestruturado: ${kOfN(c.counts.new, total, l)} ${c.counts.new === 1 ? 'é nova' : 'são novas'} e ${kOfN(c.counts.removed, c.counts.previous_sentences, l)} do comunicado de ${since} ${c.counts.removed === 1 ? 'foi retirada' : 'foram retiradas'}. Por isso, esta página não mostra o antes e depois frase a frase. Compare o <a href="#comunicado">comunicado completo</a> com o <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">de ${since}</a>.`,
+        `The text was restructured: ${kOfN(c.counts.new, total, l)} ${c.counts.new === 1 ? 'is' : 'are'} new and ${kOfN(c.counts.removed, c.counts.previous_sentences, l)} of the ${cap(since)} statement ${c.counts.removed === 1 ? 'was' : 'were'} removed. So this page does not show a sentence-by-sentence before and after. Compare the <a href="#comunicado">full statement</a> with <a href="${root + PATH.meeting(l, prev.meeting)}#comunicado">the one of ${cap(since)}</a>.`)}</p></div>`;
       const nth = p => L(l, `${p}º parágrafo`, `Paragraph ${p}`), out = [];
       // Portuguese shows the compared sentences; English shows the English text of the same sentences, or the whole
       // paragraph where the English divides it differently (each pair of entries once).
@@ -555,7 +560,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
 <p class="note">${L(l, 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.')}</p>
 <nav class="pager" aria-label="${L(l, 'Outras reuniões', 'Other meetings')}">${prev ? `<a href="${root + PATH.meeting(l, prev.meeting)}" rel="prev">← ${shortMY(prev.date, l)}</a>` : '<span></span>'}<a href="#comunicado">${L(l, 'Comunicado completo', 'Full statement')}</a>${next ? `<a href="${root + PATH.meeting(l, next.meeting)}" rel="next">${shortMY(next.date, l)} →</a>` : '<span></span>'}</nav>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
-<div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? L(l, ss.length === 1 ? '1 frase' : `${ss.length} frases`, ss.length === 1 ? '1 sentence' : `${ss.length} sentences`) : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${L(l, k === 1 ? 'frase mudou' : 'frases mudaram', 'sentences changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
+<div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? `${ss.length} ${sentenceWord(ss.length, l)}` : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${sentenceWord(ss.length, l)} ${L(l, k === 1 ? 'mudou' : 'mudaram', 'changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
 ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></section>` : ''}
 <section class="paper"><div class="col wide">${entered(root)}<div class="votes">${votesBlock(r, l)}</div>${rewritten(root)}${continued(root)}${full}</div></section>`
     }));
@@ -721,7 +726,7 @@ ${qa([
 <h2>${L(l, 'Usar no código', 'Use it in code')}</h2>
 <pre id="code" tabindex="0" role="region" aria-label="${L(l, 'Exemplo em Python', 'Python example')}">${h(code)}</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
-<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key.')}</p>
+<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.')}</p>
 <p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p></div></section>
 ${qa([
   [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
@@ -781,10 +786,15 @@ ${qa([
   // Not found, for static hosts that serve /404.html.
   fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
     body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
+  // The host serves 404.html at any depth, so every address in it must be absolute.
+  const rel = [...fs.readFileSync(SITE + '404.html', 'utf8').matchAll(/\b(?:href|src)="([^"]*)"/g)].map(m => m[1]).filter(u => !/^(\/|#|https:)/.test(u));
+  if (rel.length) throw Error(`404.html has relative addresses: ${rel.join(' ')}`);
   // Sitemap with the language pairs. The search page is left out.
   const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
+  // Cloudflare Pages headers: the API can be read from any site. Not a page, not in the sitemap.
+  fs.writeFileSync(SITE + '_headers', '/v1/*\n  Access-Control-Allow-Origin: *\n');
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   return count;
 }
