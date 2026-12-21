@@ -1,3 +1,19 @@
+# Estado do projeto em 21/12/2026: lançado, versão 1.0.0
+
+**Versão 1.0.0, de 21/12/2026.** `meta.json` com `status: stable` e `version: 1.0.0`, `CITATION.cff` (com `date-released`) e `.zenodo.json` na mesma versão; o build para se as três diferirem. O que a versão contém está em `CHANGELOG.md`. A release no GitHub e a publicação no Zenodo são feitas pelo Ricardo.
+
+- **Domínio definitivo:** https://macrolexicon.org. Todas as páginas, menos as duas 404, têm `canonical` absoluto, `hreflang` (pt-BR, en e x-default, que aponta para o português) e `og:url` no .org, com `og:locale:alternate`. As 404 continuam com `noindex`, sem `canonical` nem `og:url`.
+- **Indexação:** saíram o aviso de que o endereço não estava no ar (página Dados, nas duas línguas, e README) e o `noindex` da busca (`/busca/`, `/en/search/`), que entrou no sitemap. O sitemap tem as 210 páginas, com `lastmod` (a data da geração, porque o build reescreve todas). O `robots.txt` libera tudo; os cartões de `site/share/` continuam com `noindex`, agora visível para os robôs.
+- **Rodapé:** duas linhas, fontes e aviso. Em português, nenhuma quebra a partir de 760 px; em inglês, a linha das fontes só cabe inteira a partir de cerca de 960 px.
+
+**Fica para depois:**
+
+- DOI no "Como citar" (site, README e `CITATION.cff`), depois da primeira publicação no Zenodo.
+- Documentação completa da API.
+- Nota metodológica.
+- Atas do Copom (versão 2).
+- Os 30 casos de mudança em uma língua só, pendentes de revisão (`docs/pending-review.md`).
+
 # Estado do projeto em 20/12/2026
 
 Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensagens de commit. Os casos de mudança em um só idioma à espera de revisão estão em `docs/pending-review.md`. As diferenças de conteúdo entre os idiomas estão em `docs/translation-differences.md`.
@@ -23,7 +39,8 @@ Decisões, limitações e pendências que não estão no CLAUDE.md nem nas mensa
      - Mudança só no inglês não é contada nem mostrada (54 casos), mas fica em `text_en_changed`.
    - Na 283, dá 6 de 18 frases, como no modelo.
 7. **Trechos omitidos: feita (branch `pages`, etapa A).** Votantes em `votes.csv` e `/v1/votes`. Tabelas e notas em `annexes.json` e `/v1/annexes`, por tipo (`table`, `note`, `translation_note`, `other`), fora de `sentences` e, por isso, fora da busca, das linhas do tempo e da contagem de frases. Ver "Etapa A" abaixo.
-8. e 9.: não começadas.
+8. **Publicação: site pronto para o .org em 21/12/2026** (versão 1.0.0, acima). Aviso de prévia retirado; `canonical`, `hreflang`, sitemap e CORS em `/v1/` (`_headers`) no gerado. O envio para a hospedagem e o redirecionamento do `.com.br` são feitos pelo Ricardo e não foram conferidos aqui.
+9. Zenodo: metadados prontos (`.zenodo.json`, versão 1.0.0); publicação com o Ricardo.
 
 ## Plano de 20/12/2026 (etapas A, B e C)
 
@@ -53,9 +70,9 @@ Pedido do Ricardo em 20/12/2026, um commit por item, sem push nem merge. Parar n
 - **Glossário.** `glossary.csv` na raiz é a cópia de `design/glossary.csv` com três colunas a mais: `term_en`, o termo como aparece na tradução oficial (conferido nas frases alinhadas: reference scenario, supply shock, second-round effects, relevant horizon, underlying inflation measures, inflation target, Focus survey, Selic rate), e `search_pt`/`search_en`, a busca que conta e acha o termo que não é verbete. "Efeitos de segunda ordem" não aparece assim em nenhum comunicado: a busca é "segunda ordem" (6, em "impactos potenciais de segunda ordem"). Em inglês, "underlying inflation" (75), porque a forma "underlying inflation measures" só aparece em 3. "Choque de oferta" conta só o singular (3); "choques de oferta" fica fora, porque a busca acha palavras pelo começo só na última palavra. A contagem e o exemplo na página em inglês leem a tradução oficial. Novo arquivo na API: `/v1/glossary` (.json, .csv); nenhum arquivo existente mudou.
 - **Termos sem fonte:** ociosidade e política fiscal. A página não mostra a linha de fonte e o build avisa.
 - **Verbetes sem definição no glossário** (o DESIGN.md deixa palavras comuns fora): vigilante, calibração, ambiente externo, cautela, mercado de trabalho, serenidade e reformas.
-- **Como ler, Dados e API, Sobre.** Seguem os modelos. As notas de método que estavam no fim de "Dados" foram para "Como ler". O exemplo de votos sai dos dados (a última decisão dividida, 262). "Dados" lista também `annexes`, `notes`, `reviewed` e `glossary`, e mantém o aviso de que macrolexicon.org ainda não está no ar (tarefa 8). O texto de licença diz "a mesma da API do Banco Central" e o "Por que desde 2016?" é o do modelo: os dois foram conferidos pelo Ricardo (a licença da API; a mudança de formato, nos originais da 180, 199 e 200), não por mim. "Como citar" usa o ano da geração.
+- **Como ler, Dados e API, Sobre.** Seguem os modelos. As notas de método que estavam no fim de "Dados" foram para "Como ler". O exemplo de votos sai dos dados (a última decisão dividida, 262). "Dados" lista também `annexes`, `notes`, `reviewed` e `glossary`, e mantinha o aviso de que macrolexicon.org ainda não estava no ar (retirado na versão 1.0.0). O texto de licença diz "a mesma da API do Banco Central" e o "Por que desde 2016?" é o do modelo: os dois foram conferidos pelo Ricardo (a licença da API; a mudança de formato, nos originais da 180, 199 e 200), não por mim. "Como citar" usa o ano da geração.
 - **Inglês das páginas de texto.** Nosso texto, traduzido por nós (não é texto do Banco Central). A biografia em inglês não usa pronome.
-- **Item 16.** `site/favicon.svg` escrito à mão; `favicon.ico` e `assets/apple-touch-icon.png` saem dele. Imagem de compartilhamento por idioma (`assets/share-pt.png`, `share-en.png`, 1200 × 630) com as faixas reais do mapa, a partir de um cartão que o build grava em `site/share/` (`noindex`, fora do sitemap, `Disallow` no `robots.txt`). As imagens não são refeitas pelo build: rode `tools/share-image.py` quando o mapa mudar. Os links PT e EN têm nome acessível "PT – Português" e "EN – English". O exemplo de código em "Dados" recebe foco e rola pelo teclado.
+- **Item 16.** `site/favicon.svg` escrito à mão; `favicon.ico` e `assets/apple-touch-icon.png` saem dele. Imagem de compartilhamento por idioma (`assets/share-pt.png`, `share-en.png`, 1200 × 630) com as faixas reais do mapa, a partir de um cartão que o build grava em `site/share/` (`noindex`, fora do sitemap; até a versão 1.0.0, também `Disallow` no `robots.txt`). As imagens não são refeitas pelo build: rode `tools/share-image.py` quando o mapa mudar. Os links PT e EN têm nome acessível "PT – Português" e "EN – English". O exemplo de código em "Dados" recebe foco e rola pelo teclado.
 - **Ajustes depois da etapa C (pedido de 20/12/2026, um commit).**
   - Busca: no meio da expressão, acha também o plural das palavras de 4 letras ou mais (`(?:e?s)?`, só na busca livre; os 14 verbetes usam os próprios padrões). "Choque de oferta" acha "choques de oferta": 8 comunicados.
   - Glossário: os termos sem verbete não mostram contagem, porque português e inglês dão números diferentes. Nova coluna `example_sentence` em `glossary.csv` e em `/v1/glossary`: a frase do exemplo quando a mais recente não serve. Ociosidade usa `st236-p10-s01` (janeiro de 2021, sobre o Brasil); a de junho de 2021 trata de outros países. O build recusa uma frase que não existe ou que não tem o termo.

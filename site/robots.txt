@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /share/
+
 Sitemap: https://macrolexicon.org/sitemap.xml

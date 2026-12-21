@@ -176,8 +176,13 @@ meetings.forEach((r, i) => {
 // Generation date in Brasília time (America/Sao_Paulo), as YYYY-MM-DD: after 21:00 it is still the same day there.
 const generated = process.env.DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(generated)) throw Error('Bad generation date: ' + generated);
-json('meta.json', { version: '1', status: 'preview', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
+// Release: the version of the data set, as in CITATION.cff and .zenodo.json (the build stops if they differ).
+// The /v1/ path is the API format and does not follow it.
+const RELEASE = { version: '1.0.0', year: '2026' };
+const cffVersion = fs.readFileSync('CITATION.cff', 'utf8').match(/^version:\s*"?([^"\n]+)"?\s*$/m)?.[1], zenodoVersion = JSON.parse(fs.readFileSync('.zenodo.json', 'utf8')).version;
+if (cffVersion !== RELEASE.version || zenodoVersion !== RELEASE.version) throw Error(`Version ${RELEASE.version} differs from CITATION.cff (${cffVersion}) or .zenodo.json (${zenodoVersion})`);
+json('meta.json', { version: RELEASE.version, status: 'stable', generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, annexes, notes, votes, glossary }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary }), 'pages');

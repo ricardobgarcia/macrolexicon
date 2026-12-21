@@ -226,11 +226,11 @@ function layout({ l, path, alt, title, desc, body, noindex = false, scripts = []
 <meta name="description" content="${h(desc)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url(path)}">`}
 ${alts}
-<meta property="og:title" content="${h(title)}">
+${noindex ? '' : `<meta property="og:url" content="${url(path)}">\n`}<meta property="og:title" content="${h(title)}">
 <meta property="og:description" content="${h(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${L(l, 'pt_BR', 'en_US')}">
-<meta property="og:image" content="${ORIGIN}/assets/share-${l}.png">
+${alt == null ? '' : `<meta property="og:locale:alternate" content="${L(l, 'en_US', 'pt_BR')}">\n`}<meta property="og:image" content="${ORIGIN}/assets/share-${l}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${h(SHARE_ALT[l])}">
@@ -260,7 +260,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, annexes, notes, votes, glossary }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -646,7 +646,7 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
   function searchPage(l) {
     const cfg = { lang: l, terms: terms.map(T => ({ name: name(T, l), href: PATH.term(l, T.t) })), meeting: PATH.meeting(l, '{n}'), home: PATH.home(l) };
     write(PATH.search(l), layout({
-      l, path: PATH.search(l), alt: PATH.search(other(l)), noindex: true,
+      l, path: PATH.search(l), alt: PATH.search(other(l)),
       title: L(l, 'Busca | Macrolexicon', 'Search | Macrolexicon'), desc: L(l, 'Busca nas frases dos comunicados do Copom.', 'Search the sentences of Copom statements.'),
       scripts: ['timeline.js', 'assets/search.js'],
       body: root => `<div class="hero wrap"><h1>${L(l, 'Busca', 'Search')}</h1>
@@ -661,7 +661,7 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
   // ---- Text pages (how to read, data and API, about): rows with a label on the left and our text on the right.
   const qa = rows => `<section class="paper"><div class="wrap qas">${rows.map(([k, ...ps]) => `<div class="qa" id="${norm(k).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><h2>${k}</h2><div>${ps.join('')}</div></div>`).join('')}</div></section>`;
   const P_ = s => `<p>${s}</p>`;
-  const first = ms[0], citeText = l => L(l, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: a linguagem da política monetária, frase por frase. macrolexicon.org`, `Garcia, R. B. (${generated.slice(0, 4)}). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence. macrolexicon.org`);
+  const first = ms[0], citeText = l => L(l, `Garcia, R. B. (${release.year}). Macrolexicon: ${SUBTITLE.pt.toLowerCase()} (versão ${release.version}) [Conjunto de dados]. ${ORIGIN}`, `Garcia, R. B. (${release.year}). Macrolexicon: ${SUBTITLE.en.charAt(0).toLowerCase() + SUBTITLE.en.slice(1)} (Version ${release.version}) [Data set]. ${ORIGIN}`);
 
   // ---- How to read.
   function howPage(l) {
@@ -740,8 +740,7 @@ ${qa([
 <h2>${L(l, 'Usar no código', 'Use it in code')}</h2>
 <pre id="code" tabindex="0" role="region" aria-label="${L(l, 'Exemplo em Python', 'Python example')}">${h(code)}</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
-<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.')}</p>
-<p>${L(l, 'O endereço macrolexicon.org já é do projeto, mas ainda não está no ar.', 'The address macrolexicon.org belongs to the project but is not live yet.')}</p></div></section>
+<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.')}</p></div></section>
 ${qa([
   [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
   [L(l, 'IPCA e desemprego', 'Inflation and unemployment'),
@@ -790,7 +789,7 @@ ${qa([
     ms.forEach((_, i) => meetingPage(i, l));
   }
   // Share image source: a 1200 x 630 card per language with the real bands of the map, turned into
-  // site/assets/share-<lang>.png by tools/share-image.py. Not indexed, not in the sitemap.
+  // site/assets/share-<lang>.png by tools/share-image.py. Not indexed (noindex, open to crawlers so they can read it), not in the sitemap.
   for (const l of LANGS) {
     const rows = terms.map(T => ({ T, X: I[T.t.slug + l] })), g = X => X.status === 'left' ? 0 : 1, k = X => X.status === 'left' ? X.exit : X.since ?? 0;
     rows.sort((a, b) => g(a.X) - g(b.X) || k(a.X) - k(b.X) || b.X.present - a.X.present);
@@ -811,12 +810,13 @@ ${qa([
     const rel = [...fs.readFileSync(SITE + file, 'utf8').matchAll(/\b(?:href|src)="([^"]*)"/g)].map(m => m[1]).filter(u => !/^(\/|#|https:)/.test(u));
     if (rel.length) throw Error(`${file} has relative addresses: ${rel.join(' ')}`);
   }
-  // Sitemap with the language pairs. The search page is left out.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  // Sitemap with the language pairs: every page but the share cards and the 404s. lastmod is the generation date,
+  // since every build rewrites every page.
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
-  fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc><lastmod>${generated}</lastmod>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   // Cloudflare Pages headers: the API can be read from any site. Not a page, not in the sitemap.
   fs.writeFileSync(SITE + '_headers', '/v1/*\n  Access-Control-Allow-Origin: *\n');
-  fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\nDisallow: /share/\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+  fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   return count;
 }

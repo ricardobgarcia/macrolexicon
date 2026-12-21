@@ -6,6 +6,8 @@ cff-version: 1.2.0
 message: "If you use Macrolexicon, please cite it as below."
 type: dataset
 title: "Macrolexicon"
+version: "1.0.0"
+date-released: 2026-12-21
 abstract: >-
   Macrolexicon is a sentence-by-sentence timeline of the expressions used in the
   statements of the Copom, the monetary policy committee of the Banco Central do

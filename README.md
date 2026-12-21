@@ -40,7 +40,7 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
 | `terms/<slug>.csv` | meeting, date, selic_rate, state_pt, wordings_pt, state_en, wordings_en, sentence_ids, url_pt, url_en (formulações de uma reunião separadas por " \| ") |
 | `changes/<n>.json` | meeting, date, previous_meeting, previous_date, language (pt), similarity, threshold, restructured, counts (sentences, previous_sentences, same, changed, new, removed), pairs (status, sentence_id, part, previous_sentence_id, previous_part, similarity, text_en_changed) |
-| `meta.json` | versão, data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
+| `meta.json` | versão da base (`version`, a mesma de `CITATION.cff`; o caminho `/v1/` é o do formato e não a acompanha), `status` (`stable`), data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
 | `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url, example_sentence (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, a busca que acha o termo que não é verbete e, quando a mais recente não serve, a frase do exemplo). Sem fonte, o build avisa |
 | `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
@@ -56,7 +56,6 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 ## Publicar
 
 A pasta `site/` é estática. Envie-a para Vercel, Cloudflare Pages ou GitHub Pages, sem etapa de build. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
-No lançamento, retire de `pages.mjs` (página de dados) o aviso de que o endereço ainda não está no ar.
 Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-Allow-Origin: *`) em `/v1/`.
 
 ## Atualizar
@@ -89,12 +88,20 @@ Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png
 
     .venv/bin/python tools/share-image.py
 
+## Como citar
+
+Garcia, R. B. (2026). Macrolexicon: a linguagem da política monetária, frase por frase (versão 1.0.0) [Conjunto de dados]. https://macrolexicon.org
+
+*Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence (Version 1.0.0) [Data set]. https://macrolexicon.org*
+
+Os metadados estão em `CITATION.cff` e `.zenodo.json`. A versão fica em `RELEASE`, no `build.mjs`, e vai para `meta.json` e para o "Como citar" das páginas. O build para se as três versões não forem iguais. As mudanças de cada versão estão em `CHANGELOG.md`.
+
 ## Reuso e licença
 
 - O Banco Central permite reproduzir o conteúdo do site no todo ou em parte, com integridade preservada e fonte citada ([termos](https://www.bcb.gov.br/acessoinformacao/politicaprivacidade)). Não use a logomarca.
 - Dados em ODbL 1.0, a mesma licença da API do Banco Central (`LICENSE-DATA.md`). Código em MIT (`LICENSE`).
 
-## Antes de divulgar
+## Estado e verificações
 
 - `collect.py` rodou contra o site do BC em 19/12/2026. Estado, decisões e o que falta verificar: `docs/status.md`.
 - Confira uma amostra dos textos em inglês contra o site do BC (até agora, só 214, 230 e 231).
