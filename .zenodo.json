@@ -1,0 +1,28 @@
+{
+  "title": "Macrolexicon",
+  "upload_type": "dataset",
+  "description": "<p>Macrolexicon is a sentence-by-sentence timeline of the expressions used in the statements of the Copom, the monetary policy committee of the Banco Central do Brasil, from July 2016 onward, in Portuguese and English. It contains the statement texts, a sentence-by-sentence comparison of each statement with the previous one, the members' votes, IPCA inflation and unemployment as first published at the time, and a static API.</p><p>Statement texts are reproduced from the Banco Central do Brasil and IPCA and unemployment figures from IBGE, with attribution. Independent project, not affiliated with the Banco Central do Brasil.</p><p>The data are under the Open Database License (ODbL) 1.0, on the terms of LICENSE-DATA.md; the code is under the MIT License.</p>",
+  "creators": [
+    {
+      "name": "Garcia, Ricardo Basso",
+      "orcid": "0000-0001-7080-538X"
+    }
+  ],
+  "license": "odbl-1.0",
+  "language": "por",
+  "keywords": [
+    "Copom",
+    "monetary policy",
+    "central bank communication",
+    "Banco Central do Brasil",
+    "text as data",
+    "Brazil"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://macrolexicon.org",
+      "relation": "isDocumentedBy",
+      "resource_type": "other"
+    }
+  ]
+}
