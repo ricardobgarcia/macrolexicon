@@ -277,7 +277,7 @@ code{font-size:.95em}
  .api .dl{grid-column:2;grid-row:1;text-align:right}
  .api .dl a{min-height:32px}
 }
-pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-size:15px;line-height:1.6;margin:0 0 12px;overflow-x:auto;max-width:760px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-size:15px;line-height:1.6;margin:0 0 12px;overflow-x:auto;max-width:760px}
 .files>p{margin:12px 0;max-width:68ch}
 
 /* Text pages: a label on the left, our text on the right */
@@ -308,8 +308,6 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .annexes th:first-child,.annexes td:first-child{text-align:left}
 /* Phones: headers and row labels wrap, numbers do not, so the statement tables fit in 320 px */
 @media(max-width:759px){.annexes th,.annexes td:first-child{white-space:normal}.annexes th,.annexes td{padding-right:12px}}
-/* Phones: the code example wraps instead of scrolling (the copy button copies it unchanged) */
-@media(max-width:759px){pre{font-size:14px;padding:14px}}
 .annexes th{font-weight:600}
 .annexes p[data-type]{font-family:var(--serif);font-size:16px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
 .otype{display:block;font-family:'Hanken Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--tx2w)}
