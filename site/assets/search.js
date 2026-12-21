@@ -12,7 +12,7 @@
       date: d => `${+d.slice(8)} de ${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`,
       band: (k, n) => `${k} de ${n} comunicados`, title: 'Como a frase mudou', note: 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Trechos curtos em volta da palavra: a frase inteira está na página da reunião.',
       capped: n => `Mostrando os ${n} blocos mais recentes.`, n: n => n === 1 ? '1 comunicado' : `${n} comunicados`, absent: n => `A expressão não aparece em ${n === 1 ? '1 comunicado' : n + ' comunicados'}.`, left: 'Saiu do texto', pending: 'Aguardando tradução oficial.',
-      and2: ' e ', to: ' a ', of: ' de ', meeting: d => `Reunião de ${d}`, first: d => `Primeira reunião, ${d}`, last: d => `Última, ${d}`, original: 'Comunicado original',
+      and2: ' e ', to: ' a ', of: ' de ', meeting: d => `Reunião de ${d}`, firstMeeting: d => `Primeira reunião, ${d}`, lastMeeting: d => `Última, ${d}`, original: 'Comunicado original',
       sel1: v => `Selic ${v}`, selAB: (a, b) => `Selic de ${a} a ${b}`, peak: v => `pico de ${v}`, low: v => `mínimo de ${v}`, with: ', com ', pct: v => v.toFixed(2).replace('.', ',') + '%' },
     en: { mon: 'January February March April May June July August September October November December'.split(' '), short: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),
       load: 'Loading the statements.', fail: 'The statements could not be loaded. Please reload the page.', short2: 'Type at least two letters.',
@@ -22,7 +22,7 @@
       date: d => `${T.mon[d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`,
       band: (k, n) => `${k} of ${n} statements`, title: 'How the wording changed', note: 'Each square is a statement with the same wording. Most recent first. Short excerpts around the word: the whole sentence is on the meeting page.',
       capped: n => `Showing the ${n} most recent blocks.`, n: n => n === 1 ? '1 statement' : `${n} statements`, absent: n => `The expression does not appear in ${n === 1 ? '1 statement' : n + ' statements'}.`, left: 'Left the text', pending: 'Awaiting the official English translation.',
-      and2: ' and ', to: ' to ', of: ' ', meeting: d => `Meeting of ${d}`, first: d => `First meeting, ${d}`, last: d => `Last, ${d}`, original: 'Original statement',
+      and2: ' and ', to: ' to ', of: ' ', meeting: d => `Meeting of ${d}`, firstMeeting: d => `First meeting, ${d}`, lastMeeting: d => `Last, ${d}`, original: 'Original statement',
       sel1: v => `Selic ${v}`, selAB: (a, b) => `Selic from ${a} to ${b}`, peak: v => `a peak of ${v}`, low: v => `a low of ${v}`, with: ', with ', pct: v => v.toFixed(2) + '%' }
   }[l];
   const $ = id => document.getElementById(id), h = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -66,7 +66,7 @@
       if (k.type !== 'on') return `<div class="block">${head}${k.type === 'gone' && k.b >= ok.at(-1) ? `<p class="tag">${T.left}</p>` : ''}<div class="bq"><p>${T.absent(n)}</p></div><p class="sel">${selic(k.a, k.b)}</p></div>`;
       // One excerpt per distinct passage, from the most recent statement of the block.
       const seen = new Set(), qs = P[k.b].occurrences.map(excerpt).filter(q => !seen.has(q) && seen.add(q)).map(q => `<p class="quote">${q}</p>`).join('');
-      const links = n === 1 ? `<a href="${at(k.a)}">${T.meeting(my(R[k.a].date))}</a>` : `<a href="${at(k.a)}">${T.first(my(R[k.a].date))}</a><a href="${at(k.b)}">${T.last(my(R[k.b].date))}</a>`;
+      const links = n === 1 ? `<a href="${at(k.a)}">${T.meeting(my(R[k.a].date))}</a>` : `<a href="${at(k.a)}">${T.firstMeeting(my(R[k.a].date))}</a><a href="${at(k.b)}">${T.lastMeeting(my(R[k.b].date))}</a>`;
       return `<div class="block">${head}<div class="squares" aria-hidden="true">${'<span></span>'.repeat(n)}</div><div class="bq">${qs}<p class="src">${links}<a href="${h(R[k.b]['url_' + l])}">${T.original}</a></p></div><p class="sel">${selic(k.a, k.b)}</p></div>`;
     };
     $('results').innerHTML = `<h2>${T.title}</h2><p class="note">${T.note}</p>` + B.slice(0, cap).map(block).join('') + (B.length > cap ? `<p class="note">${T.capped(cap)}</p>` : '');
