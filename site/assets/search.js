@@ -7,10 +7,9 @@
     pt: { mon: 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '), short: 'jan fev mar abr mai jun jul ago set out nov dez'.split(' '),
       load: 'Carregando os comunicados.', fail: 'Não foi possível carregar os comunicados. Recarregue a página.', short2: 'Digite pelo menos duas letras.',
       none: (q, n) => `${q} não aparece em nenhum dos ${n} comunicados. Tente o começo da palavra.`,
-      // The first date is closed by a comma before "e" when a second clause follows it as an aside ("de julho de 2016, e")
-      // or with a second date ("em 18 de março de 2020, e não aparece desde…"); with one date only, no comma ("em 18 de março
-      // de 2020 e está no comunicado mais recente").
-      first: (q, d) => `${q} já estava no primeiro comunicado desta base, de ${d},`, from: (q, d, gone) => `${q} aparece pela primeira vez em ${d}${gone ? ',' : ''}`,
+      // Only the aside is closed by a comma ("desta base, de julho de 2016, e está…"); "aparece pela primeira vez em 18 de
+      // março de 2020 e não aparece desde…" has none.
+      first: (q, d) => `${q} já estava no primeiro comunicado desta base, de ${d},`, from: (q, d) => `${q} aparece pela primeira vez em ${d}`,
       stay: ' e está no comunicado mais recente.', gone: d => ` e não aparece desde ${d}.`, count: (k, n) => ` Está em ${k} dos ${n} comunicados.`,
       date: d => `${+d.slice(8)} de ${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`,
       band: (k, n) => `${k} de ${n} comunicados`, title: 'Como a frase mudou', note: 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Trechos curtos em volta da palavra: a frase inteira está na página da reunião.',
@@ -47,7 +46,7 @@
     const name = `<b>${h(q)}</b>`;
     if (!on.length) { status(T.none(name, ok.length)); return; }
     const a = on[0], b = on.at(-1), after = ok[ok.indexOf(b) + 1];
-    status((a === ok[0] ? T.first(name, T.my(R[a].date)) : T.from(name, T.date(R[a].date), after != null)) + (after == null ? T.stay : T.gone(T.date(R[after].date))) + T.count(on.length, ok.length));
+    status((a === ok[0] ? T.first(name, T.my(R[a].date)) : T.from(name, T.date(R[a].date))) + (after == null ? T.stay : T.gone(T.date(R[after].date))) + T.count(on.length, ok.length));
     // Band: the statements with the expression, on the same axis as the rest of the site.
     const pc = x => (x * 100).toFixed(3) + '%', segs = [];
     for (const i of on) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); }
