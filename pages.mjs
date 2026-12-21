@@ -210,11 +210,12 @@ const changedText = (k, n, c, l) => kOfN(k, n, l) + ' ' + (c.counts.new ? (k ===
 const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.', 'Serif type is always the Copom’s own words.');
 
 // section: the menu item this page belongs to (underlined; aria-current="page" on its own page). abs: links from the
-// site root (404.html, served at any address).
-function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false }) {
+// site root (404.html, served at any address). notFound: the language buttons go to the two home pages, and the
+// current one is marked without claiming to be this page.
+function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false, notFound = false }) {
   const root = abs ? '/' : '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
   const menu = MENU.map(([k, pt, en]) => { const p = PATH[k](l), cur = k === section ? (p === path ? ' aria-current="page"' : ' aria-current="true"') : ''; return `<a href="${root + p}"${cur}>${L(l, pt, en)}</a>`; }).join('');
-  const langLink = k => { const p = k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}"${k === l ? ' aria-current="page"' : ''}>${k.toUpperCase()}<span class="sr"> – ${k === 'pt' ? 'Português' : 'English'}</span></a>`; };
+  const langLink = k => { const p = notFound ? PATH.home(k) : k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}"${k === l ? (notFound ? ' aria-current="true"' : ' aria-current="page"') : ''}>${k.toUpperCase()}<span class="sr"> – ${k === 'pt' ? 'Português' : 'English'}</span></a>`; };
   const alts = alt == null ? '' : LANGS.map(k => `<link rel="alternate" hreflang="${HTML_LANG[k]}" href="${url(k === l ? path : alt)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${url(l === 'pt' ? path : alt)}">`;
   return `<!DOCTYPE html>
 <html lang="${HTML_LANG[l]}">
@@ -783,12 +784,18 @@ ${qa([
 <body class="card"><div class="cbrand"><b>Macrolexicon</b><span>${SUBTITLE[l]}</span></div><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
 <div class="cmap">${ticks(ms)}${rows.map(o => strip(o.X)).join('')}</div><p class="curl">macrolexicon.org</p></body></html>\n`);
   }
-  // Not found, for static hosts that serve /404.html.
-  fs.writeFileSync(SITE + '404.html', layout({ l: 'pt', path: '', alt: null, noindex: true, abs: true, title: 'Página não encontrada | Macrolexicon', desc: 'Página não encontrada.',
-    body: () => `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>` }));
-  // The host serves 404.html at any depth, so every address in it must be absolute.
-  const rel = [...fs.readFileSync(SITE + '404.html', 'utf8').matchAll(/\b(?:href|src)="([^"]*)"/g)].map(m => m[1]).filter(u => !/^(\/|#|https:)/.test(u));
-  if (rel.length) throw Error(`404.html has relative addresses: ${rel.join(' ')}`);
+  // Not found. Cloudflare Pages serves the nearest 404.html, going up from the folder of the address asked for:
+  // en/404.html for addresses under /en/, 404.html for the rest. Not in the sitemap.
+  const notFoundBody = {
+    pt: `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>`,
+    en: `<div class="head wrap col"><h1>Page not found</h1><p class="sum">This address does not exist. <a href="/en/">Go to the home page</a>.</p><p class="meta" lang="pt-BR">Página não encontrada. <a href="/">Ir para a página inicial em português</a>.</p></div>` };
+  for (const l of LANGS) {
+    const file = PATH.home(l) + '404.html';
+    fs.writeFileSync(SITE + file, layout({ l, path: PATH.home(l), alt: null, noindex: true, abs: true, notFound: true, title: L(l, 'Página não encontrada | Macrolexicon', 'Page not found | Macrolexicon'), desc: L(l, 'Página não encontrada.', 'Page not found.'), body: () => notFoundBody[l] }));
+    // Served at any depth, so every address in it must be absolute.
+    const rel = [...fs.readFileSync(SITE + file, 'utf8').matchAll(/\b(?:href|src)="([^"]*)"/g)].map(m => m[1]).filter(u => !/^(\/|#|https:)/.test(u));
+    if (rel.length) throw Error(`${file} has relative addresses: ${rel.join(' ')}`);
+  }
   // Sitemap with the language pairs. The search page is left out.
   const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
