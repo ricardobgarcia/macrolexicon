@@ -398,6 +398,10 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .gterm h2{font-size:19px;font-weight:600;line-height:1.3;margin:0}
 .gterm h2 a{min-height:44px;display:inline-flex;align-items:center}
 .gterm p{font-size:15px;color:var(--tx2w);margin-bottom:8px}
+/* Other wordings of a glossary term (other_forms_pt), each with its own count */
+.gterm p.gforms{margin:0 0 2px}
+.gforms{list-style:none;margin:0 0 8px;padding:0;font-size:15px;color:var(--tx2w)}
+.gforms li{margin:0 0 4px}
 .gdef p{margin-bottom:6px;max-width:62ch}
 .gsrc{font-size:15px;color:var(--tx2w)}
 .gsrc a{color:var(--tx2w)!important}

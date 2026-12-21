@@ -600,12 +600,21 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     }));
   }
 
-  // ---- Glossary (glossary.csv). Each term: its status (entries only: a term without an entry gets no count, because the
-  // search gives different numbers in Portuguese and English), our definition and its source, and an example from the
-  // Copom, 6 words on each side: the most recent one, or the sentence in example_sentence. An entry links to its page;
-  // any other term to the search.
+  // ---- Glossary (glossary.csv). Each term: its status (an entry) or its count (any other term: the literal search of its
+  // wording, in the page's language), the other wordings the Copom used (other_forms_pt, each counted on its own in the
+  // Portuguese, linked to its search; never added up), our definition and its source, and an example from the Copom, 6
+  // words on each side: the most recent one, or the sentence in example_sentence. An entry links to its page; any other
+  // term to the search.
   function glossaryPage(l) {
-    const path = PATH.glossary(l), ok = ms.map((r, i) => i).filter(i => has(ms[i], l));
+    const path = PATH.glossary(l), ok = ms.map((r, i) => i).filter(i => has(ms[i], l)), okPt = ms.map((r, i) => i).filter(i => has(ms[i], 'pt'));
+    // "de fev 2017 a ago 2021"; one statement: "em ago 2021".
+    const span = (on, l) => on.length === 1 ? L(l, `em ${shortMY(ms[on[0]].date, l)}`, shortMY(ms[on[0]].date, l)) : L(l, `de ${shortMY(ms[on[0]].date, l)} a ${shortMY(ms[on.at(-1)].date, l)}`, `${shortMY(ms[on[0]].date, l)} to ${shortMY(ms[on.at(-1)].date, l)}`);
+    const formsOf = g => (g.other_forms_pt ? g.other_forms_pt.split('; ') : []).map(f => {
+      const P = Timeline.timeline(ms, sentences, { free: 1, pt: { name: f }, en: { name: f } }, 'pt').points, on = okPt.filter(i => P[i].occurrences.length);
+      if (!on.length) throw Error(`glossary.csv: ${g.term_pt}: "${f}" (other_forms_pt) is in no statement`);
+      return { f, on };
+    });
+    const formsHtml = (x, root) => !x.forms.length ? '' : `<p class="gforms">${L(l, 'O Copom também usou:', 'In the Portuguese original, the Copom also used:')}</p><ul class="gforms">${x.forms.map(({ f, on }) => `<li><a href="${root + PATH.search('pt')}?q=${encodeURIComponent(f)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(f)}</a>: ${statements(on.length, l)}, ${span(on, l)}</li>`).join('')}</ul>`;
     const items = glossary.map(g => {
       const T = g.slug && terms.find(x => x.t.slug === g.slug), nm = g['term_' + l];
       const st = T ? legend(I[T.t.slug + l], ms, l) : '';
@@ -615,7 +624,9 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
         j = ms.findIndex(r => r.meeting === sent.get(g.example_sentence).meeting); o = P[j]?.occurrences.find(x => x.sentence_id === g.example_sentence);
         if (!o) throw Error(`glossary.csv: ${g.term_pt}: the term is not in ${g.example_sentence} (${l})`);
       }
-      return { g, T, nm, st, j, o };
+      const on = T ? [] : ok.filter(i => P[i].occurrences.length);
+      const count = T ? '' : L(l, `Em ${on.length} dos ${ok.length} comunicados, `, `In ${on.length} of the ${ok.length} statements, `) + span(on, l);
+      return { g, T, nm, st, j, o, count, forms: formsOf(g) };
     }).sort((a, b) => a.nm.localeCompare(b.nm, l));
     const href = (x, root) => x.T ? root + PATH.term(l, x.T.t) : `${root + PATH.search(l)}?q=${encodeURIComponent(x.g['search_' + l])}`;
     const example = (x, root) => { if (!x.o) return ''; const s = text(sent.get(x.o.sentence_id), l), e = Timeline.excerpt(s, x.o.start, x.o.end), r = ms[x.j];
@@ -625,7 +636,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       title: L(l, 'Glossário | Macrolexicon', 'Glossary | Macrolexicon'),
       desc: L(l, 'Os termos técnicos que aparecem nos comunicados do Copom, com a definição, a fonte e um exemplo de uso.', 'The technical terms in Copom statements, with a definition, its source and an example of use.'),
       body: root => `<div class="head wrap"><h1>${L(l, 'Glossário', 'Glossary')}</h1><p class="sum">${L(l, 'Os termos técnicos que aparecem nos comunicados, com a definição e um exemplo de uso. Com serifa, as palavras do Copom.', 'The technical terms in the statements, with a definition and an example of use. In serif type, the Copom’s own words.')}</p></div>
-<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2>${x.st ? `<p>${x.st}</p>` : ''}</div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(x.g.source_title)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
+<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2>${x.st ? `<p>${x.st}</p>` : ''}${x.count ? `<p>${x.count}</p>` : ''}${formsHtml(x, root)}</div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR" lang="pt-BR"' : ''}>${h(x.g.source_title)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
 ${l === 'en' ? '<p class="note">Examples are from the official English translation. Sources are Banco Central documents in Portuguese.</p>' : ''}</div></section>`
     }));
   }
@@ -693,7 +704,8 @@ ${qa([
     P_(L(l, 'O original é em português. O inglês é a tradução oficial do Banco Central, que costuma sair depois. Enquanto ela não sai, a página avisa, e os identificadores de frase dessa reunião são provisórios.', 'The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later. Until it does, the page says so, and the sentence identifiers of that meeting are provisional.')),
     P_(L(l, 'Se a expressão está ou não num comunicado, quem diz é o português, que prevalece. Quando a tradução usa outras palavras, o verbete em inglês mostra a frase alinhada e avisa. Uma formulação que mudou em só um dos idiomas só é apontada depois de revisada contra o original.', 'Whether an expression is in a statement follows the Portuguese, which prevails. Where the translation uses other words, the English entry shows the aligned sentence and says so. A wording that changed in only one language is flagged only after it has been checked against the original.'))],
   [L(l, 'A busca', 'Search'),
-    P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural das palavras de quatro letras ou mais: “choque de oferta” acha “choques de oferta”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural of words of four letters or more. On the English pages, it reads the official translation.'))],
+    P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural das palavras de quatro letras ou mais: “choque de oferta” acha “choques de oferta”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural of words of four letters or more. On the English pages, it reads the official translation.')),
+    P_(L(l, 'As contagens são da palavra exata. Quando o Copom troca uma expressão por outra parecida, o glossário mostra as duas, com as datas de cada uma.', 'Counts are of the exact wording. When the Copom swaps an expression for a similar one, the glossary shows both, with the dates of each.'))],
   [L(l, 'Os textos', 'The texts'),
     P_(L(l, 'Coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'))]
 ])}`
@@ -710,7 +722,7 @@ ${qa([
       ['terms/index', J, L(l, 'Linha do tempo de cada expressão; cada verbete também em <code>terms/</code>, em JSON e CSV', 'Timeline of each expression; each entry also in <code>terms/</code>, as JSON and CSV')],
       [`changes/${ms[last].meeting}`, J, L(l, 'Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião', 'Each statement compared with the previous one, sentence by sentence, one file per meeting')],
       ['context', JC, L(l, 'IPCA e desemprego conhecidos em cada reunião, com data e fonte (IBGE)', 'IPCA inflation and unemployment known at each meeting, with date and source (IBGE)')],
-      ['glossary', JC, L(l, 'Definições e fontes do glossário', 'Glossary definitions and sources')],
+      ['glossary', JC, L(l, 'Definições e fontes do glossário. <code>other_forms_pt</code> traz, separadas por ponto e vírgula, outras formas que o Copom usou para o mesmo termo; cada uma é contada à parte', 'Glossary definitions and sources. <code>other_forms_pt</code> lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own')],
       ['annexes', JC, L(l, 'Tabelas e notas dos comunicados, fora da busca e da contagem de frases', 'Statement tables and notes, outside search and sentence counts')],
       ['notes', JC, L(l, 'Notas do Macrolexicon sobre um verbete', 'Macrolexicon notes on an entry')],
       ['reviewed', JC, L(l, 'Mudanças num só idioma, revisadas contra o original', 'One-language changes, checked against the original')],

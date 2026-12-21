@@ -9,7 +9,8 @@
   "definition_en": "Factors that could push inflation above or below the projected scenario. When the text mentions an upward asymmetry, upside risks weigh more.",
   "source_title": "Banco Central, Relatório de Inflação, dez. 2024",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202412/ri202412c2p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "cenário de referência",
@@ -21,7 +22,8 @@
   "definition_en": "The Copom’s main projection, whose assumptions have changed. From July 2016 to January 2017 it assumed unchanged interest and exchange rates, alongside a “market scenario” built on the Focus survey paths; from February 2017 to December 2021 the expression does not appear in the statements. Since February 2022 it has assumed the Focus survey interest rates and an exchange rate that starts from the recent rate and follows purchasing power parity.",
   "source_title": "Banco Central, ata da 200ª reunião",
   "source_url": "https://www.bcb.gov.br/content/copom/atascopom/COPOM200-not20160720200.PDF",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "choque de oferta",
@@ -33,7 +35,8 @@
   "definition_en": "A surprise that directly affects production. It can be negative, such as a crop failure or a rise in oil prices, which raises prices and holds back activity, or positive, such as a productivity gain, which does the opposite. Either way, it pushes activity and inflation in opposite directions.",
   "source_title": "Banco Central, Relatório de Inflação, mar. 2011",
   "source_url": "https://bcb.gov.br/content/ri/relatorioinflacao/201103/RELINF201103-ri201103c6p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "componente subjacente da inflação de serviços",
@@ -45,7 +48,8 @@
   "definition_en": "Services inflation without the most volatile items or those with infrequent price adjustments. Since December 2025, the Banco Central has called this measure EX3 Serviços.",
   "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
   "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "contracionista",
@@ -57,7 +61,8 @@
   "definition_en": "Interest-rate policy that slows demand. The real rate is above the level that neither slows nor stimulates the economy, known as neutral or structural.",
   "source_title": "Banco Central, Estudo Especial nº 71, 2019",
   "source_url": "https://www.bcb.gov.br/conteudo/relatorioinflacao/EstudosEspeciais/EE071_Proxy_da_taxa_de_juros_estrutural_implicita_nas_expectativas_da_pesquisa_Focus.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "desancoragem",
@@ -69,7 +74,8 @@
   "definition_en": "When longer-term inflation expectations, usually two or three years ahead, move away from the target. If it lasts, it erodes the credibility of the target, and those expectations start reacting more to short-term shocks.",
   "source_title": "Banco Central, Relatório de Inflação, dez. 2024",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202412/ri202412c2p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "efeitos de segunda ordem",
@@ -81,7 +87,8 @@
   "definition_en": "The first-round effect of a shock is its direct impact on the index, such as a petrol price rise feeding into the IPCA. The second-round effect is the spread of that rise to other prices and to wages, through price and wage setting and expectations.",
   "source_title": "Banco Central, Relatório de Política Monetária, set. 2026",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202609/rpm202609p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": "efeitos secundários; impacto secundário; impactos secundários"
  },
  {
   "term_pt": "estimulativa",
@@ -93,7 +100,8 @@
   "definition_en": "The opposite of contractionary: the real rate is below the structural level and stimulates the economy.",
   "source_title": "Banco Central, ata da 224ª reunião",
   "source_url": "https://www.bcb.gov.br/conteudo/home-ptbr/NotasDoCopom/Copom224-not20190731224.html",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "hiato do produto",
@@ -105,7 +113,8 @@
   "definition_en": "The difference between what the economy produces and what it could produce without adding to inflation. Positive: it runs above that capacity. Negative: below.",
   "source_title": "Banco Central, Relatório de Política Monetária, jun. 2025",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202506/rpm202506b8p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "horizonte relevante",
@@ -117,7 +126,8 @@
   "definition_en": "The period by which the Copom wants inflation on target, because interest rates take time to work. Since 2024, it has been six quarters ahead.",
   "source_title": "Banco Central, ata da 264ª reunião",
   "source_url": "https://www.bcb.gov.br/content/copom/atascopom/Copom264-not20240731264.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "medidas subjacentes",
@@ -129,7 +139,8 @@
   "definition_en": "Also called core measures. They track the inflation trend without passing shocks to some prices. There are two kinds: those that leave out volatile items, and those that reduce the weight of the largest price changes or of the most volatile items, such as trimmed means and double weighting.",
   "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
   "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": "medidas de inflação subjacente"
  },
  {
   "term_pt": "meta para a inflação",
@@ -141,7 +152,8 @@
   "definition_en": "The goal for IPCA inflation set by the National Monetary Council. Since 2025 it has been 3%, with a tolerance of 1.5 points either way, measured over twelve months.",
   "source_title": "Banco Central, Relatório de Política Monetária, mar. 2026",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202603/rpm202603p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": "metas para a inflação; meta de inflação"
  },
  {
   "term_pt": "ociosidade",
@@ -153,7 +165,8 @@
   "definition_en": "Productive capacity that the economy has and does not use, such as idle machines and people out of work.",
   "source_title": null,
   "source_url": null,
-  "example_sentence": "st236-p10-s01"
+  "example_sentence": "st236-p10-s01",
+  "other_forms_pt": null
  },
  {
   "term_pt": "pesquisa Focus",
@@ -165,7 +178,8 @@
   "definition_en": "A Central Bank survey of market analysts’ projections for inflation, interest rates, the exchange rate and GDP.",
   "source_title": "Banco Central, Relatório de Política Monetária, jun. 2026",
   "source_url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202606/rpm202606p.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "política fiscal",
@@ -177,7 +191,8 @@
   "definition_en": "Government decisions on spending, taxes and public debt.",
   "source_title": null,
   "source_url": null,
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "preços administrados",
@@ -189,7 +204,8 @@
   "definition_en": "IPCA prices under the influence of a government body or regulatory agency, such as electricity and public transport fares and health insurance plans. The rest are market prices, more sensitive to supply and demand.",
   "source_title": "Banco Central, Nota Técnica nº 57, dez. 2025",
   "source_url": "https://www.bcb.gov.br/content/publicacoes/notastecnicas/NT_57_202512.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "taxa de juros estrutural",
@@ -201,7 +217,8 @@
   "definition_en": "The real interest rate consistent, over the medium term, with inflation on target and the economy growing at its potential. It cannot be observed and changes over time. With the real rate above it, policy is contractionary; below it, stimulative.",
   "source_title": "Banco Central, Estudo Especial nº 71, 2019",
   "source_url": "https://www.bcb.gov.br/conteudo/relatorioinflacao/EstudosEspeciais/EE071_Proxy_da_taxa_de_juros_estrutural_implicita_nas_expectativas_da_pesquisa_Focus.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": null
  },
  {
   "term_pt": "taxa Selic",
@@ -213,6 +230,7 @@
   "definition_en": "The economy’s base interest rate. It is the tool the Copom uses to bring inflation to target.",
   "source_title": "Banco Central, apresentação ao Senado, abr. 2023",
   "source_url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/CAE_25.4.23.pdf",
-  "example_sentence": null
+  "example_sentence": null,
+  "other_forms_pt": "taxa básica de juros"
  }
 ]

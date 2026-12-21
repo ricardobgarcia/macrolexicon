@@ -113,9 +113,11 @@ for (const n of notes) if (!TERMS.some(t => t.slug === n.slug) || !meetings.some
 // Banco Central's own English for the term, and search_pt/search_en, the search that counts and finds an untracked
 // term), and example_sentence, the sentence to quote when the most recent one does not fit (ociosidade: in 2021 the
 // most recent is about other countries). tracked = 1: the term is an entry (same name as in TERMS), and links to it; 0: it links to the search.
+// other_forms_pt (optional): other wordings the Copom used for the same term, separated by ";". Each is counted on its own, with
+// the same literal search as any other word; counts are never added up.
 const glossary = csv('glossary.csv').map(g => {
   const t = TERMS.find(x => x.pt.name === g.term_pt), tracked = g.tracked === '1';
-  const o = { term_pt: g.term_pt, term_en: g.term_en, slug: tracked && t ? t.slug : null, search_pt: g.search_pt || null, search_en: g.search_en || null, definition_pt: g.definition_pt, definition_en: g.definition_en, source_title: g.source_title || null, source_url: g.source_url || null, example_sentence: g.example_sentence || null };
+  const o = { term_pt: g.term_pt, term_en: g.term_en, slug: tracked && t ? t.slug : null, search_pt: g.search_pt || null, search_en: g.search_en || null, definition_pt: g.definition_pt, definition_en: g.definition_en, source_title: g.source_title || null, source_url: g.source_url || null, example_sentence: g.example_sentence || null, other_forms_pt: g.other_forms_pt ? g.other_forms_pt.split(';').map(s => s.trim()).filter(Boolean).join('; ') : null };
   if (!['0', '1'].includes(g.tracked) || (tracked && (!t || t.en.name !== g.term_en)) || (!tracked && (!o.search_pt || !o.search_en)) || !o.term_en || !o.definition_pt || !o.definition_en || !o.source_title !== !o.source_url) throw Error('glossary.csv: bad row ' + JSON.stringify(g));
   if (o.example_sentence && !sentences.some(f => f.id === o.example_sentence)) throw Error(`glossary.csv: ${g.term_pt}: no sentence ${o.example_sentence}`);
   if (!o.source_title) console.warn(`glossary.csv: ${g.term_pt} has no source; the page leaves the source line out`);
