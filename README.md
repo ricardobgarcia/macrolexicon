@@ -1,5 +1,7 @@
 # Macrolexicon
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25508467.svg)](https://doi.org/10.5281/zenodo.25508467)
+
 Linha do tempo das expressões usadas nos comunicados do Copom, em português e inglês, com dados abertos em `site/v1/`.
 *Timeline of the expressions used in Copom statements, in Portuguese and English, with open data in `site/v1/`.*
 
@@ -11,7 +13,7 @@ O código foi escrito com auxílio do Claude Code; os dados foram conferidos com
 - **The language of Brazil’s monetary policy, sentence by sentence.** Macrolexicon shows when each expression entered, changed and left the Copom’s statements, from the 200th meeting (July 2016) onward: https://macrolexicon.org/en/
 - Static API in `/v1/`: the same files the site uses, open and with no sign-up ([Data and API](https://macrolexicon.org/en/data/)).
 - Data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (`LICENSE-DATA.md`). The code is MIT (`LICENSE`).
-- How to cite: Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence (Version 1.0.0) [Data set]. https://macrolexicon.org
+- How to cite: Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25508467. This DOI always points to the latest version. To cite the exact version you used, see the [list of versions on Zenodo](https://doi.org/10.5281/zenodo.25508467).
 - Where the languages differ, the Portuguese prevails. The rest of this README is in Portuguese.
 
 ## Ver no computador
@@ -48,7 +50,7 @@ Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_
 | `terms/<slug>.json` | related, timeline_pt, timeline_en, changed_only_in_translation, changed_only_in_original |
 | `terms/<slug>.csv` | meeting, date, selic_rate, state_pt, wordings_pt, state_en, wordings_en, sentence_ids, url_pt, url_en (formulações de uma reunião separadas por " \| ") |
 | `changes/<n>.json` | meeting, date, previous_meeting, previous_date, language (pt), similarity, threshold, restructured, counts (sentences, previous_sentences, same, changed, new, removed), pairs (status, sentence_id, part, previous_sentence_id, previous_part, similarity, text_en_changed) |
-| `meta.json` | versão da base (`version`, a mesma de `CITATION.cff`; o caminho `/v1/` é o do formato e não a acompanha), `status` (`stable`), data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
+| `meta.json` | versão da base (`version`, a mesma de `CITATION.cff`; o caminho `/v1/` é o do formato e não a acompanha), `status` (`stable`), `doi` (o DOI geral no Zenodo, que aponta para a versão mais recente), data de geração, cobertura, reuniões aguardando tradução (awaiting_translation), licença |
 | `reviewed` (.json, .csv) | term, meeting, status (approved, rejected) |
 | `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url, example_sentence (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, a busca que acha o termo que não é verbete e, quando a mais recente não serve, a frase do exemplo). Sem fonte, o build avisa |
 | `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
@@ -98,11 +100,13 @@ Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png
 
 ## Como citar
 
-Garcia, R. B. (2026). Macrolexicon: a linguagem da política monetária, frase por frase (versão 1.0.0) [Conjunto de dados]. https://macrolexicon.org
+Garcia, R. B. (2026). Macrolexicon: a linguagem da política monetária, frase por frase [Conjunto de dados]. Zenodo. https://doi.org/10.5281/zenodo.25508467
 
-*Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence (Version 1.0.0) [Data set]. https://macrolexicon.org*
+*Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25508467*
 
-Os metadados estão em `CITATION.cff` e `.zenodo.json`. A versão fica em `RELEASE`, no `build.mjs`, e vai para `meta.json` e para o "Como citar" das páginas. O build para se as três versões não forem iguais. As mudanças de cada versão estão em `CHANGELOG.md`.
+Este DOI aponta sempre para a versão mais recente. Para citar a versão exata que você usou, veja a [lista de versões no Zenodo](https://doi.org/10.5281/zenodo.25508467).
+
+Os metadados estão em `CITATION.cff` e `.zenodo.json`. A versão e o DOI geral ficam em `RELEASE`, no `build.mjs`, e vão para `meta.json`, para o "Como citar" das páginas e para o JSON-LD da página de dados. O build para se as três versões, ou o DOI de `CITATION.cff`, não forem iguais. O `.zenodo.json` não leva DOI: o Zenodo cria um a cada versão. As mudanças de cada versão estão em `CHANGELOG.md`.
 
 ## Reuso e licença
 

@@ -2,11 +2,17 @@
 
 As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais recente para a mais antiga.
 
+## Não lançado
+
+- **DOI:** `meta.json` ganha o campo `doi`, com o DOI geral no Zenodo (10.5281/zenodo.25508467), que aponta sempre para a versão mais recente. É um campo novo: a API `/v1/` continua compatível.
+- **Como citar:** a referência, no site e no README, usa o DOI geral, com link para a lista de versões no Zenodo.
+- **Página de dados:** metadados de conjunto de dados (schema.org `Dataset`, em JSON-LD), nas duas línguas, para buscadores de dados.
+
 ## 1.0.0 — 21 de dezembro de 2026
 
 Primeira versão pública, em https://macrolexicon.org.
 
-- **Comunicados:** 84 comunicados do Copom, das reuniões 200 (julho de 2016) a 283 (dezembro de 2026), com 1952 frases. O texto é o do Banco Central do Brasil, sem correção, em português e na tradução oficial em inglês. Se houver diferença entre os idiomas, vale o português.
+- **Comunicados:** 84 comunicados do Copom, das reuniões 200 (julho de 2016) a 283 (dezembro de 2026), com 1.952 frases. O texto é o do Banco Central do Brasil, sem correção, em português e na tradução oficial em inglês. Se houver diferença entre os idiomas, vale o português.
 - **Expressões acompanhadas:** 14 verbetes, cada um com sua linha do tempo: quando entrou, mudou, saiu e voltou ao texto, e as formulações usadas em cada comunicado.
 - **Reuniões:** uma página por reunião, que compara o comunicado com o anterior frase a frase (igual, mudou, nova, retirada) e traz a decisão e os votos.
 - **Glossário:** 18 termos, com definição e um exemplo tirado dos comunicados. Em 16 deles, também a fonte da definição.

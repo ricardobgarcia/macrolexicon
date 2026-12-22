@@ -212,7 +212,8 @@ const quoteText = l => L(l, 'As letras com serifa são sempre palavras do Copom.
 // section: the menu item this page belongs to (underlined; aria-current="page" on its own page). abs: links from the
 // site root (404.html, served at any address). notFound: the language buttons go to the two home pages, and the
 // current one is marked without claiming to be this page.
-function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false, notFound = false }) {
+// head: extra elements at the end of <head> (the data page's JSON-LD).
+function layout({ l, path, alt, title, desc, body, noindex = false, scripts = [], section = null, abs = false, notFound = false, head = '' }) {
   const root = abs ? '/' : '../'.repeat(path.split('/').length - 1), url = p => ORIGIN + '/' + p;
   const menu = MENU.map(([k, pt, en]) => { const p = PATH[k](l), cur = k === section ? (p === path ? ' aria-current="page"' : ' aria-current="true"') : ''; return `<a href="${root + p}"${cur}>${L(l, pt, en)}</a>`; }).join('');
   const langLink = k => { const p = notFound ? PATH.home(k) : k === l ? path : alt; return p == null ? '' : `<a href="${root + p || './'}" hreflang="${HTML_LANG[k]}" lang="${HTML_LANG[k]}"${k === l ? (notFound ? ' aria-current="true"' : ' aria-current="page"') : ''}>${k.toUpperCase()}<span class="sr"> – ${k === 'pt' ? 'Português' : 'English'}</span></a>`; };
@@ -240,7 +241,7 @@ ${alt == null ? '' : `<meta property="og:locale:alternate" content="${L(l, 'en_U
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preload" href="${root}fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css">
-</head>
+${head}</head>
 <body>
 <a class="skip" href="#main">${L(l, 'Pular para o conteúdo', 'Skip to content')}</a>
 <header class="top"><div class="wrap topbar"><a class="brand" href="${root + PATH.home(l) || './'}"><b>Macrolexicon</b><span>${SUBTITLE[l]}</span></a>
@@ -661,7 +662,12 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
   // ---- Text pages (how to read, data and API, about): rows with a label on the left and our text on the right.
   const qa = rows => `<section class="paper"><div class="wrap qas">${rows.map(([k, ...ps]) => `<div class="qa" id="${norm(k).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}"><h2>${k}</h2><div>${ps.join('')}</div></div>`).join('')}</div></section>`;
   const P_ = s => `<p>${s}</p>`;
-  const first = ms[0], citeText = l => L(l, `Garcia, R. B. (${release.year}). Macrolexicon: ${SUBTITLE.pt.toLowerCase()} (versão ${release.version}) [Conjunto de dados]. ${ORIGIN}`, `Garcia, R. B. (${release.year}). Macrolexicon: ${SUBTITLE.en.charAt(0).toLowerCase() + SUBTITLE.en.slice(1)} (Version ${release.version}) [Data set]. ${ORIGIN}`);
+  // How to cite: the concept DOI (all versions), then which version is current. Same text on About and Data.
+  const first = ms[0], doiUrl = 'https://doi.org/' + release.doi;
+  const TITLE = { pt: `Macrolexicon: ${SUBTITLE.pt.toLowerCase()}`, en: `Macrolexicon: ${SUBTITLE.en.charAt(0).toLowerCase() + SUBTITLE.en.slice(1)}` };
+  const cite = l => P_(`Garcia, R. B. (${release.year}). ${h(TITLE[l])} ${L(l, '[Conjunto de dados]', '[Data set]')}. Zenodo. <a href="${doiUrl}">${doiUrl}</a>`)
+    + P_(L(l, `Este DOI aponta sempre para a versão mais recente. Para citar a versão exata que você usou, veja a <a href="${doiUrl}">lista de versões no Zenodo</a>. A versão atual é a ${release.version}.`,
+      `This DOI always points to the latest version. To cite the exact version you used, see the <a href="${doiUrl}">list of versions on Zenodo</a>. The current version is ${release.version}.`));
 
   // ---- How to read.
   function howPage(l) {
@@ -728,12 +734,13 @@ ${qa([
       ['notes', JC, L(l, 'Notas do Macrolexicon sobre um verbete', 'Macrolexicon notes on an entry')],
       ['reviewed', JC, L(l, 'Mudanças num só idioma, revisadas contra o original', 'One-language changes, checked against the original')],
       ['meta', J, L(l, 'Data de atualização, cobertura e licença', 'Update date, coverage and license')]];
+    const desc = L(l, 'Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, votes, indicators and timelines of Copom statements, under the ODbL license.');
     const code = l === 'pt' ? `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nfrases = pd.read_csv(base + "sentences.csv")\nfrases[frases.text_pt.str.contains("hiato do produto")]` : `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nsentences = pd.read_csv(base + "sentences.csv")\nsentences[sentences.text_en.str.contains("output gap", na=False)]`;
     write(path, layout({
       l, path, alt: PATH.data(other(l)), section: 'data',
       title: L(l, 'Dados abertos e API | Macrolexicon', 'Open data and API | Macrolexicon'),
-      desc: L(l, 'Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, votes, indicators and timelines of Copom statements, under the ODbL license.'),
-      scripts: ['assets/copy.js'],
+      desc,
+      scripts: ['assets/copy.js'], head: dataset(l, desc, files),
       body: root => `<div class="head wrap"><h1>${L(l, 'Dados e API', 'Data and API')}</h1><p class="sum">${L(l, 'Os mesmos arquivos que o site usa, abertos e sem cadastro. Baixe ou leia direto do seu código.', 'The same files the site uses, open and with no sign-up. Download them or read them straight from your code.')}</p></div>
 <section class="paper"><div class="wrap files"><h2>${L(l, 'Arquivos', 'Files')}</h2>
 <table class="api"><thead><tr><th scope="col">${L(l, 'Arquivo', 'File')}</th><th scope="col">${L(l, 'O que traz', 'What it has')}</th><th scope="col">${L(l, 'Baixar', 'Download')}</th></tr></thead><tbody>${files.map(([f, fmt, t]) => `<tr><th scope="row">${f}</th><td>${t}</td><td class="dl">${fmt.map(x => `<a href="${root}v1/${f}.${x.toLowerCase()}" aria-label="${f}.${x.toLowerCase()}">${x}</a>`).join('')}</td></tr>`).join('')}</tbody></table>
@@ -747,11 +754,28 @@ ${qa([
     P_(L(l, 'Fonte dos dois indicadores: <a href="https://www.ibge.gov.br/">IBGE</a>. O IPCA em 12 meses é o do Índice Nacional de Preços ao Consumidor Amplo e o desemprego é a taxa de desocupação da PNAD Contínua mensal, no trimestre móvel.', 'Source of both indicators: <a href="https://www.ibge.gov.br/en/">IBGE</a>. The 12-month IPCA is the Extended National Consumer Price Index (IPCA) over 12 months, and unemployment is the unemployment rate of the monthly PNAD Contínua survey, over a rolling quarter.')),
     P_(L(l, 'Em <code>context</code>, <code>source_url</code> é a divulgação do IBGE e dá a data de publicação. <code>value_source_url</code> diz de onde veio o número. No IPCA, o número vem da <a href="https://sidra.ibge.gov.br/tabela/1737">tabela 1737 do IBGE</a> (variação acumulada em 12 meses), comparado com o da divulgação sempre que ela o traz. No desemprego, o número vem da própria divulgação, como foi publicado na época, e <code>value_source_url</code> repete <code>source_url</code>.', 'In <code>context</code>, <code>source_url</code> is the IBGE release and gives the publication date. <code>value_source_url</code> says where the figure comes from. For the IPCA, the figure comes from <a href="https://sidra.ibge.gov.br/tabela/1737">IBGE table 1737</a> (12-month change), checked against the release whenever the release gives it. For unemployment, the figure comes from the release itself, as first published, and <code>value_source_url</code> repeats <code>source_url</code>.'))],
   [L(l, 'Método', 'Method'), P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')), P_(L(l, 'As frases são divididas em ponto seguido de maiúscula, no português.', 'Sentences are split at a period followed by a capital letter, in the Portuguese.'))],
-  [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
+  [L(l, 'Como citar', 'How to cite'), cite(l)],
   [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
   [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`))]
 ])}`
     }));
+  }
+
+  // schema.org Dataset (JSON-LD) for dataset search engines, on the data page. Texts are the page's own; the
+  // distribution lists the main files of /v1/, which the build checks exist.
+  const DIST = ['sentences', 'meetings', 'terms/index', 'context', 'votes', 'glossary', 'annexes'];
+  function dataset(l, desc, files) {
+    const type = { JSON: 'application/json', CSV: 'text/csv' };
+    const distribution = files.filter(([f]) => DIST.includes(f)).flatMap(([f, fmt, t]) => fmt.map(x => {
+      const file = `v1/${f}.${x.toLowerCase()}`;
+      if (!fs.existsSync(SITE + file)) throw Error(`JSON-LD: ${file} does not exist`);
+      return { '@type': 'DataDownload', name: `${f}.${x.toLowerCase()}`, description: t.replace(/<[^>]+>/g, ''), encodingFormat: type[x], contentUrl: `${ORIGIN}/${file}` };
+    }));
+    const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: TITLE[l], description: desc, url: `${ORIGIN}/${PATH.data(l)}`, identifier: doiUrl,
+      license: 'https://opendatacommons.org/licenses/odbl/1-0/', isAccessibleForFree: true, inLanguage: ['pt-BR', 'en'],
+      creator: { '@type': 'Person', name: 'Ricardo Basso Garcia', sameAs: 'https://orcid.org/0000-0001-7080-538X' },
+      temporalCoverage: `${first.date.slice(0, 7)}/..`, spatialCoverage: { '@type': 'Place', name: L(l, 'Brasil', 'Brazil') }, version: release.version, distribution };
+    return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 1).replace(/</g, '\\u003c')}\n</script>\n`;
   }
 
   // ---- About.
@@ -776,7 +800,7 @@ ${qa([
   [L(l, 'Quem faz', 'Who makes it'),
     P_(L(l, '<b>Ricardo Basso Garcia</b> é pesquisador e cientista de dados. É bacharel e mestre em Linguística pela Unicamp, doutor em Ciências pela USP e tem formação em ciência de dados aplicada ao mercado financeiro. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>', '<b>Ricardo Basso Garcia</b> is a researcher and data scientist, with a BA and an MA in Linguistics from Unicamp, a PhD from the University of São Paulo (USP) and training in data science applied to financial markets. <a href="https://orcid.org/0000-0001-7080-538X">ORCID 0000-0001-7080-538X</a>')),
     P_(L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil.', 'An independent project, not affiliated with the Banco Central do Brasil.'))],
-  [L(l, 'Como citar', 'How to cite'), P_(h(citeText(l)))],
+  [L(l, 'Como citar', 'How to cite'), cite(l)],
   [L(l, 'Privacidade', 'Privacy'), P_(L(l, 'O site conta visitas, páginas e países com o Cloudflare Web Analytics, sem cookies e sem identificar quem visita. Mensagens enviadas ao contato servem só para respondê-las.', 'The site counts visits, pages and countries with Cloudflare Web Analytics, without cookies and without identifying visitors. Messages sent to the contact address are used only to reply to them.'))],
   [L(l, 'Encontrou um erro?', 'Found a mistake?'), P_(L(l, 'Escreva para <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, com a data da reunião e a frase.', 'Write to <a href="mailto:contact@macrolexicon.org">contact@macrolexicon.org</a>, with the meeting date and the sentence.'))]
 ])}`
