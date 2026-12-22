@@ -3,6 +3,14 @@
 Linha do tempo das expressões usadas nos comunicados do Copom, em português e inglês, com dados abertos em `site/v1/`.
 *Timeline of the expressions used in Copom statements, in Portuguese and English, with open data in `site/v1/`.*
 
+## In English
+
+- **The language of Brazil’s monetary policy, sentence by sentence.** Macrolexicon shows when each expression entered, changed and left the Copom’s statements, from the 200th meeting (July 2016) onward: https://macrolexicon.org/en/
+- Static API in `/v1/`: the same files the site uses, open and with no sign-up ([Data and API](https://macrolexicon.org/en/data/)).
+- Data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (`LICENSE-DATA.md`). The code is MIT (`LICENSE`).
+- How to cite: Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence (Version 1.0.0) [Data set]. https://macrolexicon.org
+- Where the languages differ, the Portuguese prevails. The rest of this README is in Portuguese.
+
 O código foi escrito com auxílio do Claude Code; os dados foram conferidos com as fontes originais.
 *The code was written with the help of Claude Code; the data were checked against the original sources.*
 
