@@ -12,7 +12,6 @@ O código foi escrito com auxílio do Claude Code; os dados foram conferidos com
 - Static API in `/v1/`: the same files the site uses, open and with no sign-up ([Data and API](https://macrolexicon.org/en/data/)).
 - Data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (`LICENSE-DATA.md`). The code is MIT (`LICENSE`).
 - How to cite: Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence (Version 1.0.0) [Data set]. https://macrolexicon.org
-- The code was written with the help of Claude Code; the data were checked against the original sources.
 - Where the languages differ, the Portuguese prevails. The rest of this README is in Portuguese.
 
 ## Ver no computador
