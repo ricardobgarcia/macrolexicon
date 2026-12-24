@@ -114,8 +114,12 @@
     }
     return out;
   }
-  // Sentences of a paragraph: split after a period followed by a capital letter. build.mjs splits texts/ with it.
-  const SENTENCE = /(?<=\.)\s+(?=[A-ZÀ-Ú])/;
+  // Abbreviations that never end a sentence, in both languages, without the last period. "etc." is not here: before a
+  // lowercase letter there is no split anyway, and before a capital letter it does end the sentence.
+  const ABBREVIATIONS = ['U.S', 'U.K', 'Sr', 'Sra', 'Dr', 'Art', 'art', 'p.p', 'e.g', 'i.e', 'vs', 'No', 'nº'];
+  // Sentences of a paragraph: split after a period followed by a capital letter, except after an abbreviation above or
+  // the initial of a name ("R. Silva", "J. R. Silva"). build.mjs splits texts/ with it.
+  const SENTENCE = new RegExp(`(?<=\\.)(?<!(?<![A-Za-zÀ-ÿ.])(?:${ABBREVIATIONS.map(esc).join('|')})\\.)(?!(?<=(?<![A-Za-zÀ-ÿ.])[A-ZÀ-Ú]\\.)\\s+[A-ZÀ-Ú][a-zà-ÿ.])\\s+(?=[A-ZÀ-Ú])`);
   // Comparison units of a statement in one language: {key, sentence_id, part, paragraph, text}.
   // In Portuguese, a paragraph kept whole in sentences.json only to pair it with the English (unit: paragraph)
   // is split again into its own sentences, numbered by part (1, 2…); part is null when the unit is the whole entry.
@@ -191,5 +195,5 @@
     const a = s.slice(0, start).split(' '), b = s.slice(end).split(' ');
     return { pre: ((a.length > k ? '…' : '') + a.slice(-k).join(' ')).replace(/^·\s*/, ''), match: s.slice(start, end), post: b.slice(0, k).join(' ') + (b.length > k ? '…' : '') };
   }
-  g.Timeline = { TERMS, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, dice, tokens, plain };
+  g.Timeline = { TERMS, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, ABBREVIATIONS, dice, tokens, plain };
 })(globalThis);

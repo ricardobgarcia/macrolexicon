@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages } from './pages.mjs';
-const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE } = globalThis.Timeline;
+const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE, ABBREVIATIONS } = globalThis.Timeline;
 // CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
 function parseCsv(t) {
   const rows = [[]]; let f = '', i = 0, quoted = false;
@@ -67,6 +67,15 @@ for (const r of meetings) {
   pt.forEach((p, i) => { if (p.length !== en[i].length) { console.warn(`Meeting ${r.meeting}, paragraph ${nums[i]}: kept whole (${p.length} x ${en[i].length} sentences)`); pt[i] = [p.join(' ')]; en[i] = [en[i].join(' ')]; whole.add(r.meeting + '-' + i); } });
   pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(nums[i])}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: nums[i], sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
   r.sentences = pt.flat().length;
+}
+// Warning, not an error: a new sentence that ends in a token of up to 4 characters and a period may have been cut after an
+// abbreviation. Not reported: ABBREVIATIONS, "etc.", the endings checked in the audit, and the sentences already audited
+// (docs/auditorias/segmentacao-*.csv, same language and same text).
+const CHECKED = new Set([...ABBREVIATIONS, 'etc', 'a.a', 'p.a', 'EUA', 'Fed']), AUDITS = 'docs/auditorias/';
+const audited = new Set((fs.existsSync(AUDITS) ? fs.readdirSync(AUDITS) : []).filter(f => /^segmentacao-.*\.csv$/.test(f)).flatMap(f => csv(AUDITS + f)).map(r => r.lingua + ' ' + r.frase));
+for (const f of sentences) for (const lang of ['pt', 'en']) for (const t of f['text_' + lang]?.split(SENTENCE) ?? []) {
+  const end = t.match(/(?:^|\s)(\S{1,4})\.[)"”]*$/)?.[1];
+  if (end && !CHECKED.has(end) && !audited.has(lang + ' ' + t)) console.warn(`CHECK SPLIT ${f.id} (${lang}): sentence ends in "${end}.": …${t.slice(-60)}`);
 }
 // votes.csv, written by collect.py from raw/pt: one row per member and meeting. meetings gets the score.
 const votes = csv('votes.csv').map(v => ({ meeting: +v.meeting, member: v.member, name_as_published: v.name_as_published, role: v.role, vote: v.vote, selic_change_pp: +v.selic_change_pp }));
