@@ -68,7 +68,7 @@ for (const r of meetings) {
   pt.forEach((p, i) => p.forEach((t, j) => sentences.push({ id: `st${r.meeting}-p${pad(nums[i])}-s${pad(j + 1)}`, meeting: r.meeting, date: r.date, paragraph: nums[i], sentence: j + 1, unit: whole.has(r.meeting + '-' + i) ? 'paragraph' : 'sentence', text_pt: t, text_en: en[i][j] })));
   r.sentences = pt.flat().length;
 }
-// Warning, not an error: a new sentence that ends in a token of up to 4 characters and a period may have been cut after an
+// Warnings, not errors. CHECK SPLIT: a new sentence that ends in a token of up to 4 characters and a period may have been cut after an
 // abbreviation. Not reported: ABBREVIATIONS, "etc.", the endings checked in the audit, and the sentences already audited
 // (docs/auditorias/segmentacao-*.csv, same language and same text).
 const CHECKED = new Set([...ABBREVIATIONS, 'etc', 'a.a', 'p.a', 'EUA', 'Fed']), AUDITS = 'docs/auditorias/';
@@ -76,6 +76,9 @@ const audited = new Set((fs.existsSync(AUDITS) ? fs.readdirSync(AUDITS) : []).fi
 for (const f of sentences) for (const lang of ['pt', 'en']) for (const t of f['text_' + lang]?.split(SENTENCE) ?? []) {
   const end = t.match(/(?:^|\s)(\S{1,4})\.[)"”]*$/)?.[1];
   if (end && !CHECKED.has(end) && !audited.has(lang + ' ' + t)) console.warn(`CHECK SPLIT ${f.id} (${lang}): sentence ends in "${end}.": …${t.slice(-60)}`);
+  // The opposite: a period, a space and a capital letter still inside a sentence, because SENTENCE took the period as part of
+  // an abbreviation or of an initial. The sentence may really end there ("0,50 p.p. O Comitê").
+  if (!audited.has(lang + ' ' + t)) for (const m of t.matchAll(/(?<=\.)\s+(?=[A-ZÀ-Ú])/g)) console.warn(`CHECK JOIN ${f.id} (${lang}): not split after "${t.slice(0, m.index).split(/\s/).at(-1)}": …${t.slice(Math.max(0, m.index - 30), m.index + 30)}…`);
 }
 // votes.csv, written by collect.py from raw/pt: one row per member and meeting. meetings gets the score.
 const votes = csv('votes.csv').map(v => ({ meeting: +v.meeting, member: v.member, name_as_published: v.name_as_published, role: v.role, vote: v.vote, selic_change_pp: +v.selic_change_pp }));
