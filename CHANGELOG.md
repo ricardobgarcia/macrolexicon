@@ -7,6 +7,8 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **DOI:** `meta.json` ganha o campo `doi`, com o DOI geral no Zenodo (10.5281/zenodo.25508467), que aponta sempre para a versão mais recente. É um campo novo: a API `/v1/` continua compatível.
 - **Como citar:** a referência, no site e no README, usa o DOI geral, com link para a lista de versões no Zenodo.
 - **Página de dados:** metadados de conjunto de dados (schema.org `Dataset`, em JSON-LD), nas duas línguas, para buscadores de dados.
+- **Segmentação de frases:** lista de abreviações e iniciais que não encerram frase, e avisos no build nos dois sentidos: `CHECK SPLIT`, quando uma frase nova termina em token curto, e `CHECK JOIN`, quando a regra deixa de quebrar depois de abreviação ou inicial. Nenhuma frase atual mudou.
+- **Auditoria da segmentação:** a da versão 1.0.0 está em `docs/auditorias/`, com 1.971 frases em português e 2.006 em inglês analisadas e nenhuma quebra errada.
 
 ## 1.0.0 — 21 de dezembro de 2026
 
