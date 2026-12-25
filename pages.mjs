@@ -24,7 +24,8 @@ const PATH = {
   meetings: l => L(l, 'reuniao/', 'en/meeting/'),
   glossary: l => L(l, 'glossario/', 'en/glossary/'),
   how: l => L(l, 'como-ler/', 'en/how-to-read/'),
-  about: l => L(l, 'sobre/', 'en/about/')
+  about: l => L(l, 'sobre/', 'en/about/'),
+  feed: l => L(l, 'feed.xml', 'en/feed.xml')
 };
 // Anchor of a glossary term on the glossary page: its Portuguese name, without accents.
 const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
@@ -32,6 +33,7 @@ const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
 const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'share', 'pt'];
+const FEED_TITLE = { pt: 'Reuniões do Copom | Macrolexicon', en: 'Copom meetings | Macrolexicon' };
 const SHARE_ALT = { pt: 'Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.', en: 'Macrolexicon: since when has the Copom said that? Bands with the expressions in Copom statements since 2016.' };
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
@@ -241,6 +243,7 @@ ${alt == null ? '' : `<meta property="og:locale:alternate" content="${L(l, 'en_U
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
 <link rel="preload" href="${root}fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="${h(FEED_TITLE[l])}" href="${root + PATH.feed(l)}">
 ${head}</head>
 <body>
 <a class="skip" href="#main">${L(l, 'Pular para o conteúdo', 'Skip to content')}</a>
@@ -330,6 +333,21 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     }
     return out;
   }
+  // Texts shared by the meeting page, the list of meetings and the feeds.
+  // "283ª reunião. Selic mantida em 13,75% ao ano, por 7 votos a 0."
+  function decisionText(r, l) {
+    const dec = { hold: L(l, 'mantida em', 'held at'), cut: L(l, 'reduzida para', 'cut to'), raise: L(l, 'elevada para', 'raised to') }[r.decision];
+    return `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}${r.votes_for == null ? '' : L(l, `, por ${r.votes_for} ${r.votes_for === 1 ? 'voto' : 'votos'} a ${r.votes_against}`, `, by ${r.votes_for} ${r.votes_for === 1 ? 'vote' : 'votes'} to ${r.votes_against}`)}.`;
+  }
+  // The terms that left, entered or returned in statement i, as [label, terms]; none in the first statement or without its text.
+  function moveParts(i, l) {
+    if (i === 0 || !has(ms[i], l)) return [];
+    const mv = moves(i, l), st = T => I[T.t.slug + l].P[i].state;
+    return [[L(l, 'Saiu', 'Left'), mv.left], [L(l, 'Entrou', 'Entered'), mv.entered.filter(T => st(T) === 'entered')], [L(l, 'Voltou', 'Returned'), mv.entered.filter(T => st(T) === 'returned')]].filter(x => x[1].length);
+  }
+  // Why statement i has no sentence count.
+  const noCount = (i, l) => !has(ms[i], l) ? 'Awaiting the official translation' : i === 0 ? L(l, 'primeiro comunicado desta base', 'first statement in this database') : L(l, 'sem comparação', 'no comparison');
+  const meetingsDesc = l => L(l, `Os ${N} comunicados do Copom de ${monthYear(ms[0].date, l)} a ${monthYear(ms[last].date, l)}: decisão, votos, quanto do texto mudou e as expressões que entraram ou saíram.`, `The ${N} Copom statements from ${monthYear(ms[0].date, l)} to ${monthYear(ms[last].date, l)}: decision, votes, how much of the text changed and the expressions that entered or left.`);
 
   // ---- Home.
   function home(l) {
@@ -475,7 +493,6 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const S = byMeeting.get(r.meeting), c = own ? comparison(i, l) : null;
     // Comparison units: Portuguese sentences split by the Portuguese alone (see units in timeline.js).
     const U = c ? c.items.map(o => o.unit) : units(S, 'pt'), total = U.length, changed = c ? total - c.counts.same : 0;
-    const dec = { hold: L(l, 'mantida em', 'held at'), cut: L(l, 'reduzida para', 'cut to'), raise: L(l, 'elevada para', 'raised to') }[r.decision];
     const since = prev && (prev.date.slice(0, 4) === r.date.slice(0, 4) ? month(prev.date, l) : monthYear(prev.date, l));
     const mon = d => cap(d.slice(0, 4) === r.date.slice(0, 4) || d === r.date ? month(d, l) : monthYear(d, l));
     const ind = (k, label, fmt) => { const x = indicator(r, k); return `<div><dt>${label}</dt><dd>${x ? `${fmt(x)}. <a href="${h(x.source_url)}">${L(l, 'Publicado', 'Published')} ${L(l, 'em', 'on')} ${shortDate(x.published_on, l)}</a>` : L(l, 'sem dado', 'no data')}</dd></div>`; };
@@ -486,7 +503,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
     const label = us => { const w = (l === 'pt' ? us[0].text : text(sent.get(us[0].sentence_id), tl)).normalize('NFC').replace(/^·\s*/, '').split(' '); let k = 0, n = 0; while (k < w.length && (n < 18 || k < 2) && k < 4) n += w[k++].length + 1; while (k > 1 && SMALL.has(w[k - 1].toLowerCase())) k--; return h(w.slice(0, k).join(' ').replace(/[,;:.]$/, '')) + '…'; };
     const mv = own ? moves(i, l) : { left: [], entered: [], continued: [] };
     const title = L(l, `Comunicado do Copom de ${fullDate(r.date, l)} | Macrolexicon`, `Copom statement of ${fullDate(r.date, l)} | Macrolexicon`);
-    const head = `${ordinal(r.meeting, l)} ${L(l, 'reunião', 'meeting')}. ${L(l, 'Selic', 'Selic rate')} ${dec} ${pct(r.selic_rate, l)} ${L(l, 'ao ano', 'a year')}${r.votes_for == null ? '' : L(l, `, por ${r.votes_for} ${r.votes_for === 1 ? 'voto' : 'votos'} a ${r.votes_against}`, `, by ${r.votes_for} ${r.votes_for === 1 ? 'vote' : 'votes'} to ${r.votes_against}`)}.`;
+    const head = decisionText(r, l);
     const mapH = !own ? '' : !c ? (i === 0 ? L(l, 'Primeiro comunicado desta base', 'First statement in this database') : L(l, 'Sem comparação com o comunicado anterior', 'No comparison with the previous statement'))
       : changed ? L(l, `${changedText(changed, total, c, l)} desde ${since}`, `${changedText(changed, total, c, l)} since ${cap(since)}`) : L(l, `${cap(noneChanged(total, l))} desde ${since}`, `${cap(noneChanged(total, l))} since ${cap(since)}`);
     const runBefore = T => { const X = I[T.t.slug + l]; return X.run(X.idx[X.idx.indexOf(i) - 1]); };
@@ -579,11 +596,10 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       const i = ms.indexOf(r), own = has(r, l), c = own ? comparison(i, l) : null, sc = score(r, l);
       let ch;
       if (c) { const k = c.counts.sentences - c.counts.same, n = c.counts.sentences; ch = `<span class="cbar" aria-hidden="true"><span style="width:${(k / n * 100).toFixed(1)}%"></span></span><span>${L(l, `${k} de ${n}`, `${k} of ${n}`)}</span>`; }
-      else ch = `<span class="na">${!own ? 'Awaiting the official translation' : i === 0 ? L(l, 'primeiro comunicado desta base', 'first statement in this database') : L(l, 'sem comparação', 'no comparison')}</span>`;
+      else ch = `<span class="na">${noCount(i, l)}</span>`;
       let tm = '';
       if (own && i > 0) {
-        const mv = moves(i, l), st = T => I[T.t.slug + l].P[i].state;
-        const parts = [[L(l, 'Saiu', 'Left'), mv.left], [L(l, 'Entrou', 'Entered'), mv.entered.filter(T => st(T) === 'entered')], [L(l, 'Voltou', 'Returned'), mv.entered.filter(T => st(T) === 'returned')]].filter(x => x[1].length);
+        const parts = moveParts(i, l);
         tm = parts.length ? parts.map(([k, xs]) => `<span class="mv"><b>${k}:</b> ${h(xs.map(T => name(T, l)).join(', '))}</span>`).join('') : `<span class="na">${L(l, 'Sem entrada nem saída', 'No entry or exit')}</span>`;
       }
       return `<tr${r.votes_against > 0 ? ' class="split"' : ''}><th scope="row"><a href="${root + PATH.meeting(l, r.meeting)}">${L(l, `${+r.date.slice(8)} de ${month(r.date, l)}`, `${month(r.date, l)} ${+r.date.slice(8)}`)}</a></th>`
@@ -594,12 +610,45 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
     };
     write(path, layout({
       l, path, alt: PATH.meetings(other(l)), section: 'meetings',
-      title: L(l, 'Reuniões do Copom | Macrolexicon', 'Copom meetings | Macrolexicon'),
-      desc: L(l, `Os ${N} comunicados do Copom de ${monthYear(ms[0].date, l)} a ${monthYear(ms[last].date, l)}: decisão, votos, quanto do texto mudou e as expressões que entraram ou saíram.`, `The ${N} Copom statements from ${monthYear(ms[0].date, l)} to ${monthYear(ms[last].date, l)}: decision, votes, how much of the text changed and the expressions that entered or left.`),
+      title: FEED_TITLE[l],
+      desc: meetingsDesc(l),
       body: root => `<div class="head wrap"><h1>${L(l, 'Reuniões', 'Meetings')}</h1><p class="sum">${L(l, `Os ${N} comunicados, do mais recente ao mais antigo. A barra mostra quanto do texto mudou em relação ao anterior.`, `The ${N} statements, most recent first. The bar shows how much of the text changed from the previous one.`)}${splits ? L(l, ` Em destaque, ${splits === 1 ? 'a decisão' : `as ${words(splits, l)} decisões`} sem unanimidade.`, ` Highlighted: the ${splits === 1 ? 'decision' : words(splits, l) + ' decisions'} that were not unanimous.`) : ''}</p>
 <nav class="years" aria-label="${L(l, 'Anos', 'Years')}">${years.map(y => `<a href="#y${y}">${y}</a>`).join('')}</nav></div>
 <section class="paper"><div class="wrap mlist">${years.map(y => `<h2 id="y${y}">${y}</h2><table class="meetings"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ms.filter(r => r.date.startsWith(y)).reverse().map(r => row(r, root)).join('')}</tbody></table>`).join('\n')}</div></section>`
     }));
+  }
+
+  // ---- Feed (RSS 2.0): one item per meeting, most recent first, with the texts of the meeting pages. The guid depends only
+  // on the meeting and the language, so it stays the same if an address changes. Only the day of the statement is known:
+  // noon in Brasília keeps that day in readers from the Americas to Asia.
+  function feed(l) {
+    const url = p => `${ORIGIN}/${p}`, rfcDate = d => new Date(d + 'T12:00:00Z').toUTCString().replace('GMT', '-0300');
+    const items = ms.map((r, i) => {
+      const path = PATH.meeting(l, r.meeting), c = has(r, l) ? comparison(i, l) : null;
+      if (!fs.existsSync(SITE + path + 'index.html')) throw Error(`feed: ${path} does not exist`);
+      const n = c?.counts.sentences, k = c && n - c.counts.same, none = noCount(i, l);
+      const count = !c ? none.charAt(0).toLowerCase() + none.slice(1) : k ? changedText(k, n, c, l) : noneChanged(n, l);
+      const moved = moveParts(i, l).map(([label, xs]) => ` ${label}: ${xs.map(T => name(T, l)).join(', ')}.`).join('');
+      return `<item>
+<title>${h(`${L(l, 'Reunião', 'Meeting')} ${r.meeting}, ${fullDate(r.date, l)}: ${count}`)}</title>
+<link>${url(path)}</link>
+<description>${h(decisionText(r, l) + moved)}</description>
+<pubDate>${rfcDate(r.date)}</pubDate>
+<guid isPermaLink="false">macrolexicon-copom-${r.meeting}-${l}</guid>
+</item>`;
+    }).reverse();
+    fs.writeFileSync(SITE + PATH.feed(l), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${h(FEED_TITLE[l])}</title>
+<link>${url(PATH.meetings(l))}</link>
+<description>${h(meetingsDesc(l))}</description>
+<language>${HTML_LANG[l]}</language>
+<atom:link href="${url(PATH.feed(l))}" rel="self" type="application/rss+xml"/>
+${items.join('\n')}
+</channel>
+</rss>
+`);
   }
 
   // ---- Glossary (glossary.csv). Each term: its status (an entry) or its count (any other term: the literal search of its
@@ -756,7 +805,8 @@ ${qa([
   [L(l, 'Método', 'Method'), P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')), P_(L(l, 'As frases são divididas em ponto seguido de maiúscula, no português.', 'Sentences are split at a period followed by a capital letter, in the Portuguese.'))],
   [L(l, 'Como citar', 'How to cite'), cite(l)],
   [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
-  [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`))]
+  [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`)),
+    P_(L(l, `Feed RSS, um item por reunião: <a href="${root + PATH.feed(l)}">feed.xml</a>.`, `RSS feed, one item per meeting: <a href="${root + PATH.feed(l)}">feed.xml</a>.`))]
 ])}`
     }));
   }
@@ -811,6 +861,7 @@ ${qa([
     home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
+    feed(l);
   }
   // Share image source: a 1200 x 630 card per language with the real bands of the map, turned into
   // site/assets/share-<lang>.png by tools/share-image.py. Not indexed (noindex, open to crawlers so they can read it), not in the sitemap.
