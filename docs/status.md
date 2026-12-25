@@ -7,11 +7,14 @@
 - **Bio (página Sobre):** "pesquisador e cientista de dados" / "a researcher and data scientist", com formação em ciência de dados aplicada ao mercado financeiro. A inglesa continua sem pronome. O modelo `design/about-desktop.html` tem a mesma bio em português; o `about-desktop.png` não foi refeito.
 - **Rodapé:** duas linhas, fontes e aviso. Em português, nenhuma quebra a partir de 760 px; em inglês, a linha das fontes só cabe inteira a partir de cerca de 960 px.
 
+**Concluído depois do lançamento:**
+
+- **Na 1.0.0: DOI no "Como citar"** (site, README, `CITATION.cff` e `meta.json`), com a publicação da 1.0.0 no Zenodo. Entrou no repositório em 21/12/2026, logo depois da tag `v1.0.0`; por isso está em "Não lançado" no `CHANGELOG.md`.
+- **Na 1.1: documentação completa da API** (`/dados/documentacao/`, `/en/data/documentation/`, `/v1/openapi.json` e `docs/api-fields.json`), em 25/12/2026. A 1.1 ainda não tem tag nem número no `CHANGELOG.md`.
+
 **Fica para depois:**
 
-- **Versão 1.2: migrar a hospedagem do Cloudflare Pages para Workers com arquivos estáticos.** Motivo: o site publicado responde 403 (erro 1010) ao `User-Agent` padrão da `urllib` do Python, que o pandas usa, e com isso `pd.read_csv` falha se o script não enviar outro. O bloqueio vem do Browser Integrity Check da zona `pages.dev`, que o Cloudflare aplica a todo projeto do Pages, inclusive no domínio próprio, e que não pode ser desligado. Em 25/12/2026, a `urllib` era recusada em `/v1/meta.json`, `/feed.xml` e `/llms.txt`; curl (com e sem `User-Agent`), R e o `User-Agent` padrão da biblioteca `requests` do Python passavam. Até a migração, os exemplos de Python enviam `User-Agent`, e a documentação da API e o `llms.txt` trazem o aviso. Depois dela, conferir se a `urllib` passa e retirar o aviso e o `storage_options` dos exemplos.
-- DOI no "Como citar" (site, README e `CITATION.cff`), depois da primeira publicação no Zenodo.
-- Documentação completa da API.
+- **Versão 1.2: migrar a hospedagem do Cloudflare Pages para Workers com arquivos estáticos.** Motivo: o site publicado responde 403 (erro 1010) ao `User-Agent` padrão da `urllib` do Python, que o pandas usa, e com isso `pd.read_csv` falha se o script não enviar outro. O bloqueio vem do Browser Integrity Check da zona `pages.dev`, que o Cloudflare aplica a todo projeto do Pages, inclusive no domínio próprio, e que não pode ser desligado. Fonte: https://developers.cloudflare.com/pages/platform/known-issues/ (seção "Browser Integrity Check on Pages"). A preparação está na branch `workers` (`wrangler.jsonc`), e o roteiro do painel, em `docs/migracao-workers.md`; a troca ainda não foi feita. Em 25/12/2026, a `urllib` era recusada em `/v1/meta.json`, `/feed.xml` e `/llms.txt`; curl (com e sem `User-Agent`), R e o `User-Agent` padrão da biblioteca `requests` do Python passavam. Até a migração, os exemplos de Python enviam `User-Agent`, e a documentação da API e o `llms.txt` trazem o aviso. Depois dela, conferir se a `urllib` passa e retirar o aviso e o `storage_options` dos exemplos.
 - Nota metodológica.
 - Atas do Copom (versão 2).
 - Os 30 casos de mudança em uma língua só, pendentes de revisão (`docs/pending-review.md`).
