@@ -269,6 +269,33 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 `;
 }
 
+// Cloudflare response headers (site/_headers). Rules match the address, not the status, so a cache rule for /* would
+// also reach the 404s. Hence the reverse: every address is no-store, and the ones that exist get the short cache.
+// Two rules that set the same header are joined ("*, *"), so the narrower one detaches it first (the "! " lines).
+// The file order is the order in which Cloudflare runs the rules (UTF-8 bytes); wrangler dev follows the file.
+const CACHE = 'public, max-age=300, must-revalidate';
+function headersFile(paths, ms) {
+  const cors = 'Access-Control-Allow-Origin: *', cache = ['! Cache-Control', 'Cache-Control: ' + CACHE];
+  const rules = {
+    '/*': [cors, 'Referrer-Policy: strict-origin-when-cross-origin', 'X-Content-Type-Options: nosniff'],
+    // Every address but the home page. "/" runs before "/*", so it could not undo a no-store set there.
+    '/:a': ['Cache-Control: no-store'], '/:a/*': ['Cache-Control: no-store'],
+    '/': ['Cache-Control: ' + CACHE],
+    '/v1/*': ['! Access-Control-Allow-Origin', cors, ...cache] };
+  for (const f of ['assets/*', 'fonts/*', 'timeline.js', 'favicon.ico', 'favicon.svg', 'feed.xml', 'en/feed.xml', 'sitemap.xml', 'llms.txt', 'robots.txt']) rules['/' + f] = cache;
+  // Meetings: one rule for each ten, and one for each meeting of the current ten, so that the address of the next
+  // meeting is not cached as a 404 before its page exists.
+  const ten = n => Math.floor(n / 10), last = ten(Math.max(...ms.map(r => r.meeting)));
+  const meetings = new Set(LANGS.flatMap(l => ms.map(r => PATH.meeting(l, r.meeting))));
+  for (const l of LANGS) for (const r of ms) rules['/' + (ten(r.meeting) < last ? PATH.meeting(l, r.meeting).replace(/\d\/$/, '*') : PATH.meeting(l, r.meeting))] = cache;
+  for (const u of paths) if (u && !meetings.has(u)) rules['/' + u] = cache;
+  // Cloudflare accepts 100 rules. Counted with the current ten complete, so that the limit shows up when a
+  // glossary term is added, not on the night of a meeting. Way out: one rule for all terms (/verbete/*, /en/term/*).
+  const open = LANGS.length * (10 - new Set(ms.map(r => r.meeting).filter(n => ten(n) === last)).size), count = Object.keys(rules).length;
+  if (count + open > 100) throw Error(`_headers: ${count} rules and ${open} to come, the limit is 100; use one rule for all glossary terms`);
+  return Object.keys(rules).sort().map(k => `${k}\n${rules[k].map(h => `  ${h}\n`).join('')}`).join('\n');
+}
+
 // ---- Pages.
 export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api }) {
   const ms = meetings, N = ms.length, last = N - 1;
@@ -1024,8 +1051,8 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
   const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], [PATH.docs('pt'), PATH.docs('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc><lastmod>${generated}</lastmod>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
-  // Cloudflare Pages headers: the API can be read from any site. Not a page, not in the sitemap.
-  fs.writeFileSync(SITE + '_headers', '/v1/*\n  Access-Control-Allow-Origin: *\n');
+  // Not a page, not in the sitemap.
+  fs.writeFileSync(SITE + '_headers', headersFile(pairs.flat(), ms));
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
   return count;
 }

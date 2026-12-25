@@ -1,6 +1,6 @@
 # Migração do Cloudflare Pages para Workers: roteiro do painel
 
-Escrito em 25/12/2026, com a documentação do Cloudflare lida nesse dia. Os passos são do Ricardo, no painel. Até o passo C2, nada muda para quem visita o site.
+Escrito em 25/12/2026, com a documentação do Cloudflare lida nesse dia. Os passos são do Ricardo, no painel. Os passos A e B não mudam nada para quem visita o site.
 
 **Motivo.** O Pages passa todo pedido pelo Browser Integrity Check da zona `pages.dev`, que não pode ser desligado e recusa o `User-Agent` padrão do Python (403, erro 1010). Um Worker num domínio próprio usa a configuração da nossa zona. Fonte: [Browser Integrity Check on Pages](https://developers.cloudflare.com/pages/platform/known-issues/#browser-integrity-check-on-pages).
 
@@ -39,13 +39,24 @@ O endereço aparece na página do Worker: `macrolexicon.<sua-conta>.workers.dev`
     curl -sI $H/reuniao/232/       # 200
     curl -sI $H/reuniao/232        # 307, location: /reuniao/232/
     curl -s -o /dev/null -w '%{http_code}\n' $H/nada $H/en/meeting/nada/x    # 404 nos dois
-    curl -sI $H/v1/meta.json       # 200, application/json, access-control-allow-origin: *
+    curl -sI $H/v1/meta.json       # 200, application/json, access-control-allow-origin: *, cache-control: public, max-age=300, must-revalidate
+    curl -sI $H/ | grep -i cache-control        # public, max-age=300, must-revalidate, sem mais nada
+    curl -sI $H/nada | grep -i cache-control    # no-store
 
 Abra no navegador a página inicial, uma reunião e um endereço que não existe, em português e em inglês.
 
 **Não faça o teste do Python aqui.** A zona `workers.dev` também tem o Browser Integrity Check sempre ligado ([documentação](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#browser-integrity-check-on-workersdev)). O erro 1010 nesse endereço é esperado e não diz nada sobre o domínio próprio.
 
 ## C. A troca
+
+### C0. Dois ajustes na zona, antes da troca
+
+Os dois valem para a zona `macrolexicon.org` inteira e têm efeito na hora, também no site atual do Pages. Faça-os ao menos quatro horas antes do C1: um navegador que já guardou um arquivo com o prazo antigo pode usá-lo por até quatro horas.
+
+1. **Desligar o Email Address Obfuscation.** **Security > Settings**, filtro **Client-side abuse**, **Email Address Obfuscation** em **Off**. Ele troca os e-mails das páginas por um código e com isso altera o texto dos comunicados: no 223 em inglês, quem lê sem JavaScript via "[email protected]" no lugar do endereço da assessoria de imprensa do Banco Central. Com ele desligado, o e-mail de contato da página Sobre também fica legível para robôs. [Documentação](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/).
+2. **Respeitar o cache definido pelo site.** **Caching > Configuration**, **Browser Cache TTL** em **Respect Existing Headers**. O padrão, de 4 horas, substitui todo prazo menor que ele, e o do `_headers` é de 5 minutos. [Documentação](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/set-browser-ttl/).
+
+Em 25/12/2026, às 18h45, o site no ar já respondia como se os dois estivessem feitos: e-mails no texto original e `max-age=0` no CSV e nos `.js`, que horas antes traziam `max-age=14400`. Confira no painel. Os testes estão na parte D.
 
 ### C1. Ensaio com uma rota, sem mexer no DNS
 
@@ -115,6 +126,19 @@ Os outros:
     curl -sI http://macrolexicon.org/ | head -1                                             # 301
     curl -sI https://macrolexicon.com.br/ | grep -i 'http/\|location'                       # 301, https://macrolexicon.org/
 
+**Email Address Obfuscation desligado (C0).** O e-mail tem de aparecer no HTML, e o código do Cloudflare, não:
+
+    curl -s $S/en/meeting/223/ | grep -o 'imprensa@bcb.gov.br'                              # imprensa@bcb.gov.br
+    for p in /sobre/ /en/about/ /en/meeting/223/; do
+      curl -s $S$p | grep -c 'email-protection'; done                                       # 0 nas três
+
+**Browser Cache TTL em "Respect Existing Headers" (C0).** Se aparecer `max-age=14400`, a zona ainda impõe as 4 horas:
+
+    for p in / /reuniao/232/ /v1/meta.json /v1/meetings.csv /feed.xml /sitemap.xml /llms.txt /timeline.js /assets/site.css; do
+      curl -sI $S$p | grep -i '^cache-control'; done                                        # tudo public, max-age=300, must-revalidate
+    for p in /nada /en/meeting/nada/x; do
+      curl -sI $S$p | grep -i '^cache-control'; done                                        # no-store nas duas
+
 No navegador: a página inicial e a busca nas duas línguas, uma reunião, e um endereço que não existe em `/` (404 em português) e em `/en/` (404 em inglês).
 
 ## E. Como voltar ao Pages
@@ -140,7 +164,7 @@ No navegador: a página inicial e a busca nas duas línguas, uma reunião, e um 
 2. Junte a `workers` na `main` e faça o push. Ele dispara o deploy.
 3. Confira em **Deployments** se a versão no ar é a desse commit.
 
-O Pages continua a publicar a `main` em `macrolexicon.pages.dev`. Ele não usa o `wrangler.jsonc`, que não tem `pages_build_output_dir`. Deixe assim por enquanto: a cópia para a volta fica em dia.
+O Pages continua a publicar a `main` em `macrolexicon.pages.dev`. Ele não usa o `wrangler.jsonc`, que não tem `pages_build_output_dir`. Deixe assim por enquanto: a cópia para a volta fica em dia. O `_headers` novo também vale no Pages: no `wrangler pages dev`, as páginas e as 404 saíram com os mesmos cabeçalhos.
 
 **F2. Fechar o `workers.dev`**, para não haver outra cópia do site na internet: `"workers_dev": false` no `wrangler.jsonc`. Só pelo painel não basta, porque o deploy seguinte liga de novo.
 
@@ -153,17 +177,27 @@ O Pages continua a publicar a `main` em `macrolexicon.pages.dev`. Ele não usa o
 
 ## O que muda no site
 
-Comparação de 25/12/2026, do site publicado com o `wrangler dev` 4.177.0 local, nos 366 arquivos. Sem contar o script do Web Analytics, 363 são idênticos byte a byte; nos outros três, só os e-mails mudam. Diferenças:
+Comparação de 25/12/2026, do site publicado com o `wrangler dev` 4.177.0 local, nos 366 arquivos. Sem contar o script do Web Analytics, 363 são idênticos byte a byte; nos outros três, só os e-mails mudavam. Os cabeçalhos do Worker são os do `_headers` atual. Diferenças:
 
 | O quê | Pages | Worker | Efeito |
 |---|---|---|---|
 | Endereço sem barra final, `/index.html`, `/404.html` | 308 | 307 | O destino é o mesmo, e o `canonical` já aponta para o endereço com barra. O 307 não é guardado pelo navegador. |
-| CORS fora de `/v1/` | `*` em tudo, por padrão do Pages | ausente | Uma página de outro site não lê `/feed.xml` ou `/llms.txt` por JavaScript. Leitores de feed e scripts não são afetados. |
-| `Referrer-Policy`, `X-Content-Type-Options` | por padrão do Pages | ausentes | O primeiro repete o padrão dos navegadores. O segundo é uma proteção que se perde. |
-| `Cache-Control` nas 404 | `no-store` | `public, max-age=0, must-revalidate` | Nenhum na prática: o navegador confere a cada visita. |
-| `Cache-Control` de CSV, JS, imagens, fontes e `robots.txt` | 4 horas | 0, com revalidação | As 4 horas vêm da nossa zona, não do Pages. Só dá para saber o valor final no domínio próprio. |
+| CORS, `Referrer-Policy`, `X-Content-Type-Options` | por padrão do Pages | iguais, pelo `_headers` | Nenhum. |
+| `Cache-Control` das páginas e dos arquivos | 0, com revalidação (4 horas em CSV, JS, imagens, fontes e `robots.txt`, pela zona) | 5 minutos, com revalidação | Depois de um deploy, quem já tinha a página aberta pode ver a versão anterior por até 5 minutos. |
+| `Cache-Control` das 404 | `no-store` | `no-store`, com a exceção descrita abaixo | Nenhum. |
 | Tipo dos arquivos `.js` | `application/javascript` | `text/javascript; charset=utf-8` | Nenhum. |
 | Script do Web Analytics | posto pelo Pages | ausente | Passo C4. |
-| E-mails nas páginas (`/sobre/`, `/en/about/`, `/en/meeting/223/`) | trocados por um código pela zona | texto original | A troca é da nossa zona (Email Address Obfuscation). Confira no domínio próprio. |
+| E-mails nas páginas (`/sobre/`, `/en/about/`, `/en/meeting/223/`) | trocados por um código pela zona, até o passo C0 | texto original | Testes na parte D. |
 
-O 308 pode ser reproduzido com um arquivo `_redirects` (213 linhas, uma por pasta), e o CORS e os dois cabeçalhos com uma regra `/*` no `_headers`. Os dois foram testados numa cópia local e funcionam, mas não foram aplicados.
+O 308 pode ser reproduzido com um arquivo `_redirects` (213 linhas, uma por pasta). Foi testado numa cópia local e funciona, mas não foi aplicado.
+
+## Como o `_headers` funciona
+
+O arquivo é gerado por `pages.mjs`. Não o edite à mão.
+
+- As regras valem pelo endereço, não pelo código da resposta. Uma regra de cache em `/*` guardaria também as 404. Por isso é o contrário: todo endereço é `no-store`, e os que existem têm regra própria, de 5 minutos.
+- Quando duas regras definem o mesmo cabeçalho, o Cloudflare junta os valores (`*, *`). A regra mais específica retira o anterior antes, com a linha `! Nome-Do-Cabeçalho`.
+- O Cloudflare aplica as regras em ordem alfabética, e `/` vem antes de `/*`. Por isso o `no-store` está em `/:a` e `/:a/*`, que não alcançam a página inicial.
+- O limite é de 100 regras; hoje são 82. As reuniões antigas usam uma regra para cada dez (`/reuniao/23*`), e as da dezena atual, uma para cada. Assim, quem abrir `/reuniao/284/` antes da publicação não guarda a 404. O build já conta a dezena atual completa (94) e para se passar de 100: cabem mais três verbetes, com duas regras cada. Depois disso, use uma regra para todos (`/verbete/*` e `/en/term/*`).
+- Exceção: no Worker, uma 404 dentro de `/v1/`, `/assets/`, `/fonts/` ou de uma dezena antiga (`/reuniao/23x/`) pode ficar guardada por 5 minutos.
+- Os nomes em `/assets/` não mudam a cada versão, então têm o mesmo prazo curto.
