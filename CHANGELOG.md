@@ -14,6 +14,9 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Como ler:** a página abre com o princípio do site, que conta e data, mas não diz o que a mudança significa, e distingue a origem dos textos: o português vem da API do Banco Central e o inglês, das páginas oficiais.
 - **Página de dados:** `terms/index` descrito como o que é, o índice dos verbetes; as linhas do tempo estão em `terms/<slug>.json` e `.csv`.
 - **Verificador de links:** `tools/check-links.mjs` confere os links internos das páginas e do `llms.txt`.
+- **Documentação da API:** página nova, nas duas línguas (`/dados/documentacao/` e `/en/data/documentation/`), com os campos, os tipos e um exemplo de cada arquivo, os identificadores de frase, as versões, a atualização e o acesso, e exemplos em curl, Python e R.
+- **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
+- **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.
 
 ## 1.0.0 — 21 de dezembro de 2026
 

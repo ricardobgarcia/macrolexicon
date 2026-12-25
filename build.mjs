@@ -2,7 +2,8 @@
 // A meeting without texts/en/<meeting>.txt is published in Portuguese, with English marked as awaiting the official translation.
 import fs from 'node:fs';
 import './site/timeline.js';
-import { buildPages } from './pages.mjs';
+import { buildPages, ORIGIN, PATH } from './pages.mjs';
+import { documentApi } from './api.mjs';
 const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE, ABBREVIATIONS } = globalThis.Timeline;
 // CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
 function parseCsv(t) {
@@ -197,7 +198,9 @@ if (cffVersion !== RELEASE.version || zenodoVersion !== RELEASE.version) throw E
 const cffDoi = fs.readFileSync('CITATION.cff', 'utf8').match(/^doi:\s*"?([^"\n]+?)"?\s*$/m)?.[1];
 if (cffDoi !== RELEASE.doi) throw Error(`DOI ${RELEASE.doi} differs from CITATION.cff (${cffDoi})`);
 json('meta.json', { version: RELEASE.version, status: 'stable', doi: RELEASE.doi, generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
+// Field documentation (docs/api-fields.json) and openapi.json. The build stops if the dictionary and the data differ.
+const api = documentApi({ parseCsv, origin: ORIGIN, docs: PATH.docs('en'), release: RELEASE, notice: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary }), 'pages');
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary, api }), 'pages');

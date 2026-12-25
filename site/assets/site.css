@@ -280,6 +280,31 @@ code{font-size:.95em}
 pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-size:15px;line-height:1.6;margin:0 0 12px;overflow-x:auto;max-width:760px}
 .files>p{margin:12px 0;max-width:68ch}
 
+/* API documentation: one block per file, with a table of fields. Phone: each field is a stacked block. */
+.files>h3{font-size:18px;font-weight:600;margin:16px 0 8px}
+#main .fdoc{scroll-margin-top:12px}
+.fdoc{border-top:1px solid var(--linew);padding:22px 0 14px}
+.fdoc h3{font-size:22px;font-weight:600;overflow-wrap:anywhere;margin:0 0 4px}
+.fdoc h4{font-size:16px;font-weight:600;margin:16px 0 4px}
+.fdoc p{max-width:68ch}
+.fdoc .dl a{min-height:44px;display:inline-flex;align-items:center;margin-right:16px;overflow-wrap:anywhere}
+.fields{width:100%;border-collapse:collapse;margin:4px 0 8px}
+.fields th,.fields td{text-align:left;vertical-align:baseline;font-weight:400;padding:8px 14px 8px 0;border-bottom:1px solid #dbe5ec;overflow-wrap:anywhere}
+.fields thead th{font-size:15px;color:var(--tx2w);border-bottom:1px solid var(--bg)}
+.fields tbody th{font-weight:600}
+.fields .ty,.fields .nu{color:var(--tx2w)}
+.fields .m{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:760px){.fields{table-layout:fixed}.fields thead th:nth-child(1){width:26%}.fields thead th:nth-child(2){width:15%}.fields thead th:nth-child(3){width:11%}}
+@media(max-width:759px){
+ .fields thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .fields,.fields tbody{display:block}
+ .fields tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid #dbe5ec}
+ .fields tbody th,.fields td{display:block;padding:0;border:0}
+ .fields tbody th,.fields .me{grid-column:1/-1}
+ .fields .m{position:static;width:auto;height:auto;clip-path:none}
+}
+.rec{white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* Text pages: a label on the left, our text on the right */
 .qas{padding-top:8px;padding-bottom:36px}
 .qa{border-top:1px solid var(--linew);padding:20px 0 22px}

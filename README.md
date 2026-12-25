@@ -32,6 +32,7 @@ Abra http://localhost:8000. As páginas são HTML estático gerado por `node bui
 | glossário | `/glossario/` | `/en/glossary/` |
 | como ler | `/como-ler/` | `/en/how-to-read/` |
 | dados e API | `/dados/` | `/en/data/` |
+| documentação da API | `/dados/documentacao/` | `/en/data/documentation/` |
 | sobre | `/sobre/` | `/en/about/` |
 
 Cada página tem título, descrição, `canonical` e `hreflang` para a outra língua, e está em `sitemap.xml` (menos a busca). Os endereços antigos com `#`, como `#pt/hiato-do-produto`, levam à página nova. Tudo funciona sem JavaScript, menos a busca e os botões de copiar. No início, com JavaScript, as linhas do mapa abrem no lugar e a busca mostra o resultado dentro do mapa, guardando a busca no endereço (`/?q=`); sem JavaScript, cada linha leva ao verbete e a busca vai para `/busca/` (`site/assets/home.js`). CSS, scripts e fontes ficam em `site/assets/` e `site/fonts/`, escritos à mão. O desenho segue `design/DESIGN.md`.
@@ -39,6 +40,8 @@ Cada página tem título, descrição, `canonical` e `hreflang` para a outra lí
 ## API
 
 Arquivos estáticos, com campos em inglês. Os textos vêm em `text_pt` e `text_en`.
+
+A documentação completa, campo por campo, está em https://macrolexicon.org/dados/documentacao/ e, em OpenAPI 3.1, em `site/v1/openapi.json`. As duas saem do build (`api.mjs`), que lê tipos, campos vazios e exemplos dos próprios arquivos. O significado de cada campo, em português e inglês, fica em `docs/api-fields.json`. **O build para se um campo dos dados não estiver no dicionário, ou se o dicionário tiver um campo que não existe mais.** O formato do dicionário está no começo dele, em `about`.
 
 | Arquivo | Campos |
 |---|---|

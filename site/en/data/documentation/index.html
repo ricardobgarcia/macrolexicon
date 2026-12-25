@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API documentation | Macrolexicon</title>
+<meta name="description" content="Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access.">
+<link rel="canonical" href="https://macrolexicon.org/en/data/documentation/">
+<link rel="alternate" hreflang="pt-BR" href="https://macrolexicon.org/dados/documentacao/">
+<link rel="alternate" hreflang="en" href="https://macrolexicon.org/en/data/documentation/">
+<link rel="alternate" hreflang="x-default" href="https://macrolexicon.org/dados/documentacao/">
+<meta property="og:url" content="https://macrolexicon.org/en/data/documentation/">
+<meta property="og:title" content="API documentation | Macrolexicon">
+<meta property="og:description" content="Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://macrolexicon.org/assets/share-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macrolexicon: since when has the Copom said that? Bands with the expressions in Copom statements since 2016.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../../fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Copom meetings | Macrolexicon" href="../../../en/feed.xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap topbar"><a class="brand" href="../../../en/"><b>Macrolexicon</b><span>The language of Brazil’s monetary policy, sentence by sentence</span></a>
+<nav class="menu" aria-label="Main"><a href="../../../en/meeting/">Meetings</a><a href="../../../en/glossary/">Glossary</a><a href="../../../en/how-to-read/">How to read</a><a href="../../../en/data/" aria-current="true">Data and API</a><a href="../../../en/about/">About</a></nav><nav class="lang" aria-label="Idioma / Language"><a href="../../../dados/documentacao/" hreflang="pt-BR" lang="pt-BR">PT<span class="sr"> – Português</span></a><a href="../../../en/data/documentation/" hreflang="en" lang="en" aria-current="page">EN<span class="sr"> – English</span></a></nav></div></header>
+<main id="main">
+<div class="head wrap"><h1>API documentation</h1><p class="sum">What each file has, field by field, with examples taken from the data.</p>
+<nav class="years" aria-label="Files"><a href="#meetings">meetings</a><a href="#votes">votes</a><a href="#sentences">sentences</a><a href="#terms-index">terms/index</a><a href="#terms-slug">terms/&#60;slug&#62;</a><a href="#changes-meeting">changes/&#60;meeting&#62;</a><a href="#context">context</a><a href="#glossary">glossary</a><a href="#annexes">annexes</a><a href="#notes">notes</a><a href="#reviewed">reviewed</a><a href="#meta">meta</a></nav></div>
+<section class="paper"><div class="wrap files"><h2>Usage examples</h2>
+<h3>curl: download a file</h3>
+<pre id="ex-curl" tabindex="0" role="region" aria-label="curl: download a file">curl -O https://macrolexicon.org/v1/meta.json</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="ex-curl" data-ok="Copied" data-ko="Could not copy">Copy example</button></div>
+<h3>Python (pandas): the sentences of one meeting</h3>
+<pre id="ex-python" tabindex="0" role="region" aria-label="Python (pandas): the sentences of one meeting">import pandas as pd
+
+url = &#34;https://macrolexicon.org/v1/sentences.csv&#34;
+sentences = pd.read_csv(url, storage_options={&#34;User-Agent&#34;: &#34;pandas&#34;})
+meeting = sentences[sentences[&#34;meeting&#34;] == 283]
+print(meeting[[&#34;id&#34;, &#34;text_en&#34;]])</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="ex-python" data-ok="Copied" data-ko="Could not copy">Copy example</button></div>
+<h3>R (jsonlite): the latest decisions</h3>
+<pre id="ex-r" tabindex="0" role="region" aria-label="R (jsonlite): the latest decisions">library(jsonlite)
+
+meetings &#60;- fromJSON(&#34;https://macrolexicon.org/v1/meetings.json&#34;)
+tail(meetings[, c(&#34;meeting&#34;, &#34;date&#34;, &#34;decision&#34;, &#34;selic_rate&#34;)])</pre>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="ex-r" data-ok="Copied" data-ko="Could not copy">Copy example</button></div>
+<h2>Files</h2>
+<p>Base address: <code>https://macrolexicon.org/v1/</code>. Texts are in UTF-8. An empty field is <code>null</code> in the JSON and an empty cell in the CSV; a list with no items is <code>[]</code>, not an empty field. In a field name, the dot separates levels and <code>[]</code> stands for each item of a list. The same description, in OpenAPI 3.1: <a href="../../../v1/openapi.json">openapi.json</a>.</p>
+<section class="fdoc" id="meetings"><h3>meetings</h3><p>Date, decision, Selic rate, score and link to the original.</p>
+<p class="dl"><a href="../../../v1/meetings.json">JSON</a><a href="../../../v1/meetings.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of meetings"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>document</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Type of document. <code>statement</code>: statement.</td></tr><tr><th scope="row"><code>decision</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Decision on the Selic rate. <code>hold</code>: held; <code>cut</code>: cut; <code>raise</code>: raised.</td></tr><tr><th scope="row"><code>selic_rate</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Selic rate decided at the meeting, in % a year.</td></tr><tr><th scope="row"><code>url_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Address of the original statement, in Portuguese, at the Banco Central.</td></tr><tr><th scope="row"><code>url_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Address of the official English translation. Empty until it is out.</td></tr><tr><th scope="row"><code>text_en_status</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Status of the English text. <code>available</code>: published; <code>pending</code>: awaiting the official translation.</td></tr><tr><th scope="row"><code>sentences</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">How many entries the meeting has in <code>sentences</code>. A paragraph kept whole counts as one.</td></tr><tr><th scope="row"><code>votes_for</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Votes with the decision. Empty if there is no data.</td></tr><tr><th scope="row"><code>votes_against</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Votes for another decision. Empty if there is no data.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of meetings">{
+ &#34;meeting&#34;: 283,
+ &#34;date&#34;: &#34;2026-12-09&#34;,
+ &#34;document&#34;: &#34;statement&#34;,
+ &#34;decision&#34;: &#34;hold&#34;,
+ &#34;selic_rate&#34;: 13.75,
+ &#34;url_pt&#34;: &#34;https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352&#34;,
+ &#34;url_en&#34;: &#34;https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2699&#34;,
+ &#34;text_en_status&#34;: &#34;available&#34;,
+ &#34;sentences&#34;: 18,
+ &#34;votes_for&#34;: 7,
+ &#34;votes_against&#34;: 0
+}</pre></section>
+<section class="fdoc" id="votes"><h3>votes</h3><p>Each member’s vote at each meeting.</p>
+<p class="dl"><a href="../../../v1/votes.json">JSON</a><a href="../../../v1/votes.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of votes"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>member</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name of the member, in one form for all meetings.</td></tr><tr><th scope="row"><code>name_as_published</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name as the Banco Central wrote it in that statement.</td></tr><tr><th scope="row"><code>role</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Role in the Committee. <code>chair</code>: chair; <code>member</code>: other members.</td></tr><tr><th scope="row"><code>vote</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Whether the vote was for the decision taken. <code>with_decision</code>: with the decision; <code>other</code>: for another decision.</td></tr><tr><th scope="row"><code>selic_change_pp</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Change in the Selic rate the member proposed, in percentage points. Zero is to hold.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of votes">{
+ &#34;meeting&#34;: 283,
+ &#34;member&#34;: &#34;Gabriel Muricca Galípolo&#34;,
+ &#34;name_as_published&#34;: &#34;Gabriel Muricca Galípolo&#34;,
+ &#34;role&#34;: &#34;chair&#34;,
+ &#34;vote&#34;: &#34;with_decision&#34;,
+ &#34;selic_change_pp&#34;: 0
+}</pre></section>
+<section class="fdoc" id="sentences"><h3>sentences</h3><p>Every sentence, in Portuguese and English, with a fixed identifier.</p>
+<p class="dl"><a href="../../../v1/sentences.json">JSON</a><a href="../../../v1/sentences.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of sentences"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Identifier of the sentence: meeting, paragraph and sentence.</td></tr><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>paragraph</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the paragraph in the Portuguese text.</td></tr><tr><th scope="row"><code>sentence</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the sentence within the paragraph.</td></tr><tr><th scope="row"><code>unit</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">What the entry holds. <code>sentence</code>: one sentence; <code>paragraph</code>: a whole paragraph, because the two languages divide it into different numbers of sentences.</td></tr><tr><th scope="row"><code>text_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Original text in Portuguese, uncorrected.</td></tr><tr><th scope="row"><code>text_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Official English translation, uncorrected. Empty until it is out.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of sentences">{
+ &#34;id&#34;: &#34;st283-p01-s01&#34;,
+ &#34;meeting&#34;: 283,
+ &#34;date&#34;: &#34;2026-12-09&#34;,
+ &#34;paragraph&#34;: 1,
+ &#34;sentence&#34;: 1,
+ &#34;unit&#34;: &#34;sentence&#34;,
+ &#34;text_pt&#34;: &#34;O ambiente externo mantem-se adverso, em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.&#34;,
+ &#34;text_en&#34;: &#34;The global environment remains adverse due to the persistence of the armed conflicts in the Middle East, with upward pressure on oil and its derived products&#39; prices, as well as the tighter monetary policy in advanced economies.&#34;
+}</pre></section>
+<section class="fdoc" id="terms-index"><h3>terms/index</h3><p>Index of the entries; the timeline of each one is in <code>terms/&#60;slug&#62;.json</code> and <code>terms/&#60;slug&#62;.csv</code>.</p>
+<p class="dl"><a href="../../../v1/terms/index.json">JSON</a></p>
+<table class="fields" aria-label="Fields of terms/index"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>slug</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Identifier of the entry, used in the file names in <code>terms/</code>.</td></tr><tr><th scope="row"><code>name_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name of the entry in Portuguese.</td></tr><tr><th scope="row"><code>name_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name of the entry in English.</td></tr><tr><th scope="row"><code>related</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Related entries, by <code>slug</code>.</td></tr><tr><th scope="row"><code>file</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Path of the entry’s file, from <code>/v1/</code>.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of terms/index">{
+ &#34;slug&#34;: &#34;vigilant&#34;,
+ &#34;name_pt&#34;: &#34;vigilante&#34;,
+ &#34;name_en&#34;: &#34;vigilant&#34;,
+ &#34;related&#34;: [
+  &#34;serenity&#34;,
+  &#34;caution&#34;
+ ],
+ &#34;file&#34;: &#34;terms/vigilant.json&#34;
+}</pre></section>
+<section class="fdoc" id="terms-slug"><h3>terms/&#60;slug&#62;</h3><p>Timeline of one entry, in each language, one file per entry.</p>
+<p class="dl"><a href="../../../v1/terms/caution.json">terms/caution.json</a><a href="../../../v1/terms/caution.csv">terms/caution.csv</a></p>
+<table class="fields" aria-label="Fields of terms/&#60;slug&#62;"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>slug</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Identifier of the entry, used in the file names in <code>terms/</code>.</td></tr><tr><th scope="row"><code>name_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name of the entry in Portuguese.</td></tr><tr><th scope="row"><code>name_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Name of the entry in English.</td></tr><tr><th scope="row"><code>related</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Related entries, by <code>slug</code>.</td></tr><tr><th scope="row"><code>changed_only_in_translation</code></th><td class="ty">list of integers</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Meetings where the wording changed only in the translation, after being checked against the original.</td></tr><tr><th scope="row"><code>changed_only_in_original</code></th><td class="ty">list of integers</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Meetings where the wording changed only in the Portuguese, after being checked against the original.</td></tr><tr><th scope="row"><code>timeline_pt</code></th><td class="ty">object</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Timeline in the Portuguese original.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points</code></th><td class="ty">list of objects</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">One item per meeting, oldest first.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>state</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Status of the expression in that statement. <code>series_start</code>: in the first statement in this database; <code>not_yet</code>: has not appeared yet; <code>entered</code>: appears for the first time; <code>same</code>: same wording as in the previous statement; <code>changed</code>: the wording changed; <code>left</code>: was in the previous statement and is not in this one; <code>absent</code>: still out of the text; <code>returned</code>: came back after having left; <code>pending_translation</code>: awaiting the official translation, in English only.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>wordings</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Wordings in that statement, without repeats.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences</code></th><td class="ty">list of objects</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Each time the expression appears in that statement.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>sentence_id</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Identifier of the sentence, as in <code>sentences</code>.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>start</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Position of the expression’s first character in the sentence text, from 0.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>end</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Position just after the expression’s last character.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>before</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Up to four words before the expression, part of the wording.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>match</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">The expression, as it is in the text.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>points[].<wbr>occurrences[].<wbr>after</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Up to five words after the expression, part of the wording.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>wordings</code></th><td class="ty">list of objects</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">All the wordings, in the order they appeared.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>wordings[].<wbr>text</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">The wording, as it is the first time.</td></tr><tr><th scope="row"><code>timeline_pt.<wbr>wordings[].<wbr>meetings</code></th><td class="ty">list of integers</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Meetings where it appears.</td></tr><tr><th scope="row"><code>timeline_en</code></th><td class="ty">object</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Timeline in the official translation, with the same fields as <code>timeline_pt</code>. An occurrence counts only if the aligned Portuguese sentence has the expression too.</td></tr></tbody></table>
+<h4>Columns of the CSV</h4><table class="fields" aria-label="Columns of the CSV of terms/&#60;slug&#62;"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>selic_rate</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Selic rate decided at the meeting, in % a year.</td></tr><tr><th scope="row"><code>state_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Status of the expression in the Portuguese statement, with the values of <code>state</code>.</td></tr><tr><th scope="row"><code>wordings_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Wordings in Portuguese, separated by <code> | </code>. Empty if the expression does not appear.</td></tr><tr><th scope="row"><code>state_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">The same, in the English text.</td></tr><tr><th scope="row"><code>wordings_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Wordings in English, separated by <code> | </code>. Empty if the expression does not appear.</td></tr><tr><th scope="row"><code>sentence_ids</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Identifiers of the sentences with the expression, separated by spaces. Empty if it does not appear.</td></tr><tr><th scope="row"><code>url_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Address of the original statement, in Portuguese, at the Banco Central.</td></tr><tr><th scope="row"><code>url_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Address of the official English translation. Empty until it is out.</td></tr></tbody></table><h4>Example</h4>
+<p class="note"><code>terms/caution.json</code>, with only one item of each list of objects.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of terms/&#60;slug&#62;">{
+ &#34;slug&#34;: &#34;caution&#34;,
+ &#34;name_pt&#34;: &#34;cautela&#34;,
+ &#34;name_en&#34;: &#34;caution&#34;,
+ &#34;related&#34;: [
+  &#34;serenity&#34;,
+  &#34;vigilant&#34;
+ ],
+ &#34;changed_only_in_translation&#34;: [],
+ &#34;changed_only_in_original&#34;: [],
+ &#34;timeline_pt&#34;: {
+  &#34;points&#34;: [
+   {
+    &#34;meeting&#34;: 283,
+    &#34;date&#34;: &#34;2026-12-09&#34;,
+    &#34;state&#34;: &#34;same&#34;,
+    &#34;wordings&#34;: [
+     &#34;Tal cenário exige cautela por parte de países emergentes&#34;,
+     &#34;reforçando a postura de cautela em cenário de maior incerteza&#34;,
+     &#34;cautela na sua condução&#34;
+    ],
+    &#34;occurrences&#34;: [
+     {
+      &#34;sentence_id&#34;: &#34;st283-p01-s02&#34;,
+      &#34;start&#34;: 18,
+      &#34;end&#34;: 25,
+      &#34;before&#34;: &#34;Tal cenário exige&#34;,
+      &#34;match&#34;: &#34;cautela&#34;,
+      &#34;after&#34;: &#34;por parte de países emergentes&#34;
+     }
+    ]
+   }
+  ],
+  &#34;wordings&#34;: [
+   {
+    &#34;text&#34;: &#34;reforçando a postura de cautela em cenário de maior incerteza&#34;,
+    &#34;meetings&#34;: [
+     272,
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283
+    ]
+   }
+  ]
+ },
+ &#34;timeline_en&#34;: {
+  &#34;points&#34;: [
+   {
+    &#34;meeting&#34;: 283,
+    &#34;date&#34;: &#34;2026-12-09&#34;,
+    &#34;state&#34;: &#34;same&#34;,
+    &#34;wordings&#34;: [
+     &#34;This scenario requires caution from emerging market economies&#34;,
+     &#34;reinforcing its cautious stance in a scenario&#34;,
+     &#34;cautiousness in its conduct&#34;
+    ],
+    &#34;occurrences&#34;: [
+     {
+      &#34;sentence_id&#34;: &#34;st283-p01-s02&#34;,
+      &#34;start&#34;: 23,
+      &#34;end&#34;: 30,
+      &#34;before&#34;: &#34;This scenario requires&#34;,
+      &#34;match&#34;: &#34;caution&#34;,
+      &#34;after&#34;: &#34;from emerging market economies&#34;
+     }
+    ]
+   }
+  ],
+  &#34;wordings&#34;: [
+   {
+    &#34;text&#34;: &#34;reinforcing its cautious stance in a scenario&#34;,
+    &#34;meetings&#34;: [
+     273,
+     274,
+     275,
+     276,
+     277,
+     278,
+     279,
+     280,
+     281,
+     282,
+     283
+    ]
+   }
+  ]
+ }
+}</pre></section>
+<section class="fdoc" id="changes-meeting"><h3>changes/&#60;meeting&#62;</h3><p>Each statement compared with the previous one, sentence by sentence, one file per meeting.</p>
+<p class="dl"><a href="../../../v1/changes/283.json">changes/283.json</a></p>
+<table class="fields" aria-label="Fields of changes/&#60;meeting&#62;"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>previous_meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Number of the previous meeting. Empty in the first one in this database.</td></tr><tr><th scope="row"><code>previous_date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Date of the previous statement. Empty in the first meeting in this database.</td></tr><tr><th scope="row"><code>language</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Language in which the comparison is made. It also applies to the English. <code>pt</code>: Portuguese.</td></tr><tr><th scope="row"><code>similarity</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Similarity measure used. <code>dice_words</code>: Dice coefficient on the words, ignoring accents and case.</td></tr><tr><th scope="row"><code>threshold</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Lowest similarity for two sentences to be paired.</td></tr><tr><th scope="row"><code>restructured</code></th><td class="ty">boolean</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">True if more than half of the sentences are new, or more than half of the previous ones were removed. Empty in the first meeting in this database.</td></tr><tr><th scope="row"><code>counts</code></th><td class="ty">object</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Sentence counts. Empty in the first meeting in this database. The sentences of a paragraph kept whole are counted one by one.</td></tr><tr><th scope="row"><code>counts.<wbr>sentences</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Sentences in the statement.</td></tr><tr><th scope="row"><code>counts.<wbr>previous_sentences</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Sentences in the previous statement.</td></tr><tr><th scope="row"><code>counts.<wbr>same</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Sentences that are the same.</td></tr><tr><th scope="row"><code>counts.<wbr>changed</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Sentences that changed.</td></tr><tr><th scope="row"><code>counts.<wbr>new</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">New sentences.</td></tr><tr><th scope="row"><code>counts.<wbr>removed</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Sentences removed from the previous statement.</td></tr><tr><th scope="row"><code>pairs</code></th><td class="ty">list of objects</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">One row per sentence of the statement, in text order, then the removed ones. An empty list in the first meeting in this database.</td></tr><tr><th scope="row"><code>pairs[].<wbr>status</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Result of the comparison. <code>same</code>: the previous one has the same text, anywhere; <code>changed</code>: has a match in the previous one; <code>new</code>: has no match; <code>removed</code>: was only in the previous one.</td></tr><tr><th scope="row"><code>pairs[].<wbr>sentence_id</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Identifier of the sentence. Empty for removed ones.</td></tr><tr><th scope="row"><code>pairs[].<wbr>part</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Number of the sentence within a paragraph kept whole. Empty otherwise.</td></tr><tr><th scope="row"><code>pairs[].<wbr>previous_sentence_id</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Identifier of the previous sentence. Empty for new ones.</td></tr><tr><th scope="row"><code>pairs[].<wbr>previous_part</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">The same as <code>part</code>, for the previous sentence.</td></tr><tr><th scope="row"><code>pairs[].<wbr>similarity</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Similarity of the two sentences, from <code>threshold</code> to 1. Empty for new and removed ones.</td></tr><tr><th scope="row"><code>pairs[].<wbr>text_en_changed</code></th><td class="ty">boolean</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Whether the English text of the same sentence changed too. Empty where it cannot be told.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note"><code>changes/283.json</code>, with only one item of each list of objects.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of changes/&#60;meeting&#62;">{
+ &#34;meeting&#34;: 283,
+ &#34;date&#34;: &#34;2026-12-09&#34;,
+ &#34;previous_meeting&#34;: 282,
+ &#34;previous_date&#34;: &#34;2026-11-04&#34;,
+ &#34;language&#34;: &#34;pt&#34;,
+ &#34;similarity&#34;: &#34;dice_words&#34;,
+ &#34;threshold&#34;: 0.5,
+ &#34;restructured&#34;: false,
+ &#34;counts&#34;: {
+  &#34;sentences&#34;: 18,
+  &#34;previous_sentences&#34;: 18,
+  &#34;same&#34;: 12,
+  &#34;changed&#34;: 6,
+  &#34;new&#34;: 0,
+  &#34;removed&#34;: 0
+ },
+ &#34;pairs&#34;: [
+  {
+   &#34;status&#34;: &#34;changed&#34;,
+   &#34;sentence_id&#34;: &#34;st283-p01-s01&#34;,
+   &#34;part&#34;: null,
+   &#34;previous_sentence_id&#34;: &#34;st282-p01-s01&#34;,
+   &#34;previous_part&#34;: null,
+   &#34;similarity&#34;: 0.928,
+   &#34;text_en_changed&#34;: true
+  }
+ ]
+}</pre></section>
+<section class="fdoc" id="context"><h3>context</h3><p>IPCA inflation and unemployment known at each meeting, with date and source (IBGE).</p>
+<p class="dl"><a href="../../../v1/context.json">JSON</a><a href="../../../v1/context.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of context"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>indicator</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Indicator. <code>ipca_12m</code>: 12-month IPCA inflation; <code>unemployment_3m</code>: unemployment rate over the rolling quarter (PNAD Contínua).</td></tr><tr><th scope="row"><code>value</code></th><td class="ty">number</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Value known on the day of the meeting.</td></tr><tr><th scope="row"><code>unit</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Unit of the value. <code>percent</code>: percent.</td></tr><tr><th scope="row"><code>reference_period</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Reference month (YYYY-MM). For unemployment, the last month of the quarter.</td></tr><tr><th scope="row"><code>published_on</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date IBGE released the figure, never after the meeting.</td></tr><tr><th scope="row"><code>source_url</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">IBGE release that gives the date.</td></tr><tr><th scope="row"><code>value_source_url</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Where the figure comes from.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of context">{
+ &#34;meeting&#34;: 283,
+ &#34;indicator&#34;: &#34;ipca_12m&#34;,
+ &#34;value&#34;: 4.63,
+ &#34;unit&#34;: &#34;percent&#34;,
+ &#34;reference_period&#34;: &#34;2026-10&#34;,
+ &#34;published_on&#34;: &#34;2026-11-12&#34;,
+ &#34;source_url&#34;: &#34;https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48568-ipca-fica-em-0-14-em-outubro.html&#34;,
+ &#34;value_source_url&#34;: &#34;https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202610/variaveis/2265?localidades=N1[all]&#34;
+}</pre></section>
+<section class="fdoc" id="glossary"><h3>glossary</h3><p>Glossary definitions and sources. <code>other_forms_pt</code> lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own.</p>
+<p class="dl"><a href="../../../v1/glossary.json">JSON</a><a href="../../../v1/glossary.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of glossary"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>term_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Term in Portuguese.</td></tr><tr><th scope="row"><code>term_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Term in the official English translation.</td></tr><tr><th scope="row"><code>slug</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Entry of the term. Empty if it is not a tracked expression.</td></tr><tr><th scope="row"><code>search_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Search that counts the term in Portuguese. Empty if it is an entry.</td></tr><tr><th scope="row"><code>search_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Search that counts the term in English. Empty if it is an entry.</td></tr><tr><th scope="row"><code>definition_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Definition in Portuguese.</td></tr><tr><th scope="row"><code>definition_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Definition in English.</td></tr><tr><th scope="row"><code>source_title</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Source of the definition. Empty if there is none.</td></tr><tr><th scope="row"><code>source_url</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Address of the source. Empty if there is none.</td></tr><tr><th scope="row"><code>example_sentence</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Identifier of the sentence used as example. Empty when the example is the most recent sentence with the term.</td></tr><tr><th scope="row"><code>other_forms_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Other wordings used by the Copom, separated by semicolons. Empty if there are none.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of glossary">{
+ &#34;term_pt&#34;: &#34;taxa Selic&#34;,
+ &#34;term_en&#34;: &#34;Selic rate&#34;,
+ &#34;slug&#34;: null,
+ &#34;search_pt&#34;: &#34;taxa Selic&#34;,
+ &#34;search_en&#34;: &#34;Selic rate&#34;,
+ &#34;definition_pt&#34;: &#34;A taxa básica de juros da economia. É o instrumento que o Copom usa para levar a inflação à meta.&#34;,
+ &#34;definition_en&#34;: &#34;The economy’s base interest rate. It is the tool the Copom uses to bring inflation to target.&#34;,
+ &#34;source_title&#34;: &#34;Banco Central, apresentação ao Senado, abr. 2023&#34;,
+ &#34;source_url&#34;: &#34;https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/CAE_25.4.23.pdf&#34;,
+ &#34;example_sentence&#34;: null,
+ &#34;other_forms_pt&#34;: &#34;taxa básica de juros&#34;
+}</pre></section>
+<section class="fdoc" id="annexes"><h3>annexes</h3><p>Statement tables and notes, outside search and sentence counts.</p>
+<p class="dl"><a href="../../../v1/annexes.json">JSON</a><a href="../../../v1/annexes.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of annexes"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>id</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Identifier of the item: meeting, type and number.</td></tr><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>date</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date of the statement.</td></tr><tr><th scope="row"><code>type</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Type of item. <code>table</code>: table; <code>note</code>: note; <code>translation_note</code>: note on the translation; <code>other</code>: other text.</td></tr><tr><th scope="row"><code>order</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Order of the item in the statement, after the voters. JSON only.</td></tr><tr><th scope="row"><code>caption_pt</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Title in Portuguese, one line per list item. Empty if there is none.</td></tr><tr><th scope="row"><code>caption_en</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Title in English, one line per list item. Empty if there is none.</td></tr><tr><th scope="row"><code>text_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Text in Portuguese. For a table, one line per row, with cells separated by <code> | </code>. Empty if the item exists only in English.</td></tr><tr><th scope="row"><code>text_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Text in English, in the same format. Empty if the item exists only in Portuguese or the translation is not out.</td></tr><tr><th scope="row"><code>rows_pt</code></th><td class="ty">list of lists of strings</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Table in Portuguese, row by row, cell by cell. Empty if the item is not a table. JSON only.</td></tr><tr><th scope="row"><code>rows_en</code></th><td class="ty">list of lists of strings</td><td class="nu"><span class="m">Can be empty: </span>yes</td><td class="me">Table in English, row by row, cell by cell. Empty if the item is not a table. JSON only.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of annexes">{
+ &#34;id&#34;: &#34;an283-table-1&#34;,
+ &#34;meeting&#34;: 283,
+ &#34;date&#34;: &#34;2026-12-09&#34;,
+ &#34;type&#34;: &#34;table&#34;,
+ &#34;order&#34;: 1,
+ &#34;caption_pt&#34;: [
+  &#34;Tabela 1&#34;,
+  &#34;Projeções de inflação no cenário de referência&#34;,
+  &#34;Variação do IPCA acumulada em quatro trimestres (%)&#34;
+ ],
+ &#34;caption_en&#34;: [
+  &#34;Table 1&#34;,
+  &#34;Inflation projections in the reference scenario&#34;,
+  &#34;Year-over-year IPCA change (%)&#34;
+ ],
+ &#34;text_pt&#34;: &#34;Índice de preços | 2026 | 2027 | 2º tri 2028\nIPCA | 5,5 | 5,1 | 3,6\nIPCA livres | 5,7 | 5,2 | 3,4\nIPCA administrados | 4,8 | 4,9 | 4,0&#34;,
+ &#34;text_en&#34;: &#34;Price Index | 2026 | 2027 | 2nd quarter 2028\nIPCA | 5.5 | 5.1 | 3.6\nIPCA market prices | 5.7 | 5.2 | 3.4\nIPCA administered prices | 4.8 | 4.9 | 4.0&#34;,
+ &#34;rows_pt&#34;: [
+  [
+   &#34;Índice de preços&#34;,
+   &#34;2026&#34;,
+   &#34;2027&#34;,
+   &#34;2º tri 2028&#34;
+  ],
+  [
+   &#34;IPCA&#34;,
+   &#34;5,5&#34;,
+   &#34;5,1&#34;,
+   &#34;3,6&#34;
+  ],
+  [
+   &#34;IPCA livres&#34;,
+   &#34;5,7&#34;,
+   &#34;5,2&#34;,
+   &#34;3,4&#34;
+  ],
+  [
+   &#34;IPCA administrados&#34;,
+   &#34;4,8&#34;,
+   &#34;4,9&#34;,
+   &#34;4,0&#34;
+  ]
+ ],
+ &#34;rows_en&#34;: [
+  [
+   &#34;Price Index&#34;,
+   &#34;2026&#34;,
+   &#34;2027&#34;,
+   &#34;2nd quarter 2028&#34;
+  ],
+  [
+   &#34;IPCA&#34;,
+   &#34;5.5&#34;,
+   &#34;5.1&#34;,
+   &#34;3.6&#34;
+  ],
+  [
+   &#34;IPCA market prices&#34;,
+   &#34;5.7&#34;,
+   &#34;5.2&#34;,
+   &#34;3.4&#34;
+  ],
+  [
+   &#34;IPCA administered prices&#34;,
+   &#34;4.8&#34;,
+   &#34;4.9&#34;,
+   &#34;4.0&#34;
+  ]
+ ]
+}</pre></section>
+<section class="fdoc" id="notes"><h3>notes</h3><p>Macrolexicon notes on an entry.</p>
+<p class="dl"><a href="../../../v1/notes.json">JSON</a><a href="../../../v1/notes.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of notes"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>slug</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Entry the note is about.</td></tr><tr><th scope="row"><code>from</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">First meeting the note refers to.</td></tr><tr><th scope="row"><code>to</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Last meeting the note refers to.</td></tr><tr><th scope="row"><code>note_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Note in Portuguese.</td></tr><tr><th scope="row"><code>note_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Note in English.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of notes">{
+ &#34;slug&#34;: &#34;caution&#34;,
+ &#34;from&#34;: 271,
+ &#34;to&#34;: 271,
+ &#34;note_pt&#34;: &#34;Em junho de 2025, a palavra aparece só no trecho sobre o cenário externo, dirigida aos países emergentes.&#34;,
+ &#34;note_en&#34;: &#34;In June 2025, the word appears only in the passage on the external scenario, addressed to emerging economies.&#34;
+}</pre></section>
+<section class="fdoc" id="reviewed"><h3>reviewed</h3><p>One-language changes, checked against the original.</p>
+<p class="dl"><a href="../../../v1/reviewed.json">JSON</a><a href="../../../v1/reviewed.csv">CSV</a></p>
+<table class="fields" aria-label="Fields of reviewed"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>term</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Entry, by <code>slug</code>.</td></tr><tr><th scope="row"><code>meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Number of the Copom meeting.</td></tr><tr><th scope="row"><code>status</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Result of the review. <code>approved</code>: confirmed and shown on the site; <code>rejected</code>: discarded.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">One record of the file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of reviewed">{
+ &#34;term&#34;: &#34;deanchoring&#34;,
+ &#34;meeting&#34;: 264,
+ &#34;status&#34;: &#34;rejected&#34;
+}</pre></section>
+<section class="fdoc" id="meta"><h3>meta</h3><p>Update date, coverage and license.</p>
+<p class="dl"><a href="../../../v1/meta.json">JSON</a></p>
+<table class="fields" aria-label="Fields of meta"><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">Can be empty</th><th scope="col">What it means</th></tr></thead><tbody><tr><th scope="row"><code>version</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Version of the data. It is not that of the format, which is in the <code>/v1/</code> path.</td></tr><tr><th scope="row"><code>status</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Status of the version. <code>stable</code>: stable.</td></tr><tr><th scope="row"><code>doi</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">General DOI on Zenodo, which always points to the latest version.</td></tr><tr><th scope="row"><code>generated_on</code></th><td class="ty">date (YYYY-MM-DD)</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Date the files were generated, in Brasília time.</td></tr><tr><th scope="row"><code>documents</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">How many statements the database has.</td></tr><tr><th scope="row"><code>awaiting_translation</code></th><td class="ty">list of integers</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Meetings awaiting the official translation. An empty list when all have English.</td></tr><tr><th scope="row"><code>sentences</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">How many entries <code>sentences</code> has.</td></tr><tr><th scope="row"><code>first_meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">First meeting in the database.</td></tr><tr><th scope="row"><code>last_meeting</code></th><td class="ty">integer</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Last meeting in the database.</td></tr><tr><th scope="row"><code>languages</code></th><td class="ty">list of strings</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Languages of the texts.</td></tr><tr><th scope="row"><code>authoritative_language</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Language that prevails where they differ. <code>pt</code>: Portuguese.</td></tr><tr><th scope="row"><code>data_license</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">License of the data, as an SPDX code.</td></tr><tr><th scope="row"><code>text_source</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Source of the statements.</td></tr><tr><th scope="row"><code>indicator_source</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Source of inflation and unemployment.</td></tr><tr><th scope="row"><code>notice_pt</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Independence notice, in Portuguese.</td></tr><tr><th scope="row"><code>notice_en</code></th><td class="ty">string</td><td class="nu"><span class="m">Can be empty: </span>no</td><td class="me">Independence notice, in English.</td></tr></tbody></table>
+<h4>Example</h4>
+<p class="note">The whole file.</p>
+<pre class="rec" tabindex="0" role="region" aria-label="Example of meta">{
+ &#34;version&#34;: &#34;1.0.0&#34;,
+ &#34;status&#34;: &#34;stable&#34;,
+ &#34;doi&#34;: &#34;10.5281/zenodo.25508467&#34;,
+ &#34;generated_on&#34;: &#34;2026-12-21&#34;,
+ &#34;documents&#34;: 84,
+ &#34;awaiting_translation&#34;: [],
+ &#34;sentences&#34;: 1952,
+ &#34;first_meeting&#34;: 200,
+ &#34;last_meeting&#34;: 283,
+ &#34;languages&#34;: [
+  &#34;pt&#34;,
+  &#34;en&#34;
+ ],
+ &#34;authoritative_language&#34;: &#34;pt&#34;,
+ &#34;data_license&#34;: &#34;ODbL-1.0&#34;,
+ &#34;text_source&#34;: &#34;Banco Central do Brasil&#34;,
+ &#34;indicator_source&#34;: &#34;IBGE&#34;,
+ &#34;notice_pt&#34;: &#34;Projeto independente, sem vínculo com o Banco Central do Brasil.&#34;,
+ &#34;notice_en&#34;: &#34;Independent project, not affiliated with the Banco Central do Brasil.&#34;
+}</pre></section></div></section>
+<section class="paper"><div class="wrap qas"><div class="qa" id="sentence-identifiers"><h2>Sentence identifiers</h2><div><p>Each sentence has its own address, such as <code>st283-p01-s01</code>: <code>st283</code> is the statement of meeting 283, <code>p01</code> is the paragraph and <code>s01</code> is the sentence within it. Counting starts at 1 and follows the Portuguese text.</p><p>When the two languages divide a paragraph into different numbers of sentences, it is kept whole in a single entry, with a single identifier (<code>unit</code> is <code>paragraph</code>). In <code>changes</code>, the sentences of that paragraph are counted separately, in the field <code>part</code>. With a suffix, <code>st201-p03-s01/1</code> is the first sentence of paragraph <code>st201-p03-s01</code>. This short form appears in the <a href="https://github.com/ricardobgarcia/macrolexicon/tree/main/docs/auditorias">audits in the repository</a>; in the API files, the identifier has no suffix.</p><p>A published identifier does not change. The exception is a meeting still awaiting its official translation: until it is out, the identifiers of that meeting are provisional, because the English may change how sentences are divided. After that, they are fixed.</p></div></div><div class="qa" id="versions"><h2>Versions</h2><div><p>The version of the data is in <code>version</code>, in <code>meta.json</code>. The current one is 1.0.0. The last number (patch) goes up at each meeting, with new data and corrections. The middle one (minor) goes up when there are new features.</p><p>The <code>/v1/</code> API will have no breaking changes: it may gain files and fields, but the existing ones stay. A different format will have a new path. The changes in each version are in the <a href="https://github.com/ricardobgarcia/macrolexicon/blob/main/CHANGELOG.md" hreflang="pt-BR">CHANGELOG</a>, in Portuguese.</p></div></div><div class="qa" id="updates"><h2>Updates</h2><div><p>The data change after each Copom meeting, with the new statement. The official English translation usually comes out later. Until then, the meeting is in Portuguese only: <code>text_en_status</code> is <code>pending</code>, <code>url_en</code> and <code>text_en</code> are empty and the English timeline says <code>pending_translation</code>.</p><p>In <code>meta.json</code>, <code>awaiting_translation</code> lists the meetings awaiting the translation, and <code>generated_on</code> gives the date the files were generated.</p></div></div><div class="qa" id="access"><h2>Access</h2><div><p>Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.</p><p>There is no stated usage limit. The server refuses Python’s default identification (error 403): send another <code>User-Agent</code>, as in the pandas example.</p></div></div><div class="qa" id="license"><h2>License</h2><div><p>Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.</p></div></div><div class="qa" id="how-to-cite"><h2>How to cite</h2><div><p>Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence [Data set]. Zenodo. <a href="https://doi.org/10.5281/zenodo.25508467">https://doi.org/10.5281/zenodo.25508467</a></p><p>This DOI always points to the latest version. To cite the exact version you used, see the <a href="https://doi.org/10.5281/zenodo.25508467">list of versions on Zenodo</a>. The current version is 1.0.0.</p></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p>Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>.</p>
+<p>Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.</p>
+</div></footer>
+<script src="../../../assets/copy.js"></script>
+</body>
+</html>

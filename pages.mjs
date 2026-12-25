@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 const { diffWords, norm, units, plain } = globalThis.Timeline, Timeline = globalThis.Timeline;
 
-const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
+export const ORIGIN = 'https://macrolexicon.org';
+const SITE = 'site/', LANGS = ['pt', 'en'];
 // Rewritten sentences: word marks only for pairs at least this similar (the pairing threshold itself is SIMILARITY, 0.5).
 const MARK_FROM = 0.65;
 const L = (l, pt, en) => l === 'pt' ? pt : en;
@@ -17,12 +18,13 @@ const pc = x => (x * 100).toFixed(3) + '%';
 // ---- Addresses. One page per language; the other language is linked with hreflang. Portuguese, the original, has no prefix.
 // GENERATED lists the top folders of site/ that only this file writes; they are emptied on each build.
 const termSlug = (t, l) => l === 'pt' ? norm(t.pt.name).replace(/\s+/g, '-') : t.slug;
-const PATH = {
+export const PATH = {
   home: l => L(l, '', 'en/'),
   term: (l, t) => L(l, `verbete/${termSlug(t, 'pt')}/`, `en/term/${t.slug}/`),
   meeting: (l, n) => L(l, `reuniao/${n}/`, `en/meeting/${n}/`),
   search: l => L(l, 'busca/', 'en/search/'),
   data: l => L(l, 'dados/', 'en/data/'),
+  docs: l => L(l, 'dados/documentacao/', 'en/data/documentation/'),
   meetings: l => L(l, 'reuniao/', 'en/meeting/'),
   glossary: l => L(l, 'glossario/', 'en/glossary/'),
   how: l => L(l, 'como-ler/', 'en/how-to-read/'),
@@ -268,7 +270,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -773,22 +775,18 @@ ${qa([
   }
 
   // ---- Data and API.
-  // Files of /v1/, as listed on the data page: [file, formats, what it has].
-  function apiFiles(l) {
-    const J = ['JSON'], JC = ['JSON', 'CSV'];
-    return [
-      ['meetings', JC, L(l, 'Data, decisão, Selic, placar e ligação para o original', 'Date, decision, Selic rate, score and link to the original')],
-      ['votes', JC, L(l, 'Voto de cada membro em cada reunião', 'Each member’s vote at each meeting')],
-      ['sentences', JC, L(l, 'Todas as frases, em português e inglês, com identificador fixo', 'Every sentence, in Portuguese and English, with a fixed identifier')],
-      ['terms/index', J, L(l, 'Índice dos verbetes; a linha do tempo de cada um está em <code>terms/&#60;slug&#62;.json</code> e <code>terms/&#60;slug&#62;.csv</code>', 'Index of the entries; the timeline of each one is in <code>terms/&#60;slug&#62;.json</code> and <code>terms/&#60;slug&#62;.csv</code>')],
-      [`changes/${ms[last].meeting}`, J, L(l, 'Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião', 'Each statement compared with the previous one, sentence by sentence, one file per meeting')],
-      ['context', JC, L(l, 'IPCA e desemprego conhecidos em cada reunião, com data e fonte (IBGE)', 'IPCA inflation and unemployment known at each meeting, with date and source (IBGE)')],
-      ['glossary', JC, L(l, 'Definições e fontes do glossário. <code>other_forms_pt</code> traz, separadas por ponto e vírgula, outras formas que o Copom usou para o mesmo termo; cada uma é contada à parte', 'Glossary definitions and sources. <code>other_forms_pt</code> lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own')],
-      ['annexes', JC, L(l, 'Tabelas e notas dos comunicados, fora da busca e da contagem de frases', 'Statement tables and notes, outside search and sentence counts')],
-      ['notes', JC, L(l, 'Notas do Macrolexicon sobre um verbete', 'Macrolexicon notes on an entry')],
-      ['reviewed', JC, L(l, 'Mudanças num só idioma, revisadas contra o original', 'One-language changes, checked against the original')],
-      ['meta', J, L(l, 'Data de atualização, cobertura e licença', 'Update date, coverage and license')]];
-  }
+  // Files of /v1/, as listed on the data page: [file, formats, what it has]. From the API dictionary, but for the
+  // timelines of the entries, which terms/index points to.
+  const md = s => h(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  const formats = e => e.columns ? ['JSON', 'CSV'] : ['JSON'];
+  const apiFiles = l => api.entries.filter(e => e.name !== 'terms/<slug>').map(e => [e.name.includes('<') ? e.name.replace(/<[^>]+>/, ms[last].meeting) : e.name, formats(e), md(e.dict[l])]);
+  // Said on the data page and in the API documentation.
+  const ACCESS = {
+    pt: 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
+    en: 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
+  const LICENSE = {
+    pt: 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.',
+    en: 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.' };
   function dataPage(l) {
     const path = PATH.data(l);
     const files = apiFiles(l);
@@ -802,12 +800,13 @@ ${qa([
       body: root => `<div class="head wrap"><h1>${L(l, 'Dados e API', 'Data and API')}</h1><p class="sum">${L(l, 'Os mesmos arquivos que o site usa, abertos e sem cadastro. Baixe ou leia direto do seu código.', 'The same files the site uses, open and with no sign-up. Download them or read them straight from your code.')}</p></div>
 <section class="paper"><div class="wrap files"><h2>${L(l, 'Arquivos', 'Files')}</h2>
 <table class="api"><thead><tr><th scope="col">${L(l, 'Arquivo', 'File')}</th><th scope="col">${L(l, 'O que traz', 'What it has')}</th><th scope="col">${L(l, 'Baixar', 'Download')}</th></tr></thead><tbody>${files.map(([f, fmt, t]) => `<tr><th scope="row">${f}</th><td>${t}</td><td class="dl">${fmt.map(x => `<a href="${root}v1/${f}.${x.toLowerCase()}" aria-label="${f}.${x.toLowerCase()}">${x}</a>`).join('')}</td></tr>`).join('')}</tbody></table>
+<p>${L(l, `Os campos de cada arquivo, com tipos e exemplos: <a href="${root + PATH.docs(l)}">documentação da API</a>. A mesma descrição, em OpenAPI 3.1: <a href="${root}v1/openapi.json">openapi.json</a>.`, `The fields of each file, with types and examples: <a href="${root + PATH.docs(l)}">API documentation</a>. The same description, in OpenAPI 3.1: <a href="${root}v1/openapi.json">openapi.json</a>.`)}</p>
 <h2>${L(l, 'Usar no código', 'Use it in code')}</h2>
 <pre id="code" tabindex="0" role="region" aria-label="${L(l, 'Exemplo em Python', 'Python example')}">${h(code)}</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>
-<p>${L(l, 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.', 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.')}</p></div></section>
+<p>${ACCESS[l]}</p></div></section>
 ${qa([
-  [L(l, 'Licença', 'License'), P_(L(l, 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.', 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.'))],
+  [L(l, 'Licença', 'License'), P_(LICENSE[l])],
   [L(l, 'IPCA e desemprego', 'Inflation and unemployment'),
     P_(L(l, 'Fonte dos dois indicadores: <a href="https://www.ibge.gov.br/">IBGE</a>. O IPCA em 12 meses é o do Índice Nacional de Preços ao Consumidor Amplo e o desemprego é a taxa de desocupação da PNAD Contínua mensal, no trimestre móvel.', 'Source of both indicators: <a href="https://www.ibge.gov.br/en/">IBGE</a>. The 12-month IPCA is the Extended National Consumer Price Index (IPCA) over 12 months, and unemployment is the unemployment rate of the monthly PNAD Contínua survey, over a rolling quarter.')),
     P_(L(l, 'Em <code>context</code>, <code>source_url</code> é a divulgação do IBGE e dá a data de publicação. <code>value_source_url</code> diz de onde veio o número. No IPCA, o número vem da <a href="https://sidra.ibge.gov.br/tabela/1737">tabela 1737 do IBGE</a> (variação acumulada em 12 meses), comparado com o da divulgação sempre que ela o traz. No desemprego, o número vem da própria divulgação, como foi publicado na época, e <code>value_source_url</code> repete <code>source_url</code>.', 'In <code>context</code>, <code>source_url</code> is the IBGE release and gives the publication date. <code>value_source_url</code> says where the figure comes from. For the IPCA, the figure comes from <a href="https://sidra.ibge.gov.br/tabela/1737">IBGE table 1737</a> (12-month change), checked against the release whenever the release gives it. For unemployment, the figure comes from the release itself, as first published, and <code>value_source_url</code> repeats <code>source_url</code>.'))],
@@ -816,6 +815,72 @@ ${qa([
   [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
   [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`)),
     P_(L(l, `Feed RSS, um item por reunião: <a href="${root + PATH.feed(l)}">feed.xml</a>.`, `RSS feed, one item per meeting: <a href="${root + PATH.feed(l)}">feed.xml</a>.`))]
+])}`
+    }));
+  }
+
+  // ---- Documentation of the API: a page under Data and API. Fields, types and examples come from api.mjs, which reads them
+  // from the files of /v1/; what each field means, from docs/api-fields.json.
+  const REPO = 'https://github.com/ricardobgarcia/macrolexicon';
+  const TYPE = { pt: { string: ['texto', 'textos'], integer: ['inteiro', 'inteiros'], number: ['número', 'números'], boolean: ['booleano', 'booleanos'], object: ['objeto', 'objetos'], array: ['lista', 'listas'] },
+    en: { string: ['string', 'strings'], integer: ['integer', 'integers'], number: ['number', 'numbers'], boolean: ['boolean', 'booleans'], object: ['object', 'objects'], array: ['list', 'lists'] } };
+  function docsPage(l) {
+    const path = PATH.docs(l), M = api.example, id = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const kind = (n, many = 0) => { const t = [...n.types].filter(x => x !== 'null'), k = t.includes('number') ? 'number' : t[0]; return TYPE[l][k][many] + (k === 'array' && n.items.types.size ? L(l, ' de ', ' of ') + kind(n.items, 1) : ''); };
+    const type = f => f.date ? L(l, 'data (AAAA-MM-DD)', 'date (YYYY-MM-DD)') : kind(f.node) + (f.type === 'array' && !f.node.items.types.size ? L(l, ' de ', ' of ') + TYPE[l][f.dict.items][1] : '');
+    const means = f => md(f.dict[l]) + (f.dict.values ? ' ' + Object.entries(f.dict.values).map(([k, v]) => `<code>${h(k)}</code>: ${h(v[l])}`).join('; ') + '.' : '') + (f.jsonOnly ? L(l, ' Só no JSON.', ' JSON only.') : '');
+    const cols = [L(l, 'Campo', 'Field'), L(l, 'Tipo', 'Type'), L(l, 'Pode ser vazio', 'Can be empty'), L(l, 'O que significa', 'What it means')];
+    const table = (fields, label) => `<table class="fields" aria-label="${h(label)}"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${fields.map(f => `<tr><th scope="row"><code>${h(f.path).replace(/\./g, '.<wbr>')}</code></th><td class="ty">${type(f)}</td><td class="nu"><span class="m">${cols[2]}: </span>${f.nullable ? L(l, 'sim', 'yes') : L(l, 'não', 'no')}</td><td class="me">${means(f)}</td></tr>`).join('')}</tbody></table>`;
+    const file = (e, root) => `<section class="fdoc" id="${id(e.name)}"><h3>${h(e.name)}</h3><p>${md(e.dict[l])}.</p>
+<p class="dl">${formats(e).map(x => `<a href="${root}v1/${e.file}.${x.toLowerCase()}">${e.name.includes('<') ? `${e.file}.${x.toLowerCase()}` : x}</a>`).join('')}</p>
+${table(e.fields, L(l, `Campos de ${e.name}`, `Fields of ${e.name}`))}
+${e.csvFields ? `<h4>${L(l, 'Colunas do CSV', 'Columns of the CSV')}</h4>${table(e.csvFields, L(l, `Colunas do CSV de ${e.name}`, `Columns of the CSV of ${e.name}`))}` : ''}<h4>${L(l, 'Exemplo', 'Example')}</h4>
+<p class="note">${e.cut ? L(l, `<code>${e.file}.json</code>, com um só item de cada lista de objetos.`, `<code>${e.file}.json</code>, with only one item of each list of objects.`) : e.list ? L(l, 'Um registro do arquivo.', 'One record of the file.') : L(l, 'O arquivo inteiro.', 'The whole file.')}</p>
+<pre class="rec" tabindex="0" role="region" aria-label="${h(L(l, `Exemplo de ${e.name}`, `Example of ${e.name}`))}">${h(JSON.stringify(e.example, null, 1))}</pre></section>`;
+    // Tested as they are on the page. The User-Agent: the server refuses the default one of Python (error 403).
+    const examples = [
+      ['curl', L(l, 'curl: baixar um arquivo', 'curl: download a file'), `curl -O ${ORIGIN}/v1/meta.json`],
+      ['python', L(l, 'Python (pandas): as frases de uma reunião', 'Python (pandas): the sentences of one meeting'), L(l,
+        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nfrases = pd.read_csv(url, storage_options={"User-Agent": "pandas"})\nreuniao = frases[frases["meeting"] == ${M}]\nprint(reuniao[["id", "text_pt"]])`,
+        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nsentences = pd.read_csv(url, storage_options={"User-Agent": "pandas"})\nmeeting = sentences[sentences["meeting"] == ${M}]\nprint(meeting[["id", "text_en"]])`)],
+      ['r', L(l, 'R (jsonlite): as últimas decisões', 'R (jsonlite): the latest decisions'), L(l,
+        `library(jsonlite)\n\nreunioes <- fromJSON("${ORIGIN}/v1/meetings.json")\ntail(reunioes[, c("meeting", "date", "decision", "selic_rate")])`,
+        `library(jsonlite)\n\nmeetings <- fromJSON("${ORIGIN}/v1/meetings.json")\ntail(meetings[, c("meeting", "date", "decision", "selic_rate")])`)]];
+    const inWhole = sentences.find(s => s.unit === 'paragraph' && units([s], 'pt').length > 1), S1 = byMeeting.get(M)[0].id, [st, p, s] = S1.split('-');
+    const desc = L(l, 'Documentação da API do Macrolexicon: os campos de cada arquivo, com tipos e exemplos tirados dos dados, identificadores, versões e acesso.', 'Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access.');
+    write(path, layout({
+      l, path, alt: PATH.docs(other(l)), section: 'data', title: L(l, 'Documentação da API | Macrolexicon', 'API documentation | Macrolexicon'), desc, scripts: ['assets/copy.js'],
+      body: root => `<div class="head wrap"><h1>${L(l, 'Documentação da API', 'API documentation')}</h1><p class="sum">${L(l, 'O que há em cada arquivo, campo por campo, com exemplos tirados dos dados.', 'What each file has, field by field, with examples taken from the data.')}</p>
+<nav class="years" aria-label="${L(l, 'Arquivos', 'Files')}">${api.entries.map(e => `<a href="#${id(e.name)}">${h(e.name)}</a>`).join('')}</nav></div>
+<section class="paper"><div class="wrap files"><h2>${L(l, 'Exemplos de uso', 'Usage examples')}</h2>
+${examples.map(([k, t, code]) => `<h3>${t}</h3>\n<pre id="ex-${k}" tabindex="0" role="region" aria-label="${h(t)}">${h(code)}</pre>\n<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="ex-${k}" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar exemplo', 'Copy example')}</button></div>`).join('\n')}
+<h2>${L(l, 'Arquivos', 'Files')}</h2>
+<p>${L(l, `Endereço de base: <code>${ORIGIN}/v1/</code>. Os textos estão em UTF-8. Um campo vazio é <code>null</code> no JSON e uma célula vazia no CSV; uma lista sem itens é <code>[]</code>, e não um campo vazio. No nome de um campo, o ponto separa os níveis e <code>[]</code> indica cada item de uma lista. A mesma descrição, em OpenAPI 3.1: <a href="${root}v1/openapi.json">openapi.json</a>.`,
+        `Base address: <code>${ORIGIN}/v1/</code>. Texts are in UTF-8. An empty field is <code>null</code> in the JSON and an empty cell in the CSV; a list with no items is <code>[]</code>, not an empty field. In a field name, the dot separates levels and <code>[]</code> stands for each item of a list. The same description, in OpenAPI 3.1: <a href="${root}v1/openapi.json">openapi.json</a>.`)}</p>
+${api.entries.map(e => file(e, root)).join('\n')}</div></section>
+${qa([
+  [L(l, 'Identificadores de frase', 'Sentence identifiers'),
+    P_(L(l, `Cada frase tem um endereço próprio, como <code>${S1}</code>: <code>${st}</code> é o comunicado (<i lang="en">statement</i>) da reunião ${M}, <code>${p}</code> é o parágrafo e <code>${s}</code> é a frase dentro dele. A contagem começa em 1 e segue o texto em português.`,
+      `Each sentence has its own address, such as <code>${S1}</code>: <code>${st}</code> is the statement of meeting ${M}, <code>${p}</code> is the paragraph and <code>${s}</code> is the sentence within it. Counting starts at 1 and follows the Portuguese text.`)),
+    P_(L(l, `Quando os dois idiomas dividem um parágrafo em números diferentes de frases, ele fica inteiro numa só entrada, com um só identificador (<code>unit</code> vale <code>paragraph</code>). Em <code>changes</code>, as frases desse parágrafo são contadas à parte, no campo <code>part</code>. Com sufixo, <code>${inWhole.id}/1</code> é a primeira frase do parágrafo <code>${inWhole.id}</code>. Essa forma abreviada aparece nas <a href="${REPO}/tree/main/docs/auditorias">auditorias do repositório</a>; nos arquivos da API, o identificador não leva sufixo.`,
+      `When the two languages divide a paragraph into different numbers of sentences, it is kept whole in a single entry, with a single identifier (<code>unit</code> is <code>paragraph</code>). In <code>changes</code>, the sentences of that paragraph are counted separately, in the field <code>part</code>. With a suffix, <code>${inWhole.id}/1</code> is the first sentence of paragraph <code>${inWhole.id}</code>. This short form appears in the <a href="${REPO}/tree/main/docs/auditorias">audits in the repository</a>; in the API files, the identifier has no suffix.`)),
+    P_(L(l, 'Um identificador publicado não muda. A exceção é a reunião que ainda espera a tradução oficial: até ela sair, os identificadores dessa reunião são provisórios, porque o inglês pode mudar a divisão das frases. Depois, ficam fixos.',
+      'A published identifier does not change. The exception is a meeting still awaiting its official translation: until it is out, the identifiers of that meeting are provisional, because the English may change how sentences are divided. After that, they are fixed.'))],
+  [L(l, 'Versões', 'Versions'),
+    P_(L(l, `A versão dos dados está em <code>version</code>, no <code>meta.json</code>. A atual é a ${release.version}. O último número (<i lang="en">patch</i>) sobe a cada reunião, com dados novos e correções. O do meio (<i lang="en">minor</i>) sobe quando há funcionalidades novas.`,
+      `The version of the data is in <code>version</code>, in <code>meta.json</code>. The current one is ${release.version}. The last number (patch) goes up at each meeting, with new data and corrections. The middle one (minor) goes up when there are new features.`)),
+    P_(L(l, `A API <code>/v1/</code> não terá mudanças que quebrem a compatibilidade: pode ganhar arquivos e campos, mas os que existem continuam. Um formato diferente terá um caminho novo. As mudanças de cada versão estão no <a href="${REPO}/blob/main/CHANGELOG.md">CHANGELOG</a>, em português.`,
+      `The <code>/v1/</code> API will have no breaking changes: it may gain files and fields, but the existing ones stay. A different format will have a new path. The changes in each version are in the <a href="${REPO}/blob/main/CHANGELOG.md" hreflang="pt-BR">CHANGELOG</a>, in Portuguese.`))],
+  [L(l, 'Atualização', 'Updates'),
+    P_(L(l, 'Os dados mudam depois de cada reunião do Copom, com o novo comunicado. A tradução oficial em inglês costuma sair depois. Até lá, a reunião entra só em português: <code>text_en_status</code> vale <code>pending</code>, <code>url_en</code> e <code>text_en</code> ficam vazios e a linha do tempo em inglês marca <code>pending_translation</code>.',
+      'The data change after each Copom meeting, with the new statement. The official English translation usually comes out later. Until then, the meeting is in Portuguese only: <code>text_en_status</code> is <code>pending</code>, <code>url_en</code> and <code>text_en</code> are empty and the English timeline says <code>pending_translation</code>.')),
+    P_(L(l, 'No <code>meta.json</code>, <code>awaiting_translation</code> lista as reuniões à espera da tradução, e <code>generated_on</code> traz a data em que os arquivos foram gerados.',
+      'In <code>meta.json</code>, <code>awaiting_translation</code> lists the meetings awaiting the translation, and <code>generated_on</code> gives the date the files were generated.'))],
+  [L(l, 'Acesso', 'Access'), P_(ACCESS[l]),
+    P_(L(l, 'Não há limite de uso declarado. O servidor recusa a identificação padrão do Python (erro 403): informe outro <code>User-Agent</code>, como no exemplo com pandas.',
+      'There is no stated usage limit. The server refuses Python’s default identification (error 403): send another <code>User-Agent</code>, as in the pandas example.'))],
+  [L(l, 'Licença', 'License'), P_(LICENSE[l])],
+  [L(l, 'Como citar', 'How to cite'), cite(l)]
 ])}`
     }));
   }
@@ -870,7 +935,7 @@ ${qa([
   // own: say() returns a text only if the English page has it, and the build stops if the page no longer does.
   // One change: the summary gives the month of the latest statement where the page says "today".
   function llms() {
-    const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'about'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
+    const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'docs', 'about'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
     const say = (k, ...xs) => { for (const x of xs) if (!textOf(html[k]).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
     const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
     // A page: its name in the menu and its own description.
@@ -907,6 +972,8 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 ## ${menu('data')}
 
 ${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
+${page('docs', say('docs', 'API documentation'))}
+${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
 ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
 
 ## ${say('data', 'License')}
@@ -920,7 +987,7 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
   }
 
   for (const l of LANGS) {
-    home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
+    home(l); searchPage(l); dataPage(l); docsPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
     feed(l);
@@ -950,7 +1017,7 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
   }
   // Sitemap with the language pairs: every page but the share cards and the 404s. lastmod is the generation date,
   // since every build rewrites every page.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], [PATH.docs('pt'), PATH.docs('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc><lastmod>${generated}</lastmod>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   // Cloudflare Pages headers: the API can be read from any site. Not a page, not in the sitemap.

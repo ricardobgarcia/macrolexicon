@@ -1,0 +1,1802 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Macrolexicon API",
+  "version": "1.0.0",
+  "summary": "Static files with the statements of the Copom, sentence by sentence.",
+  "description": "Independent project, not affiliated with the Banco Central do Brasil. The files are static, with no access key. The path /v1/ is the version of the format; the version above is that of the data.",
+  "contact": {
+   "name": "Macrolexicon",
+   "url": "https://macrolexicon.org",
+   "email": "contact@macrolexicon.org"
+  },
+  "license": {
+   "name": "Open Database License (ODbL) 1.0",
+   "identifier": "ODbL-1.0"
+  }
+ },
+ "externalDocs": {
+  "description": "Documentation, field by field",
+  "url": "https://macrolexicon.org/en/data/documentation/"
+ },
+ "servers": [
+  {
+   "url": "https://macrolexicon.org/v1"
+  }
+ ],
+ "security": [],
+ "paths": {
+  "/meetings.json": {
+   "get": {
+    "operationId": "getMeetingJson",
+    "summary": "Date, decision, Selic rate, score and link to the original",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Meeting"
+         }
+        },
+        "example": [
+         {
+          "meeting": 283,
+          "date": "2026-12-09",
+          "document": "statement",
+          "decision": "hold",
+          "selic_rate": 13.75,
+          "url_pt": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352",
+          "url_en": "https://www.bcb.gov.br/en/monetarypolicy/copomstatements/2699",
+          "text_en_status": "available",
+          "sentences": 18,
+          "votes_for": 7,
+          "votes_against": 0
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/meetings.csv": {
+   "get": {
+    "operationId": "getMeetingCsv",
+    "summary": "Date, decision, Selic rate, score and link to the original",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `meeting`, `date`, `document`, `decision`, `selic_rate`, `url_pt`, `url_en`, `text_en_status`, `sentences`, `votes_for`, `votes_against`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/votes.json": {
+   "get": {
+    "operationId": "getVoteJson",
+    "summary": "Each member’s vote at each meeting",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Vote"
+         }
+        },
+        "example": [
+         {
+          "meeting": 283,
+          "member": "Gabriel Muricca Galípolo",
+          "name_as_published": "Gabriel Muricca Galípolo",
+          "role": "chair",
+          "vote": "with_decision",
+          "selic_change_pp": 0
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/votes.csv": {
+   "get": {
+    "operationId": "getVoteCsv",
+    "summary": "Each member’s vote at each meeting",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `meeting`, `member`, `name_as_published`, `role`, `vote`, `selic_change_pp`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/sentences.json": {
+   "get": {
+    "operationId": "getSentenceJson",
+    "summary": "Every sentence, in Portuguese and English, with a fixed identifier",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Sentence"
+         }
+        },
+        "example": [
+         {
+          "id": "st283-p01-s01",
+          "meeting": 283,
+          "date": "2026-12-09",
+          "paragraph": 1,
+          "sentence": 1,
+          "unit": "sentence",
+          "text_pt": "O ambiente externo mantem-se adverso, em função do prolongamento dos conflitos armados no Oriente Médio, com impactos altistas sobre o preço do petróleo e derivados, e da política monetária mais restritiva nas economias avançadas.",
+          "text_en": "The global environment remains adverse due to the persistence of the armed conflicts in the Middle East, with upward pressure on oil and its derived products' prices, as well as the tighter monetary policy in advanced economies."
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/sentences.csv": {
+   "get": {
+    "operationId": "getSentenceCsv",
+    "summary": "Every sentence, in Portuguese and English, with a fixed identifier",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `id`, `meeting`, `date`, `paragraph`, `sentence`, `unit`, `text_pt`, `text_en`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/terms/index.json": {
+   "get": {
+    "operationId": "getTermIndexEntryJson",
+    "summary": "Index of the entries; the timeline of each one is in `terms/<slug>.json` and `terms/<slug>.csv`",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/TermIndexEntry"
+         }
+        },
+        "example": [
+         {
+          "slug": "vigilant",
+          "name_pt": "vigilante",
+          "name_en": "vigilant",
+          "related": [
+           "serenity",
+           "caution"
+          ],
+          "file": "terms/vigilant.json"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/terms/{slug}.json": {
+   "get": {
+    "operationId": "getTermJson",
+    "summary": "Timeline of one entry, in each language, one file per entry",
+    "description": "In the example, each list of objects is cut to one item.",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "description": "Identifier of the entry, used in the file names in `terms/`.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "caution"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Term"
+        },
+        "example": {
+         "slug": "caution",
+         "name_pt": "cautela",
+         "name_en": "caution",
+         "related": [
+          "serenity",
+          "vigilant"
+         ],
+         "changed_only_in_translation": [],
+         "changed_only_in_original": [],
+         "timeline_pt": {
+          "points": [
+           {
+            "meeting": 283,
+            "date": "2026-12-09",
+            "state": "same",
+            "wordings": [
+             "Tal cenário exige cautela por parte de países emergentes",
+             "reforçando a postura de cautela em cenário de maior incerteza",
+             "cautela na sua condução"
+            ],
+            "occurrences": [
+             {
+              "sentence_id": "st283-p01-s02",
+              "start": 18,
+              "end": 25,
+              "before": "Tal cenário exige",
+              "match": "cautela",
+              "after": "por parte de países emergentes"
+             }
+            ]
+           }
+          ],
+          "wordings": [
+           {
+            "text": "reforçando a postura de cautela em cenário de maior incerteza",
+            "meetings": [
+             272,
+             273,
+             274,
+             275,
+             276,
+             277,
+             278,
+             279,
+             280,
+             281,
+             282,
+             283
+            ]
+           }
+          ]
+         },
+         "timeline_en": {
+          "points": [
+           {
+            "meeting": 283,
+            "date": "2026-12-09",
+            "state": "same",
+            "wordings": [
+             "This scenario requires caution from emerging market economies",
+             "reinforcing its cautious stance in a scenario",
+             "cautiousness in its conduct"
+            ],
+            "occurrences": [
+             {
+              "sentence_id": "st283-p01-s02",
+              "start": 23,
+              "end": 30,
+              "before": "This scenario requires",
+              "match": "caution",
+              "after": "from emerging market economies"
+             }
+            ]
+           }
+          ],
+          "wordings": [
+           {
+            "text": "reinforcing its cautious stance in a scenario",
+            "meetings": [
+             273,
+             274,
+             275,
+             276,
+             277,
+             278,
+             279,
+             280,
+             281,
+             282,
+             283
+            ]
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such file."
+     }
+    }
+   }
+  },
+  "/terms/{slug}.csv": {
+   "get": {
+    "operationId": "getTermCsv",
+    "summary": "Timeline of one entry, in each language, one file per entry",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `meeting` (Number of the Copom meeting); `date` (Date of the statement); `selic_rate` (Selic rate decided at the meeting, in % a year); `state_pt` (Status of the expression in the Portuguese statement, with the values of `state`); `wordings_pt` (Wordings in Portuguese, separated by ` | `. Empty if the expression does not appear); `state_en` (The same, in the English text); `wordings_en` (Wordings in English, separated by ` | `. Empty if the expression does not appear); `sentence_ids` (Identifiers of the sentences with the expression, separated by spaces. Empty if it does not appear); `url_pt` (Address of the original statement, in Portuguese, at the Banco Central); `url_en` (Address of the official English translation. Empty until it is out).",
+    "parameters": [
+     {
+      "name": "slug",
+      "in": "path",
+      "required": true,
+      "description": "Identifier of the entry, used in the file names in `terms/`.",
+      "schema": {
+       "type": "string"
+      },
+      "example": "caution"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such file."
+     }
+    }
+   }
+  },
+  "/changes/{meeting}.json": {
+   "get": {
+    "operationId": "getChangesJson",
+    "summary": "Each statement compared with the previous one, sentence by sentence, one file per meeting",
+    "description": "In the example, each list of objects is cut to one item.",
+    "parameters": [
+     {
+      "name": "meeting",
+      "in": "path",
+      "required": true,
+      "description": "Number of the Copom meeting.",
+      "schema": {
+       "type": "integer"
+      },
+      "example": 283
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Changes"
+        },
+        "example": {
+         "meeting": 283,
+         "date": "2026-12-09",
+         "previous_meeting": 282,
+         "previous_date": "2026-11-04",
+         "language": "pt",
+         "similarity": "dice_words",
+         "threshold": 0.5,
+         "restructured": false,
+         "counts": {
+          "sentences": 18,
+          "previous_sentences": 18,
+          "same": 12,
+          "changed": 6,
+          "new": 0,
+          "removed": 0
+         },
+         "pairs": [
+          {
+           "status": "changed",
+           "sentence_id": "st283-p01-s01",
+           "part": null,
+           "previous_sentence_id": "st282-p01-s01",
+           "previous_part": null,
+           "similarity": 0.928,
+           "text_en_changed": true
+          }
+         ]
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such file."
+     }
+    }
+   }
+  },
+  "/context.json": {
+   "get": {
+    "operationId": "getIndicatorJson",
+    "summary": "IPCA inflation and unemployment known at each meeting, with date and source (IBGE)",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Indicator"
+         }
+        },
+        "example": [
+         {
+          "meeting": 283,
+          "indicator": "ipca_12m",
+          "value": 4.63,
+          "unit": "percent",
+          "reference_period": "2026-10",
+          "published_on": "2026-11-12",
+          "source_url": "https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/48568-ipca-fica-em-0-14-em-outubro.html",
+          "value_source_url": "https://servicodados.ibge.gov.br/api/v3/agregados/1737/periodos/202610/variaveis/2265?localidades=N1[all]"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/context.csv": {
+   "get": {
+    "operationId": "getIndicatorCsv",
+    "summary": "IPCA inflation and unemployment known at each meeting, with date and source (IBGE)",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `meeting`, `indicator`, `value`, `unit`, `reference_period`, `published_on`, `source_url`, `value_source_url`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/glossary.json": {
+   "get": {
+    "operationId": "getGlossaryTermJson",
+    "summary": "Glossary definitions and sources. `other_forms_pt` lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/GlossaryTerm"
+         }
+        },
+        "example": [
+         {
+          "term_pt": "taxa Selic",
+          "term_en": "Selic rate",
+          "slug": null,
+          "search_pt": "taxa Selic",
+          "search_en": "Selic rate",
+          "definition_pt": "A taxa básica de juros da economia. É o instrumento que o Copom usa para levar a inflação à meta.",
+          "definition_en": "The economy’s base interest rate. It is the tool the Copom uses to bring inflation to target.",
+          "source_title": "Banco Central, apresentação ao Senado, abr. 2023",
+          "source_url": "https://www.bcb.gov.br/conteudo/home-ptbr/TextosApresentacoes/CAE_25.4.23.pdf",
+          "example_sentence": null,
+          "other_forms_pt": "taxa básica de juros"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/glossary.csv": {
+   "get": {
+    "operationId": "getGlossaryTermCsv",
+    "summary": "Glossary definitions and sources. `other_forms_pt` lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `term_pt`, `term_en`, `slug`, `search_pt`, `search_en`, `definition_pt`, `definition_en`, `source_title`, `source_url`, `example_sentence`, `other_forms_pt`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/annexes.json": {
+   "get": {
+    "operationId": "getAnnexJson",
+    "summary": "Statement tables and notes, outside search and sentence counts",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Annex"
+         }
+        },
+        "example": [
+         {
+          "id": "an283-table-1",
+          "meeting": 283,
+          "date": "2026-12-09",
+          "type": "table",
+          "order": 1,
+          "caption_pt": [
+           "Tabela 1",
+           "Projeções de inflação no cenário de referência",
+           "Variação do IPCA acumulada em quatro trimestres (%)"
+          ],
+          "caption_en": [
+           "Table 1",
+           "Inflation projections in the reference scenario",
+           "Year-over-year IPCA change (%)"
+          ],
+          "text_pt": "Índice de preços | 2026 | 2027 | 2º tri 2028\nIPCA | 5,5 | 5,1 | 3,6\nIPCA livres | 5,7 | 5,2 | 3,4\nIPCA administrados | 4,8 | 4,9 | 4,0",
+          "text_en": "Price Index | 2026 | 2027 | 2nd quarter 2028\nIPCA | 5.5 | 5.1 | 3.6\nIPCA market prices | 5.7 | 5.2 | 3.4\nIPCA administered prices | 4.8 | 4.9 | 4.0",
+          "rows_pt": [
+           [
+            "Índice de preços",
+            "2026",
+            "2027",
+            "2º tri 2028"
+           ],
+           [
+            "IPCA",
+            "5,5",
+            "5,1",
+            "3,6"
+           ],
+           [
+            "IPCA livres",
+            "5,7",
+            "5,2",
+            "3,4"
+           ],
+           [
+            "IPCA administrados",
+            "4,8",
+            "4,9",
+            "4,0"
+           ]
+          ],
+          "rows_en": [
+           [
+            "Price Index",
+            "2026",
+            "2027",
+            "2nd quarter 2028"
+           ],
+           [
+            "IPCA",
+            "5.5",
+            "5.1",
+            "3.6"
+           ],
+           [
+            "IPCA market prices",
+            "5.7",
+            "5.2",
+            "3.4"
+           ],
+           [
+            "IPCA administered prices",
+            "4.8",
+            "4.9",
+            "4.0"
+           ]
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/annexes.csv": {
+   "get": {
+    "operationId": "getAnnexCsv",
+    "summary": "Statement tables and notes, outside search and sentence counts",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `id`, `meeting`, `date`, `type`, `caption_pt`, `caption_en`, `text_pt`, `text_en`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/notes.json": {
+   "get": {
+    "operationId": "getNoteJson",
+    "summary": "Macrolexicon notes on an entry",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Note"
+         }
+        },
+        "example": [
+         {
+          "slug": "caution",
+          "from": 271,
+          "to": 271,
+          "note_pt": "Em junho de 2025, a palavra aparece só no trecho sobre o cenário externo, dirigida aos países emergentes.",
+          "note_en": "In June 2025, the word appears only in the passage on the external scenario, addressed to emerging economies."
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/notes.csv": {
+   "get": {
+    "operationId": "getNoteCsv",
+    "summary": "Macrolexicon notes on an entry",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `slug`, `from`, `to`, `note_pt`, `note_en`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reviewed.json": {
+   "get": {
+    "operationId": "getReviewedChangeJson",
+    "summary": "One-language changes, checked against the original",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/ReviewedChange"
+         }
+        },
+        "example": [
+         {
+          "term": "deanchoring",
+          "meeting": 264,
+          "status": "rejected"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reviewed.csv": {
+   "get": {
+    "operationId": "getReviewedChangeCsv",
+    "summary": "One-language changes, checked against the original",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `term`, `meeting`, `status`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/meta.json": {
+   "get": {
+    "operationId": "getMetaJson",
+    "summary": "Update date, coverage and license",
+    "description": "The example is the whole file.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Meta"
+        },
+        "example": {
+         "version": "1.0.0",
+         "status": "stable",
+         "doi": "10.5281/zenodo.25508467",
+         "generated_on": "2026-12-21",
+         "documents": 84,
+         "awaiting_translation": [],
+         "sentences": 1952,
+         "first_meeting": 200,
+         "last_meeting": 283,
+         "languages": [
+          "pt",
+          "en"
+         ],
+         "authoritative_language": "pt",
+         "data_license": "ODbL-1.0",
+         "text_source": "Banco Central do Brasil",
+         "indicator_source": "IBGE",
+         "notice_pt": "Projeto independente, sem vínculo com o Banco Central do Brasil.",
+         "notice_en": "Independent project, not affiliated with the Banco Central do Brasil."
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Annex": {
+    "description": "Statement tables and notes, outside search and sentence counts.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Identifier of the item: meeting, type and number."
+     },
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the statement."
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "table",
+       "note",
+       "translation_note",
+       "other"
+      ],
+      "description": "Type of item. `table`: table; `note`: note; `translation_note`: note on the translation; `other`: other text."
+     },
+     "order": {
+      "type": "integer",
+      "description": "Order of the item in the statement, after the voters."
+     },
+     "caption_pt": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "description": "Title in Portuguese, one line per list item. Empty if there is none."
+     },
+     "caption_en": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "string"
+      },
+      "description": "Title in English, one line per list item. Empty if there is none."
+     },
+     "text_pt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Text in Portuguese. For a table, one line per row, with cells separated by ` | `. Empty if the item exists only in English."
+     },
+     "text_en": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Text in English, in the same format. Empty if the item exists only in Portuguese or the translation is not out."
+     },
+     "rows_pt": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "description": "Table in Portuguese, row by row, cell by cell. Empty if the item is not a table."
+     },
+     "rows_en": {
+      "type": [
+       "array",
+       "null"
+      ],
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "description": "Table in English, row by row, cell by cell. Empty if the item is not a table."
+     }
+    },
+    "required": [
+     "id",
+     "meeting",
+     "date",
+     "type",
+     "order",
+     "caption_pt",
+     "caption_en",
+     "text_pt",
+     "text_en",
+     "rows_pt",
+     "rows_en"
+    ]
+   },
+   "Changes": {
+    "description": "Each statement compared with the previous one, sentence by sentence, one file per meeting.",
+    "type": "object",
+    "properties": {
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the statement."
+     },
+     "previous_meeting": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Number of the previous meeting. Empty in the first one in this database."
+     },
+     "previous_date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date",
+      "description": "Date of the previous statement. Empty in the first meeting in this database."
+     },
+     "language": {
+      "type": "string",
+      "enum": [
+       "pt"
+      ],
+      "description": "Language in which the comparison is made. It also applies to the English. `pt`: Portuguese."
+     },
+     "similarity": {
+      "type": "string",
+      "enum": [
+       "dice_words"
+      ],
+      "description": "Similarity measure used. `dice_words`: Dice coefficient on the words, ignoring accents and case."
+     },
+     "threshold": {
+      "type": "number",
+      "description": "Lowest similarity for two sentences to be paired."
+     },
+     "restructured": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "True if more than half of the sentences are new, or more than half of the previous ones were removed. Empty in the first meeting in this database."
+     },
+     "counts": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "sentences": {
+        "type": "integer",
+        "description": "Sentences in the statement."
+       },
+       "previous_sentences": {
+        "type": "integer",
+        "description": "Sentences in the previous statement."
+       },
+       "same": {
+        "type": "integer",
+        "description": "Sentences that are the same."
+       },
+       "changed": {
+        "type": "integer",
+        "description": "Sentences that changed."
+       },
+       "new": {
+        "type": "integer",
+        "description": "New sentences."
+       },
+       "removed": {
+        "type": "integer",
+        "description": "Sentences removed from the previous statement."
+       }
+      },
+      "required": [
+       "sentences",
+       "previous_sentences",
+       "same",
+       "changed",
+       "new",
+       "removed"
+      ],
+      "description": "Sentence counts. Empty in the first meeting in this database. The sentences of a paragraph kept whole are counted one by one."
+     },
+     "pairs": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "status": {
+         "type": "string",
+         "enum": [
+          "same",
+          "changed",
+          "new",
+          "removed"
+         ],
+         "description": "Result of the comparison. `same`: the previous one has the same text, anywhere; `changed`: has a match in the previous one; `new`: has no match; `removed`: was only in the previous one."
+        },
+        "sentence_id": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Identifier of the sentence. Empty for removed ones."
+        },
+        "part": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "Number of the sentence within a paragraph kept whole. Empty otherwise."
+        },
+        "previous_sentence_id": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Identifier of the previous sentence. Empty for new ones."
+        },
+        "previous_part": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "description": "The same as `part`, for the previous sentence."
+        },
+        "similarity": {
+         "type": [
+          "number",
+          "null"
+         ],
+         "description": "Similarity of the two sentences, from `threshold` to 1. Empty for new and removed ones."
+        },
+        "text_en_changed": {
+         "type": [
+          "boolean",
+          "null"
+         ],
+         "description": "Whether the English text of the same sentence changed too. Empty where it cannot be told."
+        }
+       },
+       "required": [
+        "status",
+        "sentence_id",
+        "part",
+        "previous_sentence_id",
+        "previous_part",
+        "similarity",
+        "text_en_changed"
+       ]
+      },
+      "description": "One row per sentence of the statement, in text order, then the removed ones. An empty list in the first meeting in this database."
+     }
+    },
+    "required": [
+     "meeting",
+     "date",
+     "previous_meeting",
+     "previous_date",
+     "language",
+     "similarity",
+     "threshold",
+     "restructured",
+     "counts",
+     "pairs"
+    ]
+   },
+   "GlossaryTerm": {
+    "description": "Glossary definitions and sources. `other_forms_pt` lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own.",
+    "type": "object",
+    "properties": {
+     "term_pt": {
+      "type": "string",
+      "description": "Term in Portuguese."
+     },
+     "term_en": {
+      "type": "string",
+      "description": "Term in the official English translation."
+     },
+     "slug": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Entry of the term. Empty if it is not a tracked expression."
+     },
+     "search_pt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Search that counts the term in Portuguese. Empty if it is an entry."
+     },
+     "search_en": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Search that counts the term in English. Empty if it is an entry."
+     },
+     "definition_pt": {
+      "type": "string",
+      "description": "Definition in Portuguese."
+     },
+     "definition_en": {
+      "type": "string",
+      "description": "Definition in English."
+     },
+     "source_title": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Source of the definition. Empty if there is none."
+     },
+     "source_url": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Address of the source. Empty if there is none."
+     },
+     "example_sentence": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Identifier of the sentence used as example. Empty when the example is the most recent sentence with the term."
+     },
+     "other_forms_pt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Other wordings used by the Copom, separated by semicolons. Empty if there are none."
+     }
+    },
+    "required": [
+     "term_pt",
+     "term_en",
+     "slug",
+     "search_pt",
+     "search_en",
+     "definition_pt",
+     "definition_en",
+     "source_title",
+     "source_url",
+     "example_sentence",
+     "other_forms_pt"
+    ]
+   },
+   "Indicator": {
+    "description": "IPCA inflation and unemployment known at each meeting, with date and source (IBGE).",
+    "type": "object",
+    "properties": {
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "indicator": {
+      "type": "string",
+      "enum": [
+       "ipca_12m",
+       "unemployment_3m"
+      ],
+      "description": "Indicator. `ipca_12m`: 12-month IPCA inflation; `unemployment_3m`: unemployment rate over the rolling quarter (PNAD Contínua)."
+     },
+     "value": {
+      "type": "number",
+      "description": "Value known on the day of the meeting."
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "percent"
+      ],
+      "description": "Unit of the value. `percent`: percent."
+     },
+     "reference_period": {
+      "type": "string",
+      "description": "Reference month (YYYY-MM). For unemployment, the last month of the quarter."
+     },
+     "published_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date IBGE released the figure, never after the meeting."
+     },
+     "source_url": {
+      "type": "string",
+      "description": "IBGE release that gives the date."
+     },
+     "value_source_url": {
+      "type": "string",
+      "description": "Where the figure comes from."
+     }
+    },
+    "required": [
+     "meeting",
+     "indicator",
+     "value",
+     "unit",
+     "reference_period",
+     "published_on",
+     "source_url",
+     "value_source_url"
+    ]
+   },
+   "Meeting": {
+    "description": "Date, decision, Selic rate, score and link to the original.",
+    "type": "object",
+    "properties": {
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the statement."
+     },
+     "document": {
+      "type": "string",
+      "enum": [
+       "statement"
+      ],
+      "description": "Type of document. `statement`: statement."
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "hold",
+       "cut",
+       "raise"
+      ],
+      "description": "Decision on the Selic rate. `hold`: held; `cut`: cut; `raise`: raised."
+     },
+     "selic_rate": {
+      "type": "number",
+      "description": "Selic rate decided at the meeting, in % a year."
+     },
+     "url_pt": {
+      "type": "string",
+      "description": "Address of the original statement, in Portuguese, at the Banco Central."
+     },
+     "url_en": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Address of the official English translation. Empty until it is out."
+     },
+     "text_en_status": {
+      "type": "string",
+      "enum": [
+       "available",
+       "pending"
+      ],
+      "description": "Status of the English text. `available`: published; `pending`: awaiting the official translation."
+     },
+     "sentences": {
+      "type": "integer",
+      "description": "How many entries the meeting has in `sentences`. A paragraph kept whole counts as one."
+     },
+     "votes_for": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Votes with the decision. Empty if there is no data."
+     },
+     "votes_against": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Votes for another decision. Empty if there is no data."
+     }
+    },
+    "required": [
+     "meeting",
+     "date",
+     "document",
+     "decision",
+     "selic_rate",
+     "url_pt",
+     "url_en",
+     "text_en_status",
+     "sentences",
+     "votes_for",
+     "votes_against"
+    ]
+   },
+   "Meta": {
+    "description": "Update date, coverage and license.",
+    "type": "object",
+    "properties": {
+     "version": {
+      "type": "string",
+      "description": "Version of the data. It is not that of the format, which is in the `/v1/` path."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "stable"
+      ],
+      "description": "Status of the version. `stable`: stable."
+     },
+     "doi": {
+      "type": "string",
+      "description": "General DOI on Zenodo, which always points to the latest version."
+     },
+     "generated_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the files were generated, in Brasília time."
+     },
+     "documents": {
+      "type": "integer",
+      "description": "How many statements the database has."
+     },
+     "awaiting_translation": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Meetings awaiting the official translation. An empty list when all have English."
+     },
+     "sentences": {
+      "type": "integer",
+      "description": "How many entries `sentences` has."
+     },
+     "first_meeting": {
+      "type": "integer",
+      "description": "First meeting in the database."
+     },
+     "last_meeting": {
+      "type": "integer",
+      "description": "Last meeting in the database."
+     },
+     "languages": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Languages of the texts."
+     },
+     "authoritative_language": {
+      "type": "string",
+      "enum": [
+       "pt"
+      ],
+      "description": "Language that prevails where they differ. `pt`: Portuguese."
+     },
+     "data_license": {
+      "type": "string",
+      "description": "License of the data, as an SPDX code."
+     },
+     "text_source": {
+      "type": "string",
+      "description": "Source of the statements."
+     },
+     "indicator_source": {
+      "type": "string",
+      "description": "Source of inflation and unemployment."
+     },
+     "notice_pt": {
+      "type": "string",
+      "description": "Independence notice, in Portuguese."
+     },
+     "notice_en": {
+      "type": "string",
+      "description": "Independence notice, in English."
+     }
+    },
+    "required": [
+     "version",
+     "status",
+     "doi",
+     "generated_on",
+     "documents",
+     "awaiting_translation",
+     "sentences",
+     "first_meeting",
+     "last_meeting",
+     "languages",
+     "authoritative_language",
+     "data_license",
+     "text_source",
+     "indicator_source",
+     "notice_pt",
+     "notice_en"
+    ]
+   },
+   "Note": {
+    "description": "Macrolexicon notes on an entry.",
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "Entry the note is about."
+     },
+     "from": {
+      "type": "integer",
+      "description": "First meeting the note refers to."
+     },
+     "to": {
+      "type": "integer",
+      "description": "Last meeting the note refers to."
+     },
+     "note_pt": {
+      "type": "string",
+      "description": "Note in Portuguese."
+     },
+     "note_en": {
+      "type": "string",
+      "description": "Note in English."
+     }
+    },
+    "required": [
+     "slug",
+     "from",
+     "to",
+     "note_pt",
+     "note_en"
+    ]
+   },
+   "ReviewedChange": {
+    "description": "One-language changes, checked against the original.",
+    "type": "object",
+    "properties": {
+     "term": {
+      "type": "string",
+      "description": "Entry, by `slug`."
+     },
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "approved",
+       "rejected"
+      ],
+      "description": "Result of the review. `approved`: confirmed and shown on the site; `rejected`: discarded."
+     }
+    },
+    "required": [
+     "term",
+     "meeting",
+     "status"
+    ]
+   },
+   "Sentence": {
+    "description": "Every sentence, in Portuguese and English, with a fixed identifier.",
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "Identifier of the sentence: meeting, paragraph and sentence."
+     },
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the statement."
+     },
+     "paragraph": {
+      "type": "integer",
+      "description": "Number of the paragraph in the Portuguese text."
+     },
+     "sentence": {
+      "type": "integer",
+      "description": "Number of the sentence within the paragraph."
+     },
+     "unit": {
+      "type": "string",
+      "enum": [
+       "sentence",
+       "paragraph"
+      ],
+      "description": "What the entry holds. `sentence`: one sentence; `paragraph`: a whole paragraph, because the two languages divide it into different numbers of sentences."
+     },
+     "text_pt": {
+      "type": "string",
+      "description": "Original text in Portuguese, uncorrected."
+     },
+     "text_en": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Official English translation, uncorrected. Empty until it is out."
+     }
+    },
+    "required": [
+     "id",
+     "meeting",
+     "date",
+     "paragraph",
+     "sentence",
+     "unit",
+     "text_pt",
+     "text_en"
+    ]
+   },
+   "Term": {
+    "description": "Timeline of one entry, in each language, one file per entry.",
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "Identifier of the entry, used in the file names in `terms/`."
+     },
+     "name_pt": {
+      "type": "string",
+      "description": "Name of the entry in Portuguese."
+     },
+     "name_en": {
+      "type": "string",
+      "description": "Name of the entry in English."
+     },
+     "related": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Related entries, by `slug`."
+     },
+     "changed_only_in_translation": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Meetings where the wording changed only in the translation, after being checked against the original."
+     },
+     "changed_only_in_original": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Meetings where the wording changed only in the Portuguese, after being checked against the original."
+     },
+     "timeline_pt": {
+      "$ref": "#/components/schemas/Timeline",
+      "description": "Timeline in the Portuguese original."
+     },
+     "timeline_en": {
+      "$ref": "#/components/schemas/Timeline",
+      "description": "Timeline in the official translation, with the same fields as `timeline_pt`. An occurrence counts only if the aligned Portuguese sentence has the expression too."
+     }
+    },
+    "required": [
+     "slug",
+     "name_pt",
+     "name_en",
+     "related",
+     "changed_only_in_translation",
+     "changed_only_in_original",
+     "timeline_pt",
+     "timeline_en"
+    ]
+   },
+   "TermIndexEntry": {
+    "description": "Index of the entries; the timeline of each one is in `terms/<slug>.json` and `terms/<slug>.csv`.",
+    "type": "object",
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "Identifier of the entry, used in the file names in `terms/`."
+     },
+     "name_pt": {
+      "type": "string",
+      "description": "Name of the entry in Portuguese."
+     },
+     "name_en": {
+      "type": "string",
+      "description": "Name of the entry in English."
+     },
+     "related": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Related entries, by `slug`."
+     },
+     "file": {
+      "type": "string",
+      "description": "Path of the entry’s file, from `/v1/`."
+     }
+    },
+    "required": [
+     "slug",
+     "name_pt",
+     "name_en",
+     "related",
+     "file"
+    ]
+   },
+   "Timeline": {
+    "type": "object",
+    "properties": {
+     "points": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "meeting": {
+         "type": "integer",
+         "description": "Number of the Copom meeting."
+        },
+        "date": {
+         "type": "string",
+         "format": "date",
+         "description": "Date of the statement."
+        },
+        "state": {
+         "type": "string",
+         "enum": [
+          "series_start",
+          "not_yet",
+          "entered",
+          "same",
+          "changed",
+          "left",
+          "absent",
+          "returned",
+          "pending_translation"
+         ],
+         "description": "Status of the expression in that statement. `series_start`: in the first statement in this database; `not_yet`: has not appeared yet; `entered`: appears for the first time; `same`: same wording as in the previous statement; `changed`: the wording changed; `left`: was in the previous statement and is not in this one; `absent`: still out of the text; `returned`: came back after having left; `pending_translation`: awaiting the official translation, in English only."
+        },
+        "wordings": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Wordings in that statement, without repeats."
+        },
+        "occurrences": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "properties": {
+           "sentence_id": {
+            "type": "string",
+            "description": "Identifier of the sentence, as in `sentences`."
+           },
+           "start": {
+            "type": "integer",
+            "description": "Position of the expression’s first character in the sentence text, from 0."
+           },
+           "end": {
+            "type": "integer",
+            "description": "Position just after the expression’s last character."
+           },
+           "before": {
+            "type": "string",
+            "description": "Up to four words before the expression, part of the wording."
+           },
+           "match": {
+            "type": "string",
+            "description": "The expression, as it is in the text."
+           },
+           "after": {
+            "type": "string",
+            "description": "Up to five words after the expression, part of the wording."
+           }
+          },
+          "required": [
+           "sentence_id",
+           "start",
+           "end",
+           "before",
+           "match",
+           "after"
+          ]
+         },
+         "description": "Each time the expression appears in that statement."
+        }
+       },
+       "required": [
+        "meeting",
+        "date",
+        "state",
+        "wordings",
+        "occurrences"
+       ]
+      },
+      "description": "One item per meeting, oldest first."
+     },
+     "wordings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "text": {
+         "type": "string",
+         "description": "The wording, as it is the first time."
+        },
+        "meetings": {
+         "type": "array",
+         "items": {
+          "type": "integer"
+         },
+         "description": "Meetings where it appears."
+        }
+       },
+       "required": [
+        "text",
+        "meetings"
+       ]
+      },
+      "description": "All the wordings, in the order they appeared."
+     }
+    },
+    "required": [
+     "points",
+     "wordings"
+    ]
+   },
+   "Vote": {
+    "description": "Each member’s vote at each meeting.",
+    "type": "object",
+    "properties": {
+     "meeting": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "member": {
+      "type": "string",
+      "description": "Name of the member, in one form for all meetings."
+     },
+     "name_as_published": {
+      "type": "string",
+      "description": "Name as the Banco Central wrote it in that statement."
+     },
+     "role": {
+      "type": "string",
+      "enum": [
+       "chair",
+       "member"
+      ],
+      "description": "Role in the Committee. `chair`: chair; `member`: other members."
+     },
+     "vote": {
+      "type": "string",
+      "enum": [
+       "with_decision",
+       "other"
+      ],
+      "description": "Whether the vote was for the decision taken. `with_decision`: with the decision; `other`: for another decision."
+     },
+     "selic_change_pp": {
+      "type": "number",
+      "description": "Change in the Selic rate the member proposed, in percentage points. Zero is to hold."
+     }
+    },
+    "required": [
+     "meeting",
+     "member",
+     "name_as_published",
+     "role",
+     "vote",
+     "selic_change_pp"
+    ]
+   }
+  }
+ }
+}

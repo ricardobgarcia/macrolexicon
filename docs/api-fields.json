@@ -1,0 +1,846 @@
+{
+ "about": "Dictionary of the files in /v1/, read by api.mjs. Only what cannot be read from the data is written here: what each file and field means (pt, en; `code` between backticks). Types, formats and whether a field can be empty come from the data. nullable: true = never empty today, but it can be (a meeting awaiting its translation). values: the closed list of values. items: type of the items of a list that may be empty in every file. same_as: same fields as the other one, documented once. schema: name in openapi.json. csv_fields: columns of a CSV that differs from the JSON. The build stops if a field is missing here or no longer exists.",
+ "files": {
+  "meetings": {
+   "pt": "Data, decisão, Selic, placar e ligação para o original",
+   "en": "Date, decision, Selic rate, score and link to the original",
+   "schema": "Meeting",
+   "fields": {
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "document": {
+     "pt": "Tipo de documento.",
+     "en": "Type of document.",
+     "values": {
+      "statement": {
+       "pt": "comunicado",
+       "en": "statement"
+      }
+     }
+    },
+    "decision": {
+     "pt": "Decisão sobre a Selic.",
+     "en": "Decision on the Selic rate.",
+     "values": {
+      "hold": {
+       "pt": "mantida",
+       "en": "held"
+      },
+      "cut": {
+       "pt": "reduzida",
+       "en": "cut"
+      },
+      "raise": {
+       "pt": "elevada",
+       "en": "raised"
+      }
+     }
+    },
+    "selic_rate": {
+     "pt": "Selic decidida na reunião, em % ao ano.",
+     "en": "Selic rate decided at the meeting, in % a year."
+    },
+    "url_pt": {
+     "pt": "Endereço do comunicado original, em português, no Banco Central.",
+     "en": "Address of the original statement, in Portuguese, at the Banco Central."
+    },
+    "url_en": {
+     "pt": "Endereço da tradução oficial em inglês. Vazio enquanto ela não sai.",
+     "en": "Address of the official English translation. Empty until it is out.",
+     "nullable": true
+    },
+    "text_en_status": {
+     "pt": "Situação do texto em inglês.",
+     "en": "Status of the English text.",
+     "values": {
+      "available": {
+       "pt": "publicado",
+       "en": "published"
+      },
+      "pending": {
+       "pt": "à espera da tradução oficial",
+       "en": "awaiting the official translation"
+      }
+     }
+    },
+    "sentences": {
+     "pt": "Quantas entradas a reunião tem em `sentences`. Um parágrafo mantido inteiro conta como uma.",
+     "en": "How many entries the meeting has in `sentences`. A paragraph kept whole counts as one."
+    },
+    "votes_for": {
+     "pt": "Votos com a decisão. Vazio se não houver dado.",
+     "en": "Votes with the decision. Empty if there is no data.",
+     "nullable": true
+    },
+    "votes_against": {
+     "pt": "Votos por outra decisão. Vazio se não houver dado.",
+     "en": "Votes for another decision. Empty if there is no data.",
+     "nullable": true
+    }
+   }
+  },
+  "votes": {
+   "pt": "Voto de cada membro em cada reunião",
+   "en": "Each member’s vote at each meeting",
+   "schema": "Vote",
+   "fields": {
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "member": {
+     "pt": "Nome do membro, numa só forma em todas as reuniões.",
+     "en": "Name of the member, in one form for all meetings."
+    },
+    "name_as_published": {
+     "pt": "Nome como o Banco Central o escreveu nesse comunicado.",
+     "en": "Name as the Banco Central wrote it in that statement."
+    },
+    "role": {
+     "pt": "Função no Comitê.",
+     "en": "Role in the Committee.",
+     "values": {
+      "chair": {
+       "pt": "presidente",
+       "en": "chair"
+      },
+      "member": {
+       "pt": "demais membros",
+       "en": "other members"
+      }
+     }
+    },
+    "vote": {
+     "pt": "Se o voto foi pela decisão tomada.",
+     "en": "Whether the vote was for the decision taken.",
+     "values": {
+      "with_decision": {
+       "pt": "com a decisão",
+       "en": "with the decision"
+      },
+      "other": {
+       "pt": "por outra decisão",
+       "en": "for another decision"
+      }
+     }
+    },
+    "selic_change_pp": {
+     "pt": "Variação da Selic que o membro propôs, em pontos percentuais. Zero é manter.",
+     "en": "Change in the Selic rate the member proposed, in percentage points. Zero is to hold."
+    }
+   }
+  },
+  "sentences": {
+   "pt": "Todas as frases, em português e inglês, com identificador fixo",
+   "en": "Every sentence, in Portuguese and English, with a fixed identifier",
+   "schema": "Sentence",
+   "fields": {
+    "id": {
+     "pt": "Identificador da frase: reunião, parágrafo e frase.",
+     "en": "Identifier of the sentence: meeting, paragraph and sentence."
+    },
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "paragraph": {
+     "pt": "Número do parágrafo no texto em português.",
+     "en": "Number of the paragraph in the Portuguese text."
+    },
+    "sentence": {
+     "pt": "Número da frase dentro do parágrafo.",
+     "en": "Number of the sentence within the paragraph."
+    },
+    "unit": {
+     "pt": "O que a entrada traz.",
+     "en": "What the entry holds.",
+     "values": {
+      "sentence": {
+       "pt": "uma frase",
+       "en": "one sentence"
+      },
+      "paragraph": {
+       "pt": "um parágrafo inteiro, porque os dois idiomas o dividem em números diferentes de frases",
+       "en": "a whole paragraph, because the two languages divide it into different numbers of sentences"
+      }
+     }
+    },
+    "text_pt": {
+     "pt": "Texto original em português, sem correção.",
+     "en": "Original text in Portuguese, uncorrected."
+    },
+    "text_en": {
+     "pt": "Tradução oficial em inglês, sem correção. Vazio enquanto ela não sai.",
+     "en": "Official English translation, uncorrected. Empty until it is out.",
+     "nullable": true
+    }
+   }
+  },
+  "terms/index": {
+   "pt": "Índice dos verbetes; a linha do tempo de cada um está em `terms/<slug>.json` e `terms/<slug>.csv`",
+   "en": "Index of the entries; the timeline of each one is in `terms/<slug>.json` and `terms/<slug>.csv`",
+   "schema": "TermIndexEntry",
+   "fields": {
+    "slug": {
+     "pt": "Identificador do verbete, usado no nome dos arquivos em `terms/`.",
+     "en": "Identifier of the entry, used in the file names in `terms/`."
+    },
+    "name_pt": {
+     "pt": "Nome do verbete em português.",
+     "en": "Name of the entry in Portuguese."
+    },
+    "name_en": {
+     "pt": "Nome do verbete em inglês.",
+     "en": "Name of the entry in English."
+    },
+    "related": {
+     "pt": "Verbetes relacionados, por `slug`.",
+     "en": "Related entries, by `slug`."
+    },
+    "file": {
+     "pt": "Caminho do arquivo do verbete, a partir de `/v1/`.",
+     "en": "Path of the entry’s file, from `/v1/`."
+    }
+   }
+  },
+  "terms/<slug>": {
+   "pt": "Linha do tempo de um verbete, em cada idioma, um arquivo por verbete",
+   "en": "Timeline of one entry, in each language, one file per entry",
+   "schema": "Term",
+   "fields": {
+    "slug": {
+     "pt": "Identificador do verbete, usado no nome dos arquivos em `terms/`.",
+     "en": "Identifier of the entry, used in the file names in `terms/`."
+    },
+    "name_pt": {
+     "pt": "Nome do verbete em português.",
+     "en": "Name of the entry in Portuguese."
+    },
+    "name_en": {
+     "pt": "Nome do verbete em inglês.",
+     "en": "Name of the entry in English."
+    },
+    "related": {
+     "pt": "Verbetes relacionados, por `slug`.",
+     "en": "Related entries, by `slug`."
+    },
+    "changed_only_in_translation": {
+     "pt": "Reuniões em que a formulação mudou só na tradução, depois de revisadas contra o original.",
+     "en": "Meetings where the wording changed only in the translation, after being checked against the original.",
+     "items": "integer"
+    },
+    "changed_only_in_original": {
+     "pt": "Reuniões em que a formulação mudou só no português, depois de revisadas contra o original.",
+     "en": "Meetings where the wording changed only in the Portuguese, after being checked against the original.",
+     "items": "integer"
+    },
+    "timeline_pt": {
+     "pt": "Linha do tempo no original em português.",
+     "en": "Timeline in the Portuguese original.",
+     "schema": "Timeline"
+    },
+    "timeline_en": {
+     "pt": "Linha do tempo na tradução oficial, com os mesmos campos de `timeline_pt`. Uma ocorrência só conta se a frase alinhada em português também tiver a expressão.",
+     "en": "Timeline in the official translation, with the same fields as `timeline_pt`. An occurrence counts only if the aligned Portuguese sentence has the expression too.",
+     "same_as": "timeline_pt"
+    },
+    "timeline_pt.points": {
+     "pt": "Um item por reunião, da mais antiga à mais recente.",
+     "en": "One item per meeting, oldest first."
+    },
+    "timeline_pt.points[].meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "timeline_pt.points[].date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "timeline_pt.points[].state": {
+     "pt": "Situação da expressão nesse comunicado.",
+     "en": "Status of the expression in that statement.",
+     "values": {
+      "series_start": {
+       "pt": "está no primeiro comunicado desta base",
+       "en": "in the first statement in this database"
+      },
+      "not_yet": {
+       "pt": "ainda não apareceu",
+       "en": "has not appeared yet"
+      },
+      "entered": {
+       "pt": "aparece pela primeira vez",
+       "en": "appears for the first time"
+      },
+      "same": {
+       "pt": "mesma formulação do comunicado anterior",
+       "en": "same wording as in the previous statement"
+      },
+      "changed": {
+       "pt": "a formulação mudou",
+       "en": "the wording changed"
+      },
+      "left": {
+       "pt": "estava no comunicado anterior e não está neste",
+       "en": "was in the previous statement and is not in this one"
+      },
+      "absent": {
+       "pt": "continua fora do texto",
+       "en": "still out of the text"
+      },
+      "returned": {
+       "pt": "voltou depois de ter saído",
+       "en": "came back after having left"
+      },
+      "pending_translation": {
+       "pt": "à espera da tradução oficial, só em inglês",
+       "en": "awaiting the official translation, in English only"
+      }
+     }
+    },
+    "timeline_pt.points[].wordings": {
+     "pt": "Formulações nesse comunicado, sem repetição.",
+     "en": "Wordings in that statement, without repeats."
+    },
+    "timeline_pt.points[].occurrences": {
+     "pt": "Cada vez que a expressão aparece nesse comunicado.",
+     "en": "Each time the expression appears in that statement."
+    },
+    "timeline_pt.points[].occurrences[].sentence_id": {
+     "pt": "Identificador da frase, como em `sentences`.",
+     "en": "Identifier of the sentence, as in `sentences`."
+    },
+    "timeline_pt.points[].occurrences[].start": {
+     "pt": "Posição do primeiro caractere da expressão no texto da frase, a partir de 0.",
+     "en": "Position of the expression’s first character in the sentence text, from 0."
+    },
+    "timeline_pt.points[].occurrences[].end": {
+     "pt": "Posição logo depois do último caractere da expressão.",
+     "en": "Position just after the expression’s last character."
+    },
+    "timeline_pt.points[].occurrences[].before": {
+     "pt": "Até quatro palavras antes da expressão, parte da formulação.",
+     "en": "Up to four words before the expression, part of the wording."
+    },
+    "timeline_pt.points[].occurrences[].match": {
+     "pt": "A expressão, como está no texto.",
+     "en": "The expression, as it is in the text."
+    },
+    "timeline_pt.points[].occurrences[].after": {
+     "pt": "Até cinco palavras depois da expressão, parte da formulação.",
+     "en": "Up to five words after the expression, part of the wording."
+    },
+    "timeline_pt.wordings": {
+     "pt": "Todas as formulações, pela ordem em que apareceram.",
+     "en": "All the wordings, in the order they appeared."
+    },
+    "timeline_pt.wordings[].text": {
+     "pt": "A formulação, como está na primeira vez.",
+     "en": "The wording, as it is the first time."
+    },
+    "timeline_pt.wordings[].meetings": {
+     "pt": "Reuniões em que ela aparece.",
+     "en": "Meetings where it appears."
+    }
+   },
+   "csv_fields": {
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "selic_rate": {
+     "pt": "Selic decidida na reunião, em % ao ano.",
+     "en": "Selic rate decided at the meeting, in % a year."
+    },
+    "state_pt": {
+     "pt": "Situação da expressão no comunicado em português, com os valores de `state`.",
+     "en": "Status of the expression in the Portuguese statement, with the values of `state`."
+    },
+    "wordings_pt": {
+     "pt": "Formulações em português, separadas por ` | `. Vazio se a expressão não aparece.",
+     "en": "Wordings in Portuguese, separated by ` | `. Empty if the expression does not appear."
+    },
+    "state_en": {
+     "pt": "O mesmo, no texto em inglês.",
+     "en": "The same, in the English text."
+    },
+    "wordings_en": {
+     "pt": "Formulações em inglês, separadas por ` | `. Vazio se a expressão não aparece.",
+     "en": "Wordings in English, separated by ` | `. Empty if the expression does not appear."
+    },
+    "sentence_ids": {
+     "pt": "Identificadores das frases com a expressão, separados por espaço. Vazio se ela não aparece.",
+     "en": "Identifiers of the sentences with the expression, separated by spaces. Empty if it does not appear."
+    },
+    "url_pt": {
+     "pt": "Endereço do comunicado original, em português, no Banco Central.",
+     "en": "Address of the original statement, in Portuguese, at the Banco Central."
+    },
+    "url_en": {
+     "pt": "Endereço da tradução oficial em inglês. Vazio enquanto ela não sai.",
+     "en": "Address of the official English translation. Empty until it is out.",
+     "nullable": true
+    }
+   }
+  },
+  "changes/<meeting>": {
+   "pt": "Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião",
+   "en": "Each statement compared with the previous one, sentence by sentence, one file per meeting",
+   "schema": "Changes",
+   "fields": {
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "previous_meeting": {
+     "pt": "Número da reunião anterior. Vazio na primeira desta base.",
+     "en": "Number of the previous meeting. Empty in the first one in this database."
+    },
+    "previous_date": {
+     "pt": "Data do comunicado anterior. Vazio na primeira reunião desta base.",
+     "en": "Date of the previous statement. Empty in the first meeting in this database."
+    },
+    "language": {
+     "pt": "Idioma em que a comparação é feita. Ela vale também para o inglês.",
+     "en": "Language in which the comparison is made. It also applies to the English.",
+     "values": {
+      "pt": {
+       "pt": "português",
+       "en": "Portuguese"
+      }
+     }
+    },
+    "similarity": {
+     "pt": "Medida de semelhança usada.",
+     "en": "Similarity measure used.",
+     "values": {
+      "dice_words": {
+       "pt": "coeficiente de Dice sobre as palavras, sem acento nem maiúscula",
+       "en": "Dice coefficient on the words, ignoring accents and case"
+      }
+     }
+    },
+    "threshold": {
+     "pt": "Semelhança mínima para duas frases formarem um par.",
+     "en": "Lowest similarity for two sentences to be paired."
+    },
+    "restructured": {
+     "pt": "Verdadeiro se mais da metade das frases é nova, ou se mais da metade das anteriores foi retirada. Vazio na primeira reunião desta base.",
+     "en": "True if more than half of the sentences are new, or more than half of the previous ones were removed. Empty in the first meeting in this database."
+    },
+    "counts": {
+     "pt": "Contagem de frases. Vazio na primeira reunião desta base. As frases de um parágrafo mantido inteiro são contadas uma a uma.",
+     "en": "Sentence counts. Empty in the first meeting in this database. The sentences of a paragraph kept whole are counted one by one."
+    },
+    "counts.sentences": {
+     "pt": "Frases do comunicado.",
+     "en": "Sentences in the statement."
+    },
+    "counts.previous_sentences": {
+     "pt": "Frases do comunicado anterior.",
+     "en": "Sentences in the previous statement."
+    },
+    "counts.same": {
+     "pt": "Frases iguais.",
+     "en": "Sentences that are the same."
+    },
+    "counts.changed": {
+     "pt": "Frases que mudaram.",
+     "en": "Sentences that changed."
+    },
+    "counts.new": {
+     "pt": "Frases novas.",
+     "en": "New sentences."
+    },
+    "counts.removed": {
+     "pt": "Frases retiradas do comunicado anterior.",
+     "en": "Sentences removed from the previous statement."
+    },
+    "pairs": {
+     "pt": "Uma linha por frase do comunicado, na ordem do texto, e depois as retiradas. Lista vazia na primeira reunião desta base.",
+     "en": "One row per sentence of the statement, in text order, then the removed ones. An empty list in the first meeting in this database."
+    },
+    "pairs[].status": {
+     "pt": "Resultado da comparação.",
+     "en": "Result of the comparison.",
+     "values": {
+      "same": {
+       "pt": "igual: o anterior tem o mesmo texto, em qualquer posição",
+       "en": "the previous one has the same text, anywhere"
+      },
+      "changed": {
+       "pt": "mudou: tem par no anterior",
+       "en": "has a match in the previous one"
+      },
+      "new": {
+       "pt": "nova: não tem par",
+       "en": "has no match"
+      },
+      "removed": {
+       "pt": "retirada: estava só no anterior",
+       "en": "was only in the previous one"
+      }
+     }
+    },
+    "pairs[].sentence_id": {
+     "pt": "Identificador da frase. Vazio nas retiradas.",
+     "en": "Identifier of the sentence. Empty for removed ones."
+    },
+    "pairs[].part": {
+     "pt": "Número da frase dentro de um parágrafo mantido inteiro. Vazio nos outros casos.",
+     "en": "Number of the sentence within a paragraph kept whole. Empty otherwise."
+    },
+    "pairs[].previous_sentence_id": {
+     "pt": "Identificador da frase anterior. Vazio nas novas.",
+     "en": "Identifier of the previous sentence. Empty for new ones."
+    },
+    "pairs[].previous_part": {
+     "pt": "O mesmo que `part`, na frase anterior.",
+     "en": "The same as `part`, for the previous sentence."
+    },
+    "pairs[].similarity": {
+     "pt": "Semelhança entre as duas frases, de `threshold` a 1. Vazio nas novas e nas retiradas.",
+     "en": "Similarity of the two sentences, from `threshold` to 1. Empty for new and removed ones."
+    },
+    "pairs[].text_en_changed": {
+     "pt": "Se o texto em inglês da mesma frase também mudou. Vazio quando não dá para saber.",
+     "en": "Whether the English text of the same sentence changed too. Empty where it cannot be told."
+    }
+   }
+  },
+  "context": {
+   "pt": "IPCA e desemprego conhecidos em cada reunião, com data e fonte (IBGE)",
+   "en": "IPCA inflation and unemployment known at each meeting, with date and source (IBGE)",
+   "schema": "Indicator",
+   "fields": {
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "indicator": {
+     "pt": "Indicador.",
+     "en": "Indicator.",
+     "values": {
+      "ipca_12m": {
+       "pt": "IPCA em 12 meses",
+       "en": "12-month IPCA inflation"
+      },
+      "unemployment_3m": {
+       "pt": "taxa de desemprego no trimestre móvel (PNAD Contínua)",
+       "en": "unemployment rate over the rolling quarter (PNAD Contínua)"
+      }
+     }
+    },
+    "value": {
+     "pt": "Valor conhecido no dia da reunião.",
+     "en": "Value known on the day of the meeting."
+    },
+    "unit": {
+     "pt": "Unidade do valor.",
+     "en": "Unit of the value.",
+     "values": {
+      "percent": {
+       "pt": "por cento",
+       "en": "percent"
+      }
+     }
+    },
+    "reference_period": {
+     "pt": "Mês de referência (AAAA-MM). No desemprego, o último mês do trimestre.",
+     "en": "Reference month (YYYY-MM). For unemployment, the last month of the quarter."
+    },
+    "published_on": {
+     "pt": "Data em que o IBGE divulgou o número, nunca posterior à reunião.",
+     "en": "Date IBGE released the figure, never after the meeting."
+    },
+    "source_url": {
+     "pt": "Divulgação do IBGE que dá a data.",
+     "en": "IBGE release that gives the date."
+    },
+    "value_source_url": {
+     "pt": "De onde veio o número.",
+     "en": "Where the figure comes from."
+    }
+   }
+  },
+  "glossary": {
+   "pt": "Definições e fontes do glossário. `other_forms_pt` traz, separadas por ponto e vírgula, outras formas que o Copom usou para o mesmo termo; cada uma é contada à parte",
+   "en": "Glossary definitions and sources. `other_forms_pt` lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own",
+   "schema": "GlossaryTerm",
+   "fields": {
+    "term_pt": {
+     "pt": "Termo em português.",
+     "en": "Term in Portuguese."
+    },
+    "term_en": {
+     "pt": "Termo na tradução oficial em inglês.",
+     "en": "Term in the official English translation."
+    },
+    "slug": {
+     "pt": "Verbete do termo. Vazio se ele não é uma expressão acompanhada.",
+     "en": "Entry of the term. Empty if it is not a tracked expression."
+    },
+    "search_pt": {
+     "pt": "Busca que conta o termo em português. Vazio se ele é um verbete.",
+     "en": "Search that counts the term in Portuguese. Empty if it is an entry."
+    },
+    "search_en": {
+     "pt": "Busca que conta o termo em inglês. Vazio se ele é um verbete.",
+     "en": "Search that counts the term in English. Empty if it is an entry."
+    },
+    "definition_pt": {
+     "pt": "Definição em português.",
+     "en": "Definition in Portuguese."
+    },
+    "definition_en": {
+     "pt": "Definição em inglês.",
+     "en": "Definition in English."
+    },
+    "source_title": {
+     "pt": "Fonte da definição. Vazio se não há.",
+     "en": "Source of the definition. Empty if there is none."
+    },
+    "source_url": {
+     "pt": "Endereço da fonte. Vazio se não há.",
+     "en": "Address of the source. Empty if there is none."
+    },
+    "example_sentence": {
+     "pt": "Identificador da frase usada como exemplo. Vazio quando o exemplo é a frase mais recente com o termo.",
+     "en": "Identifier of the sentence used as example. Empty when the example is the most recent sentence with the term."
+    },
+    "other_forms_pt": {
+     "pt": "Outras formas usadas pelo Copom, separadas por ponto e vírgula. Vazio se não há.",
+     "en": "Other wordings used by the Copom, separated by semicolons. Empty if there are none."
+    }
+   }
+  },
+  "annexes": {
+   "pt": "Tabelas e notas dos comunicados, fora da busca e da contagem de frases",
+   "en": "Statement tables and notes, outside search and sentence counts",
+   "schema": "Annex",
+   "fields": {
+    "id": {
+     "pt": "Identificador do item: reunião, tipo e número.",
+     "en": "Identifier of the item: meeting, type and number."
+    },
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "date": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "type": {
+     "pt": "Tipo do item.",
+     "en": "Type of item.",
+     "values": {
+      "table": {
+       "pt": "tabela",
+       "en": "table"
+      },
+      "note": {
+       "pt": "nota",
+       "en": "note"
+      },
+      "translation_note": {
+       "pt": "aviso sobre a tradução",
+       "en": "note on the translation"
+      },
+      "other": {
+       "pt": "outro trecho",
+       "en": "other text"
+      }
+     }
+    },
+    "order": {
+     "pt": "Ordem do item no comunicado, depois dos votantes.",
+     "en": "Order of the item in the statement, after the voters."
+    },
+    "caption_pt": {
+     "pt": "Título em português, uma linha por item da lista. Vazio se não há.",
+     "en": "Title in Portuguese, one line per list item. Empty if there is none."
+    },
+    "caption_en": {
+     "pt": "Título em inglês, uma linha por item da lista. Vazio se não há.",
+     "en": "Title in English, one line per list item. Empty if there is none."
+    },
+    "text_pt": {
+     "pt": "Texto em português. Na tabela, uma linha por linha, com as células separadas por ` | `. Vazio se o item só existe em inglês.",
+     "en": "Text in Portuguese. For a table, one line per row, with cells separated by ` | `. Empty if the item exists only in English."
+    },
+    "text_en": {
+     "pt": "Texto em inglês, no mesmo formato. Vazio se o item só existe em português ou se a tradução não saiu.",
+     "en": "Text in English, in the same format. Empty if the item exists only in Portuguese or the translation is not out.",
+     "nullable": true
+    },
+    "rows_pt": {
+     "pt": "Tabela em português, linha por linha, célula por célula. Vazio se o item não é tabela.",
+     "en": "Table in Portuguese, row by row, cell by cell. Empty if the item is not a table."
+    },
+    "rows_en": {
+     "pt": "Tabela em inglês, linha por linha, célula por célula. Vazio se o item não é tabela.",
+     "en": "Table in English, row by row, cell by cell. Empty if the item is not a table."
+    }
+   }
+  },
+  "notes": {
+   "pt": "Notas do Macrolexicon sobre um verbete",
+   "en": "Macrolexicon notes on an entry",
+   "schema": "Note",
+   "fields": {
+    "slug": {
+     "pt": "Verbete da nota.",
+     "en": "Entry the note is about."
+    },
+    "from": {
+     "pt": "Primeira reunião a que a nota se refere.",
+     "en": "First meeting the note refers to."
+    },
+    "to": {
+     "pt": "Última reunião a que a nota se refere.",
+     "en": "Last meeting the note refers to."
+    },
+    "note_pt": {
+     "pt": "Nota em português.",
+     "en": "Note in Portuguese."
+    },
+    "note_en": {
+     "pt": "Nota em inglês.",
+     "en": "Note in English."
+    }
+   }
+  },
+  "reviewed": {
+   "pt": "Mudanças num só idioma, revisadas contra o original",
+   "en": "One-language changes, checked against the original",
+   "schema": "ReviewedChange",
+   "fields": {
+    "term": {
+     "pt": "Verbete, por `slug`.",
+     "en": "Entry, by `slug`."
+    },
+    "meeting": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "status": {
+     "pt": "Resultado da revisão.",
+     "en": "Result of the review.",
+     "values": {
+      "approved": {
+       "pt": "confirmada e mostrada no site",
+       "en": "confirmed and shown on the site"
+      },
+      "rejected": {
+       "pt": "descartada",
+       "en": "discarded"
+      }
+     }
+    }
+   }
+  },
+  "meta": {
+   "pt": "Data de atualização, cobertura e licença",
+   "en": "Update date, coverage and license",
+   "schema": "Meta",
+   "fields": {
+    "version": {
+     "pt": "Versão dos dados. Não é a do formato, que está no caminho `/v1/`.",
+     "en": "Version of the data. It is not that of the format, which is in the `/v1/` path."
+    },
+    "status": {
+     "pt": "Situação da versão.",
+     "en": "Status of the version.",
+     "values": {
+      "stable": {
+       "pt": "estável",
+       "en": "stable"
+      }
+     }
+    },
+    "doi": {
+     "pt": "DOI geral no Zenodo, que aponta sempre para a versão mais recente.",
+     "en": "General DOI on Zenodo, which always points to the latest version."
+    },
+    "generated_on": {
+     "pt": "Data em que os arquivos foram gerados, no horário de Brasília.",
+     "en": "Date the files were generated, in Brasília time."
+    },
+    "documents": {
+     "pt": "Quantos comunicados a base tem.",
+     "en": "How many statements the database has."
+    },
+    "awaiting_translation": {
+     "pt": "Reuniões à espera da tradução oficial. Lista vazia quando todas têm inglês.",
+     "en": "Meetings awaiting the official translation. An empty list when all have English.",
+     "items": "integer"
+    },
+    "sentences": {
+     "pt": "Quantas entradas `sentences` tem.",
+     "en": "How many entries `sentences` has."
+    },
+    "first_meeting": {
+     "pt": "Primeira reunião da base.",
+     "en": "First meeting in the database."
+    },
+    "last_meeting": {
+     "pt": "Última reunião da base.",
+     "en": "Last meeting in the database."
+    },
+    "languages": {
+     "pt": "Idiomas dos textos.",
+     "en": "Languages of the texts."
+    },
+    "authoritative_language": {
+     "pt": "Idioma que prevalece se houver diferença.",
+     "en": "Language that prevails where they differ.",
+     "values": {
+      "pt": {
+       "pt": "português",
+       "en": "Portuguese"
+      }
+     }
+    },
+    "data_license": {
+     "pt": "Licença dos dados, em código SPDX.",
+     "en": "License of the data, as an SPDX code."
+    },
+    "text_source": {
+     "pt": "Fonte dos comunicados.",
+     "en": "Source of the statements."
+    },
+    "indicator_source": {
+     "pt": "Fonte do IPCA e do desemprego.",
+     "en": "Source of inflation and unemployment."
+    },
+    "notice_pt": {
+     "pt": "Aviso de independência, em português.",
+     "en": "Independence notice, in Portuguese."
+    },
+    "notice_en": {
+     "pt": "Aviso de independência, em inglês.",
+     "en": "Independence notice, in English."
+    }
+   }
+  }
+ }
+}
