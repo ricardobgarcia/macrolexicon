@@ -769,9 +769,10 @@ ${qa([
   }
 
   // ---- Data and API.
-  function dataPage(l) {
-    const path = PATH.data(l), J = ['JSON'], JC = ['JSON', 'CSV'];
-    const files = [
+  // Files of /v1/, as listed on the data page: [file, formats, what it has].
+  function apiFiles(l) {
+    const J = ['JSON'], JC = ['JSON', 'CSV'];
+    return [
       ['meetings', JC, L(l, 'Data, decisão, Selic, placar e ligação para o original', 'Date, decision, Selic rate, score and link to the original')],
       ['votes', JC, L(l, 'Voto de cada membro em cada reunião', 'Each member’s vote at each meeting')],
       ['sentences', JC, L(l, 'Todas as frases, em português e inglês, com identificador fixo', 'Every sentence, in Portuguese and English, with a fixed identifier')],
@@ -783,6 +784,10 @@ ${qa([
       ['notes', JC, L(l, 'Notas do Macrolexicon sobre um verbete', 'Macrolexicon notes on an entry')],
       ['reviewed', JC, L(l, 'Mudanças num só idioma, revisadas contra o original', 'One-language changes, checked against the original')],
       ['meta', J, L(l, 'Data de atualização, cobertura e licença', 'Update date, coverage and license')]];
+  }
+  function dataPage(l) {
+    const path = PATH.data(l);
+    const files = apiFiles(l);
     const desc = L(l, 'Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, votes, indicators and timelines of Copom statements, under the ODbL license.');
     const code = l === 'pt' ? `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nfrases = pd.read_csv(base + "sentences.csv")\nfrases[frases.text_pt.str.contains("hiato do produto")]` : `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nsentences = pd.read_csv(base + "sentences.csv")\nsentences[sentences.text_en.str.contains("output gap", na=False)]`;
     write(path, layout({
@@ -857,12 +862,65 @@ ${qa([
     }));
   }
 
+  // ---- llms.txt (llmstxt.org), in English: title, summary, reading rules and sections of links. It says nothing of its
+  // own: say() returns a text only if the English page has it, and the build stops if the page no longer does.
+  function llms() {
+    const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'about'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
+    const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
+    const pageText = k => decode(html[k].replace(/<[^>]+>/g, ''));
+    const say = (k, ...xs) => { for (const x of xs) if (!pageText(k).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
+    const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
+    // A page: its name in the menu and its own description.
+    const page = (k, name) => link(name, PATH[k](l), decode(html[k].match(/<meta name="description" content="([^"]*)">/)[1]));
+    const menu = k => MENU.find(m => m[0] === k)[2];
+    const rule = (title, ...xs) => `- **${say('how', title)}:** ${say('how', ...xs)}`;
+    const main = [...DIST, `changes/${ms[last].meeting}`, 'meta'];
+    const file = ([f, fmt, t]) => { say('data', t.replace(/<[^>]+>/g, '')); return link(f + '.json', `v1/${f}.json`, t.replace(/<\/?code>/g, '`') + (fmt.includes('CSV') ? ` ([CSV](${ORIGIN}/v1/${f}.csv))` : '')); };
+    fs.writeFileSync(SITE + 'llms.txt', `# Macrolexicon
+
+> ${say('about', 'Macrolexicon shows when each expression entered, changed and left the Copom’s statements.', `${N} statements, from ${monthYear(first.date, l)} to today, in Portuguese and in the official English translation.`)}
+
+${say('about', SUBTITLE.en)}. ${say('about', 'It is free and made for journalists, researchers and investors.', 'An independent project, not affiliated with the Banco Central do Brasil.')}
+
+${menu('how')}:
+
+${[
+      rule('The band', '“Left in” gives the date of the first statement without the expression. Leaving the statement does not mean leaving the debate: the expression may still appear in the minutes.', 'An expression already in the first statement may be older.'),
+      rule('What changed in the text', 'The comparison is automatic, by word similarity, with no human reading.', 'The classification is made on the Portuguese and also applies to the English page.'),
+      rule('The votes', 'The score counts first those who voted with the decision, then those who preferred another.', 'The site does not say why anyone voted otherwise.'),
+      rule('Search', 'In search and in the glossary, counts are of the exact expression, plural included.'),
+      rule('The wording', 'Some entries group variations. “Global environment”, for example, also counts “external environment” and “global outlook”.'),
+      rule('The languages', 'The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later.', 'Whether an expression is in a statement follows the Portuguese, which prevails.'),
+      rule('Inflation and unemployment', 'Inflation (IPCA) and unemployment are the latest figures released by IBGE up to the day of the meeting. Unemployment is shown as first published. IBGE later recalculated the series, so current values may differ.', 'Appearing side by side does not mean one caused the other.'),
+      rule('The texts', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.')
+    ].join('\n')}
+
+## Pages
+
+${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => page(k, menu(k))), link('RSS feed', PATH.feed(l), say('data', 'one item per meeting'))].join('\n')}
+
+## ${menu('data')}
+
+${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
+${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
+
+## ${say('data', 'License')}
+
+- [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): ${say('data', 'Data under ODbL 1.0, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.')}
+
+## ${say('data', 'How to cite')}
+
+- [${release.doi}](${doiUrl}): ${say('data', 'This DOI always points to the latest version.', `Garcia, R. B. (${release.year}). ${TITLE.en} [Data set]. Zenodo. ${doiUrl}`)}
+`);
+  }
+
   for (const l of LANGS) {
     home(l); searchPage(l); dataPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
     feed(l);
   }
+  llms();
   // Share image source: a 1200 x 630 card per language with the real bands of the map, turned into
   // site/assets/share-<lang>.png by tools/share-image.py. Not indexed (noindex, open to crawlers so they can read it), not in the sitemap.
   for (const l of LANGS) {

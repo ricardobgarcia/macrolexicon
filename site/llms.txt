@@ -1,0 +1,46 @@
+# Macrolexicon
+
+> Macrolexicon shows when each expression entered, changed and left the Copom’s statements. 84 statements, from July 2016 to today, in Portuguese and in the official English translation.
+
+The language of Brazil’s monetary policy, sentence by sentence. It is free and made for journalists, researchers and investors. An independent project, not affiliated with the Banco Central do Brasil.
+
+How to read:
+
+- **The band:** “Left in” gives the date of the first statement without the expression. Leaving the statement does not mean leaving the debate: the expression may still appear in the minutes. An expression already in the first statement may be older.
+- **What changed in the text:** The comparison is automatic, by word similarity, with no human reading. The classification is made on the Portuguese and also applies to the English page.
+- **The votes:** The score counts first those who voted with the decision, then those who preferred another. The site does not say why anyone voted otherwise.
+- **Search:** In search and in the glossary, counts are of the exact expression, plural included.
+- **The wording:** Some entries group variations. “Global environment”, for example, also counts “external environment” and “global outlook”.
+- **The languages:** The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later. Whether an expression is in a statement follows the Portuguese, which prevails.
+- **Inflation and unemployment:** Inflation (IPCA) and unemployment are the latest figures released by IBGE up to the day of the meeting. Unemployment is shown as first published. IBGE later recalculated the series, so current values may differ. Appearing side by side does not mean one caused the other.
+- **The texts:** Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.
+
+## Pages
+
+- [Home](https://macrolexicon.org/en/): Timeline of the expressions in the 84 Copom statements from July 2016 to December 2026, in Portuguese and English, with open data.
+- [Meetings](https://macrolexicon.org/en/meeting/): The 84 Copom statements from July 2016 to December 2026: decision, votes, how much of the text changed and the expressions that entered or left.
+- [Glossary](https://macrolexicon.org/en/glossary/): The technical terms in Copom statements, with a definition, its source and an example of use.
+- [How to read](https://macrolexicon.org/en/how-to-read/): What each color, band and number on Macrolexicon means, and how Copom statements are compared.
+- [About](https://macrolexicon.org/en/about/): What Macrolexicon is, where the texts come from, who makes it and how to cite it.
+- [RSS feed](https://macrolexicon.org/en/feed.xml): one item per meeting
+
+## Data and API
+
+- [Data and API](https://macrolexicon.org/en/data/): The same files the site uses, open and with no sign-up. Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.
+- [sentences.json](https://macrolexicon.org/v1/sentences.json): Every sentence, in Portuguese and English, with a fixed identifier ([CSV](https://macrolexicon.org/v1/sentences.csv))
+- [meetings.json](https://macrolexicon.org/v1/meetings.json): Date, decision, Selic rate, score and link to the original ([CSV](https://macrolexicon.org/v1/meetings.csv))
+- [terms/index.json](https://macrolexicon.org/v1/terms/index.json): Timeline of each expression; each entry also in `terms/`, as JSON and CSV
+- [context.json](https://macrolexicon.org/v1/context.json): IPCA inflation and unemployment known at each meeting, with date and source (IBGE) ([CSV](https://macrolexicon.org/v1/context.csv))
+- [votes.json](https://macrolexicon.org/v1/votes.json): Each member’s vote at each meeting ([CSV](https://macrolexicon.org/v1/votes.csv))
+- [glossary.json](https://macrolexicon.org/v1/glossary.json): Glossary definitions and sources. `other_forms_pt` lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own ([CSV](https://macrolexicon.org/v1/glossary.csv))
+- [annexes.json](https://macrolexicon.org/v1/annexes.json): Statement tables and notes, outside search and sentence counts ([CSV](https://macrolexicon.org/v1/annexes.csv))
+- [changes/283.json](https://macrolexicon.org/v1/changes/283.json): Each statement compared with the previous one, sentence by sentence, one file per meeting
+- [meta.json](https://macrolexicon.org/v1/meta.json): Update date, coverage and license
+
+## License
+
+- [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/): Data under ODbL 1.0, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.
+
+## How to cite
+
+- [10.5281/zenodo.25508467](https://doi.org/10.5281/zenodo.25508467): This DOI always points to the latest version. Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25508467

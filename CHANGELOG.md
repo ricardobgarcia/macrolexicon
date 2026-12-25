@@ -10,6 +10,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Segmentação de frases:** lista de abreviações e iniciais que não encerram frase, e avisos no build nos dois sentidos: `CHECK SPLIT`, quando uma frase nova termina em token curto, e `CHECK JOIN`, quando a regra deixa de quebrar depois de abreviação ou inicial. Nenhuma frase atual mudou.
 - **Auditoria da segmentação:** a da versão 1.0.0 está em `docs/auditorias/`, com 1.971 frases em português e 2.006 em inglês analisadas e nenhuma quebra errada.
 - **Feed RSS:** `/feed.xml` em português e `/en/feed.xml` em inglês, com um item por reunião: decisão, Selic, placar, quantas frases mudaram e as expressões acompanhadas que entraram, voltaram ou saíram. Todas as páginas apontam para o feed da sua língua.
+- **`llms.txt`:** resumo do site em inglês para modelos de linguagem, em `/llms.txt`: o que é, como ler, arquivos da API, licença e citação. Só usa frases que já estão nas páginas em inglês; o build para se uma delas sair do site.
 
 ## 1.0.0 — 21 de dezembro de 2026
 
