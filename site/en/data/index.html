@@ -160,7 +160,8 @@
 <pre id="code" tabindex="0" role="region" aria-label="Python example">import pandas as pd
 
 base = &#34;https://macrolexicon.org/v1/&#34;
-sentences = pd.read_csv(base + &#34;sentences.csv&#34;)
+sentences = pd.read_csv(base + &#34;sentences.csv&#34;,
+                        storage_options={&#34;User-Agent&#34;: &#34;pandas&#34;})
 sentences[sentences.text_en.str.contains(&#34;output gap&#34;, na=False)]</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="Copied" data-ko="Could not copy">Copy example</button></div>
 <p>Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.</p></div></section>

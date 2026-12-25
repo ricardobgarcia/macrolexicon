@@ -15,6 +15,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Página de dados:** `terms/index` descrito como o que é, o índice dos verbetes; as linhas do tempo estão em `terms/<slug>.json` e `.csv`.
 - **Verificador de links:** `tools/check-links.mjs` confere os links internos das páginas e do `llms.txt`.
 - **Documentação da API:** página nova, nas duas línguas (`/dados/documentacao/` e `/en/data/documentation/`), com os campos, os tipos e um exemplo de cada arquivo, os identificadores de frase, as versões, a atualização e o acesso, e exemplos em curl, Python e R.
+- **Acesso por scripts:** o exemplo de Python da página de dados envia um `User-Agent`, porque a hospedagem recusa o padrão da `urllib`, usada pelo pandas (erro 403). A documentação da API e o `llms.txt` trazem o aviso.
 - **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
 - **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.
 

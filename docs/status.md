@@ -9,6 +9,7 @@
 
 **Fica para depois:**
 
+- **Versão 1.2: migrar a hospedagem do Cloudflare Pages para Workers com arquivos estáticos.** Motivo: o site publicado responde 403 (erro 1010) ao `User-Agent` padrão da `urllib` do Python, que o pandas usa, e com isso `pd.read_csv` falha se o script não enviar outro. O bloqueio vem do Browser Integrity Check da zona `pages.dev`, que o Cloudflare aplica a todo projeto do Pages, inclusive no domínio próprio, e que não pode ser desligado. Em 25/12/2026, a `urllib` era recusada em `/v1/meta.json`, `/feed.xml` e `/llms.txt`; curl (com e sem `User-Agent`), R e o `User-Agent` padrão da biblioteca `requests` do Python passavam. Até a migração, os exemplos de Python enviam `User-Agent`, e a documentação da API e o `llms.txt` trazem o aviso. Depois dela, conferir se a `urllib` passa e retirar o aviso e o `storage_options` dos exemplos.
 - DOI no "Como citar" (site, README e `CITATION.cff`), depois da primeira publicação no Zenodo.
 - Documentação completa da API.
 - Nota metodológica.
