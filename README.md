@@ -93,6 +93,9 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
 - `check-decimals.mjs` compara os números com decimal de cada frase alinhada ("6,25" e "6.25") em `site/v1/sentences.json`. Só aceita a diferença se o identificador da frase estiver em `docs/translation-differences.md`. Para aceitar uma diferença nova, registre-a ali.
 - `check-raw-coverage.py` exige que cada parágrafo de `texts/` esteja no original, na mesma ordem, e que o original não tenha outro texto antes dos votantes, salvo o cabeçalho em inglês de 200 a 205, pontuação, tabelas e notas iniciadas por `*`. Depois dos parágrafos de votos, tudo deve estar em `annexes.json` (títulos, células e textos, na mesma ordem): sobrou letra ou algarismo, é erro. Na página em inglês, só conta o contêiner do texto, sem a barra lateral. Usa o Python de `.venv/`, porque importa `collect.py`. Lê `annexes.json`: rode `collect.py --votes` antes, se `raw/` mudou.
 
+Outra conferência cobre os links internos do site gerado, com âncoras, e os do `llms.txt`. Rode depois do gerador; termina com código 1 se houver link quebrado. Não abre links externos nem confere as páginas 404:
+
+    node tools/check-links.mjs
 
 Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png` e `share-en.png`, 1200 × 630, com as faixas reais do mapa, a partir de `site/share/`) e os ícones (`site/favicon.ico` e `site/assets/apple-touch-icon.png`, a partir de `site/favicon.svg`). Rode depois do gerador, quando o mapa mudar:
 

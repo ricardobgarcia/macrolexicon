@@ -9,6 +9,8 @@ const ORIGIN = 'https://macrolexicon.org', SITE = 'site/', LANGS = ['pt', 'en'];
 const MARK_FROM = 0.65;
 const L = (l, pt, en) => l === 'pt' ? pt : en;
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+// Text of an HTML fragment: no tags, numeric entities (as h writes them) decoded.
+const textOf = s => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const pc = x => (x * 100).toFixed(3) + '%';
 
@@ -33,6 +35,8 @@ const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
 const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'share', 'pt'];
+// What the site does and does not do: the start of How to read and of its part in llms.txt.
+const PRINCIPLE = { pt: 'O Macrolexicon conta e data. Ele mostra quando e quantas vezes cada expressão aparece, mas não diz o que a mudança significa.', en: 'Macrolexicon counts and dates. It shows when and how often each expression appears, but not what a change means.' };
 const FEED_TITLE = { pt: 'Reuniões do Copom | Macrolexicon', en: 'Copom meetings | Macrolexicon' };
 const SHARE_ALT = { pt: 'Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.', en: 'Macrolexicon: since when has the Copom said that? Bands with the expressions in Copom statements since 2016.' };
 const other = l => l === 'pt' ? 'en' : 'pt';
@@ -735,7 +739,7 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
       l, path, alt: PATH.how(other(l)), section: 'how',
       title: L(l, 'Como ler | Macrolexicon', 'How to read | Macrolexicon'),
       desc: L(l, 'O que cada cor, faixa e número do Macrolexicon quer dizer, e como os comunicados do Copom são comparados.', 'What each color, band and number on Macrolexicon means, and how Copom statements are compared.'),
-      body: root => `<div class="head wrap"><h1>${L(l, 'Como ler', 'How to read')}</h1><p class="sum">${L(l, 'O que cada cor, faixa e número quer dizer.', 'What each color, band and number means.')}</p></div>
+      body: root => `<div class="head wrap"><h1>${L(l, 'Como ler', 'How to read')}</h1><p class="sum">${PRINCIPLE[l]}</p><p class="sum">${L(l, 'O que cada cor, faixa e número quer dizer.', 'What each color, band and number means.')}</p></div>
 ${qa([
   [L(l, 'A faixa', 'The band'), demoBand,
     P_(L(l, `Cada posição é um comunicado, de ${monthYear(first.date, l)} até hoje, todos com a mesma largura: não é uma escala de dias. Azul: a expressão aparece. Traço rosa: ela saiu.`, `Each position is a statement, from ${monthYear(first.date, l)} to today, all the same width: it is not a scale of days. Blue: the expression appears. Pink mark: it left.`)),
@@ -763,7 +767,7 @@ ${qa([
     P_(L(l, 'Ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural das palavras de quatro letras ou mais: “choque de oferta” acha “choques de oferta”. Na página em inglês, lê a tradução oficial.', 'It ignores accents and case and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural of words of four letters or more. On the English pages, it reads the official translation.')),
     P_(L(l, 'Na busca e no glossário, as contagens são da expressão exata, com o plural. Quando o Copom troca uma expressão por outra parecida, o glossário mostra as duas, com as datas de cada uma. Já os verbetes acompanhados da linha do tempo reúnem variações, explicadas em “A formulação”.', 'In search and in the glossary, counts are of the exact expression, plural included. When the Copom swaps an expression for a similar one, the glossary shows both, with the dates of each. The tracked expressions on the timeline, by contrast, group variants, as explained under “The wording”.'))],
   [L(l, 'Os textos', 'The texts'),
-    P_(L(l, 'Coletados das páginas oficiais do Banco Central, sem correção, nem de grafia. Cada reunião leva ao comunicado original.', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.'))]
+    P_(L(l, 'Coletados do Banco Central, sem correção, ortografia incluída: o português, da API oficial; o inglês, das páginas oficiais. Cada reunião tem link para o comunicado original.', 'Collected from the Banco Central, uncorrected, spelling included: the Portuguese from its official API, the English from its official pages. Each meeting links to the original statement.'))]
 ])}`
     }));
   }
@@ -776,7 +780,7 @@ ${qa([
       ['meetings', JC, L(l, 'Data, decisão, Selic, placar e ligação para o original', 'Date, decision, Selic rate, score and link to the original')],
       ['votes', JC, L(l, 'Voto de cada membro em cada reunião', 'Each member’s vote at each meeting')],
       ['sentences', JC, L(l, 'Todas as frases, em português e inglês, com identificador fixo', 'Every sentence, in Portuguese and English, with a fixed identifier')],
-      ['terms/index', J, L(l, 'Linha do tempo de cada expressão; cada verbete também em <code>terms/</code>, em JSON e CSV', 'Timeline of each expression; each entry also in <code>terms/</code>, as JSON and CSV')],
+      ['terms/index', J, L(l, 'Índice dos verbetes; a linha do tempo de cada um está em <code>terms/&#60;slug&#62;.json</code> e <code>terms/&#60;slug&#62;.csv</code>', 'Index of the entries; the timeline of each one is in <code>terms/&#60;slug&#62;.json</code> and <code>terms/&#60;slug&#62;.csv</code>')],
       [`changes/${ms[last].meeting}`, J, L(l, 'Comparação de cada comunicado com o anterior, frase a frase, um arquivo por reunião', 'Each statement compared with the previous one, sentence by sentence, one file per meeting')],
       ['context', JC, L(l, 'IPCA e desemprego conhecidos em cada reunião, com data e fonte (IBGE)', 'IPCA inflation and unemployment known at each meeting, with date and source (IBGE)')],
       ['glossary', JC, L(l, 'Definições e fontes do glossário. <code>other_forms_pt</code> traz, separadas por ponto e vírgula, outras formas que o Copom usou para o mesmo termo; cada uma é contada à parte', 'Glossary definitions and sources. <code>other_forms_pt</code> lists, separated by semicolons, other wordings the Copom used for the same term in Portuguese; each is counted on its own')],
@@ -824,7 +828,7 @@ ${qa([
     const distribution = files.filter(([f]) => DIST.includes(f)).flatMap(([f, fmt, t]) => fmt.map(x => {
       const file = `v1/${f}.${x.toLowerCase()}`;
       if (!fs.existsSync(SITE + file)) throw Error(`JSON-LD: ${file} does not exist`);
-      return { '@type': 'DataDownload', name: `${f}.${x.toLowerCase()}`, description: t.replace(/<[^>]+>/g, ''), encodingFormat: type[x], contentUrl: `${ORIGIN}/${file}` };
+      return { '@type': 'DataDownload', name: `${f}.${x.toLowerCase()}`, description: textOf(t), encodingFormat: type[x], contentUrl: `${ORIGIN}/${file}` };
     }));
     const ld = { '@context': 'https://schema.org', '@type': 'Dataset', name: TITLE[l], description: desc, url: `${ORIGIN}/${PATH.data(l)}`, identifier: doiUrl,
       license: 'https://opendatacommons.org/licenses/odbl/1-0/', isAccessibleForFree: true, inLanguage: ['pt-BR', 'en'],
@@ -864,25 +868,26 @@ ${qa([
 
   // ---- llms.txt (llmstxt.org), in English: title, summary, reading rules and sections of links. It says nothing of its
   // own: say() returns a text only if the English page has it, and the build stops if the page no longer does.
+  // One change: the summary gives the month of the latest statement where the page says "today".
   function llms() {
     const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'about'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
-    const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n));
-    const pageText = k => decode(html[k].replace(/<[^>]+>/g, ''));
-    const say = (k, ...xs) => { for (const x of xs) if (!pageText(k).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
+    const say = (k, ...xs) => { for (const x of xs) if (!textOf(html[k]).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
     const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
     // A page: its name in the menu and its own description.
-    const page = (k, name) => link(name, PATH[k](l), decode(html[k].match(/<meta name="description" content="([^"]*)">/)[1]));
+    const page = (k, name) => link(name, PATH[k](l), textOf(html[k].match(/<meta name="description" content="([^"]*)">/)[1]));
     const menu = k => MENU.find(m => m[0] === k)[2];
     const rule = (title, ...xs) => `- **${say('how', title)}:** ${say('how', ...xs)}`;
     const main = [...DIST, `changes/${ms[last].meeting}`, 'meta'];
-    const file = ([f, fmt, t]) => { say('data', t.replace(/<[^>]+>/g, '')); return link(f + '.json', `v1/${f}.json`, t.replace(/<\/?code>/g, '`') + (fmt.includes('CSV') ? ` ([CSV](${ORIGIN}/v1/${f}.csv))` : '')); };
+    const file = ([f, fmt, t]) => { say('data', textOf(t)); return link(f + '.json', `v1/${f}.json`, textOf(t.replace(/<\/?code>/g, '`')) + (fmt.includes('CSV') ? ` ([CSV](${ORIGIN}/v1/${f}.csv))` : '')); };
     fs.writeFileSync(SITE + 'llms.txt', `# Macrolexicon
 
-> ${say('about', 'Macrolexicon shows when each expression entered, changed and left the Copom’s statements.', `${N} statements, from ${monthYear(first.date, l)} to today, in Portuguese and in the official English translation.`)}
+> ${say('about', 'Macrolexicon shows when each expression entered, changed and left the Copom’s statements.', `${N} statements, from ${monthYear(first.date, l)} to today, in Portuguese and in the official English translation.`).replace(' to today,', ` to ${monthYear(ms[last].date, l)},`)}
 
 ${say('about', SUBTITLE.en)}. ${say('about', 'It is free and made for journalists, researchers and investors.', 'An independent project, not affiliated with the Banco Central do Brasil.')}
 
 ${menu('how')}:
+
+${say('how', PRINCIPLE.en)}
 
 ${[
       rule('The band', '“Left in” gives the date of the first statement without the expression. Leaving the statement does not mean leaving the debate: the expression may still appear in the minutes.', 'An expression already in the first statement may be older.'),
@@ -892,7 +897,7 @@ ${[
       rule('The wording', 'Some entries group variations. “Global environment”, for example, also counts “external environment” and “global outlook”.'),
       rule('The languages', 'The original is in Portuguese. The English is the Banco Central’s official translation, which usually comes out later.', 'Whether an expression is in a statement follows the Portuguese, which prevails.'),
       rule('Inflation and unemployment', 'Inflation (IPCA) and unemployment are the latest figures released by IBGE up to the day of the meeting. Unemployment is shown as first published. IBGE later recalculated the series, so current values may differ.', 'Appearing side by side does not mean one caused the other.'),
-      rule('The texts', 'Collected from the Banco Central’s official pages, uncorrected, spelling included. Each meeting links to the original statement.')
+      rule('The texts', 'Collected from the Banco Central, uncorrected, spelling included: the Portuguese from its official API, the English from its official pages. Each meeting links to the original statement.')
     ].join('\n')}
 
 ## Pages
