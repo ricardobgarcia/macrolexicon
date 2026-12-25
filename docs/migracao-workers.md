@@ -39,9 +39,10 @@ O endereço aparece na página do Worker: `macrolexicon.<sua-conta>.workers.dev`
     curl -sI $H/reuniao/232/       # 200
     curl -sI $H/reuniao/232        # 307, location: /reuniao/232/
     curl -s -o /dev/null -w '%{http_code}\n' $H/nada $H/en/meeting/nada/x    # 404 nos dois
-    curl -sI $H/v1/meta.json       # 200, application/json, access-control-allow-origin: *, cache-control: public, max-age=300, must-revalidate
-    curl -sI $H/ | grep -i cache-control        # public, max-age=300, must-revalidate, sem mais nada
-    curl -sI $H/nada | grep -i cache-control    # no-store
+    curl -sI $H/v1/meta.json       # 200, application/json, access-control-allow-origin: *, cache-control: public, no-cache
+    curl -sI $H/share/pt/ | grep -i cache-control    # no-store, sem mais nada
+    E=$(curl -sI $H/v1/meta.json | tr -d '\r' | sed -n 's/^etag: //Ip')
+    curl -s -o /dev/null -w '%{http_code}\n' -H "If-None-Match: $E" $H/v1/meta.json    # 304
 
 Abra no navegador a página inicial, uma reunião e um endereço que não existe, em português e em inglês.
 
@@ -54,7 +55,7 @@ Abra no navegador a página inicial, uma reunião e um endereço que não existe
 Os dois valem para a zona `macrolexicon.org` inteira e têm efeito na hora, também no site atual do Pages. Faça-os ao menos quatro horas antes do C1: um navegador que já guardou um arquivo com o prazo antigo pode usá-lo por até quatro horas.
 
 1. **Desligar o Email Address Obfuscation.** **Security > Settings**, filtro **Client-side abuse**, **Email Address Obfuscation** em **Off**. Ele troca os e-mails das páginas por um código e com isso altera o texto dos comunicados: no 223 em inglês, quem lê sem JavaScript via "[email protected]" no lugar do endereço da assessoria de imprensa do Banco Central. Com ele desligado, o e-mail de contato da página Sobre também fica legível para robôs. [Documentação](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/).
-2. **Respeitar o cache definido pelo site.** **Caching > Configuration**, **Browser Cache TTL** em **Respect Existing Headers**. O padrão, de 4 horas, substitui todo prazo menor que ele, e o do `_headers` é de 5 minutos. [Documentação](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/set-browser-ttl/).
+2. **Respeitar o cache definido pelo site.** **Caching > Configuration**, **Browser Cache TTL** em **Respect Existing Headers**. O padrão, de 4 horas, substitui todo prazo menor que ele, e o `_headers` pede que o navegador confira a cada visita (`no-cache`). [Documentação](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/set-browser-ttl/).
 
 Em 25/12/2026, às 18h45, o site no ar já respondia como se os dois estivessem feitos: e-mails no texto original e `max-age=0` no CSV e nos `.js`, que horas antes traziam `max-age=14400`. Confira no painel. Os testes estão na parte D.
 
@@ -134,10 +135,16 @@ Os outros:
 
 **Browser Cache TTL em "Respect Existing Headers" (C0).** Se aparecer `max-age=14400`, a zona ainda impõe as 4 horas:
 
-    for p in / /reuniao/232/ /v1/meta.json /v1/meetings.csv /feed.xml /sitemap.xml /llms.txt /timeline.js /assets/site.css; do
-      curl -sI $S$p | grep -i '^cache-control'; done                                        # tudo public, max-age=300, must-revalidate
-    for p in /nada /en/meeting/nada/x; do
-      curl -sI $S$p | grep -i '^cache-control'; done                                        # no-store nas duas
+    for p in / /reuniao/232/ /v1/meta.json /v1/meetings.csv /feed.xml /sitemap.xml /llms.txt /timeline.js /assets/site.css /nada /en/meeting/nada/x; do
+      curl -sI $S$p | grep -i '^cache-control'; done                                        # tudo public, no-cache
+
+**Segunda visita sem baixar de novo.** Com o ETag da primeira resposta, a segunda tem de ser 304:
+
+    for p in /v1/meta.json /v1/meetings.csv /timeline.js /assets/site.css; do
+      E=$(curl -sI $S$p | tr -d '\r' | sed -n 's/^etag: //Ip')
+      curl -s -o /dev/null -w "%{http_code} $p\n" -H "If-None-Match: $E" $S$p; done         # tudo 304
+
+As páginas HTML ficam fora deste teste: com o script do Web Analytics (C4), podem sair sem ETag (ver "Como o `_headers` funciona").
 
 No navegador: a página inicial e a busca nas duas línguas, uma reunião, e um endereço que não existe em `/` (404 em português) e em `/en/` (404 em inglês).
 
@@ -164,7 +171,7 @@ No navegador: a página inicial e a busca nas duas línguas, uma reunião, e um 
 2. Junte a `workers` na `main` e faça o push. Ele dispara o deploy.
 3. Confira em **Deployments** se a versão no ar é a desse commit.
 
-O Pages continua a publicar a `main` em `macrolexicon.pages.dev`. Ele não usa o `wrangler.jsonc`, que não tem `pages_build_output_dir`. Deixe assim por enquanto: a cópia para a volta fica em dia. O `_headers` novo também vale no Pages: no `wrangler pages dev`, as páginas e as 404 saíram com os mesmos cabeçalhos.
+O Pages continua a publicar a `main` em `macrolexicon.pages.dev`. Ele não usa o `wrangler.jsonc`, que não tem `pages_build_output_dir`. Deixe assim por enquanto: a cópia para a volta fica em dia. O `_headers` novo também vale no Pages: no `wrangler pages dev`, as páginas saíram com os mesmos cabeçalhos, e as 404, com o `no-store` do próprio Pages.
 
 **F2. Fechar o `workers.dev`**, para não haver outra cópia do site na internet: `"workers_dev": false` no `wrangler.jsonc`. Só pelo painel não basta, porque o deploy seguinte liga de novo.
 
@@ -183,8 +190,8 @@ Comparação de 25/12/2026, do site publicado com o `wrangler dev` 4.177.0 local
 |---|---|---|---|
 | Endereço sem barra final, `/index.html`, `/404.html` | 308 | 307 | O destino é o mesmo, e o `canonical` já aponta para o endereço com barra. O 307 não é guardado pelo navegador. |
 | CORS, `Referrer-Policy`, `X-Content-Type-Options` | por padrão do Pages | iguais, pelo `_headers` | Nenhum. |
-| `Cache-Control` das páginas e dos arquivos | 0, com revalidação (4 horas em CSV, JS, imagens, fontes e `robots.txt`, pela zona) | 5 minutos, com revalidação | Depois de um deploy, quem já tinha a página aberta pode ver a versão anterior por até 5 minutos. |
-| `Cache-Control` das 404 | `no-store` | `no-store`, com a exceção descrita abaixo | Nenhum. |
+| `Cache-Control` das páginas e dos arquivos | 0, com revalidação (4 horas em CSV, JS, imagens, fontes e `robots.txt`, pela zona) | `no-cache`: o navegador guarda, mas confere a cada visita | O mesmo de `max-age=0, must-revalidate`. Dado novo aparece logo depois do deploy. |
+| `Cache-Control` das 404 | `no-store` | `no-cache` | Nenhum na prática: a 404 é conferida a cada visita. |
 | Tipo dos arquivos `.js` | `application/javascript` | `text/javascript; charset=utf-8` | Nenhum. |
 | Script do Web Analytics | posto pelo Pages | ausente | Passo C4. |
 | E-mails nas páginas (`/sobre/`, `/en/about/`, `/en/meeting/223/`) | trocados por um código pela zona, até o passo C0 | texto original | Testes na parte D. |
@@ -193,11 +200,19 @@ O 308 pode ser reproduzido com um arquivo `_redirects` (213 linhas, uma por past
 
 ## Como o `_headers` funciona
 
-O arquivo é gerado por `pages.mjs`. Não o edite à mão.
+`site/_headers` é um arquivo fixo, escrito à mão. O build não mexe nele. São duas regras, e o número não cresce com o site.
 
-- As regras valem pelo endereço, não pelo código da resposta. Uma regra de cache em `/*` guardaria também as 404. Por isso é o contrário: todo endereço é `no-store`, e os que existem têm regra própria, de 5 minutos.
-- Quando duas regras definem o mesmo cabeçalho, o Cloudflare junta os valores (`*, *`). A regra mais específica retira o anterior antes, com a linha `! Nome-Do-Cabeçalho`.
-- O Cloudflare aplica as regras em ordem alfabética, e `/` vem antes de `/*`. Por isso o `no-store` está em `/:a` e `/:a/*`, que não alcançam a página inicial.
-- O limite é de 100 regras; hoje são 82. As reuniões antigas usam uma regra para cada dez (`/reuniao/23*`), e as da dezena atual, uma para cada. Assim, quem abrir `/reuniao/284/` antes da publicação não guarda a 404. O build já conta a dezena atual completa (94) e para se passar de 100: cabem mais três verbetes, com duas regras cada. Depois disso, use uma regra para todos (`/verbete/*` e `/en/term/*`).
-- Exceção: no Worker, uma 404 dentro de `/v1/`, `/assets/`, `/fonts/` ou de uma dezena antiga (`/reuniao/23x/`) pode ficar guardada por 5 minutos.
-- Os nomes em `/assets/` não mudam a cada versão, então têm o mesmo prazo curto.
+- **Tudo (`/*`):** `Cache-Control: public, no-cache`, mais o CORS, o `Referrer-Policy` e o `nosniff` que o Pages punha por padrão. O CORS de `/v1/` vem daqui. Uma regra própria para `/v1/*` só repetiria o cabeçalho, e o Cloudflare junta valores repetidos (`*, *`), o que o quebraria.
+- **Cartões de compartilhamento (`/share/*`):** `no-store`. A linha `! Cache-Control` retira antes o valor de `/*`, pelo mesmo motivo.
+
+**Por que `no-cache`.** Apesar do nome, ele deixa o navegador guardar a cópia, mas obriga a perguntar ao servidor antes de usá-la. Cada arquivo tem um ETag, um código do conteúdo. Se ele não mudou, a resposta é um 304, sem corpo; se mudou, vem o arquivo novo. Assim:
+
+- o dado novo aparece logo depois do deploy, sem prazo de espera;
+- uma 404 aberta antes da hora, como `/reuniao/284/` na noite da decisão, não fica presa no navegador;
+- vale também para `/assets/`, onde os nomes não mudam a cada versão.
+
+O custo é uma pergunta ao servidor por arquivo a cada visita, como já é no Pages. Testado em 25/12/2026 no `wrangler dev` 4.177.0: ETag em todos os arquivos e 304 na segunda requisição.
+
+**Limite nas páginas HTML.** O script do Web Analytics é posto na página na passagem pelo Cloudflare. No site atual, as páginas com ele saem sem ETag, e são baixadas de novo a cada visita (a de uma reunião tem cerca de 6 kB comprimida). Depois do passo C4, é provável que o mesmo aconteça no Worker. A página continua sempre atual; só não há a economia do 304.
+
+**O que foi descartado.** Uma regra para cada endereço, com 5 minutos nas páginas e `no-store` nas 404, porque as regras valem pelo endereço e não pelo código da resposta. Eram 82 regras, de um limite de 100, e o número crescia com as reuniões e os verbetes.
