@@ -11,6 +11,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Auditoria da segmentação:** a da versão 1.0.0 está em `docs/auditorias/`, com 1.971 frases em português e 2.006 em inglês analisadas e nenhuma quebra errada.
 - **Feed RSS:** `/feed.xml` em português e `/en/feed.xml` em inglês, com um item por reunião: decisão, Selic, placar, quantas frases mudaram e as expressões acompanhadas que entraram, voltaram ou saíram. Todas as páginas apontam para o feed da sua língua.
 - **Página do feed RSS:** `/rss/` e `/en/rss/` explicam o que é o feed, trazem o endereço com um botão para copiar e as cinco reuniões mais recentes. O rodapé, a lista de reuniões e a página de dados apontam para ela, e o `llms.txt` lista a página e os dois feeds.
+- **Feed no navegador:** quem abre o `feed.xml` vê um aviso com o que fazer e a lista das reuniões, por uma folha de estilo CSS. Os leitores de RSS a ignoram.
 - **`llms.txt`:** resumo do site em inglês para modelos de linguagem, em `/llms.txt`: o que é, como ler, arquivos da API, licença e citação. Só usa frases que já estão nas páginas em inglês; o build para se uma delas sair do site.
 - **Como ler:** a página abre com o princípio do site, que conta e data, mas não diz o que a mudança significa, e distingue a origem dos textos: o português vem da API do Banco Central e o inglês, das páginas oficiais.
 - **Página de dados:** `terms/index` descrito como o que é, o índice dos verbetes; as linhas do tempo estão em `terms/<slug>.json` e `.csv`.

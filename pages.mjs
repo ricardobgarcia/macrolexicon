@@ -640,7 +640,8 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
   // ---- Feed (RSS 2.0): one item per meeting, most recent first, with the texts of the meeting pages. The guid depends only
   // on the meeting and the language, so it stays the same if an address changes. Only the day of the statement is known:
   // noon in Brasília keeps that day in readers from the Americas to Asia.
-  // feedItems: the same items, for the feed and for the page about it.
+  // feedItems: the same items, for the feed and for the page about it. The stylesheet is for a browser that opens the feed
+  // (served as application/xml); readers ignore it.
   const feedItems = l => ms.map((r, i) => {
     const c = has(r, l) ? comparison(i, l) : null;
     const n = c?.counts.sentences, k = c && n - c.counts.same, none = noCount(i, l);
@@ -661,6 +662,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
 </item>`;
     });
     fs.writeFileSync(SITE + PATH.feed(l), `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="/assets/feed.css"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>${h(FEED_TITLE[l])}</title>

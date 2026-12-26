@@ -1,0 +1,14 @@
+/* The feeds (feed.xml and en/feed.xml) opened in a browser: a notice on top, then the meetings. Plain CSS on the RSS
+   elements; feed readers ignore it. The notice hangs on <atom:link rel="self">, whose address tells the language. */
+rss{display:block;box-sizing:border-box;max-width:760px;margin:0 auto;padding:24px 16px 40px;background:#fff;color:#0a2540;font:16px/1.45 system-ui,sans-serif}
+channel{display:flex;flex-direction:column}
+channel>*{order:2}
+channel>title{display:block;order:1;font-size:28px;font-weight:600;line-height:1.2;margin-bottom:8px}
+channel>description{display:block;order:1;color:#3f5a73;margin-bottom:12px}
+channel>link,language,guid,pubDate,item>link{display:none}
+channel>link[rel="self"]{display:block;order:0;margin-bottom:24px;padding:14px 16px;border-radius:8px;background:#0a2540;color:#fff}
+channel>link[rel="self"]::before{content:"Este é um feed RSS. Para acompanhar, copie o endereço desta página num leitor de RSS. Mais em macrolexicon.org/rss/"}
+channel>link[rel="self"][href$="/en/feed.xml"]::before{content:"This is an RSS feed. To follow it, copy the address of this page into an RSS reader. More at macrolexicon.org/en/rss/"}
+item{display:block;padding:12px 0 14px;border-top:1px solid #c5d3df}
+item>title{display:block;font-weight:600}
+item>description{display:block;color:#3f5a73}
