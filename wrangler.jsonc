@@ -1,11 +1,16 @@
-// Cloudflare Worker that serves site/ as static files, with no code and no build step.
-// Every push to main is deployed. How it was set up, tests and rollback: docs/migracao-workers.md
+// Cloudflare Worker: site/ as static files, plus a script that answers only /mcp (worker/, docs/mcp.md).
+// Every push to main is deployed. Cloudflare installs the dependencies of package.json before the deploy. How it was set up, tests and rollback: docs/migracao-workers.md
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
   "name": "macrolexicon",
   "compatibility_date": "2026-12-25",
+  "main": "./worker/index.mjs",
   "assets": {
     "directory": "./site/",
+    // worker/ reads /v1/ through this binding, never over the network
+    "binding": "ASSETS",
+    // The script comes first only in /mcp. Everywhere else, the files do, as they did without a script.
+    "run_worker_first": ["/mcp"],
     // /reuniao/232 redirects to /reuniao/232/ (307)
     "html_handling": "auto-trailing-slash",
     // serves the nearest 404.html up the folders: site/en/404.html under /en/, site/404.html elsewhere
