@@ -189,14 +189,15 @@ meetings.forEach((r, i) => {
 // Generation date in Brasília time (America/Sao_Paulo), as YYYY-MM-DD: after 21:00 it is still the same day there.
 const generated = process.env.DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 if (!/^\d{4}-\d{2}-\d{2}$/.test(generated)) throw Error('Bad generation date: ' + generated);
-// Release: the version of the data set, as in CITATION.cff and .zenodo.json (the build stops if they differ).
+// Release: the version of the data set, its year and DOI, read from CITATION.cff, the only place where they are written
+// for the site (About, Data, documentation) and for /v1/meta.json and /v1/openapi.json. Zenodo reads .zenodo.json by
+// itself, so the version is there too, and the build stops if the two differ.
 // The /v1/ path is the API format and does not follow it.
 // doi: the Zenodo concept DOI, which always resolves to the latest version (each version also has its own DOI on Zenodo).
-const RELEASE = { version: '1.0.0', year: '2026', doi: '10.5281/zenodo.25508467' };
-const cffVersion = fs.readFileSync('CITATION.cff', 'utf8').match(/^version:\s*"?([^"\n]+)"?\s*$/m)?.[1], zenodoVersion = JSON.parse(fs.readFileSync('.zenodo.json', 'utf8')).version;
-if (cffVersion !== RELEASE.version || zenodoVersion !== RELEASE.version) throw Error(`Version ${RELEASE.version} differs from CITATION.cff (${cffVersion}) or .zenodo.json (${zenodoVersion})`);
-const cffDoi = fs.readFileSync('CITATION.cff', 'utf8').match(/^doi:\s*"?([^"\n]+?)"?\s*$/m)?.[1];
-if (cffDoi !== RELEASE.doi) throw Error(`DOI ${RELEASE.doi} differs from CITATION.cff (${cffDoi})`);
+const cff = fs.readFileSync('CITATION.cff', 'utf8'), cffField = (k, re) => { const v = cff.match(new RegExp(`^${k}:\\s*"?([^"\\n]+?)"?\\s*$`, 'm'))?.[1]; if (!v || !re.test(v)) throw Error(`CITATION.cff: missing or bad ${k} (${v})`); return v; };
+const RELEASE = { version: cffField('version', /^\d+\.\d+\.\d+$/), year: cffField('date-released', /^\d{4}-\d{2}-\d{2}$/).slice(0, 4), doi: cffField('doi', /^10\.\d+\/\S+$/) };
+const zenodoVersion = JSON.parse(fs.readFileSync('.zenodo.json', 'utf8')).version;
+if (zenodoVersion !== RELEASE.version) throw Error(`Version ${RELEASE.version} in CITATION.cff differs from .zenodo.json (${zenodoVersion})`);
 json('meta.json', { version: RELEASE.version, status: 'stable', doi: RELEASE.doi, generated_on: generated, documents: meetings.length, awaiting_translation: meetings.filter(r => r.text_en_status === 'pending').map(r => r.meeting), sentences: sentences.length, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting, languages: ['pt', 'en'], authoritative_language: 'pt', data_license: 'ODbL-1.0', text_source: 'Banco Central do Brasil', indicator_source: 'IBGE', notice_pt: 'Projeto independente, sem vínculo com o Banco Central do Brasil.', notice_en: 'Independent project, not affiliated with the Banco Central do Brasil.' });
 // Field documentation (docs/api-fields.json) and openapi.json. The build stops if the dictionary and the data differ.
 const api = documentApi({ parseCsv, origin: ORIGIN, docs: PATH.docs('en'), release: RELEASE, notice: 'Independent project, not affiliated with the Banco Central do Brasil.' });
