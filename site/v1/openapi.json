@@ -670,6 +670,68 @@
     }
    }
   },
+  "/projections.json": {
+   "get": {
+    "operationId": "getProjectionJson",
+    "summary": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row",
+    "description": "In the example, the list is cut to one record.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Projection"
+         }
+        },
+        "example": [
+         {
+          "reuniao": 283,
+          "data": "2026-12-09",
+          "origem": "nota",
+          "cenario": "cenário de referência",
+          "cenario_codigo": "referencia",
+          "tipo": "premissa",
+          "indicador": "preço do petróleo",
+          "indicador_codigo": "petroleo",
+          "horizonte": "posteriormente",
+          "horizonte_codigo": "posterior",
+          "horizonte_relevante": null,
+          "valor": 2,
+          "unidade": "% ao ano",
+          "trecho_original": "aumentar 2% ao ano posteriormente",
+          "id_frase": null,
+          "url": "https://macrolexicon.org/reuniao/283/#an283-note-1",
+          "url_original": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/projections.csv": {
+   "get": {
+    "operationId": "getProjectionCsv",
+    "summary": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `reuniao`, `data`, `origem`, `cenario`, `cenario_codigo`, `tipo`, `indicador`, `indicador_codigo`, `horizonte`, `horizonte_codigo`, `horizonte_relevante`, `valor`, `unidade`, `trecho_original`, `id_frase`, `url`, `url_original`.",
+    "responses": {
+     "200": {
+      "description": "The file.",
+      "content": {
+       "text/csv": {
+        "schema": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/notes.json": {
    "get": {
     "operationId": "getNoteJson",
@@ -1452,6 +1514,139 @@
      "to",
      "note_pt",
      "note_en"
+    ]
+   },
+   "Projection": {
+    "description": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row.",
+    "type": "object",
+    "properties": {
+     "reuniao": {
+      "type": "integer",
+      "description": "Number of the Copom meeting."
+     },
+     "data": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the statement."
+     },
+     "origem": {
+      "type": "string",
+      "enum": [
+       "tabela",
+       "texto",
+       "nota"
+      ],
+      "description": "Where the number is in the statement. `tabela`: table; `texto`: sentence of the text; `nota`: note."
+     },
+     "cenario": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
+     },
+     "cenario_codigo": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "referencia",
+       "mercado",
+       "focus",
+       "juros_constantes",
+       "hibrido",
+       "basico",
+       "alternativo",
+       null
+      ],
+      "description": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings. `referencia`: reference scenario; `mercado`: market scenario; `focus`: scenario with the interest rate and exchange rate paths of the Focus survey; `juros_constantes`: scenario with a constant interest rate; `hibrido`: hybrid scenario: interest rate from the Focus survey and constant exchange rate; `basico`: baseline scenario; `alternativo`: alternative scenario."
+     },
+     "tipo": {
+      "type": "string",
+      "enum": [
+       "projecao",
+       "premissa"
+      ],
+      "description": "Whether the value is a projection or an assumption of the scenario. `projecao`: inflation projection by the Copom; `premissa`: number the scenario is based on."
+     },
+     "indicador": {
+      "type": "string",
+      "description": "What is projected or assumed, as written in Portuguese."
+     },
+     "indicador_codigo": {
+      "type": "string",
+      "enum": [
+       "administrados",
+       "livres",
+       "ipca",
+       "selic",
+       "cambio",
+       "petroleo"
+      ],
+      "description": "Code of the indicator. `administrados`: administered price inflation; `livres`: market price inflation; `ipca`: inflation (IPCA); `selic`: Selic rate; `cambio`: exchange rate; `petroleo`: oil price."
+     },
+     "horizonte": {
+      "type": "string",
+      "description": "Period the value refers to, as written in Portuguese."
+     },
+     "horizonte_codigo": {
+      "type": "string",
+      "description": "Code of the horizon: `2027` is the year, `2028Q2` the quarter and `2022H1` the half-year. In assumptions, `2018-fim` is the value at the end of the year, `2018-inicio` at the beginning, `desde-2023-01` from that month on, `posterior` after the period the sentence gives, `partida` the starting value and `constante` a value that does not change."
+     },
+     "horizonte_relevante": {
+      "type": [
+       "boolean",
+       "null"
+      ],
+      "description": "`true` when the statement itself says that this is the relevant horizon. Empty otherwise, also when it only says what the relevant horizon includes."
+     },
+     "valor": {
+      "type": "number",
+      "description": "The number, as published, with no calculation."
+     },
+     "unidade": {
+      "type": "string",
+      "description": "Unit of the value. `% a.a.` is the Selic rate per year; `% ao ano`, the yearly change in the oil price."
+     },
+     "trecho_original": {
+      "type": "string",
+      "description": "The cell of the table or the part of the sentence with the value and the horizon, in Portuguese."
+     },
+     "id_frase": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Identifier of the sentence, as in `sentences`. Empty when the value comes from a table or a note."
+     },
+     "url": {
+      "type": "string",
+      "description": "Page of the meeting on the site, at the place where the value is."
+     },
+     "url_original": {
+      "type": "string",
+      "description": "Statement at the Banco Central, in Portuguese."
+     }
+    },
+    "required": [
+     "reuniao",
+     "data",
+     "origem",
+     "cenario",
+     "cenario_codigo",
+     "tipo",
+     "indicador",
+     "indicador_codigo",
+     "horizonte",
+     "horizonte_codigo",
+     "horizonte_relevante",
+     "valor",
+     "unidade",
+     "trecho_original",
+     "id_frase",
+     "url",
+     "url_original"
     ]
    },
    "ReviewedChange": {

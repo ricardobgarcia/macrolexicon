@@ -702,6 +702,161 @@
     }
    }
   },
+  "projections": {
+   "pt": "Projeções de inflação do Copom e premissas numéricas dos cenários, um valor por linha",
+   "en": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row",
+   "schema": "Projection",
+   "fields": {
+    "reuniao": {
+     "pt": "Número da reunião do Copom.",
+     "en": "Number of the Copom meeting."
+    },
+    "data": {
+     "pt": "Data do comunicado.",
+     "en": "Date of the statement."
+    },
+    "origem": {
+     "pt": "Onde o número está no comunicado.",
+     "en": "Where the number is in the statement.",
+     "values": {
+      "tabela": {
+       "pt": "tabela",
+       "en": "table"
+      },
+      "texto": {
+       "pt": "frase do texto",
+       "en": "sentence of the text"
+      },
+      "nota": {
+       "pt": "nota",
+       "en": "note"
+      }
+     }
+    },
+    "cenario": {
+     "pt": "Nome do cenário, como escrito no comunicado. Se a frase diz “esse cenário”, é o nome dado antes. Vazio se o comunicado não diz de qual cenário fala.",
+     "en": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
+    },
+    "cenario_codigo": {
+     "pt": "Código do cenário. Repete o nome usado pelo Copom: o mesmo nome pode ter premissas diferentes em reuniões diferentes.",
+     "en": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings.",
+     "values": {
+      "referencia": {
+       "pt": "cenário de referência",
+       "en": "reference scenario"
+      },
+      "mercado": {
+       "pt": "cenário de mercado",
+       "en": "market scenario"
+      },
+      "focus": {
+       "pt": "cenário com as trajetórias de juros e de câmbio da pesquisa Focus",
+       "en": "scenario with the interest rate and exchange rate paths of the Focus survey"
+      },
+      "juros_constantes": {
+       "pt": "cenário com juros constantes",
+       "en": "scenario with a constant interest rate"
+      },
+      "hibrido": {
+       "pt": "cenário híbrido: juros da pesquisa Focus e câmbio constante",
+       "en": "hybrid scenario: interest rate from the Focus survey and constant exchange rate"
+      },
+      "basico": {
+       "pt": "cenário básico",
+       "en": "baseline scenario"
+      },
+      "alternativo": {
+       "pt": "cenário alternativo",
+       "en": "alternative scenario"
+      }
+     }
+    },
+    "tipo": {
+     "pt": "Se o valor é uma projeção ou uma premissa do cenário.",
+     "en": "Whether the value is a projection or an assumption of the scenario.",
+     "values": {
+      "projecao": {
+       "pt": "projeção de inflação do Copom",
+       "en": "inflation projection by the Copom"
+      },
+      "premissa": {
+       "pt": "número em que o cenário se baseia",
+       "en": "number the scenario is based on"
+      }
+     }
+    },
+    "indicador": {
+     "pt": "O que é projetado ou suposto, como escrito.",
+     "en": "What is projected or assumed, as written in Portuguese."
+    },
+    "indicador_codigo": {
+     "pt": "Código do indicador.",
+     "en": "Code of the indicator.",
+     "values": {
+      "administrados": {
+       "pt": "inflação de preços administrados",
+       "en": "administered price inflation"
+      },
+      "livres": {
+       "pt": "inflação de preços livres",
+       "en": "market price inflation"
+      },
+      "ipca": {
+       "pt": "inflação (IPCA)",
+       "en": "inflation (IPCA)"
+      },
+      "selic": {
+       "pt": "taxa Selic",
+       "en": "Selic rate"
+      },
+      "cambio": {
+       "pt": "taxa de câmbio",
+       "en": "exchange rate"
+      },
+      "petroleo": {
+       "pt": "preço do petróleo",
+       "en": "oil price"
+      }
+     }
+    },
+    "horizonte": {
+     "pt": "Período a que o valor se refere, como escrito.",
+     "en": "Period the value refers to, as written in Portuguese."
+    },
+    "horizonte_codigo": {
+     "pt": "Código do horizonte: `2027` é o ano, `2028Q2` o trimestre e `2022H1` o semestre. Nas premissas, `2018-fim` é o valor no fim do ano, `2018-inicio` no começo, `desde-2023-01` a partir daquele mês, `posterior` depois do prazo dito na frase, `partida` o valor inicial e `constante` um valor que não muda.",
+     "en": "Code of the horizon: `2027` is the year, `2028Q2` the quarter and `2022H1` the half-year. In assumptions, `2018-fim` is the value at the end of the year, `2018-inicio` at the beginning, `desde-2023-01` from that month on, `posterior` after the period the sentence gives, `partida` the starting value and `constante` a value that does not change."
+    },
+    "horizonte_relevante": {
+     "pt": "`true` quando o próprio comunicado diz que este é o horizonte relevante. Vazio nos outros casos, inclusive quando ele só diz o que o horizonte relevante inclui.",
+     "en": "`true` when the statement itself says that this is the relevant horizon. Empty otherwise, also when it only says what the relevant horizon includes."
+    },
+    "valor": {
+     "pt": "O número, como publicado, sem cálculo.",
+     "en": "The number, as published, with no calculation."
+    },
+    "unidade": {
+     "pt": "Unidade do valor. `% a.a.` é a taxa Selic ao ano; `% ao ano`, a variação anual do preço do petróleo.",
+     "en": "Unit of the value. `% a.a.` is the Selic rate per year; `% ao ano`, the yearly change in the oil price."
+    },
+    "trecho_original": {
+     "pt": "A célula da tabela ou o trecho da frase com o valor e o horizonte.",
+     "en": "The cell of the table or the part of the sentence with the value and the horizon, in Portuguese."
+    },
+    "id_frase": {
+     "pt": "Identificador da frase, como em `sentences`. Vazio quando o valor vem de tabela ou nota.",
+     "en": "Identifier of the sentence, as in `sentences`. Empty when the value comes from a table or a note."
+    },
+    "url": {
+     "pt": "Página da reunião no site, no ponto em que o valor está.",
+     "en": "Page of the meeting on the site, at the place where the value is."
+    },
+    "url_original": {
+     "pt": "Comunicado no Banco Central.",
+     "en": "Statement at the Banco Central, in Portuguese."
+    }
+   }
+  },
   "notes": {
    "pt": "Notas do Macrolexicon sobre um verbete",
    "en": "Macrolexicon notes on an entry",

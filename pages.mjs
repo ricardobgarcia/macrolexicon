@@ -834,8 +834,8 @@ ${qa([
   const apiFiles = l => api.entries.filter(e => e.name !== 'terms/<slug>').map(e => [e.name.includes('<') ? e.name.replace(/<[^>]+>/, ms[last].meeting) : e.name, formats(e), md(e.dict[l])]);
   // Said on the data page and in the API documentation.
   const ACCESS = {
-    pt: 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
-    en: 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
+    pt: 'Os campos têm nome em inglês, menos os de <code>projections</code>, que estão em português. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
+    en: 'Field names are in English, except in <code>projections</code>, where they are in Portuguese. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
   const LICENSE = {
     pt: 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.',
     en: 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.' };
@@ -960,7 +960,7 @@ ${qa([
 
   // schema.org Dataset (JSON-LD) for dataset search engines, on the data page. Texts are the page's own; the
   // distribution lists the main files of /v1/, which the build checks exist.
-  const DIST = ['sentences', 'meetings', 'terms/index', 'context', 'votes', 'glossary', 'annexes'];
+  const DIST = ['sentences', 'meetings', 'terms/index', 'context', 'votes', 'glossary', 'annexes', 'projections'];
   function dataset(l, desc, files) {
     const type = { JSON: 'application/json', CSV: 'text/csv' };
     const distribution = files.filter(([f]) => DIST.includes(f)).flatMap(([f, fmt, t]) => fmt.map(x => {
@@ -1044,7 +1044,7 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 
 ## ${menu('data')}
 
-${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
+${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English, except in projections, where they are in Portuguese. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
 ${page('docs', say('docs', 'API documentation'))}
 ${link(say('docs', 'MCP server'), PATH.docs(l) + '#mcp-server', say('docs', 'AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key.', `Address: ${ORIGIN}/mcp`))}
 ${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
