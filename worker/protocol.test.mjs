@@ -2,7 +2,7 @@
 // errors, and the rest of the site going to the assets. Run: npm test
 import test from 'node:test'; import assert from 'node:assert/strict';
 import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
-import { ASSETS } from './fixture.mjs';
+import { ASSETS, v1 } from './fixture.mjs';
 import worker from './index.mjs';
 import * as direct from './tools.mjs';
 const URL_ = 'https://macrolexicon.org/mcp', send = (init = {}, url = URL_) => worker.fetch(new Request(url, init), { ASSETS });
@@ -31,6 +31,54 @@ test('bad arguments are refused', async () => {
   for (const [n, a] of [['search', { query: 'a' }], ['search', { query: 'x'.repeat(101) }], ['search', { query: 'juros', lang: 'fr' }], ['get_meeting', { number: '283' }], ['get_meeting', {}], ['search', { query: 'juros', page: 0 }], ['get_projections', { from: 'x' }], ['nada', {}]]) {
     const t = await (await legacy(n, a)).text(); assert.match(t, /"isError":true|"error":/, n + JSON.stringify(a)); assert.doesNotMatch(t, /node_modules|\.mjs/);
   }
+});
+// One call as it goes over the wire. shown: what the assistant reads.
+const answer = async (name, args) => { const t = await (await legacy(name, args)).text(); return JSON.parse(t.startsWith('{') ? t : t.match(/^data: (.*)$/m)[1]).result; };
+const shown = r => r.content[0].text, meetings = v1('meetings.json'), FIRST = meetings[0].meeting, LAST = meetings.at(-1).meeting;
+test('optional arguments left blank are the same as not given, in every tool', async () => {
+  const listed = JSON.parse((await (await send({ method: 'POST', headers: JSON_, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }) })).text()).match(/\{.*\}/s)[0]).result.tools;
+  const given = { get_meeting: { number: LAST }, search: { query: 'inflação' }, get_term: { slug: 'output-gap' } };
+  assert.deepEqual(listed.map(t => t.name), TOOLS);
+  for (const { name, inputSchema: { properties, required = [] } } of listed) {
+    const args = given[name] ?? {}, want = await answer(name, args), optional = Object.keys(properties).filter(k => !required.includes(k));
+    assert.deepEqual(required, Object.keys(args), name); assert.ok(!want.isError && optional.includes('lang'), name);
+    for (const v of ['', '   ', '\u00a0\n', null]) for (const keys of [optional, ...optional.map(k => [k])]) assert.deepEqual(await answer(name, { ...args, ...Object.fromEntries(keys.map(k => [k, v])) }), want, `${name} ${keys} ${JSON.stringify(v)}`);
+  }
+  // What the Inspector sends when only some fields are filled in.
+  const some = { indicator_code: 'selic', from: 214, to: 214 }, r = await answer('get_projections', { ...some, scenario_code: '', horizon_code: '', horizon_point: '', page: '', lang: '' });
+  assert.deepEqual(r, await answer('get_projections', some)); assert.deepEqual(r.structuredContent.rows.map(p => p.value), v1('projections.json').filter(p => p.meeting === 214 && p.indicator_code === 'selic').map(p => p.value)); assert.equal(r.structuredContent.count, 3);
+});
+test('the errors of the server are in the language asked for, with the accepted values', async () => {
+  const all = v1('projections.json'), slugs = v1('terms/index.json').map(t => t.slug), codes = k => [...new Set(all.map(p => p[k]).filter(Boolean))], both = [FIRST, LAST].map(String);
+  const translated = meetings.filter(m => m.text_en_status === 'available').map(m => String(m.meeting)).filter((_, i, l) => i === 0 || i === l.length - 1);
+  const pages = Math.ceil(all.length / direct.ROWS); let last = 1; for (let r; (r = (await answer('search', { query: 'inflação', page: last })).structuredContent).next_page;) last = r.next_page;
+  const CASES = [
+    ['get_meeting', { number: FIRST - 1 }, /^A reunião \d+ não está na base/, /^Meeting \d+ is not in the database/, both],
+    ['get_term', { slug: 'nada' }, /^Não há verbete "nada"/, /^There is no entry "nada"/, slugs],
+    ...[['indicator_code', 'código de indicador', 'indicator code'], ['scenario_code', 'código de cenário', 'scenario code'], ['horizon_code', 'código de horizonte', 'horizon code'], ['horizon_point', 'momento do período', 'moment of the period']]
+      .map(([k, pt, en]) => ['get_projections', { [k]: 'nada' }, RegExp(`^Valor desconhecido em ${k} \\(${pt}\\): "nada"`), RegExp(`^Unknown value in ${k} \\(${en}\\): "nada"`), codes(k)]),
+    ...[['search', { query: 'inflação' }], ['get_projections', {}]].flatMap(([n, a]) => [
+      [n, { ...a, from: LAST, to: FIRST }, /^O campo "from" \(\d+\) não pode ser maior que "to"/, /^"from" \(\d+\) cannot be greater than "to"/, both],
+      [n, { ...a, from: LAST + 1 }, /^Não há reunião a partir da \d+\./, /^There is no meeting from \d+ on\./, both],
+      [n, { ...a, to: FIRST - 1 }, /^Não há reunião até a \d+\./, /^There is no meeting up to \d+\./, both],
+      [n, { ...a, from: 1, to: 2 }, /^Não há reunião da 1 à 2\./, /^There is no meeting from 1 to 2\./, both]]),
+    ['search', { query: 'inflação', page: last + 1 }, /^A página \d+ não existe/, /^Page \d+ does not exist/, [`${last}.`], 'pt'],
+    ['search', { query: 'zzz', page: 2 }, /^A página 2 não existe/, /^Page 2 does not exist/, ['1.']],
+    ['get_projections', { page: pages + 1 }, /^A página \d+ não existe/, /^Page \d+ does not exist/, [`${pages}.`]],
+    ...['', '  ', null, undefined].flatMap(v => [
+      ['get_meeting', { number: v }, /^O campo obrigatório "number" está vazio/, /^The required field "number" is empty/, both],
+      ['search', { query: v }, /^O campo obrigatório "query" está vazio/, /^The required field "query" is empty/, []],
+      ['get_term', { slug: v }, /^O campo obrigatório "slug" está vazio/, /^The required field "slug" is empty/, slugs]])
+  ];
+  for (const [n, a, pt, en, values, only] of CASES) for (const [lang, want] of [[undefined, pt], ['', pt], ['pt', pt], ['en', en]]) {
+    if (only && lang === 'en') continue; // the number of pages is the one of the Portuguese search
+    const r = await answer(n, { ...a, lang }), id = `${n} ${JSON.stringify(a)} ${lang}`;
+    assert.equal(r.isError, true, id); assert.match(shown(r), want, id); for (const v of n === 'search' && lang === 'en' && values === both ? translated : values) assert.ok(shown(r).includes(v), `${id}: ${v}`);
+  }
+  // The last page itself is there, and a search with nothing still has its first page.
+  assert.ok((await answer('search', { query: 'inflação', page: last })).structuredContent.passages.length); assert.ok((await answer('get_projections', { page: pages })).structuredContent.rows.length); assert.equal((await answer('search', { query: 'zzz' })).structuredContent.statements, 0);
+  // With a language that does not exist, English, before any other error.
+  for (const n of TOOLS) for (const lang of ['fr', 'PT', 5]) assert.equal(shown(await answer(n, { lang })), `Invalid "lang": ${JSON.stringify(lang)}. The accepted values are "pt" and "en".`);
 });
 test('headers, methods, origins and size', async () => {
   const ok = await legacy('list_terms', {});

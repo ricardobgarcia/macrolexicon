@@ -44,6 +44,14 @@ Todas aceitam `lang` (`pt`, o padrão, ou `en`) e devolvem o mesmo JSON em `stru
 
 Em inglês, a presença de um verbete segue o português, como nas páginas. Quando a tradução oficial usa outras palavras, o período vem sem formulação e com um aviso.
 
+### Campos vazios e erros
+
+- **Campo opcional vazio:** texto vazio, só com espaços ou `null` vale como campo não informado, também em `from`, `to`, `page` e `lang`. O Inspector manda `""` no que a pessoa deixa em branco, e alguns assistentes fazem o mesmo. A limpeza acontece em `worker/server.mjs`, antes da validação, e não muda os parâmetros que os clientes veem em `tools/list`.
+- **Campo obrigatório vazio** (`query`, `number`, `slug`): é recusado, com uma mensagem que diz o que informar.
+- **Idioma das mensagens:** as do servidor saem no `lang` pedido, com os valores aceitos, que vêm dos dados: reunião inexistente, verbete ou código desconhecido, `from` maior que `to`, intervalo sem reunião, página além da última e campo obrigatório vazio. Se o próprio `lang` for inválido, a resposta sai em inglês.
+- **Só em inglês:** os erros de validação do SDK (tipo errado, `query` com uma letra só, `page` menor que 1 ou maior que 1.000), que começam por `Input validation error`, e as descrições das ferramentas.
+- **Página além da última** é erro. A primeira sempre existe, mesmo sem resultado.
+
 ## Limites
 
 - **Plano gratuito do Workers:** 100 mil pedidos ao script por dia e 10 ms de CPU por pedido. Só `/mcp` conta. Se o limite diário acabar, só o MCP para; o site continua, porque os arquivos estáticos não contam. Fontes: [cobrança](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) e [limites](https://developers.cloudflare.com/workers/platform/limits/).
@@ -273,7 +281,9 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
 
 ### get_projections
 
-    $I --method tools/call --tool-name get_projections --tool-arg indicator_code=administrados --tool-arg horizon_code=2027
+    $I --method tools/call --tool-name get_projections --tool-arg indicator_code=administrados --tool-arg 'horizon_code="2027"'
+
+As aspas em `"2027"` são necessárias: sem elas, o Inspector manda um número, e o código é um texto.
 
 ```json
 {
@@ -506,9 +516,11 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
  "content": [
   {
    "type": "text",
-   "text": "Meeting 100 is not in the database, which has meetings 200 to 283."
+   "text": "A reunião 100 não está na base, que vai da 200 à 283."
   }
  ],
  "isError": true
 }
 ```
+
+Com `--tool-arg lang=en`, o texto é `Meeting 100 is not in the database, which has meetings 200 to 283.`

@@ -27,12 +27,26 @@ export const TOOLS = [
 ];
 const INSTRUCTIONS = 'Macrolexicon counts and dates the expressions in the statements of the Copom, the monetary policy committee of the Banco Central do Brasil. It shows when and how often each expression appears, but not what a change means. The official Portuguese text prevails; the English is the official translation. Every result has the address of the page where it can be checked: cite it. provenance gives the version of the data and the last meeting included; anything after that meeting is not here. Independent project, not affiliated with the Banco Central do Brasil. Data under ODbL 1.0; statement texts: Banco Central do Brasil.';
 
+// An argument left blank ("", only spaces or null) is an argument that was not given: the MCP Inspector and some assistants send
+// "" for what the person did not fill in. This comes before the validation, and the schema clients see stays the one of zod.
+// What is missing is refused by the tool, not by the schema, since the SDK writes its own errors only in English.
+const blank = v => v == null || typeof v === 'string' && !v.trim();
+function inputSchema(shape) {
+  const schema = z.object(shape), std = schema['~standard'], required = Object.keys(shape).filter(k => !shape[k].safeParse(undefined).success);
+  return { '~standard': { version: 1, vendor: 'macrolexicon', jsonSchema: std.jsonSchema, validate: input => {
+    const args = Object.fromEntries(Object.entries(input ?? {}).filter(([, v]) => !blank(v))), l = args.lang ?? 'pt';
+    if (!shape.lang.safeParse(l).success) return { value: { refused: () => tools.badLanguage(l) } };
+    const field = required.find(k => !(k in args));
+    return field ? { value: { refused: () => tools.missing(field, l) } } : std.validate(args);
+  } } };
+}
+
 export function createServer(read) {
   // The list of tools is the same for everyone and changes only with a deploy, so clients may keep it for an hour.
   const server = new McpServer({ name: 'macrolexicon', title: 'Macrolexicon', version: tools.VERSION, websiteUrl: 'https://macrolexicon.org' }, { instructions: INSTRUCTIONS, cacheHints: { 'tools/list': { ttlMs: 3600000, cacheScope: 'public' } } });
   for (const [name, title, description, shape, run] of TOOLS)
-    server.registerTool(name, { title, description: description + CITE, inputSchema: z.object(shape), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, async args => {
-      try { const data = { ...await run(read, args), provenance: await tools.provenance(read) }; return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data }; }
+    server.registerTool(name, { title, description: description + CITE, inputSchema: inputSchema(shape), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, async args => {
+      try { args.refused?.(); const data = { ...await run(read, args), provenance: await tools.provenance(read) }; return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data }; }
       catch (e) { if (!(e instanceof tools.NotFound)) throw e; return { content: [{ type: 'text', text: e.message }], isError: true }; }
     });
   return server;

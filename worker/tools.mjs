@@ -8,8 +8,10 @@ import INDEX from './mcp-index.json' with { type: 'json' };
 const SEARCH = { pt: () => import('./search-pt.json', { with: { type: 'json' } }), en: () => import('./search-en.json', { with: { type: 'json' } }) };
 const { regex, excerpt, variantOf, norm } = globalThis.Timeline;
 export const VERSION = INDEX.version, PASSAGES = 20, ROWS = 50;
+// What the caller has to correct. The message goes to the caller, in the language asked for.
 export class NotFound extends Error {}
 const L = (l, pt, en) => l === 'pt' ? pt : en;
+const refuse = (l, pt, en) => { throw new NotFound(L(l, pt, en)); };
 const pageOf = (n, l, id) => INDEX.pages[l].meeting.replace('{n}', n) + (id ? '#' + id : '');
 
 // Reads a file of /v1/ through the assets binding, never over the network. What was read stays in memory while the Worker
@@ -51,12 +53,33 @@ const indicators = (context, n, full) => Object.fromEntries(INDICATORS.map(k => 
   const c = context.filter(x => x.meeting === n && x.indicator === k).sort((a, b) => a.published_on < b.published_on ? 1 : -1)[0];
   return [k, c ? { value: c.value, ...(full ? { unit: c.unit } : {}), reference_period: c.reference_period, published_on: c.published_on, ...(full ? { source: 'IBGE', source_url: c.source_url } : {}) } : null];
 }));
-// A range of meetings, both ends included. null: no limit on that side.
-function range(ms, from, to) {
-  const a = from ?? INDEX.first_meeting, b = to ?? INDEX.last_meeting, inside = ms.filter(r => r.meeting >= a && r.meeting <= b);
-  if (!inside.length) throw new NotFound(`There is no meeting from ${a} to ${b}. The database has meetings ${INDEX.first_meeting} to ${INDEX.last_meeting}, and "from" cannot be after "to".`);
+// A range of meetings, both ends included. undefined: no limit on that side. ms: the meetings there are, oldest first;
+// in an English search, those with the official translation.
+function range(ms, from, to, l) {
+  const first = ms[0].meeting, last = ms.at(-1).meeting, has = [`Reuniões disponíveis: ${first} a ${last}.`, `Meetings available: ${first} to ${last}.`];
+  if (from > to) refuse(l, `O campo "from" (${from}) não pode ser maior que "to" (${to}). ${has[0]}`, `"from" (${from}) cannot be greater than "to" (${to}). ${has[1]}`);
+  const inside = ms.filter(r => r.meeting >= (from ?? first) && r.meeting <= (to ?? last));
+  if (!inside.length) refuse(l, `Não há reunião ${to == null ? `a partir da ${from}` : from == null ? `até a ${to}` : `da ${from} à ${to}`}. ${has[0]}`, `There is no meeting ${to == null ? `from ${from} on` : from == null ? `up to ${to}` : `from ${from} to ${to}`}. ${has[1]}`);
   return inside;
 }
+// The first page always exists, even with nothing in it.
+function pageExists(page, total, size, l) {
+  const last = Math.max(1, Math.ceil(total / size));
+  if (page > last) refuse(l, `A página ${page} não existe. A última é a ${last}.`, `Page ${page} does not exist. The last one is ${last}.`);
+}
+// The arguments that cannot be missing, with what each one takes.
+const slugs = () => INDEX.entries.map(x => x.slug).join(', ');
+const REQUIRED = {
+  number: () => [`informe o número da reunião, de ${INDEX.first_meeting} a ${INDEX.last_meeting}`, `give the number of the meeting, from ${INDEX.first_meeting} to ${INDEX.last_meeting}`],
+  query: () => ['informe a palavra ou expressão a buscar', 'give the word or expression to search for'],
+  slug: () => [`informe o identificador do verbete. Verbetes: ${slugs()}`, `give the slug of the entry. Entries: ${slugs()}`]
+};
+export function missing(field, l) {
+  const [pt, en] = REQUIRED[field]();
+  refuse(l, `O campo obrigatório "${field}" está vazio: ${pt}.`, `The required field "${field}" is empty: ${en}.`);
+}
+// The language itself is not valid, so there is none to answer in: English.
+export const badLanguage = lang => { throw new NotFound(`Invalid "lang": ${JSON.stringify(lang).slice(0, 40)}. The accepted values are "pt" and "en".`); };
 
 export async function listMeetings(read, { lang }) {
   const ms = await read.json('meetings.json'), context = await read.json('context.json');
@@ -69,7 +92,7 @@ const PROJECTIONS_NOTE = { pt: 'Projeções do Copom e premissas dos cenários, 
   en: 'Projections by the Copom and assumptions of its scenarios, as published in the Portuguese statement, with no calculation. The same scenario name can have different assumptions at different meetings. Inflation expectations from the Focus survey are not here.' };
 export async function getMeeting(read, { number, lang }) {
   const r = (await read.json('meetings.json')).find(m => m.meeting === number);
-  if (!r) throw new NotFound(`Meeting ${number} is not in the database, which has meetings ${INDEX.first_meeting} to ${INDEX.last_meeting}.`);
+  if (!r) refuse(lang, `A reunião ${number} não está na base, que vai da ${INDEX.first_meeting} à ${INDEX.last_meeting}.`, `Meeting ${number} is not in the database, which has meetings ${INDEX.first_meeting} to ${INDEX.last_meeting}.`);
   const l = lang === 'en' && r.text_en_status === 'pending' ? 'pt' : lang, s = INDEX.statements[number][lang], list = await read.meeting('sentences', number);
   const votes = await read.meeting('votes', number), rows = await read.meeting('projections', number), context = await read.json('context.json');
   if (list.length !== r.sentences) throw Error(`Meeting ${number}: ${list.length} sentences read, ${r.sentences} expected`);
@@ -101,7 +124,7 @@ function noticeFor(query, l) {
 // from and to limit what is counted and shown. Whether the expression is in the latest statement, and since when it is
 // absent, is always about the whole database.
 export async function search(read, { query, lang, from, to, page = 1 }) {
-  const re = regex({ [lang]: { name: query } }, lang), all = (await read.json('meetings.json')).filter(r => lang === 'pt' || r.text_en_status === 'available'), ms = range(all, from, to);
+  const re = regex({ [lang]: { name: query } }, lang), all = (await read.json('meetings.json')).filter(r => lang === 'pt' || r.text_en_status === 'available'), ms = range(all, from, to, lang);
   const found = new Set(), hits = [], meetingOf = id => +id.slice(2, id.indexOf('-')), inside = new Map(ms.map(r => [r.meeting, r]));
   for (const [text, list] of (await SEARCH[lang]()).default) {
     re.lastIndex = 0; if (!re.test(text)) continue;
@@ -121,6 +144,8 @@ export async function search(read, { query, lang, from, to, page = 1 }) {
       seen.add(text); if (seen.size > skip) passages.push({ text, match: x.match, sentence_id: h.id, meeting: n, date: inside.get(n).date, url: pageOf(n, lang, h.id) });
     }
   }
+  // With no excerpt on this page, all of them were gone through, and seen has the total.
+  if (!passages.length) pageExists(page, seen.size, PASSAGES, lang);
   const on = ms.filter(r => found.has(r.meeting)), last = all.findLastIndex(r => found.has(r.meeting)), next = last < 0 ? null : all[last + 1];
   return { language: lang, query, from: from ?? null, to: to ?? null, statements: on.length, of: ms.length, first: on.length ? at(on[0], lang) : null, last: on.length ? at(on.at(-1), lang) : null,
     in_latest_statement: last >= 0 && !next, absent_since: next ? at(next, lang) : null, entry: noticeFor(query, lang), meetings: on.map(r => ({ meeting: r.meeting, date: r.date })),
@@ -138,7 +163,7 @@ export async function listTerms(read, { lang }) {
 
 export async function getTerm(read, { slug, lang }) {
   const k = norm(slug), e = INDEX.entries.find(x => x.slug === k || x.slug_pt === k);
-  if (!e) throw new NotFound(`There is no entry "${slug}". Entries: ${INDEX.entries.map(x => x.slug).join(', ')}. For any other expression, use search.`);
+  if (!e) refuse(lang, `Não há verbete "${slug}". Verbetes: ${slugs()}. Para qualquer outra expressão, use search.`, `There is no entry "${slug}". Entries: ${slugs()}. For any other expression, use search.`);
   const [date, t] = [await datesOf(read), await read.json(`terms/${e.slug}.json`)], x = e[lang], TYPE = { on: 'present', gone: 'absent', not_yet: 'not_yet', pending: 'awaiting_translation' };
   const P = t['timeline_' + lang].points, index = new Map(P.map((p, i) => [p.meeting, i])), meetings = [];
   const timeline = x.blocks.map(([type, a, b]) => {
@@ -157,12 +182,14 @@ export async function getGlossary(read, { lang }) {
   return { language: lang, count: gs.length, terms: gs.map(g => ({ term: g['term_' + lang], ['term_' + other]: g['term_' + other], definition: g['definition_' + lang], source_title: g.source_title, source_url: g.source_url, other_forms_pt: g.other_forms_pt?.split('; ') ?? [], entry: g.slug && entry(g.slug, lang), url: `${INDEX.pages[lang].glossary}#${INDEX.glossary[g.term_pt]}` })), url: INDEX.pages[lang].glossary };
 }
 
+const CODE_NAMES = { indicator_code: ['código de indicador', 'indicator code'], scenario_code: ['código de cenário', 'scenario code'], horizon_code: ['código de horizonte', 'horizon code'], horizon_point: ['momento do período', 'moment of the period'] };
 // Rows of /v1/projections, as they are. The filters are the codes of the data; nothing is worked out from the values.
 export async function getProjections(read, { lang, from, to, page = 1, ...args }) {
-  const all = await read.json('projections.json'), ms = range(await read.json('meetings.json'), from, to), a = ms[0].meeting, b = ms.at(-1).meeting;
-  const filters = Object.fromEntries(['indicator_code', 'scenario_code', 'horizon_code', 'horizon_point'].map(k => [k, args[k] ?? null])), on = Object.entries(filters).filter(([, v]) => v != null);
-  for (const [k, v] of on) if (!INDEX.codes[k].includes(v)) throw new NotFound(`There is no ${k} "${v}". Codes: ${INDEX.codes[k].join(', ')}.`);
+  const all = await read.json('projections.json'), ms = range(await read.json('meetings.json'), from, to, lang), a = ms[0].meeting, b = ms.at(-1).meeting;
+  const filters = Object.fromEntries(Object.keys(CODE_NAMES).map(k => [k, args[k] ?? null])), on = Object.entries(filters).filter(([, v]) => v != null);
+  for (const [k, v] of on) if (!INDEX.codes[k].includes(v)) refuse(lang, `Valor desconhecido em ${k} (${CODE_NAMES[k][0]}): "${v}". Valores aceitos: ${INDEX.codes[k].join(', ')}.`, `Unknown value in ${k} (${CODE_NAMES[k][1]}): "${v}". Accepted values: ${INDEX.codes[k].join(', ')}.`);
   const rows = all.filter(p => p.meeting >= a && p.meeting <= b && on.every(([k, v]) => p[k] === v)), start = (page - 1) * ROWS;
+  pageExists(page, rows.length, ROWS, lang);
   return { language: lang, notice: PROJECTIONS_NOTE[lang], filters: { ...filters, from: from ?? null, to: to ?? null }, count: rows.length,
     page, next_page: start + ROWS < rows.length ? page + 1 : null, rows: rows.slice(start, start + ROWS).map(p => rowIn(p, lang)), url: INDEX.pages[lang].docs + (lang === 'pt' ? '#projecoes-do-copom' : '#copom-projections') };
 }
