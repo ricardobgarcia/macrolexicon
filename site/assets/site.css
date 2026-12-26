@@ -60,10 +60,15 @@ code{font-size:.95em}
 @media(min-width:760px){
  .hero{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between;padding-top:36px;padding-bottom:36px}
  .hero h1{flex:1 1 420px;max-width:620px;font-size:56px;line-height:1.04;margin:0}
- .hero .search,.hero .finder{flex:1 1 340px;max-width:470px}
- .hero .finder .search{max-width:none}
+ .hero .search{flex:1 1 340px;max-width:470px}
  .hero .sum,.hero .band,.hero .meta{flex:1 1 100%}
 }
+
+/* Home: compact, so that the latest meeting and the map come right after it */
+.hero.home{padding-top:18px;padding-bottom:18px}
+.hero.home h1{font-size:28px;margin-bottom:12px;text-wrap:balance}
+@media(min-width:760px){.hero.home{flex-wrap:nowrap;gap:32px;align-items:center;padding-top:14px;padding-bottom:16px}.hero.home h1{flex:0 1 auto;max-width:none;font-size:34px;margin:0}}
+@media(min-width:960px){.hero.home h1{white-space:nowrap}.hero.home label{font-size:14px;margin-bottom:4px}.hero.home .search input,.hero.home .search button{height:44px}}
 
 /* Year ticks and bands */
 .ticks{position:relative;height:22px;font-size:14px;color:var(--tx2)}
@@ -74,10 +79,6 @@ code{font-size:.95em}
 .strip .exit{position:absolute;top:-3px;height:calc(100% + 6px);width:3px;background:var(--pink)}
 .strip.big{height:20px}
 
-/* Home: suggestions under the search box */
-.tries{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:15px;color:var(--tx2)}
-.tries a{display:inline-flex;align-items:center;min-height:44px}
-
 /* Home map. Phone: no inner scroll; the years stick to the top of the screen while the map goes by. */
 .map{padding-top:16px;padding-bottom:28px}
 .map .lead{color:var(--tx2);font-size:15px;margin-bottom:10px}
@@ -85,6 +86,7 @@ code{font-size:.95em}
 .map .note{color:var(--tx2);font-size:15px;margin-top:12px;max-width:80ch}
 .mhead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0 -16px;padding:10px 16px 4px;border-bottom:1px solid var(--base)}
 .mhead h2,.mhead .sit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ghead{padding:14px 0 6px;font-size:15px;font-weight:600;color:var(--tx2)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name leg" "strip strip";column-gap:10px;align-items:baseline;width:100%;min-height:44px;padding:9px 0 11px;border:0;border-top:1px solid var(--line);background:none;color:#fff;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .row .name{grid-area:name;font-weight:600;margin-bottom:6px}
 .row .leg{grid-area:leg;font-size:14px;color:var(--tx2);margin-bottom:6px;text-align:right}
@@ -125,18 +127,20 @@ code{font-size:.95em}
 .chart .v0{left:0;top:0}.chart .vlast{right:0;top:0}.chart .vmin{bottom:0;transform:translateX(-50%)}
 /* Between 760 and 959 px the map keeps the phone layout, with the page's 24 px margins. */
 @media(min-width:760px) and (max-width:959px){.mhead,.trow.is-open,.found{margin-left:-24px;margin-right:-24px;padding-left:24px;padding-right:24px}}
-/* Computer (from 960 px): the map is 600 px tall and scrolls inside, with the years stuck on top and the Selic at the bottom. */
+/* Computer (from 960 px): the whole map on the page, with the years stuck to the top of the window and the Selic to the
+   bottom. The rows share the height left by the rest of the first screen (440 px), from 36 to 44 px each: 44 in a window
+   1080 px tall. Touch screens keep 44. --rows comes from the build. */
 @media(min-width:960px){
- .map{padding-top:0;padding-bottom:36px}
+ .map{padding-top:12px;padding-bottom:36px}
  .map .lead.tap{display:none}.map .lead.click{display:block;margin:12px 0 0}
- .box{border:1px solid var(--base);border-radius:8px;overflow:hidden}
- .scroll{height:600px;overflow:auto}
- .inner{min-width:880px}
- .mhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:12px 20px 8px}
+ .box{--rowh:clamp(36px,calc((100vh - 440px) / var(--rows)),44px);border:1px solid var(--base);border-radius:8px}
+ .ghead{padding:7px 20px 3px;font-size:14px;line-height:18px;border-top:1px solid var(--line)}
+ .mhead+.found+div .ghead{border-top:0}
+ .mhead{display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:7px 20px 5px;border-radius:8px 8px 0 0}
  .mhead h2,.mhead .sit{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
  .mhead h2{font-size:16px;font-weight:600;line-height:1.25}
  .mhead .sit{font-size:15px;color:var(--tx2)}
- .row{grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;padding:0 20px}
+ .row{grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;min-height:var(--rowh);padding:0 20px}
  .row .name,.row .leg{margin:0;text-align:left}
  .row .leg{font-size:15px}
  .row .strip{height:14px}
@@ -152,18 +156,20 @@ code{font-size:.95em}
  .found .fband{margin:0}.found .fband .strip{height:14px}
  .found .ex{display:grid;grid-template-columns:260px minmax(0,1fr);column-gap:24px;align-items:baseline}
  .found .ex .when{font-size:15px}
- .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:8px 20px 10px;border-top:1px solid var(--base)}
- .chart{height:84px}
- .chart svg{top:16px;height:calc(100% - 34px)}
+ .selic{position:sticky;bottom:0;z-index:3;background:var(--bg);display:grid;grid-template-columns:260px minmax(0,1fr) 190px;column-gap:24px;align-items:center;margin:0;padding:5px 20px 4px;border-top:1px solid var(--base);border-radius:0 0 8px 8px}
+ .chart{height:62px;line-height:18px}
+ .chart svg{top:16px;height:calc(100% - 32px)}
 }
+@media(min-width:960px) and (pointer:coarse){.box{--rowh:44px}}
 
-/* Latest statement call */
+/* Latest meeting: a white strip between the search and the map. Phone: the text, then the button. */
 .latest{background:#fff;color:var(--bg)}
-.latest .wrap{padding-top:28px;padding-bottom:32px}
-.latest h2{font-size:24px;font-weight:600;line-height:1.2;margin-bottom:8px}
-.latest p{margin-bottom:18px;max-width:64ch}
+.latest .wrap{padding-top:14px;padding-bottom:16px}
+.latest h2{font-size:20px;font-weight:600;line-height:1.25;margin-bottom:3px}
+.latest p{font-size:15px;line-height:1.4}
 .latest a:not(.btn){color:var(--bg)}
-@media(min-width:760px){.latest .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-top:36px;padding-bottom:36px}.latest .wrap>div{flex:1 1 480px}.latest h2{font-size:28px}.latest p{margin:0}}
+.latest .btn{min-height:44px;margin-top:12px}
+@media(min-width:760px){.latest .wrap{display:flex;gap:40px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}.latest .btn{flex:none;margin:0}}
 
 /* Term and meeting headers (blue) */
 .head{padding-top:24px;padding-bottom:26px}

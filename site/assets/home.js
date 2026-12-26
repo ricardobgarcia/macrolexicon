@@ -19,21 +19,21 @@
   }[l];
   const $ = id => document.getElementById(id), h = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const pc = x => (x * 100).toFixed(3) + '%', my = d => T.short[d.slice(5, 7) - 1] + ' ' + d.slice(0, 4);
-  const scroller = document.querySelector('.map .scroll'), found = $('found'), live = $('map-status'), input = $('q');
+  const found = $('found'), live = $('map-status'), input = $('q');
 
   // ---- Rows: the link becomes a button that opens the panel in place. One open at a time.
   let openRow = null;
   const set = (tr, on) => { tr.classList.toggle('is-open', on); tr.querySelector('.panel').hidden = !on; tr.querySelector('.row').setAttribute('aria-expanded', String(on)); };
   const toggle = (tr, on = !tr.classList.contains('is-open')) => { if (openRow && openRow !== tr) set(openRow, false); set(tr, on); openRow = on ? tr : null; if (on) reveal(tr); };
-  // Brings an opened row into view between the stuck years and, in the box, the stuck Selic. If the whole panel fits,
-  // its buttons end up visible; if not, its top does.
+  // Brings an opened row, or a search result, into view between the stuck years and the Selic (stuck to the bottom of the
+  // window on computers). If all of it fits, its buttons end up visible; if not, its top does.
   function reveal(tr) {
-    const box = scroller && scroller.scrollHeight > scroller.clientHeight && getComputedStyle(scroller).overflowY === 'auto';
-    const head = document.querySelector('.mhead').getBoundingClientRect(), r = tr.getBoundingClientRect(), gap = 4;
-    const top = head.bottom + gap, bottom = (box ? document.querySelector('.selic').getBoundingClientRect().top : window.innerHeight) - gap;
+    // top: right below the years once they are stuck, also when the page is still above that point.
+    const r = tr.getBoundingClientRect(), gap = 4, top = document.querySelector('.mhead').offsetHeight + gap;
+    const bottom = Math.min(window.innerHeight, document.querySelector('.selic').getBoundingClientRect().top) - gap;
     let dy = 0;
-    if (r.height > bottom - top || r.top < top) dy = r.top - top; else if (r.bottom > bottom) dy = r.bottom - bottom;
-    if (dy) box ? scroller.scrollBy(0, dy) : window.scrollBy(0, dy);
+    if (r.top < top) dy = r.top - top; else if (r.bottom > bottom) dy = Math.min(r.bottom - bottom, r.top - top);
+    if (dy) window.scrollBy(0, dy);
   }
   for (const tr of document.querySelectorAll('.trow')) {
     const a = tr.querySelector('a.row'), panel = tr.querySelector('.panel'), b = document.createElement('button');
@@ -51,7 +51,7 @@
   function show(html, said) {
     found.innerHTML = html; found.hidden = false; live.textContent = said;
     found.querySelector('.clear')?.addEventListener('click', clear);
-    if (scroller) scroller.scrollTop = 0;
+    reveal(found);
   }
   function clear() {
     found.hidden = true; found.innerHTML = ''; input.value = ''; live.textContent = T.cleared;
@@ -96,7 +96,6 @@
       + more(root + cfg.search + '?q=' + encodeURIComponent(q), count), `${q}: ${count}; ${status}`);
   }
   $('map-search').addEventListener('submit', e => { e.preventDefault(); go(input.value); });
-  for (const a of document.querySelectorAll('.tries a')) a.addEventListener('click', e => { e.preventDefault(); input.value = a.dataset.q; go(a.dataset.q); });
   const q0 = new URLSearchParams(location.search).get('q');
   if (q0) { input.value = q0; go(q0); }
 })();
