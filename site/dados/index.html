@@ -160,8 +160,7 @@
 <pre id="code" tabindex="0" role="region" aria-label="Exemplo em Python">import pandas as pd
 
 base = &#34;https://macrolexicon.org/v1/&#34;
-frases = pd.read_csv(base + &#34;sentences.csv&#34;,
-                     storage_options={&#34;User-Agent&#34;: &#34;pandas&#34;})
+frases = pd.read_csv(base + &#34;sentences.csv&#34;)
 frases[frases.text_pt.str.contains(&#34;hiato do produto&#34;)]</pre>
 <div class="btns"><button type="button" class="btn dark" hidden data-copy-from="code" data-ok="Copiado" data-ko="Não foi possível copiar">Copiar exemplo</button></div>
 <p>Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.</p></div></section>

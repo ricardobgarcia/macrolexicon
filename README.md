@@ -68,8 +68,8 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 
 ## Publicar
 
-A pasta `site/` é estática. Envie-a para Vercel, Cloudflare Pages ou GitHub Pages, sem etapa de build. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
-Para que outros sites leiam a API pelo navegador, libere CORS (`Access-Control-Allow-Origin: *`) em `/v1/`.
+A pasta `site/` é estática e já vai pronta no repositório. Cada push na `main` a publica no Worker `macrolexicon`, do Cloudflare (arquivos estáticos, sem código e sem etapa de build), configurado em `wrangler.jsonc`. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
+O CORS (`Access-Control-Allow-Origin: *`), que deixa outros sites lerem a API pelo navegador, e o cache estão em `site/_headers`. Histórico da hospedagem e como voltar uma versão: `docs/migracao-workers.md`.
 
 ## Atualizar
 

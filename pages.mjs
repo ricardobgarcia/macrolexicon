@@ -784,11 +784,6 @@ ${qa([
   const ACCESS = {
     pt: 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
     en: 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
-  // The hosting refuses the default User-Agent of Python's urllib, which pandas uses (error 403); see docs/status.md.
-  const UA = 'storage_options={"User-Agent": "pandas"}';
-  const UA_NOTE = {
-    pt: 'Scripts devem enviar um <code>User-Agent</code> que identifique a aplicação (ex.: <code>meu-projeto/1.0</code>). O identificador padrão de algumas bibliotecas, como a <code>urllib</code> do Python, usada pelo pandas, é recusado pela hospedagem (erro 403). Navegadores, curl e R funcionam sem ajuste.',
-    en: 'Scripts should send a <code>User-Agent</code> that identifies the application (e.g. <code>my-project/1.0</code>). The default one of some libraries, such as Python’s <code>urllib</code>, used by pandas, is refused by the hosting service (error 403). Browsers, curl and R work as they are.' };
   const LICENSE = {
     pt: 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.',
     en: 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.' };
@@ -796,7 +791,7 @@ ${qa([
     const path = PATH.data(l);
     const files = apiFiles(l);
     const desc = L(l, 'Arquivos estáticos com as frases, reuniões, votos, indicadores e linhas do tempo dos comunicados do Copom, sob licença ODbL.', 'Static files with the sentences, meetings, votes, indicators and timelines of Copom statements, under the ODbL license.');
-    const code = l === 'pt' ? `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nfrases = pd.read_csv(base + "sentences.csv",\n                     ${UA})\nfrases[frases.text_pt.str.contains("hiato do produto")]` : `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nsentences = pd.read_csv(base + "sentences.csv",\n                        ${UA})\nsentences[sentences.text_en.str.contains("output gap", na=False)]`;
+    const code = l === 'pt' ? `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nfrases = pd.read_csv(base + "sentences.csv")\nfrases[frases.text_pt.str.contains("hiato do produto")]` : `import pandas as pd\n\nbase = "${ORIGIN}/v1/"\nsentences = pd.read_csv(base + "sentences.csv")\nsentences[sentences.text_en.str.contains("output gap", na=False)]`;
     write(path, layout({
       l, path, alt: PATH.data(other(l)), section: 'data',
       title: L(l, 'Dados abertos e API | Macrolexicon', 'Open data and API | Macrolexicon'),
@@ -846,8 +841,8 @@ ${e.csvFields ? `<h4>${L(l, 'Colunas do CSV', 'Columns of the CSV')}</h4>${table
     const examples = [
       ['curl', L(l, 'curl: baixar um arquivo', 'curl: download a file'), `curl -O ${ORIGIN}/v1/meta.json`],
       ['python', L(l, 'Python (pandas): as frases de uma reunião', 'Python (pandas): the sentences of one meeting'), L(l,
-        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nfrases = pd.read_csv(url, ${UA})\nreuniao = frases[frases["meeting"] == ${M}]\nprint(reuniao[["id", "text_pt"]])`,
-        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nsentences = pd.read_csv(url, ${UA})\nmeeting = sentences[sentences["meeting"] == ${M}]\nprint(meeting[["id", "text_en"]])`)],
+        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nfrases = pd.read_csv(url)\nreuniao = frases[frases["meeting"] == ${M}]\nprint(reuniao[["id", "text_pt"]])`,
+        `import pandas as pd\n\nurl = "${ORIGIN}/v1/sentences.csv"\nsentences = pd.read_csv(url)\nmeeting = sentences[sentences["meeting"] == ${M}]\nprint(meeting[["id", "text_en"]])`)],
       ['r', L(l, 'R (jsonlite): as últimas decisões', 'R (jsonlite): the latest decisions'), L(l,
         `library(jsonlite)\n\nreunioes <- fromJSON("${ORIGIN}/v1/meetings.json")\ntail(reunioes[, c("meeting", "date", "decision", "selic_rate")])`,
         `library(jsonlite)\n\nmeetings <- fromJSON("${ORIGIN}/v1/meetings.json")\ntail(meetings[, c("meeting", "date", "decision", "selic_rate")])`)]];
@@ -882,7 +877,7 @@ ${qa([
     P_(L(l, 'No <code>meta.json</code>, <code>awaiting_translation</code> lista as reuniões à espera da tradução, e <code>generated_on</code> traz a data em que os arquivos foram gerados.',
       'In <code>meta.json</code>, <code>awaiting_translation</code> lists the meetings awaiting the translation, and <code>generated_on</code> gives the date the files were generated.'))],
   [L(l, 'Acesso', 'Access'), P_(ACCESS[l]),
-    P_(L(l, 'Não há limite de uso declarado.', 'There is no stated usage limit.')), P_(UA_NOTE[l])],
+    P_(L(l, 'Não há limite de uso declarado.', 'There is no stated usage limit.'))],
   [L(l, 'Licença', 'License'), P_(LICENSE[l])],
   [L(l, 'Como citar', 'How to cite'), cite(l)]
 ])}`
@@ -976,7 +971,7 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 ## ${menu('data')}
 
 ${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
-${page('docs', say('docs', 'API documentation'))} ${(say('docs', textOf(UA_NOTE.en)), textOf(UA_NOTE.en.replace(/<\/?code>/g, '`')))}
+${page('docs', say('docs', 'API documentation'))}
 ${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
 ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
 
@@ -1007,7 +1002,7 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
 <body class="card"><div class="cbrand"><b>Macrolexicon</b><span>${SUBTITLE[l]}</span></div><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
 <div class="cmap">${ticks(ms)}${rows.map(o => strip(o.X)).join('')}</div><p class="curl">macrolexicon.org</p></body></html>\n`);
   }
-  // Not found. Cloudflare Pages serves the nearest 404.html, going up from the folder of the address asked for:
+  // Not found. The Cloudflare Worker serves the nearest 404.html, going up from the folder of the address asked for:
   // en/404.html for addresses under /en/, 404.html for the rest. Not in the sitemap.
   const notFoundBody = {
     pt: `<div class="head wrap col"><h1>Página não encontrada</h1><p class="sum">Este endereço não existe. <a href="/">Ir para o início</a>. <span lang="en">Page not found. <a href="/en/">Go to the English home page</a>.</span></p></div>`,

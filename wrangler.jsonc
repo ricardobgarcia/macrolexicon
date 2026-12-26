@@ -1,17 +1,19 @@
 // Cloudflare Worker that serves site/ as static files, with no code and no build step.
-// Dashboard steps, tests and rollback: docs/migracao-workers.md
+// Every push to main is deployed. How it was set up, tests and rollback: docs/migracao-workers.md
 {
   "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
   "name": "macrolexicon",
   "compatibility_date": "2026-12-25",
   "assets": {
     "directory": "./site/",
-    // /reuniao/232 redirects to /reuniao/232/, as on Pages (307 here, 308 there)
+    // /reuniao/232 redirects to /reuniao/232/ (307)
     "html_handling": "auto-trailing-slash",
     // serves the nearest 404.html up the folders: site/en/404.html under /en/, site/404.html elsewhere
     "not_found_handling": "404-page"
   },
   // No "routes" on purpose: a custom domain listed here would be taken over by the next deploy.
   // The domain is attached in the dashboard.
-  "workers_dev": true
+  // No other address for the site: neither workers.dev nor preview URLs.
+  "workers_dev": false,
+  "preview_urls": false
 }

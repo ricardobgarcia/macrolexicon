@@ -29,7 +29,7 @@ Macrolexicon counts and dates. It shows when and how often each expression appea
 ## Data and API
 
 - [Data and API](https://macrolexicon.org/en/data/): The same files the site uses, open and with no sign-up. Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.
-- [API documentation](https://macrolexicon.org/en/data/documentation/): Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access. Scripts should send a `User-Agent` that identifies the application (e.g. `my-project/1.0`). The default one of some libraries, such as Python’s `urllib`, used by pandas, is refused by the hosting service (error 403). Browsers, curl and R work as they are.
+- [API documentation](https://macrolexicon.org/en/data/documentation/): Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access.
 - [openapi.json](https://macrolexicon.org/v1/openapi.json): The same description, in OpenAPI 3.1
 - [sentences.json](https://macrolexicon.org/v1/sentences.json): Every sentence, in Portuguese and English, with a fixed identifier ([CSV](https://macrolexicon.org/v1/sentences.csv))
 - [meetings.json](https://macrolexicon.org/v1/meetings.json): Date, decision, Selic rate, score and link to the original ([CSV](https://macrolexicon.org/v1/meetings.csv))

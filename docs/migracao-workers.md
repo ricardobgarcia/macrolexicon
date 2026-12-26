@@ -1,4 +1,24 @@
-# Migração do Cloudflare Pages para Workers: roteiro do painel
+# Migração do Cloudflare Pages para Workers
+
+**Concluída em 25 de dezembro de 2026.** `macrolexicon.org` e `www` são servidos pelo Worker `macrolexicon`. O deploy sai da `main`, e o projeto do Pages foi apagado.
+
+## O que foi diferente do roteiro
+
+- **Rota do ensaio (C1):** o padrão precisa ser `macrolexicon.org/*`. Com `*.macrolexicon.org/*`, a rota só pega subdomínios, e o domínio principal continua no Pages.
+- **DNS (C2 e C3):** remover os domínios no projeto do Pages apagou os `CNAME` automaticamente. Não foi preciso apagá-los à mão.
+- **Web Analytics (C4):** o do Pages sumiu. Foi refeito como site novo para `macrolexicon.org`, com instalação automática (**Enable**).
+- **Conferir o script do Web Analytics:** ele só é posto em pedidos de navegador. O `curl` simples não o mostra, mesmo com tudo certo. Este mostra:
+
+      curl -s -A 'Mozilla/5.0' -H 'Accept: text/html' https://macrolexicon.org/ | grep -c cloudflareinsights    # 1
+
+- **Pages apagado no mesmo dia (F4):** o roteiro previa esperar a noite de 27/01/2027. A parte E, na volta ao Pages, não vale mais: para desfazer um deploy, use **Worker > Deployments** e volte para a versão anterior.
+- **`workers.dev` e prévias (F2):** desligados no `wrangler.jsonc` (`workers_dev` e `preview_urls`), com efeito no primeiro deploy depois disso. O teste da parte B não funciona mais.
+
+Abaixo, o roteiro como foi escrito antes da troca, para registro. Só a última parte, "Como o `_headers` funciona", descreve o site de hoje e deve ser mantida em dia.
+
+---
+
+# Roteiro do painel (registro)
 
 Escrito em 25/12/2026, com a documentação do Cloudflare lida nesse dia. Os passos são do Ricardo, no painel. Os passos A e B não mudam nada para quem visita o site.
 
@@ -211,8 +231,8 @@ O 308 pode ser reproduzido com um arquivo `_redirects` (213 linhas, uma por past
 - uma 404 aberta antes da hora, como `/reuniao/284/` na noite da decisão, não fica presa no navegador;
 - vale também para `/assets/`, onde os nomes não mudam a cada versão.
 
-O custo é uma pergunta ao servidor por arquivo a cada visita, como já é no Pages. Testado em 25/12/2026 no `wrangler dev` 4.177.0: ETag em todos os arquivos e 304 na segunda requisição.
+O custo é uma pergunta ao servidor por arquivo a cada visita, como era no Pages. Testado em 25/12/2026: no `wrangler dev` 4.177.0, ETag em todos os arquivos e 304 na segunda requisição; no site publicado, o mesmo em `/v1/meta.json`, `/v1/meetings.csv`, `/timeline.js` e `/assets/site.css`.
 
-**Limite nas páginas HTML.** O script do Web Analytics é posto na página na passagem pelo Cloudflare. No site atual, as páginas com ele saem sem ETag, e são baixadas de novo a cada visita (a de uma reunião tem cerca de 6 kB comprimida). Depois do passo C4, é provável que o mesmo aconteça no Worker. A página continua sempre atual; só não há a economia do 304.
+**Limite nas páginas HTML.** No site publicado, elas saem sem ETag, como já acontecia no Pages, e são baixadas de novo a cada visita (a de uma reunião tem cerca de 6 kB comprimida). A causa provável é a instalação automática do Web Analytics, que altera a página na passagem pelo Cloudflare. A página continua sempre atual; só não há a economia do 304.
 
 **O que foi descartado.** Uma regra para cada endereço, com 5 minutos nas páginas e `no-store` nas 404, porque as regras valem pelo endereço e não pelo código da resposta. Eram 82 regras, de um limite de 100, e o número crescia com as reuniões e os verbetes.
