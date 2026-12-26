@@ -38,7 +38,10 @@ for (const a of annexes.filter(a => a.type === 'table')) {
   for (const { published: p, at: [i, j] } of mine) if (number(rows[i][j]) !== p.valor || rows[i][0] !== p.indicador || rows[0][j] !== p.horizonte) bad(`${a.id}: ${p.indicador}, ${p.horizonte}: ${p.valor}, but the HTML has ${rows[i][j]}`);
 }
 // ---- Portuguese x English.
-const EN = extractEnglish({ meetings, sentences, annexes }), D = compareLanguages(X.rows.map(r => ({ ...r.published, id: r.id })), EN.rows);
+// A meeting still awaiting the official translation has nothing to be compared with.
+const waiting = new Set(meetings.filter(r => r.text_en_status !== 'available').map(r => r.meeting));
+const EN = extractEnglish({ meetings, sentences, annexes }), D = compareLanguages(X.rows.filter(r => !waiting.has(r.published.reuniao)).map(r => ({ ...r.published, id: r.id })), EN.rows);
+if (waiting.size) console.warn(`Not compared, awaiting the official translation: ${[...waiting].join(', ')}`);
 for (const u of EN.left) bad(`${u.id} (English): "${u.text}" fits no rule: ${u.context}`);
 
 const DIFFERS = { cenario: 'nome do cenário', 'cenario e momento do ano': 'nome do cenário e momento do ano' };

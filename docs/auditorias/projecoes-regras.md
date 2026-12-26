@@ -30,7 +30,7 @@ Os dados estão em `/v1/projections`. São as projeções de inflação do próp
 
 ## Cenários
 
-O código repete o nome usado pelo Copom. Não junta cenários parecidos nem diz que são o mesmo: `mercado` (até a 205) e `focus` (da 206 em diante) são nomes diferentes, e o mesmo nome pode ter premissas diferentes. É o caso de `alternativo`, que na 245 trata do petróleo e, da 252 em diante, da Selic constante.
+O código repete o nome usado pelo Copom. Não junta cenários parecidos nem diz que são o mesmo: `mercado` (até a 205) e `focus` (da 206 em diante) são nomes diferentes, e o mesmo nome pode ter premissas diferentes. É o caso de `alternativo`, que na 245 trata do petróleo e, nas 252 a 254, 263 e 264, da Selic constante.
 
 ## O que fica de fora
 
