@@ -42,6 +42,12 @@
     const p = t[lang].pattern || norm(t[lang].name.trim()).split(/\s+/).map((w, i, a) => esc(w) + (i < a.length - 1 && w.length >= PLURAL ? '(?:e?s)?' : '')).join('\\s+');
     return new RegExp('(?<!' + W + ')(?:' + p + ')' + W + '*', 'g');
   };
+  // The entry that counts this search as one of its variants, or undefined: the whole search matches the entry's pattern
+  // but is not its name ("cenário externo" is counted in "ambiente externo"). Used by the notice in both searches.
+  const variantOf = (q, lang) => {
+    const k = norm(q.trim()).replace(/\s+/g, ' ');
+    return TERMS.find(t => k !== norm(t[lang].name) && new RegExp('^(?:' + t[lang].pattern + ')$').test(k));
+  };
   const words = s => s.trim().split(/\s+/).filter(Boolean);
   function around(s, a, b, lang) {
     const R = RULES[lang];
@@ -210,5 +216,5 @@
       lines: ys.map(({ i }) => `linear-gradient(#000,#000) ${at(i)} 0/1px 100% no-repeat`).join(',')
     };
   }
-  g.Timeline = { TERMS, axis, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, ABBREVIATIONS, dice, tokens, plain };
+  g.Timeline = { TERMS, axis, variantOf, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, ABBREVIATIONS, dice, tokens, plain };
 })(globalThis);

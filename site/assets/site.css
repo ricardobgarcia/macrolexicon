@@ -124,6 +124,8 @@ code{font-size:.95em}
 .found .ex .quote{display:block;font-family:var(--serif);font-size:19px;line-height:1.3}
 .found .hl{font-weight:600;background:var(--hl);padding:0 3px}
 .found .none{padding:2px 0 0}
+.found .variant{font-size:15px;color:var(--tx2w);padding:4px 0 8px}
+.found .variant a{color:var(--bg)}
 .found .more .fc{display:none}
 .selic{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
 .selic h3{font-size:16px;font-weight:600}
@@ -322,7 +324,7 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .qa{border-top:1px solid var(--linew);padding:20px 0 22px}
 .qa h2{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 8px}
 .qa p{max-width:66ch;margin:0 0 12px}.qa p:last-child{margin-bottom:0}
-.qa a{color:var(--bg)}
+.qa a{color:var(--bg);overflow-wrap:anywhere}
 .demo{display:inline-block;background:var(--bg);border-radius:8px;padding:14px 16px;margin:0 0 14px}
 .demo .strip{width:292px;max-width:60vw}
 @media(min-width:760px){.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px}.qa h2{margin:0}}
@@ -332,6 +334,7 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .foot p{margin-bottom:4px}
 .foot p:last-child{margin-bottom:0}
 #status{margin-top:18px}
+#status .variant{display:block;font-size:16px;color:var(--tx2);margin-top:8px}
 @media(max-width:759px){.hero>.meta:last-child{margin-bottom:26px}}
 
 /* Tables and notes after the voters: the Copom's words, set apart from the statement */

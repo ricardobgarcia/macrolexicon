@@ -9,11 +9,13 @@
     pt: { short: 'jan fev mar abr mai jun jul ago set out nov dez'.split(' '), to: ' a ',
       load: 'Carregando os comunicados.', fail: 'Não foi possível carregar os comunicados. Recarregue a página.',
       none: (q, n) => `<b>${q}</b> não aparece em nenhum dos ${n} comunicados. Tente o começo da palavra.`,
+      variant: (a, k, n) => `Contagem da expressão exata. O verbete ${a} reúne variações e está em ${k} dos ${n} comunicados.`,
       count: (k, n) => `Em ${k} dos ${n} comunicados`, all: n => `em todos os ${n}`, since: 'no texto desde ', back: 'de volta desde ', left: 'saiu em ',
       read: 'Ler todas as frases', clear: 'Limpar busca', cleared: 'Busca limpa.', result: 'Resultado da busca' },
     en: { short: 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), to: ' to ',
       load: 'Loading the statements.', fail: 'The statements could not be loaded. Please reload the page.',
       none: (q, n) => `<b>${q}</b> does not appear in any of the ${n} statements. Search reads the official English text: try the first letters of an English word.`,
+      variant: (a, k, n) => `Count of the exact expression. The entry ${a} groups variations and is in ${k} of the ${n} statements.`,
       count: (k, n) => `In ${k} of the ${n} statements`, all: n => `in all ${n}`, since: 'in the text since ', back: 'back since ', left: 'left in ',
       read: 'Read all the sentences', clear: 'Clear search', cleared: 'Search cleared.', result: 'Search result' }
   }[l];
@@ -76,7 +78,10 @@
   function free(q, R, F) {
     const P = timeline(R, F, { free: 1, pt: { name: q }, en: { name: q } }, l).points, N = P.length;
     const ok = P.map((_, i) => i).filter(i => P[i].state !== 'pending_translation'), has = i => P[i].occurrences.length > 0, on = ok.filter(has);
-    if (!on.length) return show(`<p class="none">${T.none(h(q), ok.length)}</p>`, T.none(q, ok.length).replace(/<\/?b>/g, ''));
+    // Notice when the search is a variant counted in an entry, as on the search page.
+    const v = Timeline.variantOf(q, l), e = v && cfg.terms.find(x => x.slug === v.slug);
+    const notice = e ? `<p class="variant">${T.variant(`<a href="${h(root + e.href)}">${h(e.name)}</a>`, e.present, e.total)}</p>` : '', said = e ? ' ' + T.variant(e.name, e.present, e.total) : '';
+    if (!on.length) return show(`<p class="none">${T.none(h(q), ok.length)}</p>${notice}`, T.none(q, ok.length).replace(/<\/?b>/g, '') + said);
     const segs = []; for (const i of on) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); }
     const lastOn = on.at(-1), exit = lastOn === ok.at(-1) ? null : ok[ok.indexOf(lastOn) + 1];
     let status;
@@ -91,9 +96,9 @@
     }
     const when = x => x.ms.length > 1 ? my(R[x.ms[0]].date) + T.to + my(R[x.ms.at(-1)].date) : my(R[x.ms[0]].date);
     const count = T.count(on.length, ok.length);
-    show(`<div class="fhead"><span class="fname">${h(q)}</span><span class="fcount"><span class="c">${h(count)}; </span>${h(status)}</span><span class="fband">${strip(segs, N, exit)}</span></div>`
+    show(`<div class="fhead"><span class="fname">${h(q)}</span><span class="fcount"><span class="c">${h(count)}; </span>${h(status)}</span><span class="fband">${strip(segs, N, exit)}</span></div>${notice}`
       + ex.map(x => `<div class="ex"><span class="when">${when(x)}</span><span class="quote">${h(x.pre)}<strong class="hl">${h(x.m)}</strong>${h(x.post)}</span></div>`).join('')
-      + more(root + cfg.search + '?q=' + encodeURIComponent(q), count), `${q}: ${count}; ${status}`);
+      + more(root + cfg.search + '?q=' + encodeURIComponent(q), count), `${q}: ${count}; ${status}.${said}`);
   }
   $('map-search').addEventListener('submit', e => { e.preventDefault(); go(input.value); });
   const q0 = new URLSearchParams(location.search).get('q');

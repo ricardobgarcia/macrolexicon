@@ -14,6 +14,7 @@ Na 1.1, ainda não lançada (sem tag; em "Não lançado" no `CHANGELOG.md`):
 - **DOI no "Como citar"** (site, README, `CITATION.cff` e `meta.json`). Entrou no repositório em 21/12/2026, depois da tag `v1.0.0`.
 - **Documentação completa da API** (`/dados/documentacao/`, `/en/data/documentation/`, `/v1/openapi.json` e `docs/api-fields.json`), em 25/12/2026.
 - **Hospedagem no Cloudflare Workers com arquivos estáticos**, no lugar do Cloudflare Pages, em 25/12/2026. `macrolexicon.org` e `www` são servidos pelo Worker `macrolexicon`, o deploy sai da `main` e o projeto do Pages foi apagado. Motivo: o Pages recusava o `User-Agent` padrão da `urllib` do Python, usada pelo pandas (403, erro 1010), por causa do Browser Integrity Check da zona `pages.dev`, que não pode ser desligado. Fonte: https://developers.cloudflare.com/pages/platform/known-issues/ (seção "Browser Integrity Check on Pages"). Depois da troca, `pd.read_csv` funciona sem ajuste, e o aviso e o `storage_options` saíram das páginas e do `llms.txt`. Configuração em `wrangler.jsonc` e `site/_headers`; o que foi feito, em `docs/migracao-workers.md`.
+- **Interface**, em 26/12/2026: topo compacto, faixa da última reunião acima do mapa, expressões em dois grupos ("Em uso hoje" e "Saíram do texto"), mapa inteiro sem rolagem interna, linhas de ano e aviso na busca por variação de verbete. As regras atuais estão em `design/DESIGN.md`. As decisões da etapa B, abaixo, sobre a caixa de 600 px, as sugestões "Experimente" e a ordem ficam como histórico.
 
 **Fica para depois:**
 

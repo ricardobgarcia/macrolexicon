@@ -325,6 +325,9 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     return `<div class="selic"><h3>${L(l, 'Selic decidida, ao ano', 'Selic rate decided, a year')}</h3><div class="chart"><svg role="img" aria-label="${h(aria)}" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#ffffff" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="v0" aria-hidden="true">${pct(v[0], l)}</span><span class="vmin" aria-hidden="true" style="left:${x.toFixed(1)}%">${pct(lo, l)}</span><span class="vlast" aria-hidden="true">${pct(v[last], l)}</span></div><span></span></div>`;
   }
 
+  // An entry in the settings of the two searches. present and total are for the notice about a variant (variantOf in timeline.js).
+  const termCfg = (T, l) => ({ slug: T.t.slug, name: name(T, l), href: PATH.term(l, T.t), present: I[T.t.slug + l].present, total: I[T.t.slug + l].total });
+
   // What happened to the terms in statement i: left, entered or returned, continued.
   function moves(i, l) {
     const out = { left: [], entered: [], continued: [] };
@@ -406,7 +409,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
     const lead = (tap) => L(l, `Azul: comunicados em que a expressão aparece. Rosa: saída. Primeiro as expressões em uso hoje; depois as que saíram, da saída mais recente para a mais antiga. ${tap ? 'Toque numa linha para abrir.' : 'Clique numa linha para ver como a frase mudou.'}`,
       `Blue: statements where the expression appears. Pink: its exit. First the expressions in use today; then those that left, from the most recent exit to the oldest. ${tap ? 'Tap a row to open it.' : 'Click a row to see how the wording changed.'}`);
     const homeCfg = root => ({ lang: l, root, search: PATH.search(l), total: ms.filter(r => has(r, l)).length,
-      terms: terms.map(T => ({ names: [norm(T.t.pt.name), norm(T.t.en.name)], slug: T.t.slug, name: name(T, l), href: PATH.term(l, T.t) })) });
+      terms: terms.map(T => ({ names: [norm(T.t.pt.name), norm(T.t.en.name)], ...termCfg(T, l) })) });
     const terms_ = terms.map(T => ({ names: [norm(T.t.pt.name).replace(/\s+/g, '-'), T.t.slug], pt: PATH.term('pt', T.t), en: PATH.term('en', T.t) }));
     write(PATH.home(l), layout({
       l, path: PATH.home(l), alt: PATH.home(other(l)),
@@ -704,7 +707,7 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
 
   // ---- Search: runs in the browser, with the same engine. sentences.json is fetched only here.
   function searchPage(l) {
-    const cfg = { lang: l, terms: terms.map(T => ({ name: name(T, l), href: PATH.term(l, T.t) })), meeting: PATH.meeting(l, '{n}'), home: PATH.home(l) };
+    const cfg = { lang: l, terms: terms.map(T => termCfg(T, l)), meeting: PATH.meeting(l, '{n}'), home: PATH.home(l) };
     write(PATH.search(l), layout({
       l, path: PATH.search(l), alt: PATH.search(other(l)),
       title: L(l, 'Busca | Macrolexicon', 'Search | Macrolexicon'), desc: L(l, 'Busca nas frases dos comunicados do Copom.', 'Search the sentences of Copom statements.'),

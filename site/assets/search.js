@@ -12,6 +12,7 @@
       first: (q, d) => `${q} já estava no primeiro comunicado desta base, de ${d},`, from: (q, d) => `${q} aparece pela primeira vez em ${d}`,
       stay: ' e está no comunicado mais recente.', gone: d => ` e não aparece desde ${d}.`, count: (k, n) => ` Está em ${k} dos ${n} comunicados.`,
       date: d => `${+d.slice(8)} de ${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`,
+      variant: (a, k, n) => `Contagem da expressão exata. O verbete ${a} reúne variações e está em ${k} dos ${n} comunicados.`,
       band: (k, n) => `${k} de ${n} comunicados`, title: 'Como a frase mudou', note: 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Trechos curtos em volta da palavra: a frase inteira está na página da reunião.',
       capped: n => `Mostrando os ${n} blocos mais recentes.`, n: n => n === 1 ? '1 comunicado' : `${n} comunicados`, absent: n => `A expressão não aparece em ${n === 1 ? '1 comunicado' : n + ' comunicados'}.`, left: 'Saiu do texto', pending: 'Aguardando tradução oficial.',
       and2: ' e ', to: ' a ', of: ' de ', meeting: d => `Reunião de ${d}`, firstMeeting: d => `Primeira reunião, ${d}`, lastMeeting: d => `Última, ${d}`, original: 'Comunicado original',
@@ -23,6 +24,7 @@
       first: (q, d) => `${q} was already in the first statement in this database, from ${d},`, from: (q, d) => `${q} first appears on ${d},`,
       stay: ' and is in the latest statement.', gone: d => ` and has not appeared since ${d}.`, count: (k, n) => ` It is in ${k} of the ${n} statements.`,
       date: d => `${T.mon[d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`,
+      variant: (a, k, n) => `Count of the exact expression. The entry ${a} groups variations and is in ${k} of the ${n} statements.`,
       band: (k, n) => `${k} of ${n} statements`, title: 'How the wording changed', note: 'Each square is a statement with the same wording. Most recent first. Short excerpts around the word: the whole sentence is on the meeting page.',
       capped: n => `Showing the ${n} most recent blocks.`, n: n => n === 1 ? '1 statement' : `${n} statements`, absent: n => `The expression does not appear in ${n === 1 ? '1 statement' : n + ' statements'}.`, left: 'Left the text', pending: 'Awaiting the official English translation.',
       and2: ' and ', to: ' to ', of: ' ', meeting: d => `Meeting of ${d}`, firstMeeting: d => `First meeting, ${d}`, lastMeeting: d => `Last, ${d}`, original: 'Original statement',
@@ -44,9 +46,12 @@
     const P = timeline(R, F, { free: 1, pt: { name: q }, en: { name: q } }, l).points, N = P.length;
     const ok = P.map((p, i) => i).filter(i => P[i].state !== 'pending_translation'), on = ok.filter(i => P[i].occurrences.length);
     const name = `<b>${h(q)}</b>`;
-    if (!on.length) { status(T.none(name, ok.length)); return; }
+    // Notice under the summary when the search is a variant counted in an entry.
+    const v = Timeline.variantOf(q, l), e = v && cfg.terms.find(x => x.slug === v.slug);
+    const notice = e ? ` <span class="variant">${T.variant(`<a href="${h(root + e.href)}">${h(e.name)}</a>`, e.present, e.total)}</span>` : '';
+    if (!on.length) { status(T.none(name, ok.length) + notice); return; }
     const a = on[0], b = on.at(-1), after = ok[ok.indexOf(b) + 1];
-    status((a === ok[0] ? T.first(name, T.my(R[a].date)) : T.from(name, T.date(R[a].date))) + (after == null ? T.stay : T.gone(T.date(R[after].date))) + T.count(on.length, ok.length));
+    status((a === ok[0] ? T.first(name, T.my(R[a].date)) : T.from(name, T.date(R[a].date))) + (after == null ? T.stay : T.gone(T.date(R[after].date))) + T.count(on.length, ok.length) + notice);
     // Band: the statements with the expression, on the same axis as the rest of the site.
     const pc = x => (x * 100).toFixed(3) + '%', segs = [];
     for (const i of on) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); }
