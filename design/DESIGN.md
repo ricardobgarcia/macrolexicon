@@ -67,7 +67,7 @@ Legenda de cada verbete:
 | em todos | em todos os 84 | in all 84 |
 | no texto, sequência única | no texto desde mai 2024 | in the text since May 2024 |
 | no texto, já tinha saído | de volta desde mai 2024 | back since May 2024 |
-| fora | saiu em dez 2026 | left in Dec 2026 |
+| fora | saiu em dez 2026 | dropped in Dec 2026 |
 
 "Saiu em" usa a data do primeiro comunicado **sem** a expressão.
 

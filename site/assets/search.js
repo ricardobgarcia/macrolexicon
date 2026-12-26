@@ -10,9 +10,9 @@
       // Only the aside is closed by a comma ("desta base, de julho de 2016, e está…"); "aparece pela primeira vez em 18 de
       // março de 2020 e não aparece desde…" has none.
       first: (q, d) => `${q} já estava no primeiro comunicado desta base, de ${d},`, from: (q, d) => `${q} aparece pela primeira vez em ${d}`,
-      stay: ' e está no comunicado mais recente.', gone: d => ` e não aparece desde ${d}.`, count: (k, n) => ` Está em ${k} dos ${n} comunicados.`,
+      stay: ' e está no comunicado mais recente.', gone: d => ` e não aparece desde ${d}.`, count: (k, n) => k === n ? ` Está em todos os ${n} comunicados.` : ` Está em ${k} dos ${n} comunicados.`,
       date: d => `${+d.slice(8)} de ${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`,
-      variant: (a, k, n) => `Contagem da expressão exata. O verbete ${a} reúne variações e está em ${k} dos ${n} comunicados.`,
+      variant: (a, k, n) => `Contagem da expressão exata. O verbete ${a} reúne variações e está em ${k === n ? 'todos os' : k + ' dos'} ${n} comunicados.`,
       band: (k, n) => `${k} de ${n} comunicados`, title: 'Como a frase mudou', note: 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Trechos curtos em volta da palavra: a frase inteira está na página da reunião.',
       capped: n => `Mostrando os ${n} blocos mais recentes.`, n: n => n === 1 ? '1 comunicado' : `${n} comunicados`, absent: n => `A expressão não aparece em ${n === 1 ? '1 comunicado' : n + ' comunicados'}.`, left: 'Saiu do texto', pending: 'Aguardando tradução oficial.',
       and2: ' e ', to: ' a ', of: ' de ', meeting: d => `Reunião de ${d}`, firstMeeting: d => `Primeira reunião, ${d}`, lastMeeting: d => `Última, ${d}`, original: 'Comunicado original',
@@ -22,11 +22,11 @@
       none: (q, n) => `${q} does not appear in any of the ${n} statements. Search reads the official English text: try an English word or its first letters.`,
       // In English a full date is always closed by a comma ("on March 18, 2020, and").
       first: (q, d) => `${q} was already in the first statement in this database, from ${d},`, from: (q, d) => `${q} first appears on ${d},`,
-      stay: ' and is in the latest statement.', gone: d => ` and has not appeared since ${d}.`, count: (k, n) => ` It is in ${k} of the ${n} statements.`,
+      stay: ' and is in the latest statement.', gone: d => ` and has not appeared since ${d}.`, count: (k, n) => k === n ? ` It is in all ${n} statements.` : ` It is in ${k} of the ${n} statements.`,
       date: d => `${T.mon[d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}`, my: d => `${T.mon[d.slice(5, 7) - 1]} ${d.slice(0, 4)}`,
-      variant: (a, k, n) => `Count of the exact expression. The entry ${a} groups variations and is in ${k} of the ${n} statements.`,
+      variant: (a, k, n) => `Count of the exact expression. The entry ${a} groups variations and is in ${k === n ? 'all' : k + ' of the'} ${n} statements.`,
       band: (k, n) => `${k} of ${n} statements`, title: 'How the wording changed', note: 'Each square is a statement with the same wording. Most recent first. Short excerpts around the word: the whole sentence is on the meeting page.',
-      capped: n => `Showing the ${n} most recent blocks.`, n: n => n === 1 ? '1 statement' : `${n} statements`, absent: n => `The expression does not appear in ${n === 1 ? '1 statement' : n + ' statements'}.`, left: 'Left the text', pending: 'Awaiting the official English translation.',
+      capped: n => `Showing the ${n} most recent blocks.`, n: n => n === 1 ? '1 statement' : `${n} statements`, absent: n => `The expression does not appear in ${n === 1 ? '1 statement' : n + ' statements'}.`, left: 'Dropped from the text', pending: 'Awaiting the official English translation.',
       and2: ' and ', to: ' to ', of: ' ', meeting: d => `Meeting of ${d}`, firstMeeting: d => `First meeting, ${d}`, lastMeeting: d => `Last, ${d}`, original: 'Original statement',
       sel1: v => `Selic ${v}`, selAB: (a, b) => `Selic from ${a} to ${b}`, peak: v => `a peak of ${v}`, low: v => `a low of ${v}`, with: ', with ', pct: v => v.toFixed(2) + '%' }
   }[l];

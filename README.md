@@ -10,7 +10,7 @@ O código foi escrito com auxílio do Claude Code; os dados foram conferidos com
 
 ## In English
 
-- **The language of Brazil’s monetary policy, sentence by sentence.** Macrolexicon shows when each expression entered, changed and left the Copom’s statements, from the 200th meeting (July 2016) onward: https://macrolexicon.org/en/
+- **The language of Brazil’s monetary policy, sentence by sentence.** Macrolexicon shows when each expression entered the Copom’s statements, changed and was dropped, from the 200th meeting (July 2016) onward: https://macrolexicon.org/en/
 - Static API in `/v1/`: the same files the site uses, open and with no sign-up ([Data and API](https://macrolexicon.org/en/data/)).
 - Data under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) (`LICENSE-DATA.md`). The code is MIT (`LICENSE`).
 - How to cite: Garcia, R. B. (2026). Macrolexicon: the language of Brazil’s monetary policy, sentence by sentence [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25508467. This DOI always points to the latest version. To cite the exact version you used, see the [list of versions on Zenodo](https://doi.org/10.5281/zenodo.25508467).
