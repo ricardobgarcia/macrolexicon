@@ -6,7 +6,7 @@ import { ASSETS } from './fixture.mjs';
 import worker from './index.mjs';
 const URL_ = 'https://macrolexicon.org/mcp', send = (init = {}, url = URL_) => worker.fetch(new Request(url, init), { ASSETS });
 const JSON_ = { 'content-type': 'application/json', accept: 'application/json, text/event-stream' };
-const TOOLS = ['list_meetings', 'get_meeting', 'search', 'list_terms', 'get_term', 'get_glossary'];
+const TOOLS = ['list_meetings', 'get_meeting', 'search', 'list_terms', 'get_term', 'get_glossary', 'get_projections'];
 
 for (const [name, options] of [['2025, with initialize', {}], ['2026-07-28, stateless', { versionNegotiation: { mode: 'auto' } }]]) test(`official client, ${name}`, async () => {
   const seen = [], client = new Client({ name: 'test', version: '0' }, options);

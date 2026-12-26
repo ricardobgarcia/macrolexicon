@@ -215,5 +215,5 @@ for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
 // worker/mcp-index.json: what the MCP server (worker/) counts, worked out here so that it does little per request.
-console.log(buildMcpIndex({ meetings, sentences, terms: built, changes, release: RELEASE }));
+console.log(buildMcpIndex({ meetings, sentences, terms: built, changes, votes, projections, release: RELEASE }));
 console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary, api, projections }), 'pages');

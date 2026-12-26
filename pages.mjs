@@ -60,6 +60,11 @@ const fullDate = (d, l) => L(l, `${+d.slice(8)} de ${month(d, l)} de ${ym(d)[0]}
 const shortDate = (d, l) => L(l, `${+d.slice(8)} ${MONTHS.pt.short[ym(d)[1]]} ${ym(d)[0]}`, `${MONTHS.en.short[ym(d)[1]]} ${+d.slice(8)}, ${ym(d)[0]}`);
 const num = (v, c, l) => L(l, v.toFixed(c).replace('.', ','), v.toFixed(c));
 const pct = (v, l) => num(v, 2, l) + '%';
+const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) > 1 ? 'percentage points' : 'percentage point')}`;
+// What a group of votes proposed: "Manter", "Reduzir 0,25 ponto". Also used by the MCP server (mcp.mjs).
+export const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
+// Said next to the IBGE indicators, on the page of a meeting and by the MCP server.
+export const INDICATORS_NOTE = { pt: 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', en: 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.' };
 // Nouns that follow a count. In "k de n frases" / "k of n sentences" the noun agrees with n; the verb, in the caller, with k.
 const sentenceWord = (n, l) => L(l, n === 1 ? 'frase' : 'frases', n === 1 ? 'sentence' : 'sentences');
 const kOfN = (k, n, l) => L(l, `${k} de ${n} ${sentenceWord(n, l)}`, `${k} of ${n} ${sentenceWord(n, l)}`);
@@ -308,9 +313,6 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   // ---- Votes (votes.csv). The score counts first those who voted with the decision, then the others. Nothing here
   // says why a member voted otherwise.
   const score = (r, l) => r.votes_for == null ? null : `${r.votes_for} ${L(l, 'a', 'to')} ${r.votes_against}`;
-  const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) > 1 ? 'percentage points' : 'percentage point')}`;
-  // What a group of votes proposed: "Manter", "Reduzir 0,25 ponto".
-  const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
   function votesBlock(r, l) {
     const vs = votes.filter(v => v.meeting === r.meeting);
     if (!vs.length) return `<h2 id="votos">${L(l, 'Votos', 'Votes')}</h2><p class="note">${L(l, 'sem dado', 'no data')}</p>`;
@@ -611,7 +613,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
       desc: `${head}${c ? ' ' + mapH + '.' : ''}`,
       body: root => `<div class="head wrap col"><h1>${cap(fullDate(r.date, l))}</h1><p class="meta">${head}</p>
 <dl class="ind">${ind('ipca_12m', L(l, 'IPCA em 12 meses', '12-month IPCA inflation'), x => `${pct(x.value, l)} ${L(l, 'até', 'to')} ${shortMY(x.reference_period, l)}`)}${ind('unemployment_3m', L(l, 'Desemprego', 'Unemployment'), x => `${num(x.value, 1, l)}% ${L(l, 'no trimestre até', 'in the 3 months to')} ${shortMY(x.reference_period, l)}`)}</dl>
-<p class="note">${L(l, 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.')}</p>
+<p class="note">${INDICATORS_NOTE[l]}</p>
 <nav class="pager" aria-label="${L(l, 'Outras reuniões', 'Other meetings')}">${prev ? `<a href="${root + PATH.meeting(l, prev.meeting)}" rel="prev">← ${shortMY(prev.date, l)}</a>` : '<span></span>'}<a href="#comunicado">${L(l, 'Comunicado completo', 'Full statement')}</a>${next ? `<a href="${root + PATH.meeting(l, next.meeting)}" rel="next">${shortMY(next.date, l)} →</a>` : '<span></span>'}</nav>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? `${ss.length} ${sentenceWord(ss.length, l)}` : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${sentenceWord(ss.length, l)} ${L(l, k === 1 ? 'mudou' : 'mudaram', 'changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
@@ -880,12 +882,13 @@ ${qa([
     en: { string: ['string', 'strings'], integer: ['integer', 'integers'], number: ['number', 'numbers'], boolean: ['boolean', 'booleans'], object: ['object', 'objects'], array: ['list', 'lists'] } };
   // The tools of the MCP server (worker/server.mjs), in both languages: a test (worker/tools.test.mjs) checks the names.
   const MCP_TOOLS = [
-    ['list_meetings', 'as reuniões, com data, decisão, Selic, votos e quantas frases mudaram desde a anterior.', 'the meetings, with date, decision, Selic rate, votes and how many sentences changed since the previous one.'],
-    ['get_meeting', 'o comunicado de uma reunião, frase a frase, com os identificadores, as expressões que entraram, voltaram ou saíram e a ligação para o original. Parâmetro: <code>number</code>.', 'the statement of one meeting, sentence by sentence, with the identifiers, the expressions that entered, returned or were dropped and the link to the original. Parameter: <code>number</code>.'],
-    ['search', 'a busca do site: em quantos comunicados a expressão exata está, a primeira e a última vez, e trechos. Parâmetro: <code>query</code>.', 'the search of the site: how many statements have the exact expression, the first and the last time, and excerpts. Parameter: <code>query</code>.'],
+    ['list_meetings', 'as reuniões, com data, decisão, Selic, placar, quantas frases mudaram desde a anterior, IPCA e desemprego.', 'the meetings, with date, decision, Selic rate, vote count, how many sentences changed since the previous one, inflation and unemployment.'],
+    ['get_meeting', 'o comunicado de uma reunião, frase a frase, com os identificadores, as expressões que entraram, voltaram ou saíram, o voto de cada membro, IPCA e desemprego, as projeções do Copom e a ligação para o original. Parâmetro: <code>number</code>.', 'the statement of one meeting, sentence by sentence, with the identifiers, the expressions that entered, returned or were dropped, each member’s vote, inflation and unemployment, the Copom’s projections and the link to the original. Parameter: <code>number</code>.'],
+    ['search', 'a busca do site: em quais comunicados a expressão exata está, a primeira e a última vez, e trechos, 20 por página. Parâmetros: <code>query</code> e, se quiser, <code>from</code> e <code>to</code> (números de reunião) e <code>page</code>.', 'the search of the site: which statements have the exact expression, the first and the last time, and excerpts, 20 per page. Parameters: <code>query</code> and, optionally, <code>from</code> and <code>to</code> (meeting numbers) and <code>page</code>.'],
     ['list_terms', 'os verbetes, com o número de comunicados e a situação hoje.', 'the entries, with the number of statements and where each stands today.'],
     ['get_term', 'a linha do tempo de um verbete: em quais reuniões aparece e com que formulação. Parâmetro: <code>slug</code>.', 'the timeline of one entry: in which meetings it appears and with what wording. Parameter: <code>slug</code>.'],
-    ['get_glossary', 'o glossário, com as definições e as fontes.', 'the glossary, with the definitions and their sources.']
+    ['get_glossary', 'o glossário, com as definições e as fontes.', 'the glossary, with the definitions and their sources.'],
+    ['get_projections', 'as projeções do Copom e as premissas dos cenários, como publicadas. Parâmetros, todos opcionais: <code>indicator</code>, <code>scenario</code>, <code>horizon</code>, <code>from</code>, <code>to</code> e <code>page</code>.', 'the Copom’s projections and the assumptions of its scenarios, as published. Parameters, all optional: <code>indicator</code>, <code>scenario</code>, <code>horizon</code>, <code>from</code>, <code>to</code> and <code>page</code>.']
   ];
   function docsPage(l) {
     const path = PATH.docs(l), M = api.example, id = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -946,12 +949,12 @@ ${qa([
       `AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key. Address: <code>${ORIGIN}/mcp</code>`)),
     P_(L(l, 'No seu assistente, adicione um conector remoto com esta URL. O nome da opção muda de um programa para outro. Se ele perguntar pela autenticação, escolha nenhuma.',
       'In your assistant, add a remote connector with this URL. The name of the option varies from one program to another. If it asks about authentication, choose none.')),
-    P_(L(l, 'O servidor tem seis ferramentas:', 'The server has six tools:')),
+    P_(L(l, 'O servidor tem sete ferramentas:', 'The server has seven tools:')),
     `<ul>${MCP_TOOLS.map(([n, pt, en]) => `<li><code>${n}</code>: ${L(l, pt, en)}</li>`).join('')}</ul>`,
     P_(L(l, 'Todas aceitam <code>lang</code>, com <code>pt</code> (o padrão) ou <code>en</code>. Se houver diferença entre os idiomas, vale o português.',
       'All of them take <code>lang</code>, with <code>pt</code> (the default) or <code>en</code>. Where the languages differ, the Portuguese prevails.')),
-    P_(L(l, 'As ferramentas contam e datam, como o site, mas não dizem o que a mudança significa. O que o assistente escreve a partir delas é dele: cada resultado traz o endereço da página do site onde dá para conferir.',
-      'The tools count and date, like the site, but do not say what a change means. What the assistant writes from them is its own: every result has the address of the page on the site where it can be checked.'))],
+    P_(L(l, 'As ferramentas contam e datam, como o site, mas não dizem o que a mudança significa. O que o assistente escreve a partir delas é dele: cada resultado traz o endereço da página do site onde dá para conferir, a versão dos dados e a última reunião incluída.',
+      'The tools count and date, like the site, but do not say what a change means. What the assistant writes from them is its own: every result has the address of the page on the site where it can be checked, the version of the data and the last meeting included.'))],
   [L(l, 'Licença', 'License'), P_(LICENSE[l])],
   [L(l, 'Como citar', 'How to cite'), cite(l)]
 ])}`

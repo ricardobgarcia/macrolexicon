@@ -3,28 +3,35 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import * as tools from './tools.mjs';
+import INDEX from './mcp-index.json' with { type: 'json' };
 
 const PT = 'The official Portuguese text prevails; the English is the Banco Central’s own translation.';
 const lang = z.enum(['pt', 'en']).default('pt').describe('Language of the texts, names and links: "pt" (the original) or "en" (the official translation).');
+const CITE = ' When you use a result, cite the page of the site given in its url.';
+const meeting = what => z.number().int().optional().describe(what), page = z.number().int().min(1).max(1000).default(1);
+const TODAY = 'The inflation (12-month IPCA) and unemployment figures are those IBGE had published by the day of the meeting; appearing side by side does not mean one caused the other. ';
 export const TOOLS = [
-  ['list_meetings', 'List meetings', 'Copom meetings in the database, oldest first: number, date, decision, Selic rate, votes for and against the decision, and how many sentences of the statement are the same, changed, new or removed since the previous one, by word similarity in Portuguese. ' + PT, { lang }, tools.listMeetings],
-  ['get_meeting', 'Get a meeting', 'The statement of one Copom meeting, sentence by sentence, with the identifier of each sentence, the tracked expressions that entered, returned or left, and the link to the original at the Banco Central. Voters, tables and notes are not included. ' + PT,
+  ['list_meetings', 'List meetings', 'Copom meetings in the database, oldest first: number, date, decision, Selic rate, votes for and against the decision, and how many sentences of the statement are the same, changed, new or removed since the previous one, by word similarity in Portuguese. ' + TODAY + PT, { lang }, tools.listMeetings],
+  ['get_meeting', 'Get a meeting', 'The statement of one Copom meeting, sentence by sentence, with the identifier of each sentence, the tracked expressions that entered, returned or left, how each member voted and for which proposal, the Copom’s own projections and scenario assumptions as published, and the link to the original at the Banco Central. ' + TODAY + PT,
     { number: z.number().int().describe('Number of the meeting, such as 283.'), lang }, tools.getMeeting],
-  ['search', 'Search the statements', 'Counts the statements that have an exact word or expression, with the first and the last one and short excerpts, most recent first. Accents and case are ignored, the last word matches by its beginning, and the other words also match their plural. If a tracked expression groups variations of the one searched, the notice says so. ' + PT,
-    { query: z.string().trim().min(2).max(100).describe('Word or expression, in the language given in lang.'), lang }, tools.search],
+  ['search', 'Search the statements', 'Lists the statements that have an exact word or expression, with the count, the first and the last one and short excerpts, most recent first, 20 per page. With from and to, counts only those meetings; in_latest_statement and absent_since are always about the whole database. Accents and case are ignored, the last word matches by its beginning, and the other words also match their plural. If a tracked expression groups variations of the one searched, the notice says so. ' + PT,
+    { query: z.string().trim().min(2).max(100).describe('Word or expression, in the language given in lang.'), lang, from: meeting('Number of the first meeting to search.'), to: meeting('Number of the last meeting to search.'), page: page.describe('Page of excerpts.') }, tools.search],
   ['list_terms', 'List tracked expressions', 'The expressions Macrolexicon tracks, each one grouping its variations: in how many statements each is and whether it is in the latest one. Presence follows the Portuguese text, which prevails, also in English.', { lang }, tools.listTerms],
   ['get_term', 'Get a tracked expression', 'Timeline of one tracked expression: the meetings whose statement has it, its wording in each period, the dates it entered and left, and whether it is in the latest statement. Presence follows the Portuguese text, which prevails, also in English.',
     { slug: z.string().trim().min(1).max(60).describe('Slug from list_terms, such as "output-gap"; the Portuguese one of the page address, "hiato-do-produto", also works.'), lang }, tools.getTerm],
-  ['get_glossary', 'Get the glossary', 'Technical terms of the statements, with the definition written by Macrolexicon and its source. The definitions are not the Banco Central’s text. ' + PT, { lang }, tools.getGlossary]
+  ['get_glossary', 'Get the glossary', 'Technical terms of the statements, with the definition written by Macrolexicon and its source. The definitions are not the Banco Central’s text. ' + PT, { lang }, tools.getGlossary],
+  ['get_projections', 'Get the Copom’s projections', 'The Copom’s own inflation projections and the numeric assumptions of its scenarios (Selic rate, exchange rate, oil price), one row per value, exactly as published in the statement: scenario, indicator, horizon, value, where it was (table, text or note) and the original excerpt. Nothing is calculated. The same scenario name can have different assumptions at different meetings. Expectations from the Focus survey are not included. Rows have Portuguese field names and excerpts: the official Portuguese text prevails. 50 rows per page.',
+    { indicator: z.string().trim().min(1).max(80).optional().describe('Code (' + INDEX.codes.indicator.join(', ') + ') or the words of the statement.'), scenario: z.string().trim().min(1).max(200).optional().describe('Code (' + INDEX.codes.scenario.join(', ') + ') or the words of the statement.'),
+      horizon: z.string().trim().min(1).max(80).optional().describe('Code, such as "2027", "2028Q2" or, for assumptions, "2020-fim" (end of the year), "partida" (starting value) or "constante"; or the words of the statement.'), from: meeting('Number of the first meeting.'), to: meeting('Number of the last meeting.'), page: page.describe('Page of rows.'), lang }, tools.getProjections]
 ];
-const INSTRUCTIONS = 'Macrolexicon counts and dates the expressions in the statements of the Copom, the monetary policy committee of the Banco Central do Brasil. It shows when and how often each expression appears, but not what a change means. The official Portuguese text prevails; the English is the official translation. Every result has the address of the page where it can be checked. Independent project, not affiliated with the Banco Central do Brasil. Data under ODbL 1.0; statement texts: Banco Central do Brasil.';
+const INSTRUCTIONS = 'Macrolexicon counts and dates the expressions in the statements of the Copom, the monetary policy committee of the Banco Central do Brasil. It shows when and how often each expression appears, but not what a change means. The official Portuguese text prevails; the English is the official translation. Every result has the address of the page where it can be checked: cite it. provenance gives the version of the data and the last meeting included; anything after that meeting is not here. Independent project, not affiliated with the Banco Central do Brasil. Data under ODbL 1.0; statement texts: Banco Central do Brasil.';
 
 export function createServer(read) {
   // The list of tools is the same for everyone and changes only with a deploy, so clients may keep it for an hour.
   const server = new McpServer({ name: 'macrolexicon', title: 'Macrolexicon', version: tools.VERSION, websiteUrl: 'https://macrolexicon.org' }, { instructions: INSTRUCTIONS, cacheHints: { 'tools/list': { ttlMs: 3600000, cacheScope: 'public' } } });
   for (const [name, title, description, shape, run] of TOOLS)
-    server.registerTool(name, { title, description, inputSchema: z.object(shape), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, async args => {
-      try { const data = await run(read, args); return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data }; }
+    server.registerTool(name, { title, description: description + CITE, inputSchema: z.object(shape), annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }, async args => {
+      try { const data = { ...await run(read, args), provenance: await tools.provenance(read) }; return { content: [{ type: 'text', text: JSON.stringify(data) }], structuredContent: data }; }
       catch (e) { if (!(e instanceof tools.NotFound)) throw e; return { content: [{ type: 'text', text: e.message }], isError: true }; }
     });
   return server;
