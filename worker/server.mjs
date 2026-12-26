@@ -30,6 +30,10 @@ const INSTRUCTIONS = 'Macrolexicon counts and dates the expressions in the state
 // An argument left blank ("", only spaces or null) is an argument that was not given: the MCP Inspector and some assistants send
 // "" for what the person did not fill in. This comes before the validation, and the schema clients see stays the one of zod.
 // What is missing is refused by the tool, not by the schema, since the SDK writes its own errors only in English.
+// Some also send a number as text ("214") or a year as a number (2027): both are accepted, and nothing else is converted.
+const integer = v => typeof v === 'string' && /^-?\d+$/.test(v.trim()) ? Number(v) : v;
+const TYPES = { horizon_code: [v => Number.isInteger(v) ? String(v) : v, v => typeof v === 'string', tools.notHorizon],
+  ...Object.fromEntries(['number', 'from', 'to', 'page'].map(k => [k, [integer, Number.isInteger, tools.notInteger]])) };
 const blank = v => v == null || typeof v === 'string' && !v.trim();
 function inputSchema(shape) {
   const schema = z.object(shape), std = schema['~standard'], required = Object.keys(shape).filter(k => !shape[k].safeParse(undefined).success);
@@ -37,7 +41,12 @@ function inputSchema(shape) {
     const args = Object.fromEntries(Object.entries(input ?? {}).filter(([, v]) => !blank(v))), l = args.lang ?? 'pt';
     if (!shape.lang.safeParse(l).success) return { value: { refused: () => tools.badLanguage(l) } };
     const field = required.find(k => !(k in args));
-    return field ? { value: { refused: () => tools.missing(field, l) } } : std.validate(args);
+    if (field) return { value: { refused: () => tools.missing(field, l) } };
+    for (const [k, [convert, accepts, refuse]] of Object.entries(TYPES)) if (k in shape && k in args) {
+      const v = args[k]; args[k] = convert(v);
+      if (!accepts(args[k])) return { value: { refused: () => refuse(k, v, l) } };
+    }
+    return std.validate(args);
   } } };
 }
 

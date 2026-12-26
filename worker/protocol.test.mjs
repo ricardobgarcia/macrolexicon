@@ -28,7 +28,7 @@ for (const [name, options] of [['2025, with initialize', {}], ['2026-07-28, stat
 });
 const legacy = (name, args) => send({ method: 'POST', headers: JSON_, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) });
 test('bad arguments are refused', async () => {
-  for (const [n, a] of [['search', { query: 'a' }], ['search', { query: 'x'.repeat(101) }], ['search', { query: 'juros', lang: 'fr' }], ['get_meeting', { number: '283' }], ['get_meeting', {}], ['search', { query: 'juros', page: 0 }], ['get_projections', { from: 'x' }], ['nada', {}]]) {
+  for (const [n, a] of [['search', { query: 'a' }], ['search', { query: 'x'.repeat(101) }], ['search', { query: 'juros', lang: 'fr' }], ['get_meeting', { number: '28x' }], ['get_meeting', {}], ['search', { query: 'juros', page: 0 }], ['get_projections', { from: 'x' }], ['nada', {}]]) {
     const t = await (await legacy(n, a)).text(); assert.match(t, /"isError":true|"error":/, n + JSON.stringify(a)); assert.doesNotMatch(t, /node_modules|\.mjs/);
   }
 });
@@ -48,6 +48,13 @@ test('optional arguments left blank are the same as not given, in every tool', a
   const some = { indicator_code: 'selic', from: 214, to: 214 }, r = await answer('get_projections', { ...some, scenario_code: '', horizon_code: '', horizon_point: '', page: '', lang: '' });
   assert.deepEqual(r, await answer('get_projections', some)); assert.deepEqual(r.structuredContent.rows.map(p => p.value), v1('projections.json').filter(p => p.meeting === 214 && p.indicator_code === 'selic').map(p => p.value)); assert.equal(r.structuredContent.count, 3);
 });
+test('a year as a number and integers as text are the same as the declared type', async () => {
+  const years = [...new Set(v1('projections.json').map(p => p.horizon_code))].filter(c => /^\d+$/.test(c)); assert.ok(years.includes('2027'));
+  const same = async (name, a, b) => { const r = await answer(name, a); assert.ok(!r.isError, shown(r)); assert.deepEqual(r, await answer(name, b), `${name} ${JSON.stringify(a)}`); return r.structuredContent; };
+  for (const y of years) assert.ok((await same('get_projections', { horizon_code: +y }, { horizon_code: y })).count > 0, y);
+  await same('get_meeting', { number: String(LAST) }, { number: LAST }); await same('get_meeting', { number: ` ${FIRST}\n` }, { number: FIRST });
+  for (const [n, a] of [['search', { query: 'inflação' }], ['get_projections', {}]]) await same(n, { ...a, from: String(FIRST), to: ` ${LAST} `, page: '2' }, { ...a, from: FIRST, to: LAST, page: 2 });
+});
 test('the errors of the server are in the language asked for, with the accepted values', async () => {
   const all = v1('projections.json'), slugs = v1('terms/index.json').map(t => t.slug), codes = k => [...new Set(all.map(p => p[k]).filter(Boolean))], both = [FIRST, LAST].map(String);
   const translated = meetings.filter(m => m.text_en_status === 'available').map(m => String(m.meeting)).filter((_, i, l) => i === 0 || i === l.length - 1);
@@ -64,6 +71,9 @@ test('the errors of the server are in the language asked for, with the accepted 
       [n, { ...a, from: 1, to: 2 }, /^Não há reunião da 1 à 2\./, /^There is no meeting from 1 to 2\./, both]]),
     ['search', { query: 'inflação', page: last + 1 }, /^A página \d+ não existe/, /^Page \d+ does not exist/, [`${last}.`], 'pt'],
     ['search', { query: 'zzz', page: 2 }, /^A página 2 não existe/, /^Page 2 does not exist/, ['1.']],
+    ...[2027.5, true, ['2027'], {}].map(v => ['get_projections', { horizon_code: v }, /^O campo "horizon_code" deve ser um período/, /^"horizon_code" must be a period/, ['"2027"', '"2028Q2"', '"2023-01"', '"constant"', JSON.stringify(v)]]),
+    ...[['get_meeting', 'number', {}], ...['from', 'to', 'page'].flatMap(k => [['search', k, { query: 'inflação' }], ['get_projections', k, {}]])].flatMap(([n, k, a]) => ['214a', '2,5', '2.5', '1e2', 2.5, true, [214]]
+      .map(v => [n, { ...a, [k]: v }, RegExp(`^O campo "${k}" deve ser um número inteiro`), RegExp(`^"${k}" must be an integer`), [JSON.stringify(v)]])),
     ['get_projections', { page: pages + 1 }, /^A página \d+ não existe/, /^Page \d+ does not exist/, [`${pages}.`]],
     ...['', '  ', null, undefined].flatMap(v => [
       ['get_meeting', { number: v }, /^O campo obrigatório "number" está vazio/, /^The required field "number" is empty/, both],

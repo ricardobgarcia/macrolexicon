@@ -48,8 +48,10 @@ Em inglês, a presença de um verbete segue o português, como nas páginas. Qua
 
 - **Campo opcional vazio:** texto vazio, só com espaços ou `null` vale como campo não informado, também em `from`, `to`, `page` e `lang`. O Inspector manda `""` no que a pessoa deixa em branco, e alguns assistentes fazem o mesmo. A limpeza acontece em `worker/server.mjs`, antes da validação, e não muda os parâmetros que os clientes veem em `tools/list`.
 - **Campo obrigatório vazio** (`query`, `number`, `slug`): é recusado, com uma mensagem que diz o que informar.
-- **Idioma das mensagens:** as do servidor saem no `lang` pedido, com os valores aceitos, que vêm dos dados: reunião inexistente, verbete ou código desconhecido, `from` maior que `to`, intervalo sem reunião, página além da última e campo obrigatório vazio. Se o próprio `lang` for inválido, a resposta sai em inglês.
-- **Só em inglês:** os erros de validação do SDK (tipo errado, `query` com uma letra só, `page` menor que 1 ou maior que 1.000), que começam por `Input validation error`, e as descrições das ferramentas.
+- **Número ou texto:** `horizon_code` aceita o ano como número (`2027` ou `"2027"`), e `number`, `from`, `to` e `page` aceitam um inteiro como texto (`214` ou `"214"`, com ou sem espaços em volta). Qualquer outra coisa é recusada, como `2027.5` em `horizon_code` ou `"214a"` e `"2,5"` em `from`. O `tools/list` continua declarando só o tipo principal.
+- **Cuidado com o Inspector em linha de comando:** ele troca por `null` um número que não entende. `--tool-arg from=214a` chega ao servidor como `from: null`, que vale como campo vazio, e a resposta vem sem esse filtro. O campo `filters` da resposta de `get_projections`, ou `from` e `to` na de `search`, mostra o que foi aplicado.
+- **Idioma das mensagens:** as do servidor saem no `lang` pedido, com os valores aceitos, que vêm dos dados: reunião inexistente, verbete ou código desconhecido, `from` maior que `to`, intervalo sem reunião, página além da última, campo obrigatório vazio e valor de tipo errado nesses campos. Se o próprio `lang` for inválido, a resposta sai em inglês.
+- **Só em inglês:** os erros de validação do SDK (tipo errado nos outros campos, `query` com uma letra só, `page` menor que 1 ou maior que 1.000), que começam por `Input validation error`, e as descrições das ferramentas.
 - **Página além da última** é erro. A primeira sempre existe, mesmo sem resultado.
 
 ## Limites
@@ -281,9 +283,7 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
 
 ### get_projections
 
-    $I --method tools/call --tool-name get_projections --tool-arg indicator_code=administrados --tool-arg 'horizon_code="2027"'
-
-As aspas em `"2027"` são necessárias: sem elas, o Inspector manda um número, e o código é um texto.
+    $I --method tools/call --tool-name get_projections --tool-arg indicator_code=administrados --tool-arg horizon_code=2027
 
 ```json
 {

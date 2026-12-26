@@ -78,8 +78,13 @@ export function missing(field, l) {
   const [pt, en] = REQUIRED[field]();
   refuse(l, `O campo obrigatório "${field}" está vazio: ${pt}.`, `The required field "${field}" is empty: ${en}.`);
 }
+// A value of a type the argument does not take.
+const got = v => JSON.stringify(v).slice(0, 40);
+export const notInteger = (field, v, l) => refuse(l, `O campo "${field}" deve ser um número inteiro. Recebido: ${got(v)}.`, `"${field}" must be an integer. Received: ${got(v)}.`);
+export const notHorizon = (field, v, l) => refuse(l, `O campo "${field}" deve ser um período, como "2027", "2028Q2" ou "2023-01", ou um código sem data, como "constant". Recebido: ${got(v)}.`,
+  `"${field}" must be a period, such as "2027", "2028Q2" or "2023-01", or a code with no date, such as "constant". Received: ${got(v)}.`);
 // The language itself is not valid, so there is none to answer in: English.
-export const badLanguage = lang => { throw new NotFound(`Invalid "lang": ${JSON.stringify(lang).slice(0, 40)}. The accepted values are "pt" and "en".`); };
+export const badLanguage = lang => { throw new NotFound(`Invalid "lang": ${got(lang)}. The accepted values are "pt" and "en".`); };
 
 export async function listMeetings(read, { lang }) {
   const ms = await read.json('meetings.json'), context = await read.json('context.json');
