@@ -1,0 +1,56 @@
+// Index of the MCP server (worker/), written by the build as worker/mcp-index.json and bundled with the Worker. Called by build.mjs.
+// The texts, dates and wordings the server returns are read from /v1/. The index has only what would take too long to work
+// out at each request (10 ms of CPU on the free plan): the normalized sentences for the search, and the counts, presence and
+// addresses the pages show. Both come from the functions the pages use, so the site and the server give the same numbers.
+import fs from 'node:fs';
+import { ORIGIN, PATH, followPt, info, glossId } from './pages.mjs';
+const { norm } = globalThis.Timeline, LANGS = ['pt', 'en'], OUT = 'worker/mcp-index.json';
+
+export function buildMcpIndex({ meetings, sentences, terms, changes, release }) {
+  const sent = new Map(sentences.map(s => [s.id, s])), url = p => `${ORIGIN}/${p}`;
+  // Each different sentence once, normalized as the search reads it, with the ids that have it, oldest first.
+  // norm keeps the length, so a position in the normalized sentence is the same in the published one.
+  const search = Object.fromEntries(LANGS.map(l => {
+    const by = new Map();
+    for (const s of sentences) {
+      if (s['text_' + l] == null) continue; // English awaiting the official translation
+      const t = s['text_' + l].normalize('NFC'), n = norm(t);
+      if (n.length !== t.length) throw Error(`mcp.mjs: norm changes the length of ${s.id} (${l})`);
+      if (!by.has(n)) by.set(n, []); by.get(n).push(s.id);
+    }
+    return [l, [...by].map(([text, ids]) => [text, ids.join(' ')])];
+  }));
+  const entries = terms.map(({ t, pt, en }) => {
+    const of = l => {
+      const X = info(l === 'pt' ? pt : followPt(pt, en, sent)), n = i => i == null ? null : meetings[i].meeting;
+      return { name: t[l].name, url: url(PATH.term(l, t)), statements: X.present, of: X.total, in_text: X.has(X.last), since: n(X.since), left_in: n(X.exit), in_a_row: X.len,
+        // Runs of statements with the same wording, and absences, as on the entry page: [type, first, last].
+        blocks: X.blocks.map(b => [b.type, n(b.a), n(b.b)]), states: X.P.map(p => p.state) };
+    };
+    return { slug: t.slug, slug_pt: PATH.term('pt', t).split('/')[1], related: t.related, pt: of('pt'), en: of('en') };
+  });
+  // A statement: how it compares with the previous one, and the entries that entered, returned or left, in each language.
+  const available = (r, l) => l === 'pt' || r?.text_en_status === 'available';
+  const statements = Object.fromEntries(meetings.map((r, i) => {
+    const c = changes.get(r.meeting), side = l => {
+      if (!available(r, l)) return { compared: false, entered: [], returned: [], left: [] };
+      const st = s => i === 0 ? [] : entries.filter(e => e[l].states[i] === s).map(e => e.slug);
+      return { compared: i > 0 && available(meetings[i - 1], l), entered: st('entered'), returned: st('returned'), left: st('left') };
+    };
+    return [r.meeting, { previous: meetings[i - 1]?.meeting ?? null, counts: c ? { sentences: c.counts.sentences, same: c.counts.same, changed: c.counts.changed, new: c.counts.new, removed: c.counts.removed } : null, pt: side('pt'), en: side('en') }];
+  }));
+  for (const e of entries) for (const l of LANGS) delete e[l].states;
+  // Where the sentences of each statement are in the text of /v1/sentences.json, which has 1 MB and is not parsed whole at a request.
+  const all = fs.readFileSync('site/v1/sentences.json', 'utf8'), offsets = {};
+  for (const r of meetings) {
+    const mark = `"id": "st${r.meeting}-`, a = all.lastIndexOf('{', all.indexOf(mark)), b = all.indexOf('\n }', all.lastIndexOf(mark)) + 3;
+    if (JSON.parse(`[${all.slice(a, b)}]`).map(s => s.id).join() !== sentences.filter(s => s.meeting === r.meeting).map(s => s.id).join()) throw Error(`mcp.mjs: sentences of meeting ${r.meeting} are not together in sentences.json`);
+    offsets[r.meeting] = [a, b];
+  }
+  const pages = Object.fromEntries(LANGS.map(l => [l, { home: url(PATH.home(l)), meetings: url(PATH.meetings(l)), meeting: url(PATH.meeting(l, '{n}')), search: url(PATH.search(l)), glossary: url(PATH.glossary(l)), docs: url(PATH.docs(l)) }]));
+  const index = { version: release.version, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting,
+    total: Object.fromEntries(LANGS.map(l => [l, meetings.filter(r => available(r, l)).length])), pages, entries, statements,
+    glossary: Object.fromEntries(JSON.parse(fs.readFileSync('site/v1/glossary.json', 'utf8')).map(g => [g.term_pt, glossId(g)])), offsets, search };
+  fs.writeFileSync(OUT, JSON.stringify(index) + '\n');
+  return `${OUT}: ${search.pt.length} + ${search.en.length} different sentences, ${Math.round(fs.statSync(OUT).size / 1024)} kB`;
+}

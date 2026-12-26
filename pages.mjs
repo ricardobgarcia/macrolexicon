@@ -33,7 +33,7 @@ export const PATH = {
   rss: l => L(l, 'rss/', 'en/rss/')
 };
 // Anchor of a glossary term on the glossary page: its Portuguese name, without accents.
-const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
+export const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
@@ -82,7 +82,7 @@ function period(a, b, n, l) {
 // The English wordings still come from timeline_en. Where the Portuguese has the term and the aligned English sentences
 // do not (the official translation uses other words), the point keeps those sentence ids in `other`. Pages only:
 // timeline_en in the API does not change.
-function followPt(pt, en, sent) {
+export function followPt(pt, en, sent) {
   const points = []; let last = null, seen = false;
   pt.points.forEach((p, i) => {
     const e = en.points[i];
@@ -104,7 +104,7 @@ function followPt(pt, en, sent) {
 
 // ---- A term's timeline in one language, as the pages need it.
 // Statements awaiting the official English translation are skipped: they neither break nor extend a run.
-function info(tl) {
+export function info(tl) {
   const P = tl.points, N = P.length, has = i => P[i].occurrences.length > 0 || P[i].other?.length > 0;
   const idx = P.map((_, i) => i).filter(i => P[i].state !== 'pending_translation'), last = idx.at(-1);
   const segs = [];

@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages, ORIGIN, PATH } from './pages.mjs';
 import { documentApi } from './api.mjs';
+import { buildMcpIndex } from './mcp.mjs';
 const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE, ABBREVIATIONS } = globalThis.Timeline;
 // CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
 function parseCsv(t) {
@@ -204,4 +205,6 @@ const api = documentApi({ parseCsv, origin: ORIGIN, docs: PATH.docs('en'), relea
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
+// worker/mcp-index.json: what the MCP server (worker/) counts, worked out here so that it does little per request.
+console.log(buildMcpIndex({ meetings, sentences, terms: built, changes, release: RELEASE }));
 console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary, api }), 'pages');
