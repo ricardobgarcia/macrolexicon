@@ -30,7 +30,7 @@ Macrolexicon counts and dates. It shows when and how often each expression appea
 
 ## Data and API
 
-- [Data and API](https://macrolexicon.org/en/data/): The same files the site uses, open and with no sign-up. Field names are in English, except in projections, where they are in Portuguese. The /v1/ path changes only if the format does. They are static files, with no access key.
+- [Data and API](https://macrolexicon.org/en/data/): The same files the site uses, open and with no sign-up. Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.
 - [API documentation](https://macrolexicon.org/en/data/documentation/): Documentation of the Macrolexicon API: the fields of each file, with types and examples taken from the data, identifiers, versions and access.
 - [Copom projections](https://macrolexicon.org/en/data/documentation/#copom-projections): Each row is one value, as published, with the original excerpt. Nothing is calculated. Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.
 - [MCP server](https://macrolexicon.org/en/data/documentation/#mcp-server): AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key. Address: https://macrolexicon.org/mcp

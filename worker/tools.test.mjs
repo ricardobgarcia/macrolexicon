@@ -39,26 +39,26 @@ test('get_meeting: votes, indicators and projections are those of /v1/, and the 
     assert.ok(r.votes[0].with_decision); assert.equal(r.votes.filter(g => !g.with_decision).reduce((s, g) => s + g.members.length, 0), r.votes_against);
     for (const g of r.votes) assert.ok(page.includes(g.proposal), `${n} ${lang}: ${g.proposal}`);
     indicatorsAre(r.indicators, context, n); assert.ok(page.includes(r.indicators.notice), `${n} ${lang}`);
-    const mine = rows.filter(p => p.reuniao === n); assert.equal(r.projections.count, mine.length);
-    assert.deepEqual(r.projections.rows.map(p => ({ ...p, reuniao: n, data: r.date, url_original: r.source_url_pt })), mine);
+    const mine = rows.filter(p => p.meeting === n); assert.equal(r.projections.count, mine.length);
+    assert.deepEqual(r.projections.rows.map(p => ({ ...p, meeting: n, date: r.date, source_url: r.source_url_pt })), mine.map(p => shown(p, lang)));
   }
 });
+// With lang=pt, the rows go without excerpt_en.
+const shown = ({ excerpt_en, ...p }, lang) => lang === 'en' ? { ...p, excerpt_en } : p;
 test('get_projections gives exactly the rows of /v1/projections for each filter', async () => {
   const all = v1('projections.json'), every = async args => {
     const rows = []; let page = 1, r;
     do { r = await call('getProjections', { ...args, page }); assert.ok(r.rows.length <= tools.ROWS); rows.push(...r.rows); page = r.next_page; } while (page);
     assert.equal(r.count, rows.length); return rows;
   };
-  assert.deepEqual(await every({}), all);
-  for (const [arg, field] of [['indicator', 'indicador'], ['scenario', 'cenario'], ['horizon', 'horizonte']]) {
-    const codes = new Set(all.map(p => p[field + '_codigo']).filter(Boolean));
-    for (const c of codes) assert.deepEqual(await every({ [arg]: c }), all.filter(p => p[field + '_codigo'] === c), c);
-    for (const w of new Set(all.map(p => p[field]).filter(Boolean))) if (!codes.has(w)) { const got = await every({ [arg]: w }); for (const p of all.filter(p => p[field] === w)) assert.ok(got.some(x => JSON.stringify(x) === JSON.stringify(p)), w); }
-  }
-  const a = meetings.at(-20).meeting, b = meetings.at(-5).meeting, p = all.findLast(p => p.origem === 'tabela' && p.reuniao <= b);
-  assert.deepEqual(await every({ from: a, to: b }), all.filter(p => p.reuniao >= a && p.reuniao <= b));
-  assert.deepEqual(await every({ indicator: p.indicador_codigo, scenario: p.cenario_codigo, horizon: p.horizonte_codigo, from: a, to: b }), all.filter(x => x.reuniao >= a && x.reuniao <= b && ['indicador_codigo', 'cenario_codigo', 'horizonte_codigo'].every(k => x[k] === p[k])));
-  for (const x of [{ scenario: 'nada' }, { indicator: 'nada' }, { horizon: '1900' }, { from: b, to: a }]) await assert.rejects(call('getProjections', x), tools.NotFound);
+  const pt = l => l.map(p => shown(p, 'pt')), FILTERS = ['indicator_code', 'scenario_code', 'horizon_code', 'horizon_point'];
+  assert.deepEqual(await every({}), pt(all)); assert.deepEqual(await every({ lang: 'en' }), all); assert.ok(all.some(p => p.excerpt_en));
+  for (const k of FILTERS) for (const c of new Set(all.map(p => p[k]).filter(Boolean))) assert.deepEqual(await every({ [k]: c }), pt(all.filter(p => p[k] === c)), c);
+  const a = meetings.at(-20).meeting, b = meetings.at(-5).meeting, p = all.findLast(p => p.source === 'table' && p.meeting <= b), q = all.find(p => p.horizon_point === 'end');
+  assert.deepEqual(await every({ from: a, to: b }), pt(all.filter(p => p.meeting >= a && p.meeting <= b)));
+  assert.deepEqual(await every({ indicator_code: p.indicator_code, scenario_code: p.scenario_code, horizon_code: p.horizon_code, from: a, to: b }), pt(all.filter(x => x.meeting >= a && x.meeting <= b && FILTERS.slice(0, 3).every(k => x[k] === p[k]))));
+  assert.deepEqual(await every({ horizon_code: q.horizon_code, horizon_point: 'end' }), pt(all.filter(x => x.horizon_code === q.horizon_code && x.horizon_point === 'end')));
+  for (const x of [{ scenario_code: 'nada' }, { indicator_code: 'nada' }, { horizon_code: '1900' }, { horizon_point: 'nada' }, { from: b, to: a }]) await assert.rejects(call('getProjections', x), tools.NotFound);
 });
 
 // The site's search counts with timeline() over all the sentences; the server, with the index. Both must agree.

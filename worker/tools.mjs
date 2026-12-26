@@ -29,7 +29,7 @@ export function reader(assets) {
     meeting: async (name, n) => {
       const k = name + ' ' + n, at = INDEX.offsets[name][n]; if (memory.has(k)) return memory.get(k);
       const list = at ? JSON.parse('[' + (await keep(name + ' as text', x => x, name + '.json')).slice(...at) + ']') : [];
-      if (list.some(s => (s.meeting ?? s.reuniao) !== n)) throw Error(`${name}.json does not match the index (meeting ${n})`);
+      if (list.some(s => s.meeting !== n)) throw Error(`${name}.json does not match the index (meeting ${n})`);
       memory.set(k, list); return list;
     }
   };
@@ -63,6 +63,8 @@ export async function listMeetings(read, { lang }) {
   return { language: lang, count: ms.length, indicators_notice: INDEX.indicators_note[lang], indicators_unit: 'percent', meetings: ms.map(r => ({ ...facts(r, lang), ...indicators(context, r.meeting), url: pageOf(r.meeting, lang) })), url: INDEX.pages[lang].meetings };
 }
 
+// The English excerpt goes only with lang=en, next to the Portuguese one, which prevails.
+const rowIn = ({ excerpt_en, ...p }, lang) => lang === 'en' ? { ...p, excerpt_en } : p;
 const PROJECTIONS_NOTE = { pt: 'Projeções do Copom e premissas dos cenários, como publicadas no comunicado em português, sem cálculo. O mesmo nome de cenário pode ter premissas diferentes em reuniões diferentes. As expectativas de inflação da pesquisa Focus não estão aqui.',
   en: 'Projections by the Copom and assumptions of its scenarios, as published in the Portuguese statement, with no calculation. The same scenario name can have different assumptions at different meetings. Inflation expectations from the Focus survey are not here.' };
 export async function getMeeting(read, { number, lang }) {
@@ -80,7 +82,7 @@ export async function getMeeting(read, { number, lang }) {
     }),
     indicators: { notice: INDEX.indicators_note[lang], ...indicators(context, number, true) },
     // The rows of /v1/projections, without the fields that repeat the meeting.
-    projections: { notice: PROJECTIONS_NOTE[lang], count: rows.length, rows: rows.map(({ reuniao, data, url_original, ...p }) => p) },
+    projections: { notice: PROJECTIONS_NOTE[lang], count: rows.length, rows: rows.map(({ meeting, date, source_url, ...p }) => rowIn(p, lang)) },
     // unit "paragraph": a paragraph that the two languages divide into different numbers of sentences, kept whole.
     sentences: list.map(f => ({ id: f.id, paragraph: f.paragraph, unit: f.unit, text: f['text_' + l] })),
     url: pageOf(number, lang), source: 'Banco Central do Brasil', source_url: r['url_' + l], source_url_pt: r.url_pt };
@@ -155,18 +157,12 @@ export async function getGlossary(read, { lang }) {
   return { language: lang, count: gs.length, terms: gs.map(g => ({ term: g['term_' + lang], ['term_' + other]: g['term_' + other], definition: g['definition_' + lang], source_title: g.source_title, source_url: g.source_url, other_forms_pt: g.other_forms_pt?.split('; ') ?? [], entry: g.slug && entry(g.slug, lang), url: `${INDEX.pages[lang].glossary}#${INDEX.glossary[g.term_pt]}` })), url: INDEX.pages[lang].glossary };
 }
 
-// Rows of /v1/projections, as they are. A filter takes the code or the words of the statement; nothing is worked out from the values.
-export async function getProjections(read, { lang, indicator, scenario, horizon, from, to, page = 1 }) {
+// Rows of /v1/projections, as they are. The filters are the codes of the data; nothing is worked out from the values.
+export async function getProjections(read, { lang, from, to, page = 1, ...args }) {
   const all = await read.json('projections.json'), ms = range(await read.json('meetings.json'), from, to), a = ms[0].meeting, b = ms.at(-1).meeting;
-  const filters = [];
-  for (const [name, field, value] of [['indicator', 'indicador', indicator], ['scenario', 'cenario', scenario], ['horizon', 'horizonte', horizon]]) {
-    if (value == null) continue;
-    // A code first; otherwise, the words. "2018" is the code of the year, and also how the statement writes the end of 2018.
-    const k = norm(value), by = [field + '_codigo', field].find(f => all.some(p => norm(p[f] ?? '') === k));
-    if (!by) throw new NotFound(`There is no ${name} "${value}". Codes: ${INDEX.codes[name].join(', ')}.`);
-    filters.push(p => norm(p[by] ?? '') === k);
-  }
-  const rows = all.filter(p => p.reuniao >= a && p.reuniao <= b && filters.every(f => f(p))), start = (page - 1) * ROWS;
-  return { language: lang, notice: PROJECTIONS_NOTE[lang], filters: { indicator: indicator ?? null, scenario: scenario ?? null, horizon: horizon ?? null, from: from ?? null, to: to ?? null }, count: rows.length,
-    page, next_page: start + ROWS < rows.length ? page + 1 : null, rows: rows.slice(start, start + ROWS), url: INDEX.pages[lang].docs + (lang === 'pt' ? '#projecoes-do-copom' : '#copom-projections') };
+  const filters = Object.fromEntries(['indicator_code', 'scenario_code', 'horizon_code', 'horizon_point'].map(k => [k, args[k] ?? null])), on = Object.entries(filters).filter(([, v]) => v != null);
+  for (const [k, v] of on) if (!INDEX.codes[k].includes(v)) throw new NotFound(`There is no ${k} "${v}". Codes: ${INDEX.codes[k].join(', ')}.`);
+  const rows = all.filter(p => p.meeting >= a && p.meeting <= b && on.every(([k, v]) => p[k] === v)), start = (page - 1) * ROWS;
+  return { language: lang, notice: PROJECTIONS_NOTE[lang], filters: { ...filters, from: from ?? null, to: to ?? null }, count: rows.length,
+    page, next_page: start + ROWS < rows.length ? page + 1 : null, rows: rows.slice(start, start + ROWS).map(p => rowIn(p, lang)), url: INDEX.pages[lang].docs + (lang === 'pt' ? '#projecoes-do-copom' : '#copom-projections') };
 }

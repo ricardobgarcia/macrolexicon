@@ -837,8 +837,8 @@ ${qa([
   const apiFiles = l => api.entries.filter(e => e.name !== 'terms/<slug>').map(e => [e.name.includes('<') ? e.name.replace(/<[^>]+>/, ms[last].meeting) : e.name, formats(e), md(e.dict[l])]);
   // Said on the data page and in the API documentation.
   const ACCESS = {
-    pt: 'Os campos têm nome em inglês, menos os de <code>projections</code>, que estão em português. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
-    en: 'Field names are in English, except in <code>projections</code>, where they are in Portuguese. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
+    pt: 'Os campos têm nome em inglês. O endereço <code>/v1/</code> só muda se o formato mudar. São arquivos estáticos, sem chave de acesso. A API pode ser usada de qualquer site: os arquivos de <code>/v1/</code> saem com <code>Access-Control-Allow-Origin: *</code>, e o navegador aceita lê-los de outro domínio.',
+    en: 'Field names are in English. The <code>/v1/</code> path changes only if the format does. They are static files, with no access key. The API can be used from any website: the files in <code>/v1/</code> are served with <code>Access-Control-Allow-Origin: *</code>, so browsers let other domains read them.' };
   const LICENSE = {
     pt: 'Dados em <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, a mesma da API do Banco Central: use à vontade, cite a fonte e mantenha aberta a base derivada que publicar. O código é MIT. Textos dos comunicados: Banco Central do Brasil. IPCA e desemprego: IBGE. Não use a logomarca do Banco Central.',
     en: 'Data under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>, the same license as the Banco Central’s API: use it freely, credit the source and keep open any derived database you publish. The code is MIT. Statement texts: Banco Central do Brasil. IPCA inflation and unemployment: IBGE. Do not use the Banco Central’s logo.' };
@@ -884,9 +884,9 @@ ${qa([
   // Projections: from which meeting there is a table, in which meetings each scenario name is, and the reading by a person,
   // linked only when every meeting is marked as checked (tools/projections-audit.mjs).
   const PROJ = (() => {
-    const table = projections.find(p => p.origem === 'tabela')?.reuniao, names = CODES.scenarios.filter(s => s.codes.length === 1), AUDIT = 'docs/auditorias/projecoes-2026-12.csv';
+    const table = projections.find(p => p.source === 'table')?.meeting, names = CODES.scenarios.filter(s => s.codes.length === 1), AUDIT = 'docs/auditorias/projecoes-2026-12.csv';
     const runs = (code, l) => {
-      const on = [...new Set(projections.filter(p => p.cenario_codigo === code).map(p => p.reuniao))], r = [];
+      const on = [...new Set(projections.filter(p => p.scenario_code === code).map(p => p.meeting))], r = [];
       for (const n of on) { const x = r.at(-1); if (x?.[1] === n - 1) x[1] = n; else r.push([n, n]); }
       return r.map(([a, b]) => a === b ? `${a}` : b === a + 1 ? L(l, `${a} e ${b}`, `${a} and ${b}`) : L(l, `${a} a ${b}`, `${a} to ${b}`)).join(', ');
     };
@@ -901,7 +901,7 @@ ${qa([
     ['list_terms', 'os verbetes, com o número de comunicados e a situação hoje.', 'the entries, with the number of statements and where each stands today.'],
     ['get_term', 'a linha do tempo de um verbete: em quais reuniões aparece e com que formulação. Parâmetro: <code>slug</code>.', 'the timeline of one entry: in which meetings it appears and with what wording. Parameter: <code>slug</code>.'],
     ['get_glossary', 'o glossário, com as definições e as fontes.', 'the glossary, with the definitions and their sources.'],
-    ['get_projections', 'as projeções do Copom e as premissas dos cenários, como publicadas. Parâmetros, todos opcionais: <code>indicator</code>, <code>scenario</code>, <code>horizon</code>, <code>from</code>, <code>to</code> e <code>page</code>.', 'the Copom’s projections and the assumptions of its scenarios, as published. Parameters, all optional: <code>indicator</code>, <code>scenario</code>, <code>horizon</code>, <code>from</code>, <code>to</code> and <code>page</code>.']
+    ['get_projections', 'as projeções do Copom e as premissas dos cenários, como publicadas. Parâmetros, todos opcionais: <code>indicator_code</code>, <code>scenario_code</code>, <code>horizon_code</code>, <code>horizon_point</code>, <code>from</code>, <code>to</code> e <code>page</code>.', 'the Copom’s projections and the assumptions of its scenarios, as published. Parameters, all optional: <code>indicator_code</code>, <code>scenario_code</code>, <code>horizon_code</code>, <code>horizon_point</code>, <code>from</code>, <code>to</code> and <code>page</code>.']
   ];
   function docsPage(l) {
     const path = PATH.docs(l), M = api.example, id = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -948,12 +948,16 @@ ${qa([
   [L(l, 'Projeções do Copom', 'Copom projections'),
     P_(L(l, 'O arquivo <code>projections</code> traz as projeções de inflação do próprio Copom e os números em que cada cenário se baseia, as premissas: Selic, câmbio e petróleo. Cada linha é um valor, como foi publicado, com o trecho original. Nada é calculado. As expectativas de inflação da pesquisa Focus ficam de fora, porque são do mercado, não do Copom.',
       'The file <code>projections</code> has the Copom’s own inflation projections and the numbers each scenario is based on, its assumptions: the Selic rate, the exchange rate and the oil price. Each row is one value, as published, with the original excerpt. Nothing is calculated. Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.')),
-    P_(L(l, `Os números vêm de três lugares do comunicado, indicados em <code>origem</code>: a tabela, presente em todos os comunicados desde a reunião ${PROJ.table}, as frases do texto e as notas.`,
-      `The numbers come from three places in the statement, given in <code>origem</code>: the table, in every statement since meeting ${PROJ.table}, the sentences of the text and the notes.`)),
-    P_(L(l, 'Os cenários mudaram de nome e de premissas ao longo do tempo. O código repete o nome usado pelo Copom e não diz que dois cenários são iguais: o mesmo nome pode ter premissas diferentes em reuniões diferentes. Reuniões em que cada nome aparece com números:',
-      'The scenarios have changed names and assumptions over time. The code repeats the name the Copom used and does not say that two scenarios are the same: one name can have different assumptions at different meetings. Meetings in which each name appears with numbers:')),
+    P_(L(l, `Os números vêm de três lugares do comunicado, indicados em <code>source</code>: a tabela, presente em todos os comunicados desde a reunião ${PROJ.table}, as frases do texto e as notas.`,
+      `The numbers come from three places in the statement, given in <code>source</code>: the table, in every statement since meeting ${PROJ.table}, the sentences of the text and the notes.`)),
+    P_(L(l, 'Três observações para ler os dados:', 'Three notes for reading the data:')),
+    `<ul>${[L(l, '“Inflação”, sem complemento, recebe o código <code>ipca</code>.', '“Inflação” (inflation), with nothing added, gets the code <code>ipca</code>.'),
+      L(l, 'Os cenários mudaram de nome ao longo do tempo, de <code>mercado</code> para <code>focus</code> e de <code>basico</code> para <code>referencia</code>, e os códigos não os juntam. O mesmo nome também pode ter premissas diferentes em reuniões diferentes.',
+        'The scenarios have changed names over time, from <code>mercado</code> to <code>focus</code> and from <code>basico</code> to <code>referencia</code>, and the codes do not join them. One name can also have different assumptions at different meetings.'),
+      L(l, '<code>relevant_horizon</code> só é marcado quando o comunicado diz qual é o horizonte relevante.', '<code>relevant_horizon</code> is marked only when the statement says which one the relevant horizon is.')].map(x => `<li>${x}</li>`).join('')}</ul>`,
+    P_(L(l, 'Reuniões em que cada nome de cenário aparece com números:', 'Meetings in which each scenario name appears with numbers:')),
     `<ul>${PROJ.names.map(s => `<li><code>${s.codes[0]}</code>, ${h(s['description_' + l])}: ${PROJ.runs(s.codes[0], l)}</li>`).join('')}</ul>`,
-    P_(L(l, 'Os nomes dos campos e os trechos estão em português, a língua do texto original.', 'Field names and excerpts are in Portuguese, the language of the original text.')
+    P_(L(l, 'Os campos terminados em <code>_text</code>, <code>qualifier</code> e <code>excerpt</code> trazem as palavras do comunicado em português. O trecho da tradução oficial está em <code>excerpt_en</code>.', 'The fields ending in <code>_text</code>, <code>qualifier</code> and <code>excerpt</code> have the words of the Portuguese statement. The excerpt of the official translation is in <code>excerpt_en</code>.')
       + (PROJ.audit ? ' ' + L(l, `Cada reunião foi conferida por uma pessoa: <a href="${REPO}/blob/main/${PROJ.audit}">auditoria das projeções</a>.`, `Each meeting was checked by a person: <a href="${REPO}/blob/main/${PROJ.audit}" hreflang="pt-BR">audit of the projections</a>, in Portuguese.`) : ''))],
   [L(l, 'Versões', 'Versions'),
     P_(L(l, `A versão dos dados está em <code>version</code>, no <code>meta.json</code>. A atual é a ${release.version}. O último número (<i lang="en">patch</i>) sobe a cada reunião, com dados novos e correções. O do meio (<i lang="en">minor</i>) sobe quando há funcionalidades novas.`,
@@ -1070,7 +1074,7 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 
 ## ${menu('data')}
 
-${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English, except in projections, where they are in Portuguese. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
+${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
 ${page('docs', say('docs', 'API documentation'))}
 ${link(say('docs', 'Copom projections'), PATH.docs(l) + '#copom-projections', say('docs', 'Each row is one value, as published, with the original excerpt. Nothing is calculated.', 'Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.'))}
 ${link(say('docs', 'MCP server'), PATH.docs(l) + '#mcp-server', say('docs', 'AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key.', `Address: ${ORIGIN}/mcp`))}

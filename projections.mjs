@@ -2,7 +2,7 @@
 // notes (annexes) and sentences. Called by build.mjs, which publishes the rows as /v1/projections. The rules are explained in
 // docs/auditorias/projecoes-regras.md; the codes are in data/projections-codes.json. Values are copied, never calculated.
 // Every number with a unit ends up in a row or in `excluded`, with the reason. One that fits no rule goes to `unresolved`:
-// the build warns, and tools/projections-audit.mjs stops.
+// the build warns, and tools/projections-audit.mjs stops. The same goes for a value with a qualifier not in the list (`strange`).
 import fs from 'node:fs';
 const { SENTENCE } = globalThis.Timeline;
 export const CODES = JSON.parse(fs.readFileSync(new URL('data/projections-codes.json', import.meta.url), 'utf8'));
@@ -21,12 +21,23 @@ export const number = s => { const w = s.match(/^(um|dois|três) /); return w ? 
 const TARGET = /meta(?![^%]*situa)[^%]{0,70}$/;
 const hit = (list, s, lang) => list.find(x => x[lang].some(p => new RegExp(p, 'i').test(s)));
 export const indicatorCode = (s, lang = 'pt') => hit(CODES.indicators, s, lang)?.code ?? null;
-// year: the one a horizon without a date stands for ("neste ano"). end: the statement says it is the value the year ends with.
+// The period and, only when the words say so, the moment of it (start, from, end). year: the one a horizon without a date stands
+// for ("neste ano"). end: a verb such as "encerra" governs the year.
 export function horizonCode(s, { lang = 'pt', meeting, year, end = false } = {}) {
-  const x = CODES.exceptions.find(e => e.meeting === meeting && e[lang === 'pt' ? 'horizon' : 'horizon_en'] === s); if (x) return x.code;
-  let code = CODES.relative_year[lang].some(p => new RegExp(p, 'i').test(s)) ? String(year) : null;
-  if (!code) for (const h of CODES.horizons) for (const p of h[lang]) { const m = s.match(new RegExp(p, 'i')); if (m) code ??= h.code.replace('$1', m[1]); }
-  return code && end && /^\d{4}$/.test(code) ? code + CODES.end : code;
+  const x = CODES.exceptions.find(e => e.meeting === meeting && e[lang === 'pt' ? 'horizon' : 'horizon_en'] === s); if (x) return { code: x.code, point: null };
+  let code = null, point = null;
+  if (CODES.relative_year[lang].some(p => new RegExp(p, 'i').test(s))) code = String(year);
+  else for (const h of CODES.horizons) for (const p of h[lang]) { const m = s.match(new RegExp(p, 'i')); if (m && !code) { code = h.code.replace('$1', m[1]); point = h.point ?? null; } }
+  return { code, point: point ?? (end && /^\d{4}$/.test(code) ? 'end' : null) };
+}
+export const saysEnd = (before, lang = 'pt') => new RegExp(`(?<!\\p{L})(?:${CODES.points.end['verbs_' + lang].join('|')})`, 'iu').test(before);
+// The words that qualify a value ("em torno de"), as written: the last ones between the start of the excerpt and the value.
+const Q_WORDS = CODES.qualifiers.pt.join('|');
+const qualifierIn = s => [...s.matchAll(new RegExp(`(?<!\\p{L})(?:${Q_WORDS})(?!\\p{L})`, 'giu'))].at(-1)?.[0] ?? null;
+// What stands next to a value and is neither a known qualifier nor one of the plain words.
+function strangeWords(before, after) {
+  if (new RegExp(`(?:^|\\P{L})(?:${Q_WORDS}|(?:em torno da )?meta de|${CODES.qualifiers.plain.join('|')}) $`, 'iu').test(before)) return after.match(new RegExp(`^[, ]*(?:${CODES.qualifiers.after.join('|')})(?!\\p{L})`, 'iu'))?.[0].trim() ?? null;
+  return before.trim().split(/\s+/).slice(-3).join(' ');
 }
 // The scenarios a sentence names, in order: the words as written and the codes.
 export function scenariosIn(t, lang = 'pt') {
@@ -37,17 +48,20 @@ export function scenariosIn(t, lang = 'pt') {
 
 // One sentence. ctx: { meeting, year, scenarios (named before in the statement), focus (the paragraph is on the Focus survey) }.
 function readSentence(t, ctx) {
-  const rows = [], excluded = [], unresolved = [], used = [], named = scenariosIn(t);
+  const rows = [], excluded = [], unresolved = [], strange = [], used = [], named = scenariosIn(t);
   const taken = (a, b) => used.some(u => a < u[1] && b > u[0]);
   let current = named.length ? [named.at(-1)] : ctx.scenarios.slice(-1);
   if (/ambos os cenários/i.test(t)) current = ctx.scenarios.slice(-2);
   const years = a => [...t.slice(0, a).matchAll(/20\d\d/g)].at(-1)?.[0] ?? ctx.year;
-  // a, b: the excerpt. at: where the value is, or the words that stand for it ("nesse patamar"). ref: the value was written before.
-  const add = (kind, indicator, horizon, value, unit, a, b, at, { end = false, scenarios = current, ref = false } = {}) => {
+  // a, b: the excerpt. at: where the value is, or the words that stand for it ("nesse patamar"). ref: the excerpt that has the value, when it was written before.
+  const add = (kind, indicator, horizon, value, unit, a, b, at, { end = false, scenarios = current, ref = null } = {}) => {
     const before = t.slice(0, a).match(/(?:em torno d[ea]|ao redor de|aproximadamente|cerca de|encerra|termina|terminando) $/); if (before) a -= before[0].length;
+    const hz = horizonCode(horizon, { meeting: ctx.meeting, year: /^neste/.test(horizon) ? ctx.year : years(a), end }), odd = ref ? null : strangeWords(t.slice(0, at[0]), t.slice(at[1]));
+    if (odd) strange.push({ text: odd, value: t.slice(...at) });
     for (const s of scenarios.length ? scenarios : [null]) for (const code of s?.codes ?? [null])
-      rows.push({ tipo: kind, cenario: s?.name ?? null, cenario_codigo: code, indicador: indicator, indicador_codigo: indicatorCode(indicator), horizonte: horizon, horizonte_codigo: horizonCode(horizon, { meeting: ctx.meeting, year: /^neste/.test(horizon) ? ctx.year : years(a), end }), valor: value, unidade: unit, trecho_original: t.slice(a, b), at, ref });
+      rows.push({ kind, scenario_text: s?.name ?? null, scenario_code: code, indicator_text: indicator, indicator_code: indicatorCode(indicator), horizon_text: horizon, horizon_code: hz.code, horizon_point: hz.point, value, unit, qualifier: ref ? null : qualifierIn(t.slice(a, at[0])), excerpt: t.slice(a, b), at, ref });
     if (!ref) used.push(at);
+    return t.slice(a, b);
   };
   // On the Focus survey: the sentence says so, or it goes on from one that did ("As projeções para 2019 e 2020 mantiveram-se…",
   // meetings 210 to 212) without naming the Copom or a scenario.
@@ -56,12 +70,12 @@ function readSentence(t, ctx) {
   if (!focus) {
     // 1. Rates held constant and the exchange rate a scenario starts from.
     for (const [re, indicator, unit] of [[new RegExp(String.raw`((?:taxa de )?juros) (constantes?) a (${V})`, 'g'), 0, '% a.a.'], [new RegExp(String.raw`(taxa de câmbio) (constante) a (${FX})`, 'g'), 0, 'R$/US$'], [new RegExp(String.raw`(taxa de câmbio) (part(?:e|indo) de) (${FX})`, 'g'), 0, 'R$/US$']])
-      for (const m of t.matchAll(re)) { const at = m.index + m[0].length - m[3].length; add('premissa', m[1], m[2], number(m[3]), unit, m.index, m.index + m[0].length, [at, at + m[3].length]); }
+      for (const m of t.matchAll(re)) { const at = m.index + m[0].length - m[3].length; add('assumption', m[1], m[2], number(m[3]), unit, m.index, m.index + m[0].length, [at, at + m[3].length]); }
     // 2. The price of oil.
     if (/petróleo/.test(t) || ctx.oil) {
       const oil = t.match(/preços? do petróleo(?: \(Brent\))?/)?.[0] ?? 'preço do petróleo';
       for (const [re, unit, end] of [[/terminando (o ano) em (US\$ ?\d+)\/barril/g, 'US$/barril', true], [/aumentar (\d+%|dois por cento) ao ano (posteriormente|a partir de janeiro de 20\d\d)/g, '% ao ano', false], [/(\d+%) de variação ao ano (a partir de então)/g, '% ao ano', false], [/subirá cerca de (\d+%) até o (final de 20\d\d)/g, '%', false]])
-        for (const m of t.matchAll(re)) { const [v, hz] = end ? [m[2], m[1]] : [m[1], m[2]], at = m.index + m[0].indexOf(v); add('premissa', oil, hz, number(v), unit, m.index, m.index + m[0].length, [at, at + v.length], { end }); }
+        for (const m of t.matchAll(re)) { const [v, hz] = end ? [m[2], m[1]] : [m[1], m[2]], at = m.index + m[0].indexOf(v); add('assumption', oil, hz, number(v), unit, m.index, m.index + m[0].length, [at, at + v.length], { end }); }
     }
     // 3. Paths of the Selic rate and of the exchange rate, step by step, from left to right.
     if (/(?:supõe|embute)[^.]*trajetória/.test(t)) {
@@ -73,13 +87,13 @@ function readSentence(t, ctx) {
         String.raw`(?<r5>nesse (?:patamar|nível|valor)) (?:até o (?<e5>final de ${Y})|(?:ao longo de|durante) (?<h5>${Y}))`
       ].join('|'), 'g'), last = {};
       for (const m of t.matchAll(step)) {
-        const g = m.groups, a = m.index, b = a + m[0].length, hz = (g.h1 ?? g.h2 ?? g.h3 ?? g.g3 ?? g.h4 ?? g.g4 ?? g.i4 ?? g.e5 ?? g.h5).split(/, | e | quanto /), end = !!(g.h1 || g.h2 || g.h3 || g.g3);
+        const g = m.groups, a = m.index, b = a + m[0].length, hz = (g.h1 ?? g.h2 ?? g.h3 ?? g.g3 ?? g.h4 ?? g.g4 ?? g.i4 ?? g.e5 ?? g.h5).split(/, | e | quanto /), end = !!(g.h3 || g.g3 || ((g.h1 || g.h2) && saysEnd(t.slice(0, a))));
         const words = [g.v1 ?? g.v3 ?? g.v4, g.w3].filter(Boolean);
-        if (!words.length) { const r = g.r2 ?? g.r5, p = a + m[0].indexOf(r), k = last.kind; for (const x of hz) add('premissa', k[0], x, last.value, k[1], a, b, [p, p + r.length], { end, ref: true }); continue; }
+        if (!words.length) { const r = g.r2 ?? g.r5, p = a + m[0].indexOf(r), k = last.kind; for (const x of hz) add('assumption', k[0], x, last.value, k[1], a, b, [p, p + r.length], { end, ref: last.excerpt }); continue; }
         const at = []; let from = a; for (const w of words) { const p = t.indexOf(w, from); at.push([p, p + w.length]); from = p + w.length; }
         hz.forEach((x, i) => {
           const w = words.length > 1 ? i : 0, k = /\$|USD/.test(words[w]) ? ['taxa de câmbio', 'R$/US$'] : ['trajetória de juros', '% a.a.'];
-          last.value = number(words[w]); last.kind = k; add('premissa', k[0], x, last.value, k[1], a, b, at[w], { end });
+          last.value = number(words[w]); last.kind = k; last.excerpt = add('assumption', k[0], x, last.value, k[1], a, b, at[w], { end });
         });
       }
     }
@@ -96,9 +110,9 @@ function readSentence(t, ctx) {
       if (ahead) hs = ahead[1] ? hs.filter(x => x.a === ahead.index + ahead[0].length) : hs.filter(x => vs.some(v => /^ (?:para|em) (?:o )?$/.test(t.slice(v.b, x.a)))).concat({ s: ahead[0], a: ahead.index, b: ahead.index + ahead[0].length }).sort((p, q) => p.a - q.a);
       // The excerpt goes from the value to the horizon. When the pairs depend on the order ("respectivamente") or on the scenario
       // named next to the value, it has the whole list: half of it would say something else.
-      const put = (v, h, scenarios) => add('projecao', said[1], h.s, number(v.s), '%', Math.min(v.a, h.a), Math.max(v.b, h.b), [v.a, v.b], scenarios ? { scenarios } : {});
+      const put = (v, h, scenarios) => add('projection', said[1], h.s, number(v.s), '%', Math.min(v.a, h.a), Math.max(v.b, h.b), [v.a, v.b], scenarios ? { scenarios } : {});
       const all = [...vs, ...hs], word = t.indexOf('respectivamente'), whole = (v, h, scenarios) => { const xs = scenarios ? [...all, ...named.map(n => ({ a: n.at, b: n.to }))] : all;
-        add('projecao', said[1], h.s, number(v.s), '%', Math.min(...xs.map(x => x.a)), Math.max(...xs.map(x => x.b), word < 0 ? 0 : word + 15), [v.a, v.b], scenarios ? { scenarios } : {}); };
+        add('projection', said[1], h.s, number(v.s), '%', Math.min(...xs.map(x => x.a)), Math.max(...xs.map(x => x.b), word < 0 ? 0 : word + 15), [v.a, v.b], scenarios ? { scenarios } : {}); };
       const codes = named.flatMap(n => n.codes.map(c => ({ name: n.name, codes: [c] }))), respectively = /respectivamente/.test(t);
       // The horizons right after a value: "4,0% para 2018 e 2019", "3,1% para o terceiro trimestre de 2024".
       const after = v => { const m = t.slice(v.b).match(new RegExp(String.raw`^ (?:para|em) (?:o )?(${Q}(?: e ${Y}(?!\d))*)`)); return m ? hs.filter(h => h.a >= v.b && h.b <= v.b + m[0].length) : []; };
@@ -119,13 +133,13 @@ function readSentence(t, ctx) {
       : /inflação acumulada no ano passado alcançou $/.test(before) ? 'dado observado' : null;
     (reason ? excluded : unresolved).push({ text: m[0], at: [a, b], reason });
   }
-  return { rows, excluded, unresolved, named, focus };
+  return { rows, excluded, unresolved, strange, named, focus };
 }
 
 // The horizons the statement itself calls the current relevant horizon: "X, atual horizonte relevante" and "X, que reflete o
 // horizonte relevante". "que inclui o ano de 2024" does not count: it says what the horizon includes, not what it is.
 function relevantHorizons(texts, meeting) {
-  const found = new Map(), date = (s, from) => { const c = horizonCode(s, { meeting }); if (c && !found.has(c)) found.set(c, from); };
+  const found = new Map(), date = (s, from) => { const c = horizonCode(s, { meeting }).code; if (c && !found.has(c)) found.set(c, from); };
   texts.forEach(({ id, text }, i) => {
     for (const m of text.matchAll(new RegExp(String.raw`(${Q})\*?, (?:atual|que reflete o) horizonte relevante`, 'g'))) date(m[1], id);
     if (/horizonte de seis trimestres à frente, que reflete o horizonte relevante/.test(text)) { const m = texts[i + 1]?.text.match(new RegExp(`^Nesse horizonte, referente ao (${Q})`)); if (m) date(m[1], id); }
@@ -134,41 +148,43 @@ function relevantHorizons(texts, meeting) {
 }
 
 export function buildProjections({ meetings, sentences, annexes, pageUrl }) {
-  const rows = [], excluded = [], unresolved = [], relevant = {};
+  const rows = [], excluded = [], unresolved = [], strange = [], relevant = {};
   for (const r of meetings) {
     const year = r.date.slice(0, 4), ctx = { meeting: r.meeting, year, scenarios: [], focus: false }, mine = [];
     const own = sentences.filter(s => s.meeting === r.meeting), extra = annexes.filter(x => x.meeting === r.meeting && x.text_pt != null);
     const read = (text, origin, id, offset, base) => {
-      const x = readSentence(text, ctx), where = { reuniao: r.meeting, origem: origin, id };
+      const x = readSentence(text, ctx), where = { meeting: r.meeting, source: origin, id };
       for (const n of x.named) if (ctx.scenarios.at(-1)?.name !== n.name) ctx.scenarios.push(n);
       ctx.focus = x.focus;
-      for (const o of x.rows) mine.push({ ...o, origem: origin, id, at: o.at.map(n => n + offset), sentence: base });
+      for (const o of x.rows) mine.push({ ...o, source: origin, id, at: o.at.map(n => n + offset), sentence: base });
       for (const [list, to] of [[x.excluded, excluded], [x.unresolved, unresolved]]) for (const o of list) to.push({ ...where, ...o, at: o.at.map(n => n + offset), context: text });
+      for (const o of x.strange) strange.push({ ...where, ...o, context: text });
     };
     let paragraph = null;
-    for (const s of own) { if (s.paragraph !== paragraph) ctx.focus = false; paragraph = s.paragraph; let from = 0; for (const t of s.text_pt.split(SENTENCE)) { const at = s.text_pt.indexOf(t, from); from = at + t.length; read(t, 'texto', s.id, at, s.text_pt); } }
+    for (const s of own) { if (s.paragraph !== paragraph) ctx.focus = false; paragraph = s.paragraph; let from = 0; for (const t of s.text_pt.split(SENTENCE)) { const at = s.text_pt.indexOf(t, from); from = at + t.length; read(t, 'text', s.id, at, s.text_pt); } }
     for (const x of extra) {
       ctx.focus = false;
       if (x.type === 'table') {
         // The caption names the scenario; the first row, the horizons; the first column, the indicators.
         const s = scenariosIn(x.caption_pt.join(' '))[0], [head, ...body] = x.rows_pt, unit = x.caption_pt.join(' ').match(/\((%)\)/)?.[1] ?? null;
         body.forEach((cells, i) => cells.slice(1).forEach((c, j) => {
-          const o = { tipo: 'projecao', cenario: s?.name ?? null, cenario_codigo: s?.codes[0] ?? null, indicador: cells[0], indicador_codigo: indicatorCode(cells[0]), horizonte: head[j + 1], horizonte_codigo: horizonCode(head[j + 1], { meeting: r.meeting }), valor: number(c), unidade: unit, trecho_original: c, at: [i + 1, j + 1], origem: 'tabela', id: x.id, sentence: c };
-          if (/^-?\d+(,\d+)?$/.test(c)) mine.push(o); else if (/\S/.test(c)) unresolved.push({ reuniao: r.meeting, origem: 'tabela', id: x.id, text: c, at: o.at, reason: null, context: cells.join(' | ') });
+          const hz = horizonCode(head[j + 1], { meeting: r.meeting }), o = { kind: 'projection', scenario_text: s?.name ?? null, scenario_code: s?.codes[0] ?? null, indicator_text: cells[0], indicator_code: indicatorCode(cells[0]), horizon_text: head[j + 1], horizon_code: hz.code, horizon_point: hz.point, value: number(c), unit, qualifier: null, excerpt: c, at: [i + 1, j + 1], source: 'table', id: x.id, sentence: c };
+          if (/^-?\d+(,\d+)?$/.test(c)) mine.push(o); else if (/\S/.test(c)) unresolved.push({ meeting: r.meeting, source: 'table', id: x.id, text: c, at: o.at, reason: null, context: cells.join(' | ') });
         }));
         continue;
       }
-      if (x.type !== 'note') { for (const m of x.text_pt.matchAll(NUMBER)) unresolved.push({ reuniao: r.meeting, origem: 'nota', id: x.id, text: m[0], at: [m.index, m.index + m[0].length], reason: null, context: x.text_pt }); continue; }
+      if (x.type !== 'note') { for (const m of x.text_pt.matchAll(NUMBER)) unresolved.push({ meeting: r.meeting, source: 'note', id: x.id, text: m[0], at: [m.index, m.index + m[0].length], reason: null, context: x.text_pt }); continue; }
       // "** Valores em torno da média dos preços do petróleo": this note does not say which scenario it is about.
       const before = ctx.scenarios; if (!scenariosIn(x.text_pt).length) ctx.scenarios = [];
       ctx.oil = /petróleo/.test(x.text_pt);
-      let from = 0; for (const t of x.text_pt.split(SENTENCE)) { const at = x.text_pt.indexOf(t, from); from = at + t.length; read(t, 'nota', x.id, at, x.text_pt); }
+      let from = 0; for (const t of x.text_pt.split(SENTENCE)) { const at = x.text_pt.indexOf(t, from); from = at + t.length; read(t, 'note', x.id, at, x.text_pt); }
       ctx.oil = false; ctx.scenarios = [...before, ...ctx.scenarios.filter(s => !before.includes(s))];
     }
     const now = relevantHorizons([...own.map(s => ({ id: s.id, text: s.text_pt })), ...extra.filter(x => x.type === 'note').map(x => ({ id: x.id, text: x.text_pt }))], r.meeting);
     if (now.size) relevant[r.meeting] = Object.fromEntries(now);
-    for (const o of mine) rows.push({ published: { reuniao: r.meeting, data: r.date, origem: o.origem, cenario: o.cenario, cenario_codigo: o.cenario_codigo, tipo: o.tipo, indicador: o.indicador, indicador_codigo: o.indicador_codigo, horizonte: o.horizonte, horizonte_codigo: o.horizonte_codigo,
-      horizonte_relevante: o.tipo === 'projecao' && now.has(o.horizonte_codigo) ? true : null, valor: o.valor, unidade: o.unidade, trecho_original: o.trecho_original, id_frase: o.origem === 'texto' ? o.id : null, url: `${pageUrl(r.meeting)}#${o.id}`, url_original: r.url_pt }, id: o.id, at: o.at, ref: o.ref ?? false, source: o.sentence });
+    // excerpt_en is filled by addEnglish (projections-en.mjs).
+    for (const o of mine) rows.push({ published: { meeting: r.meeting, date: r.date, source: o.source, scenario_text: o.scenario_text, scenario_code: o.scenario_code, kind: o.kind, indicator_text: o.indicator_text, indicator_code: o.indicator_code, horizon_text: o.horizon_text, horizon_code: o.horizon_code, horizon_point: o.horizon_point,
+      relevant_horizon: o.kind === 'projection' && now.has(o.horizon_code) ? true : null, value: o.value, unit: o.unit, qualifier: o.qualifier, inferred_from: o.ref ? o.id : null, excerpt: o.excerpt, excerpt_en: null, sentence_id: o.source === 'text' ? o.id : null, url: `${pageUrl(r.meeting)}#${o.id}`, source_url: r.url_pt }, id: o.id, at: o.at, ref: o.ref ?? null, text: o.sentence });
   }
-  return { rows, projections: rows.map(r => r.published), excluded, unresolved, relevant };
+  return { rows, projections: rows.map(r => r.published), excluded, unresolved, strange, relevant };
 }

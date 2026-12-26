@@ -2,7 +2,7 @@
 
 Gerado por `node tools/projections-audit.mjs` a partir dos comunicados das reuniões 200 a 283. Não edite à mão. As regras estão em [`projecoes-regras.md`](projecoes-regras.md).
 
-**758 valores**: 476 projeções e 282 premissas. **751 iguais em português e em inglês e 7 divergências**, das quais 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** A busca inclui números por extenso ("dois por cento"). Outros 1021 algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
+**758 valores**: 476 projeções e 282 premissas. **756 iguais em português e em inglês e 2 divergências**, das quais 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** A busca inclui números por extenso ("dois por cento"). Outros 1021 algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
 
 A leitura humana ainda precisa ser feita, em `tools/audit/projections.html`.
 
@@ -14,7 +14,7 @@ A leitura humana ainda precisa ser feita, em `tools/audit/projections.html`.
 | texto | 323 | 216 | 539 | 200 (20/7/2016) |
 | nota | 6 | 66 | 72 | 245 (16/3/2022) |
 
-A tabela existe em todas as reuniões desde a 265. 10 premissas são ditas por referência ("nesse patamar"): o valor é o da frase anterior ou do trecho anterior.
+A tabela existe em todas as reuniões desde a 265. 10 premissas são ditas por referência ("nesse patamar") e estão listadas abaixo.
 
 ## Divergências entre português e inglês
 
@@ -23,12 +23,91 @@ O português prevalece e é o que está nos dados.
 | Reunião | Difere | Português | Inglês |
 |---|---|---|---|
 | 200 | nome do cenário | 4,5%, referencia, 2017: “2017 encontra-se em torno da meta de 4,5%” | 4,5%, basico, 2017: “2017 inflation is around the 4.5%” |
-| 214 | valor | 6,25% a.a., focus, 2018-fim: “encerra 2018 em 6,25% a.a.” | 6,5% a.a., focus, 2018-fim: “2018 at 6.5% p.a.” |
-| 226 | momento do ano | 6,38% a.a., focus, 2021: “6,38% a.a. em 2021” | 6,38% a.a., focus, 2021-fim: “2021 at 6.38% p.a.” |
-| 236 | momento do ano | 3,25% a.a., basico, 2021: “3,25% a.a. em 2021” | 3,25% a.a., basico, 2021-fim: “2021 at 3.25% p.a.” |
-| 237 | momento do ano | 4,5% a.a., basico, 2021: “4,50% a.a. neste ano” | 4,5% a.a., basico, 2021-fim: “2021 at 4.50% p.a.” |
-| 238 | momento do ano | 5,5% a.a., basico, 2021: “5,50% a.a. neste ano” | 5,5% a.a., basico, 2021-fim: “2021 at 5.50% p.a.” |
-| 239 | momento do ano | 6,25% a.a., basico, 2021: “6,25% a.a. neste ano” | 6,25% a.a., basico, 2021-fim: “2021 at 6.25% p.a.” |
+| 214 | valor | 6,25% a.a., focus, 2018 (fim): “encerra 2018 em 6,25% a.a.” | 6,5% a.a., focus, 2018 (fim): “ends 2018 at 6.5% p.a.” |
+
+### Observações
+
+Nestas 5 linhas, o valor, o cenário e o período são iguais, e só o momento difere: o inglês diz que é o fim do ano, e o português não. Vale o português, e `horizon_point` fica vazio.
+
+| Reunião | Português | Inglês |
+|---|---|---|
+| 226 | 6,38% a.a., focus, 2021: “6,38% a.a. em 2021” | 6,38% a.a., 2021 (fim): “ends 2021 at 6.38% p.a.” |
+| 236 | 3,25% a.a., basico, 2021: “3,25% a.a. em 2021” | 3,25% a.a., 2021 (fim): “ends 2021 at 3.25% p.a.” |
+| 237 | 4,5% a.a., basico, 2021: “4,50% a.a. neste ano” | 4,5% a.a., 2021 (fim): “ends 2021 at 4.50% p.a.” |
+| 238 | 5,5% a.a., basico, 2021: “5,50% a.a. neste ano” | 5,5% a.a., 2021 (fim): “ends 2021 at 5.50% p.a.” |
+| 239 | 6,25% a.a., basico, 2021: “6,25% a.a. neste ano” | 6,25% a.a., 2021 (fim): “ends 2021 at 6.25% p.a.” |
+
+O trecho em inglês (`excerpt_en`) está em 756 das 758 linhas. Falta nas divergências.
+
+## Horizontes
+
+Todos os pares de `horizon_code` e `horizon_point`. Um traço é campo vazio.
+
+| horizon_code | horizon_point | Projeções | Premissas | Linhas |
+|---|---|---|---|---|
+| 2016 | – | 6 | 0 | 6 |
+| 2017 | end | 0 | 7 | 7 |
+| 2017 | – | 17 | 0 | 17 |
+| 2018 | end | 0 | 21 | 21 |
+| 2018 | start | 0 | 1 | 1 |
+| 2018 | – | 27 | 0 | 27 |
+| 2019 | end | 0 | 29 | 29 |
+| 2019 | – | 33 | 3 | 36 |
+| 2020 | end | 0 | 22 | 22 |
+| 2020 | start | 0 | 1 | 1 |
+| 2020 | – | 37 | 7 | 44 |
+| 2021 | end | 0 | 2 | 2 |
+| 2021 | – | 35 | 18 | 53 |
+| 2022 | end | 0 | 8 | 8 |
+| 2022 | – | 40 | 13 | 53 |
+| 2022H1 | – | 0 | 1 | 1 |
+| 2023 | – | 44 | 8 | 52 |
+| 2023-01 | from | 0 | 3 | 3 |
+| 2024 | – | 50 | 2 | 52 |
+| 2024Q1 | – | 2 | 0 | 2 |
+| 2024Q2 | – | 2 | 0 | 2 |
+| 2024Q3 | – | 4 | 0 | 4 |
+| 2025 | – | 53 | 0 | 53 |
+| 2026 | – | 44 | 0 | 44 |
+| 2026Q1 | – | 6 | 0 | 6 |
+| 2026Q2 | – | 8 | 0 | 8 |
+| 2026Q3 | – | 8 | 0 | 8 |
+| 2027 | – | 12 | 0 | 12 |
+| 2027Q1 | – | 8 | 0 | 8 |
+| 2027Q2 | – | 8 | 0 | 8 |
+| 2027Q3 | – | 8 | 0 | 8 |
+| 2027Q4 | – | 8 | 0 | 8 |
+| 2028Q1 | – | 8 | 0 | 8 |
+| 2028Q2 | – | 8 | 0 | 8 |
+| constant | – | 0 | 46 | 46 |
+| later | from | 0 | 1 | 1 |
+| later | – | 0 | 37 | 37 |
+| undated | start | 0 | 52 | 52 |
+
+## Qualificadores
+
+| Como escrito | Linhas | Reuniões |
+|---|---|---|
+| em torno de | 82 | 44 reuniões |
+| aproximadamente | 3 | 202, 209 |
+| em torno da | 2 | 200, 201 |
+| ao redor de | 2 | 205, 206 |
+| cerca de | 1 | 230 |
+
+## Valores ditos por referência
+
+| Reunião | Valor | Trecho | `inferred_from` | Onde o valor está escrito |
+|---|---|---|---|---|
+| 206 | 8,5% a.a. | “nesse nível até o final de 2018” | `st206-p07-s02` | “8,5% a.a. ao final de 2017” |
+| 208 | 8% a.a. | “nesse patamar até o final de 2018” | `st208-p07-s02` | “8,0% ao final de 2017” |
+| 216 | 3,7 R$/US$ | “2019 nesse mesmo patamar” | `st216-p07-s02` | “termina 2018 em R$/US$ 3,70” |
+| 218 | 8% a.a. | “nesse patamar até o final de 2020” | `st218-p07-s02` | “8,0% a.a. em 2019” |
+| 224 | 5,5% a.a. | “nesse patamar até o final de 2020” | `st224-p07-s02` | “encerra 2019 em 5,50%” |
+| 225 | 5% a.a. | “nesse patamar até o final de 2020” | `st225-p07-s02` | “encerra 2019 em 5,00% a.a.” |
+| 225 | 3,9 R$/US$ | “nesse patamar até o final de 2020” | `st225-p07-s03` | “termina 2019 em R$/US$ 3,90” |
+| 226 | 4,5% a.a. | “nesse patamar ao longo de 2020” | `st226-p07-s02` | “encerra 2019 em 4,50% a.a.” |
+| 226 | 4 R$/US$ | “nesse patamar ao longo de 2020” | `st226-p07-s03` | “termina 2019 em R$ 4,00/US$” |
+| 240 | 7% a.a. | “nesse valor durante 2022” | `st240-p08-s02` | “7,00% a.a. neste ano” |
 
 ## Exclusões por motivo
 
@@ -93,7 +172,7 @@ Marcado em 24 reuniões (248, 249, 250, 251, 264, 265, 266, 267, 268, 269, 270, 
 | 223 | 19/6/2019 | 0 | 10 | 0 | 10 | 5 | 0 |
 | 224 | 31/7/2019 | 0 | 10 | 0 | 10 | 7 | 0 |
 | 225 | 18/9/2019 | 0 | 12 | 0 | 12 | 7 | 0 |
-| 226 | 30/10/2019 | 0 | 13 | 0 | 13 | 7 | 1 |
+| 226 | 30/10/2019 | 0 | 13 | 0 | 13 | 7 | 0 |
 | 227 | 11/12/2019 | 0 | 14 | 0 | 14 | 6 | 0 |
 | 228 | 5/2/2020 | 0 | 9 | 0 | 9 | 5 | 0 |
 | 229 | 18/3/2020 | 0 | 9 | 0 | 9 | 6 | 0 |
@@ -103,10 +182,10 @@ Marcado em 24 reuniões (248, 249, 250, 251, 264, 265, 266, 267, 268, 269, 270, 
 | 233 | 16/9/2020 | 0 | 12 | 0 | 12 | 5 | 0 |
 | 234 | 28/10/2020 | 0 | 12 | 0 | 12 | 6 | 0 |
 | 235 | 9/12/2020 | 0 | 12 | 0 | 12 | 6 | 0 |
-| 236 | 20/1/2021 | 0 | 5 | 0 | 5 | 5 | 1 |
-| 237 | 17/3/2021 | 0 | 7 | 0 | 7 | 7 | 1 |
-| 238 | 5/5/2021 | 0 | 7 | 0 | 7 | 6 | 1 |
-| 239 | 16/6/2021 | 0 | 7 | 0 | 7 | 6 | 1 |
+| 236 | 20/1/2021 | 0 | 5 | 0 | 5 | 5 | 0 |
+| 237 | 17/3/2021 | 0 | 7 | 0 | 7 | 7 | 0 |
+| 238 | 5/5/2021 | 0 | 7 | 0 | 7 | 6 | 0 |
+| 239 | 16/6/2021 | 0 | 7 | 0 | 7 | 6 | 0 |
 | 240 | 4/8/2021 | 0 | 10 | 0 | 10 | 6 | 0 |
 | 241 | 22/9/2021 | 0 | 10 | 0 | 10 | 6 | 0 |
 | 242 | 27/10/2021 | 0 | 11 | 0 | 11 | 6 | 0 |

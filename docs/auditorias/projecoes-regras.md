@@ -6,7 +6,7 @@ Os dados estão em `/v1/projections`. São as projeções de inflação do próp
 |---|---|
 | `projections.mjs` | Regras do português. O `build.mjs` o chama e grava `/v1/projections.json` e `.csv`. |
 | `data/projections-codes.json` | Nomes e códigos de cenários, indicadores e horizontes. |
-| `tools/projections-en.mjs` | Regras do inglês, usadas só na conferência. Não leem o português. |
+| `projections-en.mjs` | Regras do inglês, que não leem o português. Servem à conferência e a `excerpt_en`. |
 | `tools/projections-audit.mjs` | Faz as conferências e gera a página de auditoria e o relatório. |
 
 ## O que entra
@@ -18,15 +18,26 @@ Os dados estão em `/v1/projections`. São as projeções de inflação do próp
 
 1. **Tabela.** O título dá o cenário, a primeira linha dá o horizonte e a primeira coluna dá o indicador. Cada célula é um valor.
 2. **Frase e nota.** O número é ligado ao ano ou trimestre ao lado dele ("4,2% para 2018"). Com "respectivamente", a ligação é pela ordem, e só se houver a mesma quantidade dos dois lados.
-3. **Cenário.** Vale o citado na frase. "Esse cenário", ou nenhum nome, é o último citado antes no comunicado. `cenario` traz o nome escrito.
+3. **Cenário.** Vale o citado na frase. "Esse cenário", ou nenhum nome, é o último citado antes no comunicado. `scenario_text` traz o nome escrito e `scenario_code`, o código.
 4. **Dois cenários com o mesmo número** ("nos cenários de referência e mercado"): uma linha para cada um.
-5. **Valor por referência** ("permanece nesse patamar até o final de 2020"): entra com o valor dito antes, porque é o que o comunicado afirma.
+5. **Valor por referência** ("permanece nesse patamar até o final de 2020"): entra com o valor dito antes, porque é o que o comunicado afirma. `inferred_from` traz o identificador da frase em que o valor está escrito. Hoje são 10 linhas, e nas 10 é a mesma frase.
 6. **"Em torno da meta de 4,5%"** (reuniões 200 e 201): entra como projeção de 4,5. O trecho mostra a frase.
-7. **"Em torno de", "aproximadamente":** ficam no trecho, não no valor.
-8. **Fim do ano.** `-fim` só aparece quando o texto diz "encerra", "termina" ou "final de". "8,0% em 2019" é `2019`.
-9. **Horizonte relevante.** `true` só quando o comunicado diz que aquele é o atual horizonte relevante. Vale então para todas as projeções da reunião naquele horizonte, inclusive as da tabela. "Que inclui o ano de 2024" não basta.
+7. **Qualificador.** `qualifier` traz a palavra que acompanha o valor, como escrita: "em torno de", "em torno da" (meta), "aproximadamente", "ao redor de" (205 e 206) e "cerca de" (230). Só entra na linha cujo trecho traz a palavra: em "em torno de 3,6% para 2018 e 3,9% para 2019", a segunda fica vazia. Em lista com "respectivamente", vale para todos os valores. Qualquer outra palavra colada ao valor gera `CHECK PROJECTION`, a menos que esteja em `plain`, no arquivo de códigos.
+8. **Horizonte.** `horizon_code` traz só o período: ano, trimestre, semestre (`2022H1`, só na 244) ou mês (`2023-01`). Sem data no texto, é `constant` (valor que não muda), `later` ("posteriormente", "a partir de então") ou `undated` (valor de partida de uma trajetória). `horizon_point` traz o momento, só quando o texto diz:
+   - `end`: "encerra", "termina" ou "final de". Vale para os anos que o mesmo verbo rege: em "encerra 2018 em 6,25% e 2019 em 8,0%", os dois são `end`.
+   - `start`: "partindo de" e "início de" (209 e 227).
+   - `from`: "a partir de".
+   - Vazio nos demais: "6,38% a.a. em 2021" é `2021`, sem momento.
+9. **Horizonte relevante.** `relevant_horizon` é `true` só quando o comunicado diz que aquele é o atual horizonte relevante. Vale então para todas as projeções da reunião naquele horizonte, inclusive as da tabela. "Que inclui o ano de 2024" não basta.
 10. **Horizonte sem data.** Na 248, "seis trimestres à frente" recebe `2024Q1`, que o próprio comunicado informa em `st248-p10-s02`. Está em `exceptions`, no arquivo de códigos.
 11. **Nota sem cenário.** A segunda nota da 245, sobre a hipótese usual do petróleo, não diz o cenário. O campo fica vazio.
+
+12. **Termo e indicador.** `indicator_text` é o termo do comunicado, como "projeções do Copom"; o indicador é `indicator_code`. "Inflação" e "projeções", sem complemento, recebem `ipca`. Na frase `st204-p08-s04`, sem sujeito escrito, o termo é o da frase anterior.
+13. **Trecho em inglês.** `excerpt_en` só é preenchido quando a comparação casou o valor, o cenário, o indicador e o período. Fica vazio nas linhas com divergência e enquanto a tradução não sai.
+
+## Português e inglês
+
+Cada valor é comparado com a tradução oficial por reunião, frase, tipo, cenário, indicador, período, valor e unidade. O que não casa é divergência. Se só o momento difere ("em 2021" e "ends 2021 at"), é observação: o português prevalece, e `horizon_point` segue o português.
 
 ## Cenários
 
@@ -42,4 +53,4 @@ Todo número com unidade que não entra recebe um motivo: expectativa Focus, dec
 
 ## Reunião nova
 
-O `build.mjs` avisa com `CHECK PROJECTION` se um número não couber em nenhuma regra, se faltar um código ou se a reunião ficar sem projeção. Ele não para. Depois rode `node tools/projections-audit.mjs`, que para nesses casos e, quando a tradução sair, compara com o inglês.
+O `build.mjs` avisa com `CHECK PROJECTION` se um número não couber em nenhuma regra, se faltar um código, se um qualificador for desconhecido ou se a reunião ficar sem projeção. Ele não para. Depois rode `node tools/projections-audit.mjs`, que para nesses casos e, quando a tradução sair, compara com o inglês.

@@ -40,7 +40,7 @@ Todas aceitam `lang` (`pt`, o padrão, ou `en`) e devolvem o mesmo JSON em `stru
 | `list_terms` | | `since` ou `left_in` diz a situação hoje; `statements_in_a_row` é a sequência até o comunicado mais recente, ou até a saída. |
 | `get_term` | `slug` | Aceita `output-gap` e `hiato-do-produto`. `timeline` traz os períodos da página do verbete; `meetings`, todas as reuniões em que ele está. |
 | `get_glossary` | | As definições são do Macrolexicon, não do Banco Central. |
-| `get_projections` | `indicator`, `scenario`, `horizon`, `from`, `to`, `page` | Linhas de `/v1/projections`, sem cálculo, 50 por página. O filtro aceita o código ou as palavras do comunicado. Um valor desconhecido devolve a lista dos códigos. Os campos e os trechos ficam em português também com `lang: en`. |
+| `get_projections` | `indicator_code`, `scenario_code`, `horizon_code`, `horizon_point`, `from`, `to`, `page` | Linhas de `/v1/projections`, sem cálculo, 50 por página. Os filtros são os códigos dos dados; um valor desconhecido devolve a lista deles. As palavras do comunicado ficam em português; com `lang: en`, `excerpt_en` acompanha o trecho original, inclusive no `get_meeting`. |
 
 Em inglês, a presença de um verbete segue o português, como nas páginas. Quando a tradução oficial usa outras palavras, o período vem sem formulação e com um aviso.
 
@@ -227,19 +227,22 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
   "count": 12,
   "rows": [
    {
-    "origem": "texto",
-    "cenario": "cenário de referência",
-    "cenario_codigo": "referencia",
-    "tipo": "projecao",
-    "indicador": "inflação",
-    "indicador_codigo": "ipca",
-    "horizonte": "segundo trimestre de 2028",
-    "horizonte_codigo": "2028Q2",
-    "horizonte_relevante": true,
-    "valor": 3.6,
-    "unidade": "%",
-    "trecho_original": "segundo trimestre de 2028, atual horizonte relevante de política monetária, elevou-se para 3,6%",
-    "id_frase": "st283-p03-s02",
+    "source": "text",
+    "scenario_text": "cenário de referência",
+    "scenario_code": "referencia",
+    "kind": "projection",
+    "indicator_text": "inflação",
+    "indicator_code": "ipca",
+    "horizon_text": "segundo trimestre de 2028",
+    "horizon_code": "2028Q2",
+    "horizon_point": null,
+    "relevant_horizon": true,
+    "value": 3.6,
+    "unit": "%",
+    "qualifier": null,
+    "inferred_from": null,
+    "excerpt": "segundo trimestre de 2028, atual horizonte relevante de política monetária, elevou-se para 3,6%",
+    "sentence_id": "st283-p03-s02",
     "url": "https://macrolexicon.org/reuniao/283/#st283-p03-s02"
    },
    "… mais 11"
@@ -270,16 +273,17 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
 
 ### get_projections
 
-    $I --method tools/call --tool-name get_projections --tool-arg indicator=administrados --tool-arg horizon=2027
+    $I --method tools/call --tool-name get_projections --tool-arg indicator_code=administrados --tool-arg horizon_code=2027
 
 ```json
 {
  "language": "pt",
  "notice": "Projeções do Copom e premissas dos cenários, como publicadas no comunicado em português, sem cálculo. O mesmo nome de cenário pode ter premissas diferentes em reuniões diferentes. As expectativas de inflação da pesquisa Focus não estão aqui.",
  "filters": {
-  "indicator": "administrados",
-  "scenario": null,
-  "horizon": "2027",
+  "indicator_code": "administrados",
+  "scenario_code": null,
+  "horizon_code": "2027",
+  "horizon_point": null,
   "from": null,
   "to": null
  },
@@ -288,23 +292,26 @@ Registrados em 26/12/2026 com o Inspector 2.20.0 contra o `wrangler dev` 4.177.0
  "next_page": null,
  "rows": [
   {
-   "reuniao": 280,
-   "data": "2026-08-05",
-   "origem": "tabela",
-   "cenario": "cenário de referência",
-   "cenario_codigo": "referencia",
-   "tipo": "projecao",
-   "indicador": "IPCA administrados",
-   "indicador_codigo": "administrados",
-   "horizonte": "2027",
-   "horizonte_codigo": "2027",
-   "horizonte_relevante": null,
-   "valor": 3.5,
-   "unidade": "%",
-   "trecho_original": "3,5",
-   "id_frase": null,
+   "meeting": 280,
+   "date": "2026-08-05",
+   "source": "table",
+   "scenario_text": "cenário de referência",
+   "scenario_code": "referencia",
+   "kind": "projection",
+   "indicator_text": "IPCA administrados",
+   "indicator_code": "administrados",
+   "horizon_text": "2027",
+   "horizon_code": "2027",
+   "horizon_point": null,
+   "relevant_horizon": null,
+   "value": 3.5,
+   "unit": "%",
+   "qualifier": null,
+   "inferred_from": null,
+   "excerpt": "3,5",
+   "sentence_id": null,
    "url": "https://macrolexicon.org/reuniao/280/#an280-table-1",
-   "url_original": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21215"
+   "source_url": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21215"
   },
   "… mais 3"
  ],

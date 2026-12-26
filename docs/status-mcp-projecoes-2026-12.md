@@ -4,9 +4,27 @@ Está tudo pronto na branch `mcp`, em commits locais, sem push e sem deploy. **F
 
 Três pontos pedem a sua atenção:
 
-1. **Os campos de `/v1/projections` estão em português**, como você pediu (`reuniao`, `cenario`, `valor`), mas os da API são em inglês e o `CLAUDE.md` diz que devem ser. Trocar antes da publicação é fácil; depois, quebra a compatibilidade.
+1. **O formato dos dados mudou depois deste relatório, sem mudar nenhum valor.** Veja a seção seguinte. Os campos agora são em inglês.
 2. **O índice da busca à parte quase não reduziu a CPU.** O primeiro pedido depois que o Worker inicia continua acima dos 10 ms do plano gratuito, em todas as ferramentas.
-3. **Há 7 divergências entre o português e o inglês**, e só uma é de valor: na 214, a Selic no fim de 2018 é 6,25% no original e 6,5% na tradução.
+3. **Sobram 2 divergências entre o português e o inglês:** o nome do cenário na 200 e o valor na 214, em que a Selic no fim de 2018 é 6,25% no original e 6,5% na tradução.
+
+## Ajustes no formato, antes da auditoria
+
+Os 758 valores, as reuniões e os trechos são os mesmos, na mesma ordem, e os 1.014 números da cobertura também. Mudou só a forma: campos em inglês, período separado do momento (`horizon_code` e `horizon_point`), `qualifier`, `inferred_from` e `excerpt_en`. Os 38 pares de `horizon_code` e `horizon_point`, com as linhas de cada um, estão em `docs/auditorias/projecoes-extracao-2026-12.md`.
+
+Decisões tomadas sem consultar você:
+
+- **`qualifier` está em 90 linhas, e não em 87.** As 87 têm "em torno de", "em torno da" (meta) e "aproximadamente". As outras 3 já usam "ao redor de" (205 e 206) e "cerca de" (230), e ficaram como estão escritas. Deixá-las vazias faria o valor parecer exato.
+- **"Início de 2018" e "início de 2020" (209 e 227) recebem `start`.** Você citou só "partindo de", mas o texto diz o momento com todas as letras.
+- **`undated`** é o código do valor de partida ("partindo de"), com `start`. **`later`** é o de "posteriormente" e "a partir de então"; só o segundo tem `from`.
+- **`2022H1`** continua, para "primeiro semestre de 2022" (244): não é ano, trimestre nem mês.
+- **`end` vale para os anos regidos pelo mesmo verbo:** em "encerra 2018 em 6,25% e 2019 em 8,0%", os dois são `end`.
+- **`excerpt_en` fica vazio nas duas divergências** (200 e 214), inclusive na 200, em que o valor é igual e só o nome do cenário difere. Está nas outras 756 linhas.
+- **Nas 10 linhas com `inferred_from`, o valor está na mesma frase.** O campo repete, então, o `sentence_id`; o trecho exato está na página de auditoria.
+- **No MCP, os filtros aceitam só os códigos,** não mais as palavras do comunicado. `excerpt_en` só vai com `lang: en`, também no `get_meeting`.
+- As regras do inglês saíram de `tools/` para a raiz (`projections-en.mjs`), porque agora o build as usa.
+
+As páginas `/dados/` e `/en/data/` também diferem da `main`, só pela linha e pelos metadados do arquivo novo.
 
 ## O que foi feito
 
@@ -35,13 +53,7 @@ São **758 valores**, 476 projeções e 282 premissas, nas 84 reuniões.
 | Texto | 539 | reunião 200 (20/7/2016) |
 | Nota | 72 | reunião 245 (16/3/2022) |
 
-**Português × inglês:** 751 iguais e 7 divergências.
-
-| Reunião | Português | Inglês |
-|---|---|---|
-| 200 | cenário "de referência" | "baseline" |
-| 214 | Selic encerra 2018 em 6,25% | 6,5% |
-| 226, 236, 237, 238 e 239 | Selic "em 2021" ou "neste ano" | "ends 2021 at", isto é, no fim do ano |
+**Português × inglês:** 756 iguais e 2 divergências (200 e 214). Em 5 das iguais (226 e 236 a 239), o inglês diz "ends 2021 at", e o português, "em 2021" ou "neste ano": é observação, não divergência.
 
 **Cobertura:** há 1.014 números com unidade no texto e nas notas, e nenhum ficou sem destino. Foram excluídos 427:
 
@@ -61,7 +73,7 @@ As 147 células das tabelas conferem com o HTML do Banco Central. A lista do Foc
 
        explorer.exe "$(wslpath -w tools/audit/projections.html)"
 
-2. Comece pelos números vermelhos (7 reuniões com divergência) e amarelos (18 com caso difícil). As outras 59 vêm depois.
+2. Comece pelos números vermelhos (2 reuniões com divergência) e amarelos (19 com caso difícil). As outras 63 vêm depois.
 3. Em cada reunião, compare o texto com a tabela ao lado. Verde é valor extraído; cinza é excluído, com o motivo ao passar o mouse. Marque **Conferido** e, se precisar, escreva uma observação.
 4. As marcas ficam guardadas só nesse navegador. No fim, clique em **Exportar CSV** e salve o arquivo como `docs/auditorias/projecoes-2026-12.csv`.
 
@@ -92,14 +104,14 @@ O início do Worker caiu de uns 56 para 53 ms, e a primeira busca ficou uns 2 ms
 - "Nesse patamar até o fim de 2020" entra com o valor dito antes. São 10 casos.
 - Um número dito para dois cenários gera uma linha para cada um.
 - "Em torno de" fica só no trecho, e o valor numérico perde o zero final (4,0 vira 4).
-- `horizonte_relevante` é `true` em 24 reuniões (248 a 251 e 264 a 283). Quando o comunicado só diz que ele "inclui" um ano, o campo fica vazio.
+- `relevant_horizon` é `true` em 24 reuniões (248 a 251 e 264 a 283). Quando o comunicado só diz que ele "inclui" um ano, o campo fica vazio.
 - A segunda nota da 245, sobre o petróleo, não diz o cenário, e o campo ficou vazio.
 - A bandeira tarifária ficou de fora, porque não é um número.
 - **Número novo sem regra não para o build.** Ele avisa com `CHECK PROJECTION`, para não travar a noite de 27/01. A ferramenta de auditoria para.
 
 **MCP**
 
-- Os parâmetros são em inglês (`indicator`, `scenario`, `horizon`), como nas outras ferramentas. As linhas de projeção vêm em português também com `lang: en`.
+- Os parâmetros são em inglês (`indicator_code`, `scenario_code`, `horizon_code`), como nas outras ferramentas. As palavras do comunicado vêm em português também com `lang: en`, ao lado da tradução oficial.
 - `get_projections` devolve 50 linhas por página.
 - No `search`, `from` e `to` limitam a contagem e os trechos, mas "está no último comunicado" vale sempre para a base inteira.
 - A versão que aparece é a 1.0.0, porque o `CITATION.cff` ainda não mudou.
@@ -116,8 +128,7 @@ O início do Worker caiu de uns 56 para 53 ms, e a primeira busca ficou uns 2 ms
 
 ## O que falta para o merge
 
-1. Decidir se os campos ficam em português ou em inglês.
-2. Fazer a auditoria e salvar o CSV. Se achar erro, me diga a reunião, e eu corrijo a regra.
-3. Rodar `node build.mjs`, que põe o link da auditoria na documentação, e `npm test`.
-4. Para lançar a 1.1.0: mudar a versão e a data no `CITATION.cff` e o título "Não lançado" no `CHANGELOG.md`.
-5. Fazer o merge longe de 27/01/2027. O push na `main` publica, e o deploy passa a instalar pacotes.
+1. Fazer a auditoria e salvar o CSV. Se achar erro, me diga a reunião, e eu corrijo a regra.
+2. Rodar `node build.mjs`, que põe o link da auditoria na documentação, e `npm test`.
+3. Para lançar a 1.1.0: mudar a versão e a data no `CITATION.cff` e o título "Não lançado" no `CHANGELOG.md`.
+4. Fazer o merge longe de 27/01/2027. O push na `main` publica, e o deploy passa a instalar pacotes.

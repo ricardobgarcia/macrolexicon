@@ -707,37 +707,37 @@
    "en": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row",
    "schema": "Projection",
    "fields": {
-    "reuniao": {
+    "meeting": {
      "pt": "Número da reunião do Copom.",
      "en": "Number of the Copom meeting."
     },
-    "data": {
+    "date": {
      "pt": "Data do comunicado.",
      "en": "Date of the statement."
     },
-    "origem": {
+    "source": {
      "pt": "Onde o número está no comunicado.",
      "en": "Where the number is in the statement.",
      "values": {
-      "tabela": {
+      "table": {
        "pt": "tabela",
        "en": "table"
       },
-      "texto": {
+      "text": {
        "pt": "frase do texto",
        "en": "sentence of the text"
       },
-      "nota": {
+      "note": {
        "pt": "nota",
        "en": "note"
       }
      }
     },
-    "cenario": {
+    "scenario_text": {
      "pt": "Nome do cenário, como escrito no comunicado. Se a frase diz “esse cenário”, é o nome dado antes. Vazio se o comunicado não diz de qual cenário fala.",
      "en": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
     },
-    "cenario_codigo": {
+    "scenario_code": {
      "pt": "Código do cenário. Repete o nome usado pelo Copom: o mesmo nome pode ter premissas diferentes em reuniões diferentes.",
      "en": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings.",
      "values": {
@@ -771,27 +771,27 @@
       }
      }
     },
-    "tipo": {
+    "kind": {
      "pt": "Se o valor é uma projeção ou uma premissa do cenário.",
      "en": "Whether the value is a projection or an assumption of the scenario.",
      "values": {
-      "projecao": {
+      "projection": {
        "pt": "projeção de inflação do Copom",
        "en": "inflation projection by the Copom"
       },
-      "premissa": {
+      "assumption": {
        "pt": "número em que o cenário se baseia",
        "en": "number the scenario is based on"
       }
      }
     },
-    "indicador": {
-     "pt": "O que é projetado ou suposto, como escrito.",
-     "en": "What is projected or assumed, as written in Portuguese."
+    "indicator_text": {
+     "pt": "O termo usado no comunicado, como “projeções do Copom”. O indicador está em `indicator_code`.",
+     "en": "The term used in the statement, in Portuguese, such as “projeções do Copom”. The indicator is in `indicator_code`."
     },
-    "indicador_codigo": {
-     "pt": "Código do indicador.",
-     "en": "Code of the indicator.",
+    "indicator_code": {
+     "pt": "Código do indicador. “Inflação” e “projeções”, sem complemento, recebem `ipca`.",
+     "en": "Code of the indicator. “Inflação” and “projeções” with nothing added get `ipca`.",
      "values": {
       "administrados": {
        "pt": "inflação de preços administrados",
@@ -819,31 +819,61 @@
       }
      }
     },
-    "horizonte": {
+    "horizon_text": {
      "pt": "Período a que o valor se refere, como escrito.",
      "en": "Period the value refers to, as written in Portuguese."
     },
-    "horizonte_codigo": {
-     "pt": "Código do horizonte: `2027` é o ano, `2028Q2` o trimestre e `2022H1` o semestre. Nas premissas, `2018-fim` é o valor no fim do ano, `2018-inicio` no começo, `desde-2023-01` a partir daquele mês, `posterior` depois do prazo dito na frase, `partida` o valor inicial e `constante` um valor que não muda.",
-     "en": "Code of the horizon: `2027` is the year, `2028Q2` the quarter and `2022H1` the half-year. In assumptions, `2018-fim` is the value at the end of the year, `2018-inicio` at the beginning, `desde-2023-01` from that month on, `posterior` after the period the sentence gives, `partida` the starting value and `constante` a value that does not change."
+    "horizon_code": {
+     "pt": "Código do período: `2027` é o ano, `2028Q2` o trimestre, `2022H1` o semestre e `2023-01` o mês. Sem data no comunicado: `constant` é um valor que não muda, `later` é depois do prazo dito na frase e `undated` é o valor de partida de uma trajetória.",
+     "en": "Code of the period: `2027` is the year, `2028Q2` the quarter, `2022H1` the half-year and `2023-01` the month. With no date in the statement: `constant` is a value that does not change, `later` is after the period the sentence gives and `undated` is the value a path starts from."
     },
-    "horizonte_relevante": {
+    "horizon_point": {
+     "pt": "Momento do período, só quando o texto diz. Vazio nos outros casos.",
+     "en": "Moment of the period, only when the text says so. Empty otherwise.",
+     "values": {
+      "start": {
+       "pt": "o valor no começo: “partindo de” ou “início de”",
+       "en": "the value at the start: “partindo de” or “início de”"
+      },
+      "from": {
+       "pt": "o valor a partir dali: “a partir de”",
+       "en": "the value from then on: “a partir de”"
+      },
+      "end": {
+       "pt": "o valor no fim: “encerra”, “termina” ou “final de”",
+       "en": "the value at the end: “encerra”, “termina” or “final de”"
+      }
+     }
+    },
+    "relevant_horizon": {
      "pt": "`true` quando o próprio comunicado diz que este é o horizonte relevante. Vazio nos outros casos, inclusive quando ele só diz o que o horizonte relevante inclui.",
      "en": "`true` when the statement itself says that this is the relevant horizon. Empty otherwise, also when it only says what the relevant horizon includes."
     },
-    "valor": {
+    "value": {
      "pt": "O número, como publicado, sem cálculo.",
      "en": "The number, as published, with no calculation."
     },
-    "unidade": {
+    "unit": {
      "pt": "Unidade do valor. `% a.a.` é a taxa Selic ao ano; `% ao ano`, a variação anual do preço do petróleo.",
      "en": "Unit of the value. `% a.a.` is the Selic rate per year; `% ao ano`, the yearly change in the oil price."
     },
-    "trecho_original": {
-     "pt": "A célula da tabela ou o trecho da frase com o valor e o horizonte.",
+    "qualifier": {
+     "pt": "Palavra que acompanha o valor, como escrita: “em torno de”, “aproximadamente”. Só nas linhas cujo trecho a traz.",
+     "en": "Words that come with the value, as written in Portuguese: “em torno de” (around), “aproximadamente” (approximately). Only in rows whose excerpt has them."
+    },
+    "inferred_from": {
+     "pt": "Quando o comunicado repete um valor sem escrevê-lo (“nesse patamar”), identificador da frase ou nota em que ele está escrito. Vazio nos outros casos.",
+     "en": "When the statement repeats a value without writing it (“nesse patamar”, at that level), identifier of the sentence or note where it is written. Empty otherwise."
+    },
+    "excerpt": {
+     "pt": "A célula da tabela ou o trecho da frase com o valor e o horizonte, em português.",
      "en": "The cell of the table or the part of the sentence with the value and the horizon, in Portuguese."
     },
-    "id_frase": {
+    "excerpt_en": {
+     "pt": "O mesmo trecho na tradução oficial. Vazio se a tradução ainda não saiu ou se difere do português nesse ponto.",
+     "en": "The same excerpt in the official translation. Empty if the translation is not out yet or if it differs from the Portuguese at that point."
+    },
+    "sentence_id": {
      "pt": "Identificador da frase, como em `sentences`. Vazio quando o valor vem de tabela ou nota.",
      "en": "Identifier of the sentence, as in `sentences`. Empty when the value comes from a table or a note."
     },
@@ -851,7 +881,7 @@
      "pt": "Página da reunião no site, no ponto em que o valor está.",
      "en": "Page of the meeting on the site, at the place where the value is."
     },
-    "url_original": {
+    "source_url": {
      "pt": "Comunicado no Banco Central.",
      "en": "Statement at the Banco Central, in Portuguese."
     }

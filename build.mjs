@@ -6,6 +6,7 @@ import { buildPages, ORIGIN, PATH } from './pages.mjs';
 import { documentApi } from './api.mjs';
 import { buildMcpIndex } from './mcp.mjs';
 import { buildProjections } from './projections.mjs';
+import { addEnglish } from './projections-en.mjs';
 const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE, ABBREVIATIONS } = globalThis.Timeline;
 // CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
 function parseCsv(t) {
@@ -118,10 +119,12 @@ const annexes = meetings.flatMap(r => {
 // projections: the Copom's own projections and the numeric assumptions of its scenarios, read from the Portuguese tables,
 // notes and sentences (projections.mjs). A number no rule knows is a warning, not an error, so that a new wording does not
 // stop the build on the night of a decision; tools/projections-audit.mjs lists it and compares with the English.
-const { projections, unresolved } = buildProjections({ meetings, sentences, annexes, pageUrl: n => `${ORIGIN}/${PATH.meeting('pt', n)}` });
+const { rows: projectionRows, projections, unresolved, strange } = buildProjections({ meetings, sentences, annexes, pageUrl: n => `${ORIGIN}/${PATH.meeting('pt', n)}` });
+addEnglish(projectionRows, { meetings, sentences, annexes });
+for (const x of strange) console.warn(`CHECK PROJECTION ${x.id}: "${x.text}" next to ${x.value} is not a known qualifier (data/projections-codes.json)`);
 for (const u of unresolved) console.warn(`CHECK PROJECTION ${u.id}: "${u.text}" is neither in projections nor excluded: …${u.context.slice(0, 120)}…`);
-for (const p of projections) if (!p.indicador_codigo || !p.horizonte_codigo || (p.cenario && !p.cenario_codigo)) console.warn(`CHECK PROJECTION ${p.url}: no code for "${[p.cenario, p.indicador, p.horizonte].join('", "')}" (data/projections-codes.json)`);
-for (const r of meetings) if (!projections.some(p => p.reuniao === r.meeting && p.tipo === 'projecao')) console.warn(`CHECK PROJECTION meeting ${r.meeting}: no projection found`);
+for (const p of projections) if (!p.indicator_code || !p.horizon_code || (p.scenario_text && !p.scenario_code)) console.warn(`CHECK PROJECTION ${p.url}: no code for "${[p.scenario_text, p.indicator_text, p.horizon_text].join('", "')}" (data/projections-codes.json)`);
+for (const r of meetings) if (!projections.some(p => p.meeting === r.meeting && p.kind === 'projection')) console.warn(`CHECK PROJECTION meeting ${r.meeting}: no projection found`);
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
 for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.

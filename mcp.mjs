@@ -43,10 +43,10 @@ export function buildMcpIndex({ meetings, sentences, terms, changes, votes, proj
   }));
   for (const e of entries) for (const l of LANGS) delete e[l].states;
   // Where the records of each meeting are in the text of these files of /v1/, so that a request parses only the meeting asked for.
-  const offsets = Object.fromEntries([['sentences', 'meeting'], ['votes', 'meeting'], ['projections', 'reuniao']].map(([name, key]) => {
+  const offsets = Object.fromEntries(['sentences', 'votes', 'projections'].map(name => {
     const all = fs.readFileSync(`site/v1/${name}.json`, 'utf8'), list = JSON.parse(all), of = {};
     for (const r of meetings) {
-      const mine = list.filter(x => x[key] === r.meeting), mark = `\n  "${key}": ${r.meeting},`; if (!mine.length) continue;
+      const mine = list.filter(x => x.meeting === r.meeting), mark = `\n  "meeting": ${r.meeting},`; if (!mine.length) continue;
       const a = all.lastIndexOf('\n {', all.indexOf(mark)) + 2, b = all.indexOf('\n }', all.lastIndexOf(mark)) + 3;
       if (JSON.stringify(JSON.parse(`[${all.slice(a, b)}]`)) !== JSON.stringify(mine)) throw Error(`mcp.mjs: records of meeting ${r.meeting} are not together in ${name}.json`);
       of[r.meeting] = [a, b];
@@ -58,7 +58,7 @@ export function buildMcpIndex({ meetings, sentences, terms, changes, votes, proj
     total: Object.fromEntries(LANGS.map(l => [l, meetings.filter(r => available(r, l)).length])), pages, entries, statements,
     // The words of the page for a vote and for the indicators, and the codes get_projections takes: only those in the data.
     proposals: Object.fromEntries([...new Set(votes.map(v => v.selic_change_pp))].map(x => [x, { pt: proposal(x, 'pt'), en: proposal(x, 'en') }])), indicators_note: INDICATORS_NOTE,
-    codes: { indicator: CODES.indicators.map(x => x.code), scenario: CODES.scenarios.filter(x => x.codes.length === 1).map(x => x.codes[0]), horizon: [...new Set(projections.map(p => p.horizonte_codigo))].sort() },
+    codes: { indicator_code: CODES.indicators.map(x => x.code), scenario_code: CODES.scenarios.filter(x => x.codes.length === 1).map(x => x.codes[0]), horizon_code: [...new Set(projections.map(p => p.horizon_code))].sort(), horizon_point: Object.keys(CODES.points) },
     glossary: Object.fromEntries(JSON.parse(fs.readFileSync('site/v1/glossary.json', 'utf8')).map(g => [g.term_pt, glossId(g)])), offsets };
   const write = (file, x) => { fs.writeFileSync(file, JSON.stringify(x) + '\n'); return `${file}, ${Math.round(fs.statSync(file).size / 1024)} kB`; };
   return [write(OUT, index), ...LANGS.map(l => write(SEARCH(l), search[l]) + `, ${search[l].length} different sentences`)].join('; ');

@@ -1,5 +1,5 @@
 {
- "about": "Codes of /v1/projections, read by projections.mjs (Portuguese) and tools/projections-en.mjs (English). Each list maps the words of the statement to a code; pt and en are regular expressions, case-insensitive. scenarios: also gives the extent of the name copied to `cenario`; codes has more than one when the statement names several scenarios at once. A code says what the statement calls the scenario, not what it assumes: the same name had different assumptions over the years. horizons: $1 is the year. end: added to a year when the statement says the value is the one the year ends with. exceptions: horizons written without a date, with the sentence that dates them.",
+ "about": "Codes of /v1/projections, read by projections.mjs (Portuguese) and projections-en.mjs (English). Each list maps the words of the statement to a code; pt and en are regular expressions, case-insensitive. scenarios: also gives the extent of the name copied to `scenario_text`; codes has more than one when the statement names several scenarios at once. A code says what the statement calls the scenario, not what it assumes: the same name had different assumptions over the years. horizons: `code` is only the period ($1 is the year) or a fixed code for a horizon with no date; `point` is which moment of it, when the words say so. points: what each moment means; a year also gets `end` when a verb of the list governs it (\"encerra 2018 em 6,25% e 2019 em 8,0%\"). qualifiers: the words that come with a value, copied as written; `plain` has the words that may come before a value and qualify nothing. Anything else before a value makes the build warn. exceptions: horizons written without a date, with the sentence that dates them.",
  "scenarios": [
   { "codes": ["referencia", "mercado"], "pt": ["cenários de referência e (?:de )?mercado"], "en": ["reference and market scenarios"] },
   { "codes": ["referencia"], "pt": ["cenário de referência"], "en": ["reference scenario"], "description_pt": "cenário de referência", "description_en": "reference scenario" },
@@ -25,15 +25,25 @@
   { "code": "$1Q3", "pt": ["^(?:terceiro trimestre de|3º tri) (20\\d\\d)$"], "en": ["^(?:third quarter of|3rd quarter) (20\\d\\d)$", "^(20\\d\\d)Q3$"] },
   { "code": "$1Q4", "pt": ["^(?:quarto trimestre de|4º tri) (20\\d\\d)$"], "en": ["^(?:fourth quarter of|4th quarter) (20\\d\\d)$", "^(20\\d\\d)Q4$"] },
   { "code": "$1H1", "pt": ["^primeiro semestre de (20\\d\\d)$"], "en": ["^first half of (20\\d\\d)$"] },
-  { "code": "$1-inicio", "pt": ["^início de (20\\d\\d)$"], "en": ["^(?:early|beginning of) (20\\d\\d)$"] },
-  { "code": "$1-fim", "pt": ["^(?:final|fim) de (20\\d\\d)$"], "en": ["^end of (20\\d\\d)$"] },
-  { "code": "desde-$1-01", "pt": ["^a partir de janeiro de (20\\d\\d)$"], "en": ["^January (20\\d\\d)$"] },
-  { "code": "posterior", "pt": ["^posteriormente$", "^a partir de então$"], "en": ["^onwards$", "^then$", "^after that$"] },
-  { "code": "partida", "pt": ["^part(?:e|indo) de$"], "en": ["^start(?:s|ing) at$"] },
-  { "code": "constante", "pt": ["^constantes?$"], "en": ["^constant$"] }
+  { "code": "$1", "point": "start", "pt": ["^início de (20\\d\\d)$"], "en": ["^(?:early|beginning of) (20\\d\\d)$"] },
+  { "code": "$1", "point": "end", "pt": ["^(?:final|fim) de (20\\d\\d)$"], "en": ["^end of (20\\d\\d)$"] },
+  { "code": "$1-01", "point": "from", "pt": ["^a partir de janeiro de (20\\d\\d)$"], "en": ["^January (20\\d\\d)$"] },
+  { "code": "later", "pt": ["^posteriormente$"], "en": ["^onwards$", "^then$"] },
+  { "code": "later", "point": "from", "pt": ["^a partir de então$"], "en": ["^after that$"] },
+  { "code": "undated", "point": "start", "pt": ["^part(?:e|indo) de$"], "en": ["^start(?:s|ing) at$"] },
+  { "code": "constant", "pt": ["^constantes?$"], "en": ["^constant$"] }
  ],
  "relative_year": { "pt": ["^(?:neste|o|final do) ano$"], "en": ["^(?:that|the|end of the) year$"] },
- "end": "-fim",
+ "points": {
+  "start": { "description_pt": "o valor no começo: “partindo de” ou “início de”", "description_en": "the value at the start: “partindo de” or “início de”" },
+  "from": { "description_pt": "o valor a partir dali: “a partir de”", "description_en": "the value from then on: “a partir de”" },
+  "end": { "description_pt": "o valor no fim: “encerra”, “termina” ou “final de”", "description_en": "the value at the end: “encerra”, “termina” or “final de”", "verbs_pt": ["encerra", "termina"], "verbs_en": ["ends", "ending"] }
+ },
+ "qualifiers": {
+  "pt": ["em torno d[ea]", "ao redor d[ea]", "aproximadamente", "cerca de"],
+  "plain": ["em", "para", "e", "alcança", "atinge", "aumentar", "(?:são|parte|partindo|e) de", "(?:constantes?|eleva|20\\d\\d) a", "eleva até", "20\\d\\d,"],
+  "after": ["ou (?:mais|menos|um pouco)", "aproximadamente", "no (?:máximo|mínimo)"]
+ },
  "exceptions": [
   { "meeting": 248, "horizon": "horizonte de seis trimestres à frente", "horizon_en": "six-quarter-ahead horizon", "code": "2024Q1", "source": "st248-p10-s02" }
  ]

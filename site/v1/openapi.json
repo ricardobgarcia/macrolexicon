@@ -688,23 +688,27 @@
         },
         "example": [
          {
-          "reuniao": 283,
-          "data": "2026-12-09",
-          "origem": "nota",
-          "cenario": "cenário de referência",
-          "cenario_codigo": "referencia",
-          "tipo": "premissa",
-          "indicador": "preço do petróleo",
-          "indicador_codigo": "petroleo",
-          "horizonte": "posteriormente",
-          "horizonte_codigo": "posterior",
-          "horizonte_relevante": null,
-          "valor": 2,
-          "unidade": "% ao ano",
-          "trecho_original": "aumentar 2% ao ano posteriormente",
-          "id_frase": null,
-          "url": "https://macrolexicon.org/reuniao/283/#an283-note-1",
-          "url_original": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352"
+          "meeting": 283,
+          "date": "2026-12-09",
+          "source": "text",
+          "scenario_text": "cenário de referência",
+          "scenario_code": "referencia",
+          "kind": "projection",
+          "indicator_text": "inflação",
+          "indicator_code": "ipca",
+          "horizon_text": "segundo trimestre de 2028",
+          "horizon_code": "2028Q2",
+          "horizon_point": null,
+          "relevant_horizon": true,
+          "value": 3.6,
+          "unit": "%",
+          "qualifier": null,
+          "inferred_from": null,
+          "excerpt": "segundo trimestre de 2028, atual horizonte relevante de política monetária, elevou-se para 3,6%",
+          "excerpt_en": "the second quarter of 2028, currently the relevant horizon for monetary policy, increased to 3.6%",
+          "sentence_id": "st283-p03-s02",
+          "url": "https://macrolexicon.org/reuniao/283/#st283-p03-s02",
+          "source_url": "https://www.bcb.gov.br/controleinflacao/comunicadoscopom/21352"
          }
         ]
        }
@@ -717,7 +721,7 @@
    "get": {
     "operationId": "getProjectionCsv",
     "summary": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row",
-    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `reuniao`, `data`, `origem`, `cenario`, `cenario_codigo`, `tipo`, `indicador`, `indicador_codigo`, `horizonte`, `horizonte_codigo`, `horizonte_relevante`, `valor`, `unidade`, `trecho_original`, `id_frase`, `url`, `url_original`.",
+    "description": "UTF-8, comma-separated, with a header. An empty cell is null. Columns: `meeting`, `date`, `source`, `scenario_text`, `scenario_code`, `kind`, `indicator_text`, `indicator_code`, `horizon_text`, `horizon_code`, `horizon_point`, `relevant_horizon`, `value`, `unit`, `qualifier`, `inferred_from`, `excerpt`, `excerpt_en`, `sentence_id`, `url`, `source_url`.",
     "responses": {
      "200": {
       "description": "The file.",
@@ -1520,32 +1524,32 @@
     "description": "Inflation projections by the Copom and numeric assumptions of the scenarios, one value per row.",
     "type": "object",
     "properties": {
-     "reuniao": {
+     "meeting": {
       "type": "integer",
       "description": "Number of the Copom meeting."
      },
-     "data": {
+     "date": {
       "type": "string",
       "format": "date",
       "description": "Date of the statement."
      },
-     "origem": {
+     "source": {
       "type": "string",
       "enum": [
-       "tabela",
-       "texto",
-       "nota"
+       "table",
+       "text",
+       "note"
       ],
-      "description": "Where the number is in the statement. `tabela`: table; `texto`: sentence of the text; `nota`: note."
+      "description": "Where the number is in the statement. `table`: table; `text`: sentence of the text; `note`: note."
      },
-     "cenario": {
+     "scenario_text": {
       "type": [
        "string",
        "null"
       ],
       "description": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
      },
-     "cenario_codigo": {
+     "scenario_code": {
       "type": [
        "string",
        "null"
@@ -1562,19 +1566,19 @@
       ],
       "description": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings. `referencia`: reference scenario; `mercado`: market scenario; `focus`: scenario with the interest rate and exchange rate paths of the Focus survey; `juros_constantes`: scenario with a constant interest rate; `hibrido`: hybrid scenario: interest rate from the Focus survey and constant exchange rate; `basico`: baseline scenario; `alternativo`: alternative scenario."
      },
-     "tipo": {
+     "kind": {
       "type": "string",
       "enum": [
-       "projecao",
-       "premissa"
+       "projection",
+       "assumption"
       ],
-      "description": "Whether the value is a projection or an assumption of the scenario. `projecao`: inflation projection by the Copom; `premissa`: number the scenario is based on."
+      "description": "Whether the value is a projection or an assumption of the scenario. `projection`: inflation projection by the Copom; `assumption`: number the scenario is based on."
      },
-     "indicador": {
+     "indicator_text": {
       "type": "string",
-      "description": "What is projected or assumed, as written in Portuguese."
+      "description": "The term used in the statement, in Portuguese, such as “projeções do Copom”. The indicator is in `indicator_code`."
      },
-     "indicador_codigo": {
+     "indicator_code": {
       "type": "string",
       "enum": [
        "administrados",
@@ -1584,36 +1588,70 @@
        "cambio",
        "petroleo"
       ],
-      "description": "Code of the indicator. `administrados`: administered price inflation; `livres`: market price inflation; `ipca`: inflation (IPCA); `selic`: Selic rate; `cambio`: exchange rate; `petroleo`: oil price."
+      "description": "Code of the indicator. “Inflação” and “projeções” with nothing added get `ipca`. `administrados`: administered price inflation; `livres`: market price inflation; `ipca`: inflation (IPCA); `selic`: Selic rate; `cambio`: exchange rate; `petroleo`: oil price."
      },
-     "horizonte": {
+     "horizon_text": {
       "type": "string",
       "description": "Period the value refers to, as written in Portuguese."
      },
-     "horizonte_codigo": {
+     "horizon_code": {
       "type": "string",
-      "description": "Code of the horizon: `2027` is the year, `2028Q2` the quarter and `2022H1` the half-year. In assumptions, `2018-fim` is the value at the end of the year, `2018-inicio` at the beginning, `desde-2023-01` from that month on, `posterior` after the period the sentence gives, `partida` the starting value and `constante` a value that does not change."
+      "description": "Code of the period: `2027` is the year, `2028Q2` the quarter, `2022H1` the half-year and `2023-01` the month. With no date in the statement: `constant` is a value that does not change, `later` is after the period the sentence gives and `undated` is the value a path starts from."
      },
-     "horizonte_relevante": {
+     "horizon_point": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "enum": [
+       "start",
+       "from",
+       "end",
+       null
+      ],
+      "description": "Moment of the period, only when the text says so. Empty otherwise. `start`: the value at the start: “partindo de” or “início de”; `from`: the value from then on: “a partir de”; `end`: the value at the end: “encerra”, “termina” or “final de”."
+     },
+     "relevant_horizon": {
       "type": [
        "boolean",
        "null"
       ],
       "description": "`true` when the statement itself says that this is the relevant horizon. Empty otherwise, also when it only says what the relevant horizon includes."
      },
-     "valor": {
+     "value": {
       "type": "number",
       "description": "The number, as published, with no calculation."
      },
-     "unidade": {
+     "unit": {
       "type": "string",
       "description": "Unit of the value. `% a.a.` is the Selic rate per year; `% ao ano`, the yearly change in the oil price."
      },
-     "trecho_original": {
+     "qualifier": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Words that come with the value, as written in Portuguese: “em torno de” (around), “aproximadamente” (approximately). Only in rows whose excerpt has them."
+     },
+     "inferred_from": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "When the statement repeats a value without writing it (“nesse patamar”, at that level), identifier of the sentence or note where it is written. Empty otherwise."
+     },
+     "excerpt": {
       "type": "string",
       "description": "The cell of the table or the part of the sentence with the value and the horizon, in Portuguese."
      },
-     "id_frase": {
+     "excerpt_en": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "The same excerpt in the official translation. Empty if the translation is not out yet or if it differs from the Portuguese at that point."
+     },
+     "sentence_id": {
       "type": [
        "string",
        "null"
@@ -1624,29 +1662,33 @@
       "type": "string",
       "description": "Page of the meeting on the site, at the place where the value is."
      },
-     "url_original": {
+     "source_url": {
       "type": "string",
       "description": "Statement at the Banco Central, in Portuguese."
      }
     },
     "required": [
-     "reuniao",
-     "data",
-     "origem",
-     "cenario",
-     "cenario_codigo",
-     "tipo",
-     "indicador",
-     "indicador_codigo",
-     "horizonte",
-     "horizonte_codigo",
-     "horizonte_relevante",
-     "valor",
-     "unidade",
-     "trecho_original",
-     "id_frase",
+     "meeting",
+     "date",
+     "source",
+     "scenario_text",
+     "scenario_code",
+     "kind",
+     "indicator_text",
+     "indicator_code",
+     "horizon_text",
+     "horizon_code",
+     "horizon_point",
+     "relevant_horizon",
+     "value",
+     "unit",
+     "qualifier",
+     "inferred_from",
+     "excerpt",
+     "excerpt_en",
+     "sentence_id",
      "url",
-     "url_original"
+     "source_url"
     ]
    },
    "ReviewedChange": {
