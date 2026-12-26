@@ -102,7 +102,7 @@ test('unknown meeting and unknown term', async () => {
 test('the index is the one of the published data', () => {
   const index = JSON.parse(fs.readFileSync(new URL('mcp-index.json', import.meta.url))), meta = v1('meta.json');
   assert.deepEqual([index.version, index.last_meeting, Object.keys(index.statements).length], [meta.version, meta.last_meeting, meta.documents]);
-  for (const l of LANGS) assert.equal(index.search[l].reduce((n, [, ids]) => n + ids.split(' ').length, 0), sentences.filter(s => s['text_' + l] != null).length);
+  for (const l of LANGS) assert.equal(JSON.parse(fs.readFileSync(new URL(`search-${l}.json`, import.meta.url))).reduce((n, [, ids]) => n + ids.split(' ').length, 0), sentences.filter(s => s['text_' + l] != null).length);
 });
 test('the documentation pages list the same tools', () => {
   for (const [f, id] of [['dados/documentacao/index.html', 'servidor-mcp'], ['en/data/documentation/index.html', 'mcp-server']]) {

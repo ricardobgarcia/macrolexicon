@@ -1,11 +1,12 @@
-// Index of the MCP server (worker/), written by the build as worker/mcp-index.json and bundled with the Worker. Called by build.mjs.
+// Index of the MCP server (worker/), written by the build and bundled with the Worker: worker/mcp-index.json, read when the
+// Worker starts, and worker/search-pt.json and search-en.json, read only at the first search in that language. Called by build.mjs.
 // The texts, dates and wordings the server returns are read from /v1/. The index has only what would take too long to work
 // out at each request (10 ms of CPU on the free plan): the normalized sentences for the search, and the counts, presence and
 // addresses the pages show. Both come from the functions the pages use, so the site and the server give the same numbers.
 import fs from 'node:fs';
 import { ORIGIN, PATH, followPt, info, glossId, proposal, INDICATORS_NOTE } from './pages.mjs';
 import { CODES } from './projections.mjs';
-const { norm } = globalThis.Timeline, LANGS = ['pt', 'en'], OUT = 'worker/mcp-index.json';
+const { norm } = globalThis.Timeline, LANGS = ['pt', 'en'], OUT = 'worker/mcp-index.json', SEARCH = l => `worker/search-${l}.json`;
 
 export function buildMcpIndex({ meetings, sentences, terms, changes, votes, projections, release }) {
   const sent = new Map(sentences.map(s => [s.id, s])), url = p => `${ORIGIN}/${p}`;
@@ -55,11 +56,10 @@ export function buildMcpIndex({ meetings, sentences, terms, changes, votes, proj
   const pages = Object.fromEntries(LANGS.map(l => [l, { home: url(PATH.home(l)), meetings: url(PATH.meetings(l)), meeting: url(PATH.meeting(l, '{n}')), search: url(PATH.search(l)), glossary: url(PATH.glossary(l)), docs: url(PATH.docs(l)) }]));
   const index = { version: release.version, first_meeting: meetings[0].meeting, last_meeting: meetings.at(-1).meeting,
     total: Object.fromEntries(LANGS.map(l => [l, meetings.filter(r => available(r, l)).length])), pages, entries, statements,
-    
     // The words of the page for a vote and for the indicators, and the codes get_projections takes: only those in the data.
     proposals: Object.fromEntries([...new Set(votes.map(v => v.selic_change_pp))].map(x => [x, { pt: proposal(x, 'pt'), en: proposal(x, 'en') }])), indicators_note: INDICATORS_NOTE,
     codes: { indicator: CODES.indicators.map(x => x.code), scenario: CODES.scenarios.filter(x => x.codes.length === 1).map(x => x.codes[0]), horizon: [...new Set(projections.map(p => p.horizonte_codigo))].sort() },
-    glossary: Object.fromEntries(JSON.parse(fs.readFileSync('site/v1/glossary.json', 'utf8')).map(g => [g.term_pt, glossId(g)])), offsets, search };
-  fs.writeFileSync(OUT, JSON.stringify(index) + '\n');
-  return `${OUT}: ${search.pt.length} + ${search.en.length} different sentences, ${Math.round(fs.statSync(OUT).size / 1024)} kB`;
+    glossary: Object.fromEntries(JSON.parse(fs.readFileSync('site/v1/glossary.json', 'utf8')).map(g => [g.term_pt, glossId(g)])), offsets };
+  const write = (file, x) => { fs.writeFileSync(file, JSON.stringify(x) + '\n'); return `${file}, ${Math.round(fs.statSync(file).size / 1024)} kB`; };
+  return [write(OUT, index), ...LANGS.map(l => write(SEARCH(l), search[l]) + `, ${search[l].length} different sentences`)].join('; ');
 }

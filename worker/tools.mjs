@@ -4,6 +4,8 @@
 // (regex), the same excerpts and the same notice about variants.
 import '../site/timeline.js';
 import INDEX from './mcp-index.json' with { type: 'json' };
+// The normalized sentences are the largest part, and only search needs them: each language is evaluated at its first search.
+const SEARCH = { pt: () => import('./search-pt.json', { with: { type: 'json' } }), en: () => import('./search-en.json', { with: { type: 'json' } }) };
 const { regex, excerpt, variantOf, norm } = globalThis.Timeline;
 export const VERSION = INDEX.version, PASSAGES = 20, ROWS = 50;
 export class NotFound extends Error {}
@@ -99,7 +101,7 @@ function noticeFor(query, l) {
 export async function search(read, { query, lang, from, to, page = 1 }) {
   const re = regex({ [lang]: { name: query } }, lang), all = (await read.json('meetings.json')).filter(r => lang === 'pt' || r.text_en_status === 'available'), ms = range(all, from, to);
   const found = new Set(), hits = [], meetingOf = id => +id.slice(2, id.indexOf('-')), inside = new Map(ms.map(r => [r.meeting, r]));
-  for (const [text, list] of INDEX.search[lang]) {
+  for (const [text, list] of (await SEARCH[lang]()).default) {
     re.lastIndex = 0; if (!re.test(text)) continue;
     const ids = list.split(' '); for (const id of ids) found.add(meetingOf(id));
     const last = ids.findLast(id => inside.has(meetingOf(id))); if (last) hits.push({ text, id: last });
