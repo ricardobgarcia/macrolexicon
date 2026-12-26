@@ -3,6 +3,8 @@
 @font-face{font-family:'Newsreader';src:url(../fonts/newsreader-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--bg:#0a2540;--paper:#fff;--sky:#8fd3ff;--sky2:#1f7fb8;--pink:#ff5c8a;--hl:#cfecff;--hl2:#ffd0dd;--tx2:#bcd3e6;--tx2w:#3f5a73;--line:#1d4163;--linew:#c5d3df;--outline:#5487b3;--base:#2d5376;--card:#123456;--cardline:#3f6a93;--yline:#41698f;--serif:'Newsreader',Georgia,serif}
 *{box-sizing:border-box}
+/* Also over the display of .btn and others: copy buttons stay hidden without JavaScript */
+[hidden]{display:none!important}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
 a{color:var(--sky)}a:hover{color:#fff}
@@ -280,6 +282,15 @@ code{font-size:.95em}
 .statement p{font-family:var(--serif);font-size:18px;line-height:1.5;margin:12px 0;overflow-wrap:anywhere}
 .statement span:target{background:var(--hl)}
 
+/* Page about the feed: the address to copy, then the latest items */
+.feedurl{margin:10px 0 12px;padding:14px 16px;border:1px solid var(--linew);border-radius:8px;background:#f2f7fb;font-size:18px;overflow-wrap:anywhere}
+.feedurl code{user-select:all}
+@media(max-width:759px){.feedurl{padding:14px 12px;font-size:15px}}
+.feedfile{font-size:15px;margin-bottom:22px}
+.feedfile a{min-height:44px;display:inline-flex;align-items:center}
+.flist{list-style:none;margin:10px 0 0;padding:0}
+.flist .cont{padding:6px 0}
+
 /* Search results */
 .results-meeting{border-top:1px solid var(--linew);padding:14px 0 16px}
 .results-meeting h3{font-size:16px;font-weight:600;margin-bottom:6px}
@@ -341,6 +352,7 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .qa h2{font-size:20px;font-weight:600;line-height:1.3;margin:0 0 8px}
 .qa p{max-width:66ch;margin:0 0 12px}.qa p:last-child{margin-bottom:0}
 .qa a{color:var(--bg);overflow-wrap:anywhere}
+.qa code{overflow-wrap:anywhere}
 .demo{display:inline-block;background:var(--bg);border-radius:8px;padding:14px 16px;margin:0 0 14px}
 .demo .strip{width:292px;max-width:60vw}
 @media(min-width:760px){.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px}.qa h2{margin:0}}

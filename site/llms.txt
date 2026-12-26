@@ -24,7 +24,9 @@ Macrolexicon counts and dates. It shows when and how often each expression appea
 - [Glossary](https://macrolexicon.org/en/glossary/): The technical terms in Copom statements, with a definition, its source and an example of use.
 - [How to read](https://macrolexicon.org/en/how-to-read/): What each color, band and number on Macrolexicon means, and how Copom statements are compared.
 - [About](https://macrolexicon.org/en/about/): What Macrolexicon is, where the texts come from, who makes it and how to cite it.
-- [RSS feed](https://macrolexicon.org/en/feed.xml): one item per meeting
+- [RSS feed](https://macrolexicon.org/en/rss/): The address of the Macrolexicon RSS feed, to follow new Copom statements in an RSS reader.
+- [feed.xml, English](https://macrolexicon.org/en/feed.xml): One item per meeting
+- [feed.xml, Portuguese](https://macrolexicon.org/feed.xml): One item per meeting
 
 ## Data and API
 

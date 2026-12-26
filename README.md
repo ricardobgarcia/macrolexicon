@@ -31,6 +31,7 @@ Abra http://localhost:8000. As páginas são HTML estático gerado por `node bui
 | busca | `/busca/?q=petróleo` | `/en/search/?q=oil` |
 | glossário | `/glossario/` | `/en/glossary/` |
 | como ler | `/como-ler/` | `/en/how-to-read/` |
+| feed RSS | `/rss/` | `/en/rss/` |
 | dados e API | `/dados/` | `/en/data/` |
 | documentação da API | `/dados/documentacao/` | `/en/data/documentation/` |
 | sobre | `/sobre/` | `/en/about/` |

@@ -29,17 +29,20 @@ export const PATH = {
   glossary: l => L(l, 'glossario/', 'en/glossary/'),
   how: l => L(l, 'como-ler/', 'en/how-to-read/'),
   about: l => L(l, 'sobre/', 'en/about/'),
-  feed: l => L(l, 'feed.xml', 'en/feed.xml')
+  feed: l => L(l, 'feed.xml', 'en/feed.xml'),
+  rss: l => L(l, 'rss/', 'en/rss/')
 };
 // Anchor of a glossary term on the glossary page: its Portuguese name, without accents.
 const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
-const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'share', 'pt'];
+const GENERATED = ['en', 'verbete', 'reuniao', 'busca', 'dados', 'glossario', 'como-ler', 'sobre', 'rss', 'share', 'pt'];
 // What the site does and does not do: the start of How to read and of its part in llms.txt.
 const PRINCIPLE = { pt: 'O Macrolexicon conta e data. Ele mostra quando e quantas vezes cada expressão aparece, mas não diz o que a mudança significa.', en: 'Macrolexicon counts and dates. It shows when and how often each expression appears, but not what a change means.' };
 const FEED_TITLE = { pt: 'Reuniões do Copom | Macrolexicon', en: 'Copom meetings | Macrolexicon' };
+// The visible links to the feed lead to the page about it (PATH.rss), never to the XML, which browsers show raw.
+const RSS_LINK = { pt: 'Novas reuniões por RSS', en: 'New meetings by RSS' };
 const SHARE_ALT = { pt: 'Macrolexicon: desde quando o Copom diz isso? Faixas com as expressões dos comunicados do Copom desde 2016.', en: 'Macrolexicon: since when has the Copom said that? Bands with the expressions in Copom statements since 2016.' };
 const other = l => l === 'pt' ? 'en' : 'pt';
 const HTML_LANG = { pt: 'pt-BR', en: 'en' };
@@ -256,7 +259,7 @@ ${body(root)}
 </main>
 <footer class="foot"><div class="wrap">
 <p>${L(l, `Textos dos comunicados: <a href="https://www.bcb.gov.br/controleinflacao/comunicadoscopom">Banco Central do Brasil</a>. IPCA e desemprego: <a href="https://www.ibge.gov.br/">IBGE</a>.`,
-  `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>.`)}</p>
+  `Statement texts: <a href="https://www.bcb.gov.br/en/monetarypolicy/copomstatements">Banco Central do Brasil</a>, official English translation. IPCA inflation and unemployment: <a href="https://www.ibge.gov.br/en/">IBGE</a>.`)} <a href="${root + PATH.rss(l)}">${RSS_LINK[l]}</a>.</p>
 <p>${L(l, 'Projeto independente, sem vínculo com o Banco Central do Brasil. Não é recomendação de investimento.', 'Independent project, not affiliated with the Banco Central do Brasil. Not investment advice.')}</p>
 </div></footer>
 ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
@@ -628,6 +631,7 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
       title: FEED_TITLE[l],
       desc: meetingsDesc(l),
       body: root => `<div class="head wrap"><h1>${L(l, 'Reuniões', 'Meetings')}</h1><p class="sum">${L(l, `Os ${N} comunicados, do mais recente ao mais antigo. A barra mostra quanto do texto mudou em relação ao anterior.`, `The ${N} statements, most recent first. The bar shows how much of the text changed from the previous one.`)}${splits ? L(l, ` Em destaque, ${splits === 1 ? 'a decisão' : `as ${words(splits, l)} decisões`} sem unanimidade.`, ` Highlighted: the ${splits === 1 ? 'decision' : words(splits, l) + ' decisions'} that were not unanimous.`) : ''}</p>
+<p class="meta"><a href="${root + PATH.rss(l)}">${RSS_LINK[l]}</a></p>
 <nav class="years" aria-label="${L(l, 'Anos', 'Years')}">${years.map(y => `<a href="#y${y}">${y}</a>`).join('')}</nav></div>
 <section class="paper"><div class="wrap mlist">${years.map(y => `<h2 id="y${y}">${y}</h2><table class="meetings"><thead><tr>${cols.map(c => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${ms.filter(r => r.date.startsWith(y)).reverse().map(r => row(r, root)).join('')}</tbody></table>`).join('\n')}</div></section>`
     }));
@@ -636,22 +640,26 @@ ${mv.left.length ? `<section class="gone"><div class="col">${left(root)}</div></
   // ---- Feed (RSS 2.0): one item per meeting, most recent first, with the texts of the meeting pages. The guid depends only
   // on the meeting and the language, so it stays the same if an address changes. Only the day of the statement is known:
   // noon in Brasília keeps that day in readers from the Americas to Asia.
+  // feedItems: the same items, for the feed and for the page about it.
+  const feedItems = l => ms.map((r, i) => {
+    const c = has(r, l) ? comparison(i, l) : null;
+    const n = c?.counts.sentences, k = c && n - c.counts.same, none = noCount(i, l);
+    const count = !c ? none.charAt(0).toLowerCase() + none.slice(1) : k ? changedText(k, n, c, l) : noneChanged(n, l);
+    const moved = moveParts(i, l).map(([label, xs]) => ` ${label}: ${xs.map(T => name(T, l)).join(', ')}.`).join('');
+    return { r, path: PATH.meeting(l, r.meeting), name: `${L(l, 'Reunião', 'Meeting')} ${r.meeting}, ${fullDate(r.date, l)}`, count, description: decisionText(r, l) + moved };
+  }).reverse();
   function feed(l) {
     const url = p => `${ORIGIN}/${p}`, rfcDate = d => new Date(d + 'T12:00:00Z').toUTCString().replace('GMT', '-0300');
-    const items = ms.map((r, i) => {
-      const path = PATH.meeting(l, r.meeting), c = has(r, l) ? comparison(i, l) : null;
-      if (!fs.existsSync(SITE + path + 'index.html')) throw Error(`feed: ${path} does not exist`);
-      const n = c?.counts.sentences, k = c && n - c.counts.same, none = noCount(i, l);
-      const count = !c ? none.charAt(0).toLowerCase() + none.slice(1) : k ? changedText(k, n, c, l) : noneChanged(n, l);
-      const moved = moveParts(i, l).map(([label, xs]) => ` ${label}: ${xs.map(T => name(T, l)).join(', ')}.`).join('');
+    const items = feedItems(l).map(x => {
+      if (!fs.existsSync(SITE + x.path + 'index.html')) throw Error(`feed: ${x.path} does not exist`);
       return `<item>
-<title>${h(`${L(l, 'Reunião', 'Meeting')} ${r.meeting}, ${fullDate(r.date, l)}: ${count}`)}</title>
-<link>${url(path)}</link>
-<description>${h(decisionText(r, l) + moved)}</description>
-<pubDate>${rfcDate(r.date)}</pubDate>
-<guid isPermaLink="false">macrolexicon-copom-${r.meeting}-${l}</guid>
+<title>${h(`${x.name}: ${x.count}`)}</title>
+<link>${url(x.path)}</link>
+<description>${h(x.description)}</description>
+<pubDate>${rfcDate(x.r.date)}</pubDate>
+<guid isPermaLink="false">macrolexicon-copom-${x.r.meeting}-${l}</guid>
 </item>`;
-    }).reverse();
+    });
     fs.writeFileSync(SITE + PATH.feed(l), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
@@ -664,6 +672,23 @@ ${items.join('\n')}
 </channel>
 </rss>
 `);
+  }
+  // The page about the feed: what it is, its address to copy and the latest items.
+  function rssPage(l) {
+    const path = PATH.rss(l), LATEST = 5;
+    write(path, layout({
+      l, path, alt: PATH.rss(other(l)),
+      title: L(l, 'Feed RSS | Macrolexicon', 'RSS feed | Macrolexicon'),
+      desc: L(l, 'O endereço do feed RSS do Macrolexicon, para acompanhar os comunicados novos do Copom num leitor de RSS.', 'The address of the Macrolexicon RSS feed, to follow new Copom statements in an RSS reader.'),
+      scripts: ['assets/copy.js'],
+      body: root => `<div class="head wrap col"><h1>${L(l, 'Feed RSS', 'RSS feed')}</h1><p class="sum">${L(l, 'Um feed RSS é um endereço que traz as novidades de um site. Cole o endereço abaixo num leitor de RSS, como o Feedly, e ele avisa quando sai um comunicado novo do Copom. Cada reunião é um item, com a decisão, os votos, quanto do texto mudou e as expressões que entraram ou saíram.', 'An RSS feed is an address that carries what is new on a site. Paste the address below into an RSS reader, such as Feedly, and it tells you when a new Copom statement comes out. Each meeting is an item, with the decision, the votes, how much of the text changed and the expressions that entered or left.')}</p></div>
+<section class="paper"><div class="col"><h2>${L(l, 'Endereço do feed', 'Feed address')}</h2>
+<p class="feedurl"><code id="feed-url">${ORIGIN}/<wbr>${PATH.feed(l)}</code></p>
+<div class="btns"><button type="button" class="btn dark" hidden data-copy-from="feed-url" data-ok="${L(l, 'Copiado', 'Copied')}" data-ko="${L(l, 'Não foi possível copiar', 'Could not copy')}">${L(l, 'Copiar endereço', 'Copy address')}</button></div>
+<p class="feedfile"><a href="${root + PATH.feed(l)}">${L(l, 'Abrir o arquivo do feed', 'Open the feed file')}</a></p>
+<h2>${L(l, 'Últimas reuniões no feed', 'Latest meetings in the feed')}</h2>
+<ul class="flist">${feedItems(l).slice(0, LATEST).map(x => `<li><a class="cont" href="${root + x.path}"><span>${h(x.name)}</span><span>${h(x.count)}</span></a></li>`).join('')}</ul></div></section>`
+    }));
   }
 
   // ---- Glossary (glossary.csv). Each term: its status (an entry) or its count (any other term: the literal search of its
@@ -822,8 +847,10 @@ ${qa([
   [L(l, 'Método', 'Method'), P_(L(l, 'Uma frase é igual se o comunicado anterior tem o mesmo texto, em qualquer posição. Uma frase que mudou é pareada com a mais parecida do anterior, se a semelhança das palavras (coeficiente de Dice, sem acento nem maiúscula) for de pelo menos 0,5; abaixo de 0,65, as duas aparecem inteiras, sem marcação. Sem par, ela é nova; uma frase anterior sem par foi retirada. Se mais da metade das frases for nova, ou mais da metade das do anterior tiver sido retirada, o texto foi reestruturado e a página não mostra o antes e depois frase a frase.', 'A sentence is the same if the previous statement has the same text, anywhere. A sentence that changed is paired with the most similar one of the previous statement, if their word similarity (Dice coefficient, ignoring accents and case) is at least 0.5; below 0.65, both are shown whole, unmarked. Without a match, it is new; a previous sentence without a match was removed. If more than half of the sentences are new, or more than half of the previous ones were removed, the text was restructured and the page does not show a sentence-by-sentence before and after.')), P_(L(l, 'As frases são divididas em ponto seguido de maiúscula, no português.', 'Sentences are split at a period followed by a capital letter, in the Portuguese.'))],
   [L(l, 'Como citar', 'How to cite'), cite(l)],
   [L(l, 'Identificador de frase', 'Sentence identifier'), P_(L(l, `Cada frase tem um endereço próprio, como <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: reunião, parágrafo e frase. Enquanto a tradução oficial não sai, ele é provisório.`, `Each sentence has its own address, such as <code>${byMeeting.get(ms[last].meeting)[0].id}</code>: meeting, paragraph and sentence. Until the official translation is out, it is provisional.`))],
-  [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`)),
-    P_(L(l, `Feed RSS, um item por reunião: <a href="${root + PATH.feed(l)}">feed.xml</a>.`, `RSS feed, one item per meeting: <a href="${root + PATH.feed(l)}">feed.xml</a>.`))]
+  [L(l, 'Atualização', 'Updates'), P_(L(l, `Gerado em ${fullDate(generated, l)}, com ${N} comunicados.`, `Generated on ${fullDate(generated, l)}, with ${N} statements.`))],
+  [L(l, 'Feed RSS', 'RSS feed'), P_(L(l, 'Um item por reunião, em cada língua, para acompanhar os comunicados novos.', 'One item per meeting, in each language, to follow new statements.')),
+    P_(L(l, `Português: <code>${ORIGIN}/${PATH.feed('pt')}</code><br>Inglês: <code>${ORIGIN}/${PATH.feed('en')}</code>`, `English: <code>${ORIGIN}/${PATH.feed('en')}</code><br>Portuguese: <code>${ORIGIN}/${PATH.feed('pt')}</code>`)),
+    P_(`<a href="${root + PATH.rss(l)}">${L(l, 'Como usar o feed', 'How to use the feed')}</a>`)]
 ])}`
     }));
   }
@@ -943,7 +970,7 @@ ${qa([
   // own: say() returns a text only if the English page has it, and the build stops if the page no longer does.
   // One change: the summary gives the month of the latest statement where the page says "today".
   function llms() {
-    const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'docs', 'about'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
+    const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'docs', 'about', 'rss'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
     const say = (k, ...xs) => { for (const x of xs) if (!textOf(html[k]).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
     const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
     // A page: its name in the menu and its own description.
@@ -975,7 +1002,7 @@ ${[
 
 ## Pages
 
-${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => page(k, menu(k))), link('RSS feed', PATH.feed(l), say('data', 'one item per meeting'))].join('\n')}
+${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => page(k, menu(k))), page('rss', say('rss', 'RSS feed')), ...['en', 'pt'].map(k => link(`feed.xml, ${k === 'en' ? 'English' : 'Portuguese'}`, PATH.feed(k), say('data', 'One item per meeting')))].join('\n')}
 
 ## ${menu('data')}
 
@@ -995,7 +1022,7 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
   }
 
   for (const l of LANGS) {
-    home(l); searchPage(l); dataPage(l); docsPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l);
+    home(l); searchPage(l); dataPage(l); docsPage(l); meetingsPage(l); glossaryPage(l); howPage(l); aboutPage(l); rssPage(l);
     for (const T of terms) termPage(T, l);
     ms.forEach((_, i) => meetingPage(i, l));
     feed(l);
@@ -1024,7 +1051,7 @@ ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
   }
   // Sitemap with the language pairs: every page but the share cards and the 404s. lastmod is the generation date,
   // since every build rewrites every page.
-  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], [PATH.docs('pt'), PATH.docs('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
+  const pairs = [[PATH.home('pt'), PATH.home('en')], [PATH.meetings('pt'), PATH.meetings('en')], [PATH.search('pt'), PATH.search('en')], [PATH.glossary('pt'), PATH.glossary('en')], [PATH.how('pt'), PATH.how('en')], [PATH.about('pt'), PATH.about('en')], [PATH.data('pt'), PATH.data('en')], [PATH.docs('pt'), PATH.docs('en')], [PATH.rss('pt'), PATH.rss('en')], ...terms.map(T => [PATH.term('pt', T.t), PATH.term('en', T.t)]), ...ms.map(r => [PATH.meeting('pt', r.meeting), PATH.meeting('en', r.meeting)])];
   const alt = ([pt, en]) => `<xhtml:link rel="alternate" hreflang="pt-BR" href="${ORIGIN}/${pt}"/><xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}/${en}"/><xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}/${pt}"/>`;
   fs.writeFileSync(SITE + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pairs.flatMap(p => p.map(u => `<url><loc>${ORIGIN}/${u}</loc><lastmod>${generated}</lastmod>${alt(p)}</url>`)).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(SITE + 'robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);

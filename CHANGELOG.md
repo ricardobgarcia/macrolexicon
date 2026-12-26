@@ -10,6 +10,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Segmentação de frases:** lista de abreviações e iniciais que não encerram frase, e avisos no build nos dois sentidos: `CHECK SPLIT`, quando uma frase nova termina em token curto, e `CHECK JOIN`, quando a regra deixa de quebrar depois de abreviação ou inicial. Nenhuma frase atual mudou.
 - **Auditoria da segmentação:** a da versão 1.0.0 está em `docs/auditorias/`, com 1.971 frases em português e 2.006 em inglês analisadas e nenhuma quebra errada.
 - **Feed RSS:** `/feed.xml` em português e `/en/feed.xml` em inglês, com um item por reunião: decisão, Selic, placar, quantas frases mudaram e as expressões acompanhadas que entraram, voltaram ou saíram. Todas as páginas apontam para o feed da sua língua.
+- **Página do feed RSS:** `/rss/` e `/en/rss/` explicam o que é o feed, trazem o endereço com um botão para copiar e as cinco reuniões mais recentes. O rodapé, a lista de reuniões e a página de dados apontam para ela, e o `llms.txt` lista a página e os dois feeds.
 - **`llms.txt`:** resumo do site em inglês para modelos de linguagem, em `/llms.txt`: o que é, como ler, arquivos da API, licença e citação. Só usa frases que já estão nas páginas em inglês; o build para se uma delas sair do site.
 - **Como ler:** a página abre com o princípio do site, que conta e data, mas não diz o que a mudança significa, e distingue a origem dos textos: o português vem da API do Banco Central e o inglês, das páginas oficiais.
 - **Página de dados:** `terms/index` descrito como o que é, o índice dos verbetes; as linhas do tempo estão em `terms/<slug>.json` e `.csv`.
@@ -25,6 +26,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Linhas de ano:** uma linha tracejada marca o começo de cada ano atrás das faixas, no mapa, na busca e nos verbetes. Onde não cabe, o rótulo de 2016, que tem poucas reuniões, some, e a linha fica.
 - **Marca de saída:** o traço rosa ficou um pouco mais grosso e mais alto.
 - **Aviso na busca:** quem busca uma variação de um verbete, como "cenário externo", vê que a contagem é da expressão exata e quantos comunicados o verbete reúne, com link para ele.
+- **Sem JavaScript:** os botões de copiar, que dependem dele, não aparecem mais.
 - **Telas de 320 px:** o link do DOI não passa mais da borda nas páginas Sobre e Dados.
 - **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
 - **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.
