@@ -2,6 +2,12 @@
 
 As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais recente para a mais antiga.
 
+## 1.2.0 (planejada)
+
+- **Servidor MCP:** assistentes de IA podem consultar o Macrolexicon em `https://macrolexicon.org/mcp`, só para leitura e sem cadastro. São seis ferramentas: reuniões, comunicado de uma reunião, busca, verbetes, linha do tempo de um verbete e glossário. Elas contam e datam, como o site, e cada resultado traz o endereço da página para conferir. O português prevalece.
+- **Documentação do servidor MCP:** seção nova na documentação da API, nas duas línguas, e menção no `llms.txt`.
+- **Hospedagem:** o Worker ganha um script que responde só em `/mcp`. As páginas e a API `/v1/` continuam como arquivos estáticos, com os mesmos endereços e cabeçalhos.
+
 ## Não lançado
 
 - **DOI:** `meta.json` ganha o campo `doi`, com o DOI geral no Zenodo (10.5281/zenodo.25508467), que aponta sempre para a versão mais recente. É um campo novo: a API `/v1/` continua compatível.

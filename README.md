@@ -69,7 +69,7 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 
 ## Publicar
 
-A pasta `site/` é estática e já vai pronta no repositório. Cada push na `main` a publica no Worker `macrolexicon`, do Cloudflare (arquivos estáticos, sem código e sem etapa de build), configurado em `wrangler.jsonc`. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
+A pasta `site/` é estática e já vai pronta no repositório. Cada push na `main` a publica no Worker `macrolexicon`, do Cloudflare, configurado em `wrangler.jsonc`. São arquivos estáticos, mais um script que responde só em `/mcp`, o servidor MCP (`worker/`, ver `docs/mcp.md`). O Cloudflare instala as dependências de `package.json` antes do deploy; os geradores usam só o Node. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
 O CORS (`Access-Control-Allow-Origin: *`), que deixa outros sites lerem a API pelo navegador, e o cache estão em `site/_headers`. Histórico da hospedagem e como voltar uma versão: `docs/migracao-workers.md`.
 
 ## Atualizar
@@ -100,6 +100,10 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
 Outra conferência cobre os links internos do site gerado, com âncoras, e os do `llms.txt`. Rode depois do gerador; termina com código 1 se houver link quebrado. Não abre links externos nem confere as páginas 404:
 
     node tools/check-links.mjs
+
+O servidor MCP tem testes contra os dados gerados (na primeira vez, `npm ci`). Depois de uma reunião nova, atualize os números dos testes marcados com `today`:
+
+    npm test
 
 Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png` e `share-en.png`, 1200 × 630, com as faixas reais do mapa, a partir de `site/share/`) e os ícones (`site/favicon.ico` e `site/assets/apple-touch-icon.png`, a partir de `site/favicon.svg`). Rode depois do gerador, quando o mapa mudar:
 

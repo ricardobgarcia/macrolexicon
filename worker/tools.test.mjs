@@ -3,6 +3,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { ASSETS, SITE, file, v1 } from './fixture.mjs';
 import * as tools from './tools.mjs';
+import { TOOLS } from './server.mjs';
 const read = tools.reader(ASSETS), T = globalThis.Timeline, meetings = v1('meetings.json'), sentences = v1('sentences.json'), LANGS = ['pt', 'en'];
 const call = (name, args = {}) => tools[name](read, { lang: 'pt', ...args });
 const LATEST = meetings.at(-1).meeting;
@@ -102,4 +103,10 @@ test('the index is the one of the published data', () => {
   const index = JSON.parse(fs.readFileSync(new URL('mcp-index.json', import.meta.url))), meta = v1('meta.json');
   assert.deepEqual([index.version, index.last_meeting, Object.keys(index.statements).length], [meta.version, meta.last_meeting, meta.documents]);
   for (const l of LANGS) assert.equal(index.search[l].reduce((n, [, ids]) => n + ids.split(' ').length, 0), sentences.filter(s => s['text_' + l] != null).length);
+});
+test('the documentation pages list the same tools', () => {
+  for (const [f, id] of [['dados/documentacao/index.html', 'servidor-mcp'], ['en/data/documentation/index.html', 'mcp-server']]) {
+    const section = file(f).split(`id="${id}"`)[1].split('</ul>')[0];
+    assert.deepEqual([...section.matchAll(/<li><code>(\w+)<\/code>/g)].map(m => m[1]), TOOLS.map(t => t[0]));
+  }
 });

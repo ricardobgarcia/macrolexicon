@@ -878,6 +878,15 @@ ${qa([
   const REPO = 'https://github.com/ricardobgarcia/macrolexicon';
   const TYPE = { pt: { string: ['texto', 'textos'], integer: ['inteiro', 'inteiros'], number: ['número', 'números'], boolean: ['booleano', 'booleanos'], object: ['objeto', 'objetos'], array: ['lista', 'listas'] },
     en: { string: ['string', 'strings'], integer: ['integer', 'integers'], number: ['number', 'numbers'], boolean: ['boolean', 'booleans'], object: ['object', 'objects'], array: ['list', 'lists'] } };
+  // The tools of the MCP server (worker/server.mjs), in both languages: a test (worker/tools.test.mjs) checks the names.
+  const MCP_TOOLS = [
+    ['list_meetings', 'as reuniões, com data, decisão, Selic, votos e quantas frases mudaram desde a anterior.', 'the meetings, with date, decision, Selic rate, votes and how many sentences changed since the previous one.'],
+    ['get_meeting', 'o comunicado de uma reunião, frase a frase, com os identificadores, as expressões que entraram, voltaram ou saíram e a ligação para o original. Parâmetro: <code>number</code>.', 'the statement of one meeting, sentence by sentence, with the identifiers, the expressions that entered, returned or were dropped and the link to the original. Parameter: <code>number</code>.'],
+    ['search', 'a busca do site: em quantos comunicados a expressão exata está, a primeira e a última vez, e trechos. Parâmetro: <code>query</code>.', 'the search of the site: how many statements have the exact expression, the first and the last time, and excerpts. Parameter: <code>query</code>.'],
+    ['list_terms', 'os verbetes, com o número de comunicados e a situação hoje.', 'the entries, with the number of statements and where each stands today.'],
+    ['get_term', 'a linha do tempo de um verbete: em quais reuniões aparece e com que formulação. Parâmetro: <code>slug</code>.', 'the timeline of one entry: in which meetings it appears and with what wording. Parameter: <code>slug</code>.'],
+    ['get_glossary', 'o glossário, com as definições e as fontes.', 'the glossary, with the definitions and their sources.']
+  ];
   function docsPage(l) {
     const path = PATH.docs(l), M = api.example, id = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const kind = (n, many = 0) => { const t = [...n.types].filter(x => x !== 'null'), k = t.includes('number') ? 'number' : t[0]; return TYPE[l][k][many] + (k === 'array' && n.items.types.size ? L(l, ' de ', ' of ') + kind(n.items, 1) : ''); };
@@ -932,6 +941,17 @@ ${qa([
       'In <code>meta.json</code>, <code>awaiting_translation</code> lists the meetings awaiting the translation, and <code>generated_on</code> gives the date the files were generated.'))],
   [L(l, 'Acesso', 'Access'), P_(ACCESS[l]),
     P_(L(l, 'Não há limite de uso declarado.', 'There is no stated usage limit.'))],
+  [L(l, 'Servidor MCP', 'MCP server'),
+    P_(L(l, `Assistentes de IA que aceitam o MCP (<i lang="en">Model Context Protocol</i>) podem consultar o Macrolexicon. O acesso é só de leitura, sem cadastro nem chave. Endereço: <code>${ORIGIN}/mcp</code>`,
+      `AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key. Address: <code>${ORIGIN}/mcp</code>`)),
+    P_(L(l, 'No seu assistente, adicione um conector remoto com esta URL. O nome da opção muda de um programa para outro. Se ele perguntar pela autenticação, escolha nenhuma.',
+      'In your assistant, add a remote connector with this URL. The name of the option varies from one program to another. If it asks about authentication, choose none.')),
+    P_(L(l, 'O servidor tem seis ferramentas:', 'The server has six tools:')),
+    `<ul>${MCP_TOOLS.map(([n, pt, en]) => `<li><code>${n}</code>: ${L(l, pt, en)}</li>`).join('')}</ul>`,
+    P_(L(l, 'Todas aceitam <code>lang</code>, com <code>pt</code> (o padrão) ou <code>en</code>. Se houver diferença entre os idiomas, vale o português.',
+      'All of them take <code>lang</code>, with <code>pt</code> (the default) or <code>en</code>. Where the languages differ, the Portuguese prevails.')),
+    P_(L(l, 'As ferramentas contam e datam, como o site, mas não dizem o que a mudança significa. O que o assistente escreve a partir delas é dele: cada resultado traz o endereço da página do site onde dá para conferir.',
+      'The tools count and date, like the site, but do not say what a change means. What the assistant writes from them is its own: every result has the address of the page on the site where it can be checked.'))],
   [L(l, 'Licença', 'License'), P_(LICENSE[l])],
   [L(l, 'Como citar', 'How to cite'), cite(l)]
 ])}`
@@ -990,7 +1010,7 @@ ${qa([
   function llms() {
     const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'docs', 'about', 'rss'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
     const say = (k, ...xs) => { for (const x of xs) if (!textOf(html[k]).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
-    const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
+    const link = (name, path, text) => { const f = path.split('#')[0]; if (!fs.existsSync(SITE + f + (/(^|\/)$/.test(f) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
     // A page: its name in the menu and its own description.
     const page = (k, name) => link(name, PATH[k](l), textOf(html[k].match(/<meta name="description" content="([^"]*)">/)[1]));
     const menu = k => MENU.find(m => m[0] === k)[2];
@@ -1026,6 +1046,7 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 
 ${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
 ${page('docs', say('docs', 'API documentation'))}
+${link(say('docs', 'MCP server'), PATH.docs(l) + '#mcp-server', say('docs', 'AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key.', `Address: ${ORIGIN}/mcp`))}
 ${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
 ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
 
