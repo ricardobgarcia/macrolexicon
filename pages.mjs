@@ -2,6 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
+import { CODES } from './projections.mjs';
 const { diffWords, norm, units, plain } = globalThis.Timeline, Timeline = globalThis.Timeline;
 
 export const ORIGIN = 'https://macrolexicon.org';
@@ -290,7 +291,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api, projections }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -880,6 +881,18 @@ ${qa([
   const REPO = 'https://github.com/ricardobgarcia/macrolexicon';
   const TYPE = { pt: { string: ['texto', 'textos'], integer: ['inteiro', 'inteiros'], number: ['número', 'números'], boolean: ['booleano', 'booleanos'], object: ['objeto', 'objetos'], array: ['lista', 'listas'] },
     en: { string: ['string', 'strings'], integer: ['integer', 'integers'], number: ['number', 'numbers'], boolean: ['boolean', 'booleans'], object: ['object', 'objects'], array: ['list', 'lists'] } };
+  // Projections: from which meeting there is a table, in which meetings each scenario name is, and the reading by a person,
+  // linked only when every meeting is marked as checked (tools/projections-audit.mjs).
+  const PROJ = (() => {
+    const table = projections.find(p => p.origem === 'tabela')?.reuniao, names = CODES.scenarios.filter(s => s.codes.length === 1), AUDIT = 'docs/auditorias/projecoes-2026-12.csv';
+    const runs = (code, l) => {
+      const on = [...new Set(projections.filter(p => p.cenario_codigo === code).map(p => p.reuniao))], r = [];
+      for (const n of on) { const x = r.at(-1); if (x?.[1] === n - 1) x[1] = n; else r.push([n, n]); }
+      return r.map(([a, b]) => a === b ? `${a}` : b === a + 1 ? L(l, `${a} e ${b}`, `${a} and ${b}`) : L(l, `${a} a ${b}`, `${a} to ${b}`)).join(', ');
+    };
+    const lines = fs.existsSync(AUDIT) ? fs.readFileSync(AUDIT, 'utf8').split('\n') : [], done = ms.filter(r => r.meeting <= 283).every(r => lines.some(x => x.startsWith(`${r.meeting},conferido,`)));
+    return { table, names, runs, audit: done ? AUDIT : null };
+  })();
   // The tools of the MCP server (worker/server.mjs), in both languages: a test (worker/tools.test.mjs) checks the names.
   const MCP_TOOLS = [
     ['list_meetings', 'as reuniões, com data, decisão, Selic, placar, quantas frases mudaram desde a anterior, IPCA e desemprego.', 'the meetings, with date, decision, Selic rate, vote count, how many sentences changed since the previous one, inflation and unemployment.'],
@@ -932,6 +945,16 @@ ${qa([
       `When the two languages divide a paragraph into different numbers of sentences, it is kept whole in a single entry, with a single identifier (<code>unit</code> is <code>paragraph</code>). In <code>changes</code>, the sentences of that paragraph are counted separately, in the field <code>part</code>. With a suffix, <code>${inWhole.id}/1</code> is the first sentence of paragraph <code>${inWhole.id}</code>. This short form appears in the <a href="${REPO}/tree/main/docs/auditorias">audits in the repository</a>; in the API files, the identifier has no suffix.`)),
     P_(L(l, 'Um identificador publicado não muda. A exceção é a reunião que ainda espera a tradução oficial: até ela sair, os identificadores dessa reunião são provisórios, porque o inglês pode mudar a divisão das frases. Depois, ficam fixos.',
       'A published identifier does not change. The exception is a meeting still awaiting its official translation: until it is out, the identifiers of that meeting are provisional, because the English may change how sentences are divided. After that, they are fixed.'))],
+  [L(l, 'Projeções do Copom', 'Copom projections'),
+    P_(L(l, 'O arquivo <code>projections</code> traz as projeções de inflação do próprio Copom e os números em que cada cenário se baseia, as premissas: Selic, câmbio e petróleo. Cada linha é um valor, como foi publicado, com o trecho original. Nada é calculado. As expectativas de inflação da pesquisa Focus ficam de fora, porque são do mercado, não do Copom.',
+      'The file <code>projections</code> has the Copom’s own inflation projections and the numbers each scenario is based on, its assumptions: the Selic rate, the exchange rate and the oil price. Each row is one value, as published, with the original excerpt. Nothing is calculated. Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.')),
+    P_(L(l, `Os números vêm de três lugares do comunicado, indicados em <code>origem</code>: a tabela, presente em todos os comunicados desde a reunião ${PROJ.table}, as frases do texto e as notas.`,
+      `The numbers come from three places in the statement, given in <code>origem</code>: the table, in every statement since meeting ${PROJ.table}, the sentences of the text and the notes.`)),
+    P_(L(l, 'Os cenários mudaram de nome e de premissas ao longo do tempo. O código repete o nome usado pelo Copom e não diz que dois cenários são iguais: o mesmo nome pode ter premissas diferentes em reuniões diferentes. Reuniões em que cada nome aparece com números:',
+      'The scenarios have changed names and assumptions over time. The code repeats the name the Copom used and does not say that two scenarios are the same: one name can have different assumptions at different meetings. Meetings in which each name appears with numbers:')),
+    `<ul>${PROJ.names.map(s => `<li><code>${s.codes[0]}</code>, ${h(s['description_' + l])}: ${PROJ.runs(s.codes[0], l)}</li>`).join('')}</ul>`,
+    P_(L(l, 'Os nomes dos campos e os trechos estão em português, a língua do texto original.', 'Field names and excerpts are in Portuguese, the language of the original text.')
+      + (PROJ.audit ? ' ' + L(l, `Cada reunião foi conferida por uma pessoa: <a href="${REPO}/blob/main/${PROJ.audit}">auditoria das projeções</a>.`, `Each meeting was checked by a person: <a href="${REPO}/blob/main/${PROJ.audit}" hreflang="pt-BR">audit of the projections</a>, in Portuguese.`) : ''))],
   [L(l, 'Versões', 'Versions'),
     P_(L(l, `A versão dos dados está em <code>version</code>, no <code>meta.json</code>. A atual é a ${release.version}. O último número (<i lang="en">patch</i>) sobe a cada reunião, com dados novos e correções. O do meio (<i lang="en">minor</i>) sobe quando há funcionalidades novas.`,
       `The version of the data is in <code>version</code>, in <code>meta.json</code>. The current one is ${release.version}. The last number (patch) goes up at each meeting, with new data and corrections. The middle one (minor) goes up when there are new features.`)),
@@ -1049,6 +1072,7 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 
 ${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English, except in projections, where they are in Portuguese. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
 ${page('docs', say('docs', 'API documentation'))}
+${link(say('docs', 'Copom projections'), PATH.docs(l) + '#copom-projections', say('docs', 'Each row is one value, as published, with the original excerpt. Nothing is calculated.', 'Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.'))}
 ${link(say('docs', 'MCP server'), PATH.docs(l) + '#mcp-server', say('docs', 'AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key.', `Address: ${ORIGIN}/mcp`))}
 ${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
 ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}

@@ -29,7 +29,7 @@ Na noite da decisão, nesta ordem: `collect.py`, `indicators.py`, `build.mjs`. O
 3. **Fidelidade.** O texto do Banco Central não é corrigido, nem erro de grafia ("mantem-se" está assim no original).
 4. **Português prevalece.** O inglês é a tradução oficial do Banco Central. Nunca use tradução automática.
 5. **Sem análise de sentimento, índice de tom ou previsão da Selic.** Nada de afirmar causa entre indicador e texto.
-6. **Sem servidor, banco de dados ou chave de API.** O caminho `/v1/` só muda se o formato mudar.
+6. **Site estático. O único código que roda no servidor é o `/mcp`: somente leitura, sem estado e sem banco.** Sem banco de dados ou chave de API. O caminho `/v1/` só muda se o formato mudar.
 7. **Não invente dado.** Se faltar, deixe vazio: a página mostra "sem dado".
 8. **Reuso.** Cite o Banco Central e ligue para a fonte. Não use a logomarca.
 

@@ -59,6 +59,7 @@ A documentação completa, campo por campo, está em https://macrolexicon.org/da
 | `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url, example_sentence (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, a busca que acha o termo que não é verbete e, quando a mais recente não serve, a frase do exemplo). Sem fonte, o build avisa |
 | `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
 | `annexes` (.json, .csv) | id, meeting, date, type (table, note, translation_note, other), order (só no JSON), caption_pt, caption_en, text_pt, text_en, rows_pt, rows_en (só no JSON). O que vem depois dos votantes: tabela, notas, aviso de tradução e, em 200 e 223, aviso da ata e contato da assessoria. Fica fora da busca, das linhas do tempo e da contagem de frases. No CSV, a tabela vem em `text_*`, uma linha por linha, células separadas por " \| " |
+| `projections` (.json, .csv) | reuniao, data, origem (tabela, texto, nota), cenario, cenario_codigo, tipo (projecao, premissa), indicador, indicador_codigo, horizonte, horizonte_codigo, horizonte_relevante, valor, unidade, trecho_original, id_frase, url, url_original. Projeções de inflação do Copom e premissas numéricas dos cenários, uma por linha, como publicadas. Os campos estão em português |
 
 Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent e, só em inglês, pending_translation.
 **Inglês atrasado.** O Banco Central publica a tradução depois do original. Enquanto ela não sai, a reunião entra só em português: `text_en_status` vale `pending`, `url_en` e `text_en` ficam vazios (null), e a linha do tempo em inglês marca `pending_translation`, que não conta como ausência nem quebra a sequência. **Enquanto `text_en_status` for `pending`, os identificadores de frase dessa reunião são provisórios**, em `sentences`, `changes` e `terms`. Eles seguem só a divisão do português. Quando o inglês chega, podem mudar, se as duas versões dividirem as frases de modo diferente (`unit: paragraph`) ou se o par entrar em `alignment.csv`. Não guarde nem cite um identificador dessa reunião antes da tradução. Os identificadores das reuniões com `available` são fixos.
@@ -87,6 +88,8 @@ Na noite da decisão, nesta ordem: `python collect.py --from 200`, `python indic
 3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
 4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
 
+5. `node tools/projections-audit.mjs` confere as projeções do Copom, extraídas por `projections.mjs`, contra o inglês, e refaz a página local de auditoria (`tools/audit/projections.html`). O `build.mjs` só avisa, com `CHECK PROJECTION`, quando um número não cabe em nenhuma regra ou falta um código em `data/projections-codes.json`. As regras estão em `docs/auditorias/projecoes-regras.md`.
+
 Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
 
 Duas conferências, para uma reunião ou para todas. As duas terminam com código 1 se acharem problema e com código 2 se a reunião não existir:
@@ -101,7 +104,7 @@ Outra conferência cobre os links internos do site gerado, com âncoras, e os do
 
     node tools/check-links.mjs
 
-O servidor MCP tem testes contra os dados gerados (na primeira vez, `npm ci`). Depois de uma reunião nova, atualize os números dos testes marcados com `today`:
+O servidor MCP tem testes contra os dados gerados (na primeira vez, `npm ci`). Eles não têm números escritos à mão, por isso uma reunião nova não os quebra:
 
     npm test
 

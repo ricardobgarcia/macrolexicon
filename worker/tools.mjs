@@ -63,8 +63,8 @@ export async function listMeetings(read, { lang }) {
   return { language: lang, count: ms.length, indicators_notice: INDEX.indicators_note[lang], indicators_unit: 'percent', meetings: ms.map(r => ({ ...facts(r, lang), ...indicators(context, r.meeting), url: pageOf(r.meeting, lang) })), url: INDEX.pages[lang].meetings };
 }
 
-const PROJECTIONS_NOTE = { pt: 'Projeções do Copom e premissas dos cenários, como publicadas no comunicado em português, sem cálculo. O mesmo nome de cenário pode ter premissas diferentes em reuniões diferentes. As expectativas da pesquisa Focus não estão aqui.',
-  en: 'Projections by the Copom and assumptions of its scenarios, as published in the Portuguese statement, with no calculation. The same scenario name can have different assumptions at different meetings. Expectations from the Focus survey are not here.' };
+const PROJECTIONS_NOTE = { pt: 'Projeções do Copom e premissas dos cenários, como publicadas no comunicado em português, sem cálculo. O mesmo nome de cenário pode ter premissas diferentes em reuniões diferentes. As expectativas de inflação da pesquisa Focus não estão aqui.',
+  en: 'Projections by the Copom and assumptions of its scenarios, as published in the Portuguese statement, with no calculation. The same scenario name can have different assumptions at different meetings. Inflation expectations from the Focus survey are not here.' };
 export async function getMeeting(read, { number, lang }) {
   const r = (await read.json('meetings.json')).find(m => m.meeting === number);
   if (!r) throw new NotFound(`Meeting ${number} is not in the database, which has meetings ${INDEX.first_meeting} to ${INDEX.last_meeting}.`);
