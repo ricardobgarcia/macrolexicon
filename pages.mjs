@@ -194,11 +194,7 @@ function side(ops, keep) {
 }
 
 // ---- Shared pieces.
-function ticks(ms) {
-  const y0 = +ms[0].date.slice(0, 4); let prev = null, out = '';
-  ms.forEach((m, i) => { const y = m.date.slice(0, 4); if (y !== prev) { out += `<span${(y - y0) % 2 ? ' class="odd"' : ''} style="left:${pc(i / ms.length)}">’${y.slice(2)}</span>`; prev = y; } });
-  return `<div class="ticks" aria-hidden="true">${out}</div>`;
-}
+const ticks = ms => Timeline.axis(ms).ticks, years = ms => `--years:${Timeline.axis(ms).lines}`;
 function strip(I, cls = '') {
   return `<span class="strip${cls}" aria-hidden="true">${I.segs.map(s => `<span class="seg" style="left:${pc(s.a / I.N)};width:calc(${pc((s.b - s.a + 1) / I.N)} - 1px)"></span>`).join('')}${I.status === 'left' ? `<span class="exit" style="left:${pc(I.exit / I.N)}"></span>` : ''}</span>`;
 }
@@ -421,7 +417,7 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
 <form class="search" id="map-search" role="search" action="${root + PATH.search(l)}" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'ex.: petróleo', 'e.g. oil')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form></div>
 <section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.${countAfter}</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
 <section class="map wrap" id="mapa" aria-labelledby="map-h"><p class="lead tap">${lead(true)}</p>
-<div class="box" style="--rows:${terms.length}">
+<div class="box" style="--rows:${terms.length};${years(ms)}">
 <div class="mhead"><h2 id="map-h">${L(l, 'Expressões acompanhadas', 'Tracked expressions')}</h2>${ticks(ms)}<span class="sit">${L(l, 'Situação hoje', 'Status today')}</span></div>
 <div class="found" id="found" hidden></div>
 ${groups.map(g => `<div role="group" aria-labelledby="g-${g.id}"><h3 class="ghead" id="g-${g.id}">${g.label}</h3>\n${g.rows.map(o => row(o, root)).join('\n')}</div>`).join('\n')}
@@ -489,7 +485,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       desc: `${summary} ${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}`,
       scripts: ['assets/copy.js'],
       body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1>${gl ? `<p class="def">${h(gl['definition_' + l])} <a href="${root + PATH.glossary(l)}#${glossId(gl)}">${L(l, 'Glossário', 'Glossary')}</a></p>` : ''}<p class="sum">${summary}</p>
-<div class="band">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
+<div class="band" style="${years(ms)}">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 <p class="meta">${L(l, `Apareceu em ${X.present} dos ${X.total} comunicados desde ${monthYear(first, l)}.`, `Appeared in ${X.present} of the ${X.total} statements since ${monthYear(first, l)}.`)}</p>
 ${l === 'en' ? `<p class="meta">Official English translation. Whether the expression is in a statement follows the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a>, which prevails. Where the translation uses other words, the entry shows the aligned English sentence.</p>` : ''}</div>
 <section class="paper"><div class="col wide"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. In grey, the text around the wording that is the same in every statement of the block.')}</p>
@@ -716,7 +712,7 @@ ${l === 'en' ? '<p class="note">Examples are from the official English translati
       body: root => `<div class="hero wrap"><h1>${L(l, 'Busca', 'Search')}</h1>
 <form class="search" role="search" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'petróleo, reformas', 'oil, reforms')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form>
 <p id="status" class="sum" aria-live="polite"><noscript>${L(l, 'A busca precisa de JavaScript. Os verbetes e as reuniões funcionam sem ele.', 'Search needs JavaScript. Entries and meetings work without it.')}</noscript></p>
-<div id="band" class="band"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural: “choque de oferta” acha “choques de oferta”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
+<div id="band" class="band" style="${years(ms)}"></div><p class="meta">${L(l, 'A busca ignora acentos e maiúsculas e encontra palavras pelo começo: “desaceler” acha “desaceleração” e “desacelerou”. No meio da expressão, acha também o plural: “choque de oferta” acha “choques de oferta”. A lista de votantes, a tabela e as notas ficam fora.', 'Search ignores case and accents and finds words by their beginning: “decelerat” finds “deceleration” and “decelerated”. In the middle of an expression, it also finds the plural. Voters, the table and notes are not searched.')}${l === 'en' ? ' Search reads the official English translation.' : ''}</p></div>
 <section class="paper" id="results-wrap" hidden><div class="col wide" id="results"></div></section>
 <script type="application/json" id="cfg">${JSON.stringify({ ...cfg, root })}</script>`
     }));

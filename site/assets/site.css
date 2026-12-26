@@ -1,7 +1,7 @@
 /* Macrolexicon. Measures, colors and type from design/DESIGN.md and the models in design/. */
 @font-face{font-family:'Hanken Grotesk';src:url(../fonts/hanken-grotesk-latin.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Newsreader';src:url(../fonts/newsreader-latin.woff2) format('woff2');font-weight:200 800;font-display:swap}
-:root{color-scheme:dark;--bg:#0a2540;--paper:#fff;--sky:#8fd3ff;--sky2:#1f7fb8;--pink:#ff5c8a;--hl:#cfecff;--hl2:#ffd0dd;--tx2:#bcd3e6;--tx2w:#3f5a73;--line:#1d4163;--linew:#c5d3df;--outline:#5487b3;--base:#2d5376;--serif:'Newsreader',Georgia,serif}
+:root{color-scheme:dark;--bg:#0a2540;--paper:#fff;--sky:#8fd3ff;--sky2:#1f7fb8;--pink:#ff5c8a;--hl:#cfecff;--hl2:#ffd0dd;--tx2:#bcd3e6;--tx2w:#3f5a73;--line:#1d4163;--linew:#c5d3df;--outline:#5487b3;--base:#2d5376;--yline:#41698f;--serif:'Newsreader',Georgia,serif}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:#fff;font:16px/1.45 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip}
@@ -71,12 +71,17 @@ code{font-size:.95em}
 @media(min-width:960px){.hero.home h1{white-space:nowrap}.hero.home label{font-size:14px;margin-bottom:4px}.hero.home .search input,.hero.home .search button{height:44px}}
 
 /* Year ticks and bands */
-.ticks{position:relative;height:22px;font-size:14px;color:var(--tx2)}
+.ticks{position:relative;container-type:inline-size;height:22px;font-size:14px;color:var(--tx2)}
 .ticks span{position:absolute;top:0;white-space:nowrap}
 @media(max-width:759px){.ticks .odd{display:none}}
+/* Too narrow for the label of a year with few statements (’16) next to the following one */
+@media(min-width:760px){@container (max-width:560px){.ticks .short{display:none}}}
 .strip{position:relative;display:block;height:12px;background:linear-gradient(var(--base),var(--base)) 0 50%/100% 1px no-repeat}
 .strip .seg{position:absolute;top:0;height:100%;background:var(--sky);border-radius:2px;min-width:2px}
-.strip .exit{position:absolute;top:-3px;height:calc(100% + 6px);width:3px;background:var(--pink)}
+.strip .exit{position:absolute;top:-7px;height:calc(100% + 14px);width:4px;background:var(--pink)}
+/* A thin dashed line where each year starts, behind the bars, on the same axis. --years (axis in timeline.js) is the
+   mask that leaves only the lines; without it (the How to read example, the share card) there are none. */
+@supports (mask:linear-gradient(#000,#000)){.strip::before{content:"";position:absolute;inset:var(--yout,-4px) 0;background:repeating-linear-gradient(var(--yline) 0 3px,transparent 3px 6px);mask:var(--years,linear-gradient(transparent,transparent))}}
 .strip.big{height:20px}
 
 /* Home map. Phone: no inner scroll; the years stick to the top of the screen while the map goes by. */
@@ -100,6 +105,7 @@ code{font-size:.95em}
 .trow.is-open .row .leg{color:var(--bg)}
 .trow.is-open .strip,.found .strip{background-image:linear-gradient(var(--linew),var(--linew))}
 .trow.is-open .seg,.found .seg{background:var(--sky2)}
+.trow.is-open,.found{--yline:#aec1d1}
 .wrow{padding:9px 0 11px;border-top:1px solid #dbe5ec}
 .wrow .quote{display:block;font-family:var(--serif);font-size:18px;line-height:1.25}
 .wrow .leg{display:block;font-size:14px;color:var(--tx2w);margin-bottom:5px}
@@ -143,7 +149,7 @@ code{font-size:.95em}
  .row{grid-template-columns:260px minmax(0,1fr) 190px;grid-template-areas:"name strip leg";column-gap:24px;align-items:center;min-height:var(--rowh);padding:0 20px}
  .row .name,.row .leg{margin:0;text-align:left}
  .row .leg{font-size:15px}
- .row .strip{height:14px}
+ .row .strip{height:14px;--yout:calc((14px - var(--rowh)) / 2)}
  .trow.is-open,.found{margin:0;padding:0 20px 16px}
  .found{padding-top:8px}
  .trow.is-open .row{padding:0;min-height:48px}
@@ -455,5 +461,5 @@ pre{background:var(--bg);color:#fff;padding:16px 20px;border-radius:8px;font-siz
 .card .cbrand b{display:block;font-size:30px;font-weight:600}.card .cbrand span{font-size:22px;color:var(--tx2)}
 .card h1{font-weight:300;font-size:64px;line-height:1.05;margin:28px 0 30px}
 .card .cmap .ticks{font-size:17px;height:26px}.card .cmap .ticks .odd{display:inline}
-.card .cmap .strip{height:12px;margin-bottom:6px}
+.card .cmap .strip{height:12px;margin-bottom:6px}.card .cmap .strip .exit{top:-3px;height:calc(100% + 6px)}
 .card .curl{margin-top:auto;font-size:20px;color:var(--tx2)}

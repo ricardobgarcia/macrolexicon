@@ -57,6 +57,8 @@ Um mapa de dez anos. O eixo horizontal são os comunicados, um por posição, co
 6. A situação do verbete que entrou, voltou ou saiu na última reunião aparece em destaque.
 7. Ordem, em dois grupos com rótulo: "Em uso hoje", os que estão no comunicado mais recente, do uso contínuo mais longo ao mais curto; "Saíram do texto", da saída mais recente à mais antiga. Empate: mais comunicados, depois ordem alfabética. A ordem é calculada no build (`mapGroups`).
 8. A Selic usa a mesma posição horizontal dos comunicados, em degraus. Rotule o primeiro valor, o mínimo e o último.
+9. Linha vertical fina e tracejada no começo de cada ano, atrás das barras, também na busca e no verbete. O rótulo de um ano com poucas reuniões (2016) some quando não cabe ao lado do seguinte. A linha fica.
+10. Saída: traço rosa de 4 px, 7 px mais alto que a barra em cima e embaixo.
 
 Legenda de cada verbete:
 

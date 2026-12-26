@@ -195,5 +195,20 @@
     const a = s.slice(0, start).split(' '), b = s.slice(end).split(' ');
     return { pre: ((a.length > k ? '…' : '') + a.slice(-k).join(' ')).replace(/^·\s*/, ''), match: s.slice(start, end), post: b.slice(0, k).join(' ') + (b.length > k ? '…' : '') };
   }
-  g.Timeline = { TERMS, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, ABBREVIATIONS, dice, tokens, plain };
+  // Years on the axis of a band, for the map, the entry pages and the search page. ticks: the labels, each at the first
+  // statement of its year; "odd" ones are hidden on phones, and a "short" one (a year with fewer than 6 statements before
+  // the next label, such as 2016) where the band is too narrow for it. lines: a CSS value for --years (.strip::before in
+  // site.css), with one 1 px line per year, 2016 included.
+  function axis(meetings) {
+    const N = meetings.length, at = i => (i / N * 100).toFixed(3) + '%', ys = [];
+    meetings.forEach((m, i) => { const y = m.date.slice(0, 4); if (ys.at(-1)?.y !== y) ys.push({ y, i }); });
+    return {
+      ticks: '<div class="ticks" aria-hidden="true">' + ys.map(({ y, i }, k) => {
+        const c = [(y - ys[0].y) % 2 ? 'odd' : '', ys[k + 1]?.i - i < 6 ? 'short' : ''].filter(Boolean).join(' ');
+        return `<span${c ? ` class="${c}"` : ''} style="left:${at(i)}">’${y.slice(2)}</span>`;
+      }).join('') + '</div>',
+      lines: ys.map(({ i }) => `linear-gradient(#000,#000) ${at(i)} 0/1px 100% no-repeat`).join(',')
+    };
+  }
+  g.Timeline = { TERMS, axis, timeline, blocks, excerpt, divergence, review, find, norm, regex, compare, units, diffWords, SIMILARITY, SENTENCE, ABBREVIATIONS, dice, tokens, plain };
 })(globalThis);

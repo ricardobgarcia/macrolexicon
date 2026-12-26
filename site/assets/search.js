@@ -50,9 +50,7 @@
     // Band: the statements with the expression, on the same axis as the rest of the site.
     const pc = x => (x * 100).toFixed(3) + '%', segs = [];
     for (const i of on) { const s = segs.at(-1); if (s && s.b === i - 1) s.b = i; else segs.push({ a: i, b: i }); }
-    let ticks = '', prev = null; const y0 = +R[0].date.slice(0, 4);
-    R.forEach((r, i) => { const y = r.date.slice(0, 4); if (y !== prev) { ticks += `<span${(y - y0) % 2 ? ' class="odd"' : ''} style="left:${pc(i / N)}">’${y.slice(2)}</span>`; prev = y; } });
-    $('band').innerHTML = `<div class="ticks" aria-hidden="true">${ticks}</div><span class="strip big" aria-hidden="true">${segs.map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}${after != null ? `<span class="exit" style="left:${pc(after / N)}"></span>` : ''}</span><p class="sr">${T.band(on.length, ok.length)}</p>`;
+    $('band').innerHTML = `${Timeline.axis(R).ticks}<span class="strip big" aria-hidden="true">${segs.map(s => `<span class="seg" style="left:${pc(s.a / N)};width:calc(${pc((s.b - s.a + 1) / N)} - 1px)"></span>`).join('')}${after != null ? `<span class="exit" style="left:${pc(after / N)}"></span>` : ''}</span><p class="sr">${T.band(on.length, ok.length)}</p>`;
     // Blocks, as on an entry page (blocks in timeline.js), most recent first, with short excerpts around the word.
     const byId = new Map(F.map(f => [f.id, f])), cap = 60, B = blocks(P).reverse(), my = d => T.short[d.slice(5, 7) - 1] + ' ' + d.slice(0, 4);
     const Cap = x => x.charAt(0).toUpperCase() + x.slice(1);

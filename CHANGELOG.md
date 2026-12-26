@@ -22,6 +22,8 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Página inicial:** o topo ficou mais baixo, com a pergunta numa linha só no computador e um exemplo dentro do campo de busca, no lugar das sugestões. A faixa da última reunião passou do fim da página para logo abaixo do topo.
 - **Ordem das expressões:** a tabela tem dois grupos, "Em uso hoje", do uso contínuo mais longo ao mais curto, e "Saíram do texto", da saída mais recente à mais antiga. O build calcula a ordem a cada reunião.
 - **Altura da tabela:** a tabela aparece inteira, sem rolagem interna, e a linha da Selic ficou mais baixa. As linhas se ajustam à altura da janela, de 36 a 44 px.
+- **Linhas de ano:** uma linha tracejada marca o começo de cada ano atrás das faixas, no mapa, na busca e nos verbetes. Onde não cabe, o rótulo de 2016, que tem poucas reuniões, some, e a linha fica.
+- **Marca de saída:** o traço rosa ficou um pouco mais grosso e mais alto.
 - **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
 - **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.
 
