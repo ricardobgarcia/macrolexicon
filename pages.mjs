@@ -216,19 +216,7 @@ const stripText = (I, ms, l) => I.present === I.total ? inOf(I.present, I.total,
 const changedText = (k, n, c, l, prose) => kOfN(k, n, l) + ' ' + (c.counts.new ? (k === 1 ? L(l, 'é nova', prose ? 'is new' : 'new') : L(l, 'são novas ou mudaram', prose ? 'are new or changed' : 'new or changed'))
   : L(l, k === 1 ? 'mudou' : 'mudaram', 'changed'));
 const inOf = (k, n, l) => k === n ? L(l, `Em todos os ${n} comunicados`, `In all ${n} statements`) : L(l, `Em ${k} dos ${n} comunicados`, `In ${k} of the ${n} statements`);
-// Glossary texts as the pages show them. /v1/glossary keeps the values of glossary.csv, so the wording changes made after
-// they were published are here: [term_pt, language, from, to]. The build stops if one no longer applies.
-const SHOWN = [
-  ['efeitos de segunda ordem', 'en', 'petrol price', 'fuel price'],
-  ['meta para a inflação', 'en', '1.5 points', '1.5 percentage points'],
-  ['meta para a inflação', 'pt', '1,5 ponto', '1,5 ponto percentual'],
-  ['pesquisa Focus', 'en', 'A Central Bank survey', 'A Banco Central survey']
-];
-const definition = (g, l) => SHOWN.filter(x => x[0] === g.term_pt && x[1] === l).reduce((s, [t, , a, b]) => {
-  if (!s.includes(a) || s.includes(b)) throw Error(`glossary.csv: ${t}: "${a}" is no longer in definition_${l}; remove it from SHOWN`);
-  return s.replace(a, b);
-}, g['definition_' + l]);
-// Source of a definition. On the English page the title of a document stays in Portuguese; its kind, when it has no title
+// Source of a definition, from source_title, one field for both languages. On the English page the title of a document stays in Portuguese; its kind, when it has no title
 // of its own, and its date are in English.
 function source(g, l) {
   if (l === 'pt') return h(g.source_title);
@@ -521,7 +509,7 @@ var root=${JSON.stringify(root)},t=c.terms.find(function(x){return x.names.index
       title: L(l, `${cap(nm)} nos comunicados do Copom | Macrolexicon`, `${cap(nm)} in Copom statements | Macrolexicon`),
       desc: [summary, appeared].filter(Boolean).join(' '),
       scripts: ['assets/copy.js'],
-      body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1>${gl ? `<p class="def">${h(definition(gl, l))} <a href="${root + PATH.glossary(l)}#${glossId(gl)}">${L(l, 'Glossário', 'Glossary')}</a></p>` : ''}<p class="sum">${summary}</p>
+      body: root => `<div class="head wrap"><h1>${h(cap(nm))}</h1>${gl ? `<p class="def">${h(gl['definition_' + l])} <a href="${root + PATH.glossary(l)}#${glossId(gl)}">${L(l, 'Glossário', 'Glossary')}</a></p>` : ''}<p class="sum">${summary}</p>
 <div class="band" style="${years(ms)}">${ticks(ms)}${strip(X, ' big')}<p class="sr">${stripText(X, ms, l)}</p></div>
 ${appeared ? `<p class="meta">${appeared}</p>\n` : ''}${l === 'en' ? `<p class="meta">Official English translation. Whether the expression is in a statement follows the <a href="${root + PATH.term('pt', T.t)}" hreflang="pt-BR">Portuguese original</a>, which prevails. Where the translation uses other words, the entry shows the aligned English sentence.</p>` : ''}</div>
 <section class="paper"><div class="col wide"><h2>${L(l, 'Como a frase mudou', 'How the wording changed')}</h2><p class="note">${L(l, 'Cada quadrado é um comunicado com a mesma formulação. Os mais recentes vêm primeiro. Em cinza, o trecho em volta da formulação que é igual em todos os comunicados do bloco.', 'Each square is a statement with the same wording. Most recent first. Text in gray is the same in every statement of the block.')}</p>
@@ -757,7 +745,7 @@ ${items.join('\n')}
       title: L(l, 'Glossário | Macrolexicon', 'Glossary | Macrolexicon'),
       desc: L(l, 'Os termos técnicos que aparecem nos comunicados do Copom, com a definição, a fonte e um exemplo de uso.', 'The technical terms in Copom statements, with a definition, its source and an example of use.'),
       body: root => `<div class="head wrap"><h1>${L(l, 'Glossário', 'Glossary')}</h1><p class="sum">${L(l, 'Os termos técnicos que aparecem nos comunicados, com a definição e um exemplo de uso. Com serifa, as palavras do Copom.', 'The technical terms in the statements, with a definition and an example of use. In serif type, the Copom’s own words.')}</p></div>
-<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2>${x.st ? `<p>${x.st}</p>` : ''}${x.count ? `<p>${x.count}</p>` : ''}${formsHtml(x, root)}</div><div class="gdef"><p>${h(definition(x.g, l))}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR"' : ''}>${source(x.g, l)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
+<section class="paper"><div class="wrap glist">${items.map(x => `<div class="gitem" id="${glossId(x.g)}"><div class="gterm"><h2><a href="${href(x, root)}">${h(x.nm)}</a></h2>${x.st ? `<p>${x.st}</p>` : ''}${x.count ? `<p>${x.count}</p>` : ''}${formsHtml(x, root)}</div><div class="gdef"><p>${h(x.g['definition_' + l])}</p>${x.g.source_title ? `<p class="gsrc">${L(l, 'Fonte', 'Source')}: <a href="${h(x.g.source_url)}"${l === 'en' ? ' hreflang="pt-BR"' : ''}>${source(x.g, l)}</a></p>` : ''}</div>${example(x, root)}</div>`).join('')}
 ${l === 'en' ? '<p class="note">Examples are from the official English translation. Sources are Banco Central documents in Portuguese.</p>' : ''}</div></section>`
     }));
   }

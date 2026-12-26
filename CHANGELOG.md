@@ -29,8 +29,9 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Aviso na busca:** quem busca uma variação de um verbete, como "cenário externo", vê que a contagem é da expressão exata e quantos comunicados o verbete reúne, com link para ele.
 - **Sem JavaScript:** os botões de copiar, que dependem dele, não aparecem mais.
 - **Telas de 320 px:** o link do DOI não passa mais da borda nas páginas Sobre e Dados.
-- **Revisão do inglês:** inglês americano em todo o site e frases mais naturais em "How to read". Uma expressão que sai do texto agora é "dropped", não "left". As contagens dos títulos ficaram paralelas: "6 of 18 sentences changed" e "12 of 18 sentences new or changed". Os textos do Banco Central e a API não mudaram.
+- **Revisão do inglês:** inglês americano em todo o site e frases mais naturais em "How to read". Uma expressão que sai do texto agora é "dropped", não "left". As contagens dos títulos ficaram paralelas: "6 of 18 sentences changed" e "12 of 18 sentences new or changed". Os textos do Banco Central não mudaram.
 - **Fontes do glossário em inglês:** o título do documento continua em português, e a data e o tipo aparecem em inglês, como em "minutes of the 200th meeting".
+- **Glossary:** wording corrections in definitions and source dates; no change to fields. As definições corrigidas valem no site e em `/v1/glossary`. As datas em inglês aparecem na página em inglês; na API, `source_title` continua em português.
 - **Contagens e unidades:** nas duas línguas, uma expressão presente em todos os comunicados aparece como "Em todos os 84 comunicados", a Selic traz "% ao ano" no título e a tolerância da meta está em pontos percentuais.
 - **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
 - **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.

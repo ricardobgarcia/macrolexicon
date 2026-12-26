@@ -1660,7 +1660,7 @@
           "returned",
           "pending_translation"
          ],
-         "description": "Status of the expression in that statement. `series_start`: in the first statement in this database; `not_yet`: has not appeared yet; `entered`: appears for the first time; `same`: same wording as in the previous statement; `changed`: the wording changed; `left`: was in the previous statement and is not in this one; `absent`: still out of the text; `returned`: came back after having left; `pending_translation`: awaiting the official translation, in English only."
+         "description": "Status of the expression in that statement. `series_start`: in the first statement in this database; `not_yet`: has not appeared yet; `entered`: appears for the first time; `same`: same wording as in the previous statement; `changed`: the wording changed; `left`: was in the previous statement and is not in this one; `absent`: still out of the text; `returned`: came back after being dropped; `pending_translation`: awaiting the official translation, in English only."
         },
         "wordings": {
          "type": "array",
