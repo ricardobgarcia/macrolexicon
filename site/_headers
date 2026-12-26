@@ -1,2 +1,12 @@
-/v1/*
+# Response headers on Cloudflare. Written by hand: the build does not touch this file.
+# no-cache: browsers may keep a copy, but ask before using it (ETag, 304). Reasons: docs/migracao-workers.md
+/*
+  Cache-Control: public, no-cache
   Access-Control-Allow-Origin: *
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+
+# Two rules that set the same header are joined, so the "!" line takes out the value from /* first.
+/share/*
+  ! Cache-Control
+  Cache-Control: no-store
