@@ -418,14 +418,16 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
       scripts: ['timeline.js', 'assets/home.js'],
       body: root => `<div class="hero home wrap"><h1>${L(l, 'Desde quando o Copom diz isso?', 'Since when has the Copom said that?')}</h1>
 <form class="search" id="map-search" role="search" action="${root + PATH.search(l)}" method="get"><label for="q">${L(l, 'Palavra ou expressão', 'Word or expression')}</label><div><input id="q" name="q" type="search" autocomplete="off" placeholder="${L(l, 'ex.: petróleo', 'e.g. oil')}" required minlength="2"><button type="submit">${L(l, 'Buscar', 'Search')}</button></div></form></div>
-<section class="latest"><div class="wrap"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.${countAfter}</p>${pendingNote(root)}</div><a class="btn dark" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
+<section class="wrap"><div class="latest"><div><h2>${headline}</h2><p>${L(l, `Em ${fullDate(r.date, l)}, o Copom `, `On ${fullDate(r.date, l)}, the Copom `)}${h(list(clauses, l))}.${countAfter}</p>${pendingNote(root)}</div><a class="btn out" href="${root + PATH.meeting(l, r.meeting)}">${L(l, 'Ver o que mudou', 'See what changed')}</a></div></section>
 <section class="map wrap" id="mapa" aria-labelledby="map-h"><p class="lead tap">${lead(true)}</p>
 <div class="box" style="--rows:${terms.length};${years(ms)}">
-<div class="mhead"><h2 id="map-h">${L(l, 'Expressões acompanhadas', 'Tracked expressions')}</h2>${ticks(ms)}<span class="sit">${L(l, 'Situação hoje', 'Status today')}</span></div>
+<div class="mhead"><h2 id="map-h">${L(l, 'Expressões acompanhadas', 'Tracked expressions')} (${terms.length})</h2>${ticks(ms)}<span class="sit">${L(l, 'Situação hoje', 'Status today')}</span></div>
+<div class="view"><div class="rows" id="rows" tabindex="0" role="region" aria-label="${L(l, 'Lista de expressões acompanhadas', 'List of tracked expressions')}"><div class="in">
 <div class="found" id="found" hidden></div>
 ${groups.map(g => `<div role="group" aria-labelledby="g-${g.id}"><h3 class="ghead" id="g-${g.id}">${g.label}</h3>\n${g.rows.map(o => row(o, root)).join('\n')}</div>`).join('\n')}
+</div></div></div>
 ${selic(l)}
-</div><p class="lead click">${lead(false)}</p>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}<p class="sr" id="map-status" aria-live="polite"></p></section>
+<p class="lead click">${lead(false)}</p></div>${l === 'en' ? `<p class="note">${prevPending ? 'English timelines end at the latest statement with an official translation. ' : ''}Whether an expression is in a statement follows the Portuguese original, which prevails. Where the official translation uses other words, the band still counts that statement.</p>` : ''}<p class="sr" id="map-status" aria-live="polite"></p></section>
 <script type="application/json" id="home-cfg">${JSON.stringify(homeCfg(root))}</script>
 <script type="application/json" id="old-links">${JSON.stringify({ lang: l, terms: terms_, search: { pt: PATH.search('pt'), en: PATH.search('en') } })}</script>
 <script>

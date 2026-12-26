@@ -26,17 +26,38 @@
   // ---- Rows: the link becomes a button that opens the panel in place. One open at a time.
   let openRow = null;
   const set = (tr, on) => { tr.classList.toggle('is-open', on); tr.querySelector('.panel').hidden = !on; tr.querySelector('.row').setAttribute('aria-expanded', String(on)); };
-  const toggle = (tr, on = !tr.classList.contains('is-open')) => { if (openRow && openRow !== tr) set(openRow, false); set(tr, on); openRow = on ? tr : null; if (on) reveal(tr); };
-  // Brings an opened row, or a search result, into view between the stuck years and the Selic (stuck to the bottom of the
-  // window on computers). If all of it fits, its buttons end up visible; if not, its top does.
-  function reveal(tr) {
-    // top: right below the years once they are stuck, also when the page is still above that point.
-    const r = tr.getBoundingClientRect(), gap = 4, top = document.querySelector('.mhead').offsetHeight + gap;
-    const bottom = Math.min(window.innerHeight, document.querySelector('.selic').getBoundingClientRect().top) - gap;
-    let dy = 0;
-    if (r.top < top) dy = r.top - top; else if (r.bottom > bottom) dy = Math.min(r.bottom - bottom, r.top - top);
+  const toggle = (tr, on = !tr.classList.contains('is-open')) => { if (openRow && openRow !== tr) set(openRow, false); set(tr, on); openRow = on ? tr : null; fit(); if (on) reveal(tr); };
+  // Brings an opened row, or a search result, into view: in the list, where it scrolls (from 760 px), then in the window,
+  // on phones below the stuck years. If all of it fits, its buttons end up visible; if not, its top does.
+  const rows = $('rows'), inner = () => getComputedStyle(rows).overflowY === 'auto';
+  function reveal(el) {
+    const gap = 4, shift = (r, top, bottom) => r.top < top ? r.top - top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : 0;
+    const v = rows.getBoundingClientRect(), box = inner();
+    if (box) rows.scrollTop += shift(el.getBoundingClientRect(), v.top, v.bottom);
+    const r = el.getBoundingClientRect(), seen = box ? { top: Math.max(r.top, v.top), bottom: Math.min(r.bottom, v.bottom) } : r;
+    const dy = shift(seen, (box ? 0 : document.querySelector('.mhead').offsetHeight) + gap, window.innerHeight - gap);
     if (dy) window.scrollBy(0, dy);
   }
+  // The list as it scrolls. fit: with nothing open, its height ends in the middle of a row, so that it shows there are
+  // more. edge: the fade at the bottom goes away at the end of the list, and a list that does not scroll takes no focus.
+  function edge() {
+    const over = inner() && rows.scrollHeight > rows.clientHeight + 1;
+    rows.parentElement.classList.toggle('fade', over && rows.scrollTop + rows.clientHeight < rows.scrollHeight - 2);
+    if (over) rows.tabIndex = 0; else rows.removeAttribute('tabindex');
+  }
+  function fit() {
+    if (openRow || !found.hidden) return edge();
+    rows.style.maxHeight = '';
+    if (inner() && rows.scrollHeight > rows.clientHeight + 1) {
+      const top = rows.getBoundingClientRect().top - rows.scrollTop, h = rows.clientHeight;
+      const mid = [...rows.querySelectorAll('.row')].map(x => { const r = x.getBoundingClientRect(); return r.top + r.height / 2 - top; }).filter(m => m <= h).at(-1);
+      if (mid) rows.style.maxHeight = mid + 'px';
+    }
+    edge();
+  }
+  rows.addEventListener('scroll', edge, { passive: true });
+  window.addEventListener('resize', () => { rows.style.maxHeight = ''; fit(); });
+  document.fonts?.ready.then(fit);
   for (const tr of document.querySelectorAll('.trow')) {
     const a = tr.querySelector('a.row'), panel = tr.querySelector('.panel'), b = document.createElement('button');
     b.type = 'button'; b.className = 'row'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', panel.id);
@@ -53,10 +74,10 @@
   function show(html, said) {
     found.innerHTML = html; found.hidden = false; live.textContent = said;
     found.querySelector('.clear')?.addEventListener('click', clear);
-    reveal(found);
+    fit(); reveal(found);
   }
   function clear() {
-    found.hidden = true; found.innerHTML = ''; input.value = ''; live.textContent = T.cleared;
+    found.hidden = true; found.innerHTML = ''; input.value = ''; live.textContent = T.cleared; fit();
     history.replaceState(null, '', location.pathname); input.focus();
   }
   function go(q) {
@@ -100,6 +121,7 @@
       + ex.map(x => `<div class="ex"><span class="when">${when(x)}</span><span class="quote">${h(x.pre)}<strong class="hl">${h(x.m)}</strong>${h(x.post)}</span></div>`).join('')
       + more(root + cfg.search + '?q=' + encodeURIComponent(q), count), `${q}: ${count}; ${status}.${said}`);
   }
+  fit();
   $('map-search').addEventListener('submit', e => { e.preventDefault(); go(input.value); });
   const q0 = new URLSearchParams(location.search).get('q');
   if (q0) { input.value = q0; go(q0); }

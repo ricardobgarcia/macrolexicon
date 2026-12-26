@@ -19,9 +19,9 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Acesso por scripts:** scripts em Python já baixam os dados sem ajuste. A hospedagem anterior recusava o `User-Agent` padrão da `urllib`, usada pelo pandas (erro 403).
 - **Cache:** o site usa `no-cache` e ETag. O navegador confere se há versão nova a cada visita, e os dados novos aparecem na hora.
 - **Texto do comunicado 223 em inglês:** a ofuscação de e-mails do Cloudflare, que trocava o endereço da assessoria de imprensa do Banco Central por um código, foi desligada. O texto na página voltou a ser o original.
-- **Página inicial:** o topo ficou mais baixo, com a pergunta numa linha só no computador e um exemplo dentro do campo de busca, no lugar das sugestões. A faixa da última reunião passou do fim da página para logo abaixo do topo.
+- **Página inicial:** o topo ficou mais baixo, com a pergunta numa linha só no computador e um exemplo dentro do campo de busca, no lugar das sugestões. A faixa da última reunião passou do fim da página para logo abaixo do topo, num cartão da largura da tabela.
 - **Ordem das expressões:** a tabela tem dois grupos, "Em uso hoje", do uso contínuo mais longo ao mais curto, e "Saíram do texto", da saída mais recente à mais antiga. O build calcula a ordem a cada reunião.
-- **Altura da tabela:** a tabela aparece inteira, sem rolagem interna, e a linha da Selic ficou mais baixa. As linhas se ajustam à altura da janela, de 36 a 44 px.
+- **Altura da tabela:** a caixa da tabela acompanha a altura da janela. Quando as expressões não cabem, só elas rolam: os anos, a Selic e a legenda ficam sempre à vista, a última linha aparece cortada ao meio e o título diz quantas são. No celular, a lista corre na página.
 - **Linhas de ano:** uma linha tracejada marca o começo de cada ano atrás das faixas, no mapa, na busca e nos verbetes. Onde não cabe, o rótulo de 2016, que tem poucas reuniões, some, e a linha fica.
 - **Marca de saída:** o traço rosa ficou um pouco mais grosso e mais alto.
 - **Aviso na busca:** quem busca uma variação de um verbete, como "cenário externo", vê que a contagem é da expressão exata e quantos comunicados o verbete reúne, com link para ele.

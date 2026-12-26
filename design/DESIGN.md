@@ -49,9 +49,9 @@ Um mapa de dez anos. O eixo horizontal são os comunicados, um por posição, co
 
 ## Início
 
-1. Pergunta e busca, a faixa da última reunião e o mapa com a Selic. No computador, a pergunta fica numa linha só, com a busca à direita. (Desde a 1.1; nos modelos desta pasta, a faixa ainda está no fim.)
+1. Pergunta e busca, o cartão da última reunião e o mapa com a Selic. No computador, a pergunta fica numa linha só, com a busca à direita. O cartão tem a largura da tabela, fundo `#123456`, borda `#3f6a93` e botão contornado em branco; no celular, o botão fica embaixo. (Desde a 1.1; nos modelos desta pasta, a faixa ainda é branca e está no fim.)
 2. Nenhuma linha vem aberta. Clicar abre a linha no lugar, com até 6 formulações, "Ler todas as frases" e "Fechar". Uma aberta por vez. Sem JavaScript, a linha é um link para o verbete.
-3. Computador: o mapa aparece inteiro, sem rolagem interna. **Anos presos no topo da janela, Selic presa embaixo.** As linhas têm de 36 a 44 px, conforme a altura da janela: a 1080 px, 44. Em tela de toque, sempre 44.
+3. A partir de 760 px: o mapa fica numa caixa com moldura que cabe na janela. **Só as linhas rolam: os anos ficam no topo da caixa; a Selic e a legenda, no pé.** A área das linhas acompanha a altura da janela. No computador, as linhas têm de 36 a 44 px, e só há rolagem quando as 14 não cabem com 36 (janela com menos de 1000 px de altura). Em tela de toque larga, sempre 44. Quando rola, a última linha aparece cortada ao meio, com um esmaecido que some no fim da lista, e a área recebe foco pelo teclado. O título traz o total de expressões.
 4. Celular: sem rolagem interna. Os anos ficam presos no topo da tela enquanto o mapa passa.
 5. Busca: o resultado entra como primeira linha do mapa, em branco, com a faixa, a situação e os 3 trechos mais recentes. Se a busca for o nome de um verbete, mostra as formulações dele. "Ler todas as frases" leva ao verbete ou a `/busca/?q=`. O endereço guarda a busca (`/?q=`). Quando a busca é uma variação de um verbete ("cenário externo"), um aviso abaixo do resumo diz que a contagem é da expressão exata e quantos comunicados o verbete reúne. Vale também na página de busca.
 6. A situação do verbete que entrou, voltou ou saiu na última reunião aparece em destaque.
