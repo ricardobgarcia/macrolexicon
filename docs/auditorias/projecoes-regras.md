@@ -32,6 +32,10 @@ Os dados estão em `/v1/projections`. São as projeções de inflação do próp
 
 O código repete o nome usado pelo Copom. Não junta cenários parecidos nem diz que são o mesmo: `mercado` (até a 205) e `focus` (da 206 em diante) são nomes diferentes, e o mesmo nome pode ter premissas diferentes. É o caso de `alternativo`, que na 245 trata do petróleo e, nas 252 a 254, 263 e 264, da Selic constante.
 
+## Números por extenso e sem unidade
+
+Só um valor dos 84 comunicados está por extenso: "dois por cento ao ano", na 245 (`st245-p09-s02`). Um número por extenso novo não é convertido: o `build.mjs` avisa, e a auditoria para. A auditoria também para com algarismo sem unidade que não seja ano, data nem nome, como o 4 de "entre 4 e 5%".
+
 ## O que fica de fora
 
 Todo número com unidade que não entra recebe um motivo: expectativa Focus, decisão sobre a Selic, meta para a inflação, alternativa avaliada para a Selic ou dado observado. Nas reuniões 210 a 212, o comunicado chama de "projeções" as expectativas do Focus. Elas ficam de fora, porque são do mercado.

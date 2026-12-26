@@ -10,7 +10,10 @@ export const CODES = JSON.parse(fs.readFileSync(new URL('data/projections-codes.
 const V = String.raw`-?\d+(?:,\d+)?\s?%(?: a\.a\.)?`, FX = String.raw`(?:R\$\/US\$ ?\d,\d+|R\$ ?\d,\d+ ?\/US\$|USD\/BRL ?\d,\d+)`, VF = `(?:${V}|${FX})`;
 const Y = String.raw`20\d\d`, YS = `${Y}(?:(?:, | e | quanto )${Y})*`, Q = String.raw`(?:(?:primeiro|segundo|terceiro|quarto) trimestre de |ano de )?` + Y;
 // Every number with a unit, and any other number with decimals.
-const NUMBER = new RegExp(String.raw`${FX}|US\$ ?\d+(?:,\d+)?|${V}|(?:\d+(?:,\d+)?|um|dois|três) (?:pontos? percentua(?:l|is)|p\.p\.|por cento)|\d+,\d+`, 'g');
+// Spelled numbers count too ("dois por cento"). Only the first three have a value, because only they are in a rule; any other
+// one is found here so that it ends up in `unresolved`, and not unseen.
+const SPELLED = '(?:zero|uma?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|quatorze|catorze|quinze|vinte|trinta|quarenta|cinquenta|cem|meio|quartos?|décimos?|centésimos?)';
+const NUMBER = new RegExp(String.raw`${FX}|US\$ ?\d+(?:,\d+)?|${V}|(?:\d+(?:,\d+)?|(?<![\p{L}])${SPELLED}(?:(?: e | vírgula | )${SPELLED})*) (?:de )?(?:pontos?(?: percentua(?:l|is)|(?= de inflação)|-base| base)?|p\.p\.|por cento)(?![\p{L}])|(?<![\p{L}])(?:décimos?|centésimos?)(?![\p{L}])|\d+,\d+`, 'giu');
 const WORDS = { um: 1, dois: 2, três: 3 };
 export const number = s => { const w = s.match(/^(um|dois|três) /); return w ? WORDS[w[1]] : Number(s.replace(/R\$\/US\$|\/US\$|USD\/BRL|US\$|R\$|%|a\.a\./g, '').trim().replace(',', '.')); };
 

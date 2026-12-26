@@ -2,7 +2,7 @@
 
 Gerado por `node tools/projections-audit.mjs` a partir dos comunicados das reuniões 200 a 283. Não edite à mão. As regras estão em [`projecoes-regras.md`](projecoes-regras.md).
 
-**758 valores**: 476 projeções e 282 premissas. **751 iguais em português e em inglês e 7 divergências**, das quais 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
+**758 valores**: 476 projeções e 282 premissas. **751 iguais em português e em inglês e 7 divergências**, das quais 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** A busca inclui números por extenso ("dois por cento"). Outros 1021 algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
 
 A leitura humana ainda precisa ser feita, em `tools/audit/projections.html`.
 

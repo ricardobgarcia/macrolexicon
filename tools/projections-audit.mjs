@@ -21,8 +21,16 @@ for (const u of X.unresolved) bad(`${u.id}: "${u.text}" is neither in a row nor 
 const textOf = new Map([...sentences.map(s => [s.id, s.text_pt]), ...annexes.filter(a => a.type !== 'table' && a.text_pt).map(a => [a.id, a.text_pt])]);
 const spans = new Map(); for (const o of [...X.rows, ...X.excluded, ...X.unresolved]) if (!/-table-/.test(o.id)) { if (!spans.has(o.id)) spans.set(o.id, []); spans.get(o.id).push(o.at); }
 let numbers = 0;
-for (const [id, t] of textOf) for (const m of t.matchAll(/(?:R\$ ?\/ ?US\$|USD ?\/ ?BRL|US\$|R\$)\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:%|pontos?\b|p\.\s?p\.|por cento|bps)|\b(?:um|uma|dois|três|meio) (?:pontos?|por cento)/gi)) {
+for (const [id, t] of textOf) for (const m of t.matchAll(/(?:R\$ ?\/ ?US\$|USD ?\/ ?BRL|US\$|R\$)\s*(\d[\d.,]*)|(\d[\d.,]*)\s*(?:%|pontos?\b|p\.\s?p\.|por cento|bps)|(?<!\p{L})(?:zero|uma?|dois|duas|tr[êe]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|[qc]u?atorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|mei[oa]|metade|terços?|quartos?|décimos?|centésimos?)(?: (?:e|de|vírgula|\p{L}+))?(?: \p{L}+)? (?:pontos?(?!\p{L})|por cento)|(?<!\p{L})(?:décimos?|centésimos?)(?!\p{L})/giu)) {
   numbers++; if (!(spans.get(id) ?? []).some(([a, b]) => m.index < b && m.index + m[0].length > a)) bad(`${id}: "${m[0]}" was not seen by the extractor`);
+}
+// Numbers with no unit ("entre 4,1 e 4,3%"): all but years, dates and the names of things. A new kind stops the check, to be looked at.
+let bare = 0;
+for (const [id, t] of textOf) for (const m of t.matchAll(/(?<![\p{L}\d.,$])\d+(?:[.,]\d+)*/gu)) {
+  const before = t.slice(0, m.index), after = t.slice(m.index + m[0].length);
+  if ((spans.get(id) ?? []).some(([a, b]) => m.index < b && m.index + m[0].length > a)) continue;
+  if (/^20[12]\d$/.test(m[0]) || /^(?:ª reunião|º? de (?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro))/.test(after) || /(?:covid-|Tabela |patamar |Decreto (?:nº )?|Decreto [\d.]+\/)$/i.test(before)) { bare++; continue; }
+  bad(`${id}: "${m[0]}" has no unit and is not a year, a date or a name: …${before.slice(-40)}${m[0]}${after.slice(0, 30)}…`);
 }
 // ---- Source. Text: the excerpt is in the sentence and has the number. Table: the cell is the one of raw/.
 for (const { published: p, at, ref, source, id } of X.rows) {
@@ -122,7 +130,7 @@ const report = `# Extração das projeções do Copom, dezembro de 2026
 
 Gerado por \`node tools/projections-audit.mjs\` a partir dos comunicados das reuniões ${meetings[0].meeting} a ${meetings.at(-1).meeting}. Não edite à mão. As regras estão em [\`projecoes-regras.md\`](projecoes-regras.md).
 
-**${P.length} valores**: ${P.filter(p => p.tipo === 'projecao').length} projeções e ${P.filter(p => p.tipo === 'premissa').length} premissas. **${D.agree} iguais em português e em inglês e ${D.differences.length} divergências**, das quais ${valued.length === 1 ? '1 no próprio valor' : valued.length + ' no próprio valor'}. **${numbers} números com unidade encontrados no texto e nas notas, ${problems.length ? `com ${problems.length} problemas, listados no terminal` : 'nenhum sem destino'}.** As ${cells} células das tabelas conferem com o HTML do Banco Central em \`raw/\`.
+**${P.length} valores**: ${P.filter(p => p.tipo === 'projecao').length} projeções e ${P.filter(p => p.tipo === 'premissa').length} premissas. **${D.agree} iguais em português e em inglês e ${D.differences.length} divergências**, das quais ${valued.length === 1 ? '1 no próprio valor' : valued.length + ' no próprio valor'}. **${numbers} números com unidade encontrados no texto e nas notas, ${problems.length ? `com ${problems.length} problemas, listados no terminal` : 'nenhum sem destino'}.** A busca inclui números por extenso ("dois por cento"). Outros ${bare} algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As ${cells} células das tabelas conferem com o HTML do Banco Central em \`raw/\`.
 
 A leitura humana ainda precisa ser feita, em \`tools/audit/projections.html\`.
 
@@ -170,5 +178,5 @@ Marcado em ${Object.keys(X.relevant).length} reuniões (${wide(Object.keys(X.rel
 ${meetings.map(r => { const l = P.filter(p => p.reuniao === r.meeting), c = o => l.filter(p => p.origem === o).length; return `| ${r.meeting} | ${dmy(r.date)} | ${ORIGINS.map(c).join(' | ')} | ${l.length} | ${X.excluded.filter(e => e.reuniao === r.meeting).length} | ${D.differences.filter(d => d.reuniao === r.meeting).length} |`; }).join('\n')}
 `;
 fs.writeFileSync('docs/auditorias/projecoes-extracao-2026-12.md', report);
-console.log(`${P.length} values (${ORIGINS.map(o => `${o} ${by[o].length}`).join(', ')}); ${D.agree} agree with the English, ${D.differences.length} differ; ${numbers} numbers in the text, ${X.excluded.length} excluded; ${cells} table cells checked against raw/`);
+console.log(`${P.length} values (${ORIGINS.map(o => `${o} ${by[o].length}`).join(', ')}); ${D.agree} agree with the English, ${D.differences.length} differ; ${numbers} numbers in the text (+ ${bare} years, dates and names), ${X.excluded.length} excluded; ${cells} table cells checked against raw/`);
 if (problems.length) { console.error(problems.length + ' problem(s):\n  ' + problems.join('\n  ')); process.exit(1); }
