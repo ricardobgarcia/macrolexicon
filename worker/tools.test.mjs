@@ -1,5 +1,5 @@
 // What the tools return, against the data and the pages of site/ (after node build.mjs). Run: npm test
-// The tests marked "today" have the numbers of December 2026 written down: after a new meeting, those that change must be updated.
+// No number of today is written here: each answer is compared with /v1/ or with a page, so a new meeting does not break the tests.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { ASSETS, SITE, file, v1 } from './fixture.mjs';
 import * as tools from './tools.mjs';
@@ -8,26 +8,57 @@ const read = tools.reader(ASSETS), T = globalThis.Timeline, meetings = v1('meeti
 const call = (name, args = {}) => tools[name](read, { lang: 'pt', ...args });
 const LATEST = meetings.at(-1).meeting;
 
-test('today: search("cenário externo") is in 48 of 84 statements, with the notice about the entry', async () => {
-  const r = await call('search', { query: 'cenário externo' });
-  assert.deepEqual([r.statements, r.of, r.first.meeting, r.last.meeting, r.absent_since.meeting], [48, 84, 204, 269, 270]);
-  assert.equal(r.entry.slug, 'global-environment');
-  assert.equal(r.entry.notice, 'Contagem da expressão exata. O verbete ambiente externo reúne variações e está em todos os 84 comunicados.');
+test('every answer says which data it comes from, with the version of CITATION.cff', async () => {
+  const p = await tools.provenance(read), cff = fs.readFileSync(new URL('../CITATION.cff', import.meta.url), 'utf8'), last = meetings.at(-1);
+  assert.deepEqual(p, { source: 'Macrolexicon', dataset_version: cff.match(/^version: "?([^"\n]+)"?$/m)[1], last_meeting: last.meeting, last_meeting_date: last.date, generated_on: v1('meta.json').generated_on });
 });
-test('today: get_meeting(283) has 18 sentences and "hiato do produto" left', async () => {
-  const r = await call('getMeeting', { number: 283 });
-  assert.equal(r.sentences.length, 18); assert.deepEqual(r.left.map(x => x.name), ['hiato do produto']);
-  assert.deepEqual([r.date, r.decision, r.selic_rate, r.votes_for, r.votes_against], ['2026-12-09', 'hold', 13.75, 7, 0]);
-  assert.deepEqual(r.sentence_changes, { previous_meeting: 282, sentences: 18, same: 12, changed: 6, new: 0, removed: 0 });
-});
-test('today: get_term("hiato-do-produto") left in December 2026', async () => {
-  for (const slug of ['hiato-do-produto', 'output-gap', 'Hiato-do-Produto']) {
-    const r = await call('getTerm', { slug });
-    assert.deepEqual([r.slug, r.in_latest_statement, r.left_in.meeting, r.left_in.date], ['output-gap', false, 283, '2026-12-09']);
+test('list_meetings, list_terms and get_glossary have every record of /v1/', async () => {
+  const context = v1('context.json');
+  for (const lang of LANGS) {
+    const l = await call('listMeetings', { lang }); assert.equal(l.count, meetings.length);
+    assert.deepEqual(l.meetings.map(r => [r.meeting, r.date, r.decision, r.selic_rate, r.votes_for, r.votes_against]), meetings.map(r => [r.meeting, r.date, r.decision, r.selic_rate, r.votes_for, r.votes_against]));
+    for (const r of l.meetings) indicatorsAre(r, context, r.meeting);
+    assert.deepEqual((await call('listTerms', { lang })).terms.map(t => t.slug).sort(), v1('terms/index.json').map(t => t.slug).sort());
+    assert.deepEqual((await call('getGlossary', { lang })).terms.map(t => [t.term, t.definition]).sort(), v1('glossary.json').map(g => [g['term_' + lang], g['definition_' + lang]]).sort());
   }
 });
-test('today: 84 meetings, 14 terms, 18 glossary terms', async () => {
-  assert.equal((await call('listMeetings')).count, 84); assert.equal((await call('listTerms')).count, 14); assert.equal((await call('getGlossary')).count, 18);
+// The latest release of each indicator up to the day of the meeting, and never one published after it.
+function indicatorsAre(got, context, n) {
+  for (const k of ['ipca_12m', 'unemployment_3m']) {
+    const c = context.filter(x => x.meeting === n && x.indicator === k), last = c.map(x => x.published_on).sort().at(-1), x = c.find(x => x.published_on === last);
+    if (!x) { assert.equal(got[k], null); continue; }
+    assert.deepEqual([got[k].value, got[k].reference_period, got[k].published_on], [x.value, x.reference_period, last]); assert.ok(last <= meetings.find(m => m.meeting === n).date);
+  }
+}
+test('get_meeting: votes, indicators and projections are those of /v1/, and the words are those of the page', async () => {
+  const votes = v1('votes.json'), context = v1('context.json'), rows = v1('projections.json'), text = s => s.replace(/<[^>]+>/g, ' ').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/\s+/g, ' ');
+  for (const lang of LANGS) for (const { meeting: n } of meetings) {
+    const r = await call('getMeeting', { number: n, lang }), page = text(file(`${lang === 'pt' ? 'reuniao' : 'en/meeting'}/${n}/index.html`));
+    const flat = r.votes.flatMap(g => g.members.map(m => [m.name, m.role, g.with_decision ? 'with_decision' : 'other', g.selic_change_pp].join())).sort();
+    assert.deepEqual(flat, votes.filter(v => v.meeting === n).map(v => [v.member, v.role, v.vote, v.selic_change_pp].join()).sort());
+    assert.ok(r.votes[0].with_decision); assert.equal(r.votes.filter(g => !g.with_decision).reduce((s, g) => s + g.members.length, 0), r.votes_against);
+    for (const g of r.votes) assert.ok(page.includes(g.proposal), `${n} ${lang}: ${g.proposal}`);
+    indicatorsAre(r.indicators, context, n); assert.ok(page.includes(r.indicators.notice), `${n} ${lang}`);
+    const mine = rows.filter(p => p.reuniao === n); assert.equal(r.projections.count, mine.length);
+    assert.deepEqual(r.projections.rows.map(p => ({ ...p, reuniao: n, data: r.date, url_original: r.source_url_pt })), mine);
+  }
+});
+test('get_projections gives exactly the rows of /v1/projections for each filter', async () => {
+  const all = v1('projections.json'), every = async args => {
+    const rows = []; let page = 1, r;
+    do { r = await call('getProjections', { ...args, page }); assert.ok(r.rows.length <= tools.ROWS); rows.push(...r.rows); page = r.next_page; } while (page);
+    assert.equal(r.count, rows.length); return rows;
+  };
+  assert.deepEqual(await every({}), all);
+  for (const [arg, field] of [['indicator', 'indicador'], ['scenario', 'cenario'], ['horizon', 'horizonte']]) {
+    const codes = new Set(all.map(p => p[field + '_codigo']).filter(Boolean));
+    for (const c of codes) assert.deepEqual(await every({ [arg]: c }), all.filter(p => p[field + '_codigo'] === c), c);
+    for (const w of new Set(all.map(p => p[field]).filter(Boolean))) if (!codes.has(w)) { const got = await every({ [arg]: w }); for (const p of all.filter(p => p[field] === w)) assert.ok(got.some(x => JSON.stringify(x) === JSON.stringify(p)), w); }
+  }
+  const a = meetings.at(-20).meeting, b = meetings.at(-5).meeting, p = all.findLast(p => p.origem === 'tabela' && p.reuniao <= b);
+  assert.deepEqual(await every({ from: a, to: b }), all.filter(p => p.reuniao >= a && p.reuniao <= b));
+  assert.deepEqual(await every({ indicator: p.indicador_codigo, scenario: p.cenario_codigo, horizon: p.horizonte_codigo, from: a, to: b }), all.filter(x => x.reuniao >= a && x.reuniao <= b && ['indicador_codigo', 'cenario_codigo', 'horizonte_codigo'].every(k => x[k] === p[k])));
+  for (const x of [{ scenario: 'nada' }, { indicator: 'nada' }, { horizon: '1900' }, { from: b, to: a }]) await assert.rejects(call('getProjections', x), tools.NotFound);
 });
 
 // The site's search counts with timeline() over all the sentences; the server, with the index. Both must agree.
@@ -39,8 +70,23 @@ for (const lang of LANGS) test(`search gives the same as the search page (${lang
     const P = T.timeline(meetings, sentences, { free: 1, pt: { name: q }, en: { name: q } }, lang).points.filter(p => p.state !== 'pending_translation'), on = P.filter(p => p.occurrences.length), r = await call('search', { query: q, lang });
     const next = on.length ? P[P.indexOf(on.at(-1)) + 1] : null;
     assert.deepEqual([r.statements, r.first?.meeting, r.last?.meeting, r.absent_since?.meeting, r.in_latest_statement], [on.length, on[0]?.meeting, on.at(-1)?.meeting, next?.meeting, on.length > 0 && !next], q);
+    assert.deepEqual(r.meetings, on.map(p => ({ meeting: p.meeting, date: p.date })), q);
     assert.equal(r.passages.length > 0, on.length > 0, q); assert.ok(r.passages.length <= tools.PASSAGES);
     for (const p of r.passages) assert.ok(P.find(x => x.meeting === p.meeting).occurrences.some(o => { const x = T.excerpt(sentences.find(s => s.id === o.sentence_id)['text_' + lang].normalize('NFC'), o.start, o.end); return o.sentence_id === p.sentence_id && x.pre + x.match + x.post === p.text; }), `${q}: ${p.text}`);
+  }
+});
+test('search: from and to limit the count, and the pages have every excerpt once', async () => {
+  const a = meetings[10].meeting, b = meetings.at(-25).meeting;
+  for (const [lang, q] of [['pt', 'inflação'], ['pt', 'cenário externo'], ['pt', 'cautela'], ['en', 'inflation'], ['en', 'slack']]) {
+    const P = T.timeline(meetings, sentences, { free: 1, pt: { name: q }, en: { name: q } }, lang).points.filter(p => p.state !== 'pending_translation'), whole = await call('search', { query: q, lang });
+    for (const [from, to] of [[a, b], [a, undefined], [undefined, b]]) {
+      const inside = P.filter(p => p.meeting >= (from ?? 0) && p.meeting <= (to ?? Infinity)), on = inside.filter(p => p.occurrences.length), texts = []; let page = 1, r;
+      do { r = await call('search', { query: q, lang, from, to, page }); texts.push(...r.passages.map(p => p.text)); for (const p of r.passages) assert.ok(on.some(x => x.meeting === p.meeting)); assert.ok(!r.next_page || r.passages.length === tools.PASSAGES); page = r.next_page; } while (page);
+      assert.deepEqual([r.statements, r.of, r.meetings.map(m => m.meeting)], [on.length, inside.length, on.map(p => p.meeting)], q);
+      assert.deepEqual([r.in_latest_statement, r.absent_since], [whole.in_latest_statement, whole.absent_since]);
+      const want = new Set(on.flatMap(p => p.occurrences.map(o => { const x = T.excerpt(sentences.find(s => s.id === o.sentence_id)['text_' + lang].normalize('NFC'), o.start, o.end); return x.pre + x.match + x.post; })));
+      assert.equal(texts.length, new Set(texts).size); assert.deepEqual(new Set(texts), want, `${q} ${from}-${to}`);
+    }
   }
 });
 test('the notice about variants is the one of the search page', async () => {
@@ -84,10 +130,10 @@ test('terms: the counts are those of the home page, and the periods cover every 
 test('every address leads to a page of the site, and every anchor exists', async () => {
   const urls = new Set(), walk = v => { if (typeof v === 'string' && v.startsWith('https://macrolexicon.org/')) urls.add(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   for (const lang of LANGS) {
-    for (const t of ['listMeetings', 'listTerms', 'getGlossary']) walk(await call(t, { lang }));
+    for (const t of ['listMeetings', 'listTerms', 'getGlossary', 'getProjections']) walk(await call(t, { lang }));
     for (const t of v1('terms/index.json')) walk(await call('getTerm', { slug: t.slug, lang }));
     for (const query of ['inflação', 'inflation', 'cautela', 'caution']) walk(await call('search', { query, lang }));
-    walk(await call('getMeeting', { number: LATEST, lang }));
+    for (const m of meetings) walk(await call('getMeeting', { number: m.meeting, lang }));
   }
   assert.ok(urls.size > 300, String(urls.size)); const pages = new Map();
   for (const u of urls) {
