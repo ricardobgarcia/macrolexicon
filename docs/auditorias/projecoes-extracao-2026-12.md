@@ -2,9 +2,9 @@
 
 Gerado por `node tools/projections-audit.mjs` a partir dos comunicados das reuniões 200 a 283. Não edite à mão. As regras estão em [`projecoes-regras.md`](projecoes-regras.md).
 
-**758 valores**: 476 projeções e 282 premissas. **756 iguais em português e em inglês e 2 divergências**, das quais 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** A busca inclui números por extenso ("dois por cento"). Outros 1021 algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
+**758 valores**: 476 projeções e 282 premissas. **757 iguais em português e em inglês e 1 divergência**, 1 no próprio valor. **1014 números com unidade encontrados no texto e nas notas, nenhum sem destino.** A busca inclui números por extenso ("dois por cento"). Outros 1021 algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As 147 células das tabelas conferem com o HTML do Banco Central em `raw/`.
 
-A leitura humana ainda precisa ser feita, em `tools/audit/projections.html`.
+**As 84 reuniões foram conferidas por uma pessoa**, na página local `tools/audit/projections.html`. As marcas e as observações estão em [`projecoes-2026-12.csv`](projecoes-2026-12.csv). Nenhum valor estava errado; os ajustes de forma que saíram dessa leitura estão nas regras.
 
 ## Por origem
 
@@ -18,26 +18,25 @@ A tabela existe em todas as reuniões desde a 265. 10 premissas são ditas por r
 
 ## Divergências entre português e inglês
 
-O português prevalece e é o que está nos dados.
+O português prevalece e é o que está nos dados. O cenário é sempre o do português: o nome em inglês varia e não é comparado.
 
 | Reunião | Difere | Português | Inglês |
 |---|---|---|---|
-| 200 | nome do cenário | 4,5%, referencia, 2017: “2017 encontra-se em torno da meta de 4,5%” | 4,5%, basico, 2017: “2017 inflation is around the 4.5%” |
-| 214 | valor | 6,25% a.a., focus, 2018 (fim): “encerra 2018 em 6,25% a.a.” | 6,5% a.a., focus, 2018 (fim): “ends 2018 at 6.5% p.a.” |
+| 214 | valor | 6,25% a.a., trajetorias_focus, 2018 (fim): “encerra 2018 em 6,25% a.a.” | 6,5% a.a., trajetorias_focus, 2018 (fim): “ends 2018 at 6.5% p.a.” |
 
 ### Observações
 
-Nestas 5 linhas, o valor, o cenário e o período são iguais, e só o momento difere: o inglês diz que é o fim do ano, e o português não. Vale o português, e `horizon_point` fica vazio.
+Nestas 5 linhas, o valor e o período são iguais, e só o momento difere: o inglês diz que é o fim do ano, e o português não. Vale o português, e `horizon_point` fica vazio.
 
 | Reunião | Português | Inglês |
 |---|---|---|
-| 226 | 6,38% a.a., focus, 2021: “6,38% a.a. em 2021” | 6,38% a.a., 2021 (fim): “ends 2021 at 6.38% p.a.” |
+| 226 | 6,38% a.a., trajetorias_focus, 2021: “6,38% a.a. em 2021” | 6,38% a.a., 2021 (fim): “ends 2021 at 6.38% p.a.” |
 | 236 | 3,25% a.a., basico, 2021: “3,25% a.a. em 2021” | 3,25% a.a., 2021 (fim): “ends 2021 at 3.25% p.a.” |
 | 237 | 4,5% a.a., basico, 2021: “4,50% a.a. neste ano” | 4,5% a.a., 2021 (fim): “ends 2021 at 4.50% p.a.” |
 | 238 | 5,5% a.a., basico, 2021: “5,50% a.a. neste ano” | 5,5% a.a., 2021 (fim): “ends 2021 at 5.50% p.a.” |
 | 239 | 6,25% a.a., basico, 2021: “6,25% a.a. neste ano” | 6,25% a.a., 2021 (fim): “ends 2021 at 6.25% p.a.” |
 
-O trecho em inglês (`excerpt_en`) está em 756 das 758 linhas. Falta nas divergências.
+O trecho em inglês (`excerpt_en`) está em 757 das 758 linhas. Falta nas divergências.
 
 ## Horizontes
 
@@ -86,11 +85,12 @@ Todos os pares de `horizon_code` e `horizon_point`. Um traço é campo vazio.
 
 ## Qualificadores
 
-| Como escrito | Linhas | Reuniões |
+Dito uma vez para uma lista de valores, o qualificador vale para todos: 78 linhas o recebem assim, sem que o trecho delas traga a palavra.
+
+| Qualificador | Linhas | Reuniões |
 |---|---|---|
-| em torno de | 82 | 44 reuniões |
+| em torno de | 162 | 44 reuniões |
 | aproximadamente | 3 | 202, 209 |
-| em torno da | 2 | 200, 201 |
 | ao redor de | 2 | 205, 206 |
 | cerca de | 1 | 230 |
 
@@ -129,7 +129,7 @@ Total: 218 números, em 82 reuniões.
 ## Casos difíceis
 
 - **Alternativa avaliada para a Selic** (reuniões 204, 256). Exemplo: “13,25%: O Copom avaliou a alternativa de reduzir a taxa básica de juros para 13,25% e sinalizar uma intensidade maior de queda para a próxima reunião.”
-- **Cenário não informado** (reuniões 245). Exemplo: “2% de variação ao ano a partir de então”
+- **Cenário dado por outra frase, como exceção** (reuniões 245). Exemplo: “2% de variação ao ano a partir de então”
 - **Dado observado** (reuniões 204). Exemplo: “6,3%: A inflação acumulada no ano passado alcançou 6,3%, bem abaixo do esperado há poucos meses e dentro do intervalo de tolerância da meta para a inflação estabelecido para 2016;”
 - **Expectativa do Focus chamada de projeção** (reuniões 210, 211, 212). Exemplo: “As projeções para 2019 e 2020 mantiveram-se em torno de 4,25% e 4,0%, respectivamente; e”
 - **Horizonte datado por outra frase** (reuniões 248). Exemplo: “horizonte de seis trimestres à frente, que suaviza o efeito ano-calendário, mas incorpora os impactos secundários das medidas tributárias que incidem entre 2022 e o primeiro trimestre de 2023, a projeção de inflação acumulada em doze meses situa-se em 3,5%”
@@ -146,7 +146,7 @@ Marcado em 24 reuniões (248, 249, 250, 251, 264, 265, 266, 267, 268, 269, 270, 
 
 | Reunião | Data | Tabela | Texto | Nota | Total | Excluídos | Divergências |
 |---|---|---|---|---|---|---|---|
-| 200 | 20/7/2016 | 0 | 2 | 0 | 2 | 2 | 1 |
+| 200 | 20/7/2016 | 0 | 2 | 0 | 2 | 2 | 0 |
 | 201 | 31/8/2016 | 0 | 4 | 0 | 4 | 4 | 0 |
 | 202 | 19/10/2016 | 0 | 6 | 0 | 6 | 6 | 0 |
 | 203 | 30/11/2016 | 0 | 6 | 0 | 6 | 5 | 0 |

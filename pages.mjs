@@ -891,7 +891,23 @@ ${qa([
       return r.map(([a, b]) => a === b ? `${a}` : b === a + 1 ? L(l, `${a} e ${b}`, `${a} and ${b}`) : L(l, `${a} a ${b}`, `${a} to ${b}`)).join(', ');
     };
     const lines = fs.existsSync(AUDIT) ? fs.readFileSync(AUDIT, 'utf8').split('\n') : [], done = ms.filter(r => r.meeting <= 283).every(r => lines.some(x => x.startsWith(`${r.meeting},conferido,`)));
-    return { table, names, runs, audit: done ? AUDIT : null };
+    // One row per scenario, all from the rows of the file: the names as written, the meetings, and what the statement assumes for it
+    // in numbers, by indicator, with the latest excerpt.
+    const scenarios = (l, root) => {
+      const M = code => names.find(s => s.codes[0] === code), label = t => `<span class="m">${t}: </span>`, pt = s => l === 'pt' ? h(s) : `<span lang="pt-BR">${h(s)}</span>`;
+      const cols = [[L(l, 'Código', 'Code'), 20], [L(l, 'Nomes no comunicado', 'Names in the statement'), 27], [L(l, 'Reuniões', 'Meetings'), 18], [L(l, 'Premissas com número', 'Assumptions with a number'), 35]];
+      const list = [...new Set(projections.map(p => p.scenario_code).filter(M))].map(code => {
+        const rows = projections.filter(p => p.scenario_code === code), on = [...new Set(rows.map(p => p.meeting))], written = [...new Set(rows.map(p => p.scenario_text))], items = written.map(x => `<li>${pt(x)}</li>`).join('');
+        const by = Map.groupBy(rows.filter(p => p.kind === 'assumption'), p => p.indicator_code), n = on.length;
+        const assumed = [...by].map(([k, ps]) => {
+          const e = ps.at(-1), hs = [...new Set(ps.map(p => p.horizon_code + (p.horizon_point ? ` (${p.horizon_point})` : '')))].sort(), t = l === 'en' && e.excerpt_en ? `“${h(e.excerpt_en)}”` : `“${pt(e.excerpt)}”`;
+          return `<p>${h(CODES.indicators.find(x => x.code === k)['description_' + l])} (<code>${k}</code>): ${hs.map(x => `<code>${x}</code>`).join(', ')}. ${L(l, 'Exemplo', 'Example')}: ${t}, <a href="${root}${PATH.meeting(l, e.meeting)}#${e.url.split('#')[1]}">${L(l, `reunião ${e.meeting}`, `meeting ${e.meeting}`)}</a>.</p>`;
+        }).join('');
+        return `<tr><th scope="row"><code>${code.replace('_', '_<wbr>')}</code></th><td class="me">${label(cols[1][0])}${written.length > 3 ? `<details><summary>${L(l, `${written.length} nomes, que mudam com os números`, `${written.length} names, which change with the numbers`)}</summary><ul>${items}</ul></details>` : written.map(pt).join('; ')}</td><td class="me">${label(cols[2][0])}${n === 1 ? on[0] : L(l, `${on[0]} a ${on.at(-1)}`, `${on[0]} to ${on.at(-1)}`)}, ${n} ${n === 1 ? L(l, 'reunião', 'meeting') : L(l, 'reuniões', 'meetings')}${n < on.at(-1) - on[0] + 1 ? ` (${runs(code, l)})` : ''}</td><td class="me">${label(cols[3][0])}${assumed || L(l, 'nenhuma', 'none')}</td></tr>`;
+      });
+      return `<table class="fields" aria-label="${L(l, 'Cenários do Copom', 'Scenarios of the Copom')}"><thead><tr>${cols.map(([t, w]) => `<th scope="col" style="width:${w}%">${t}</th>`).join('')}</tr></thead><tbody>${list.join('')}</tbody></table>`;
+    };
+    return { table, scenarios, runs, audit: done ? AUDIT : null };
   })();
   // The tools of the MCP server (worker/server.mjs), in both languages: a test (worker/tools.test.mjs) checks the names.
   const MCP_TOOLS = [
@@ -952,11 +968,12 @@ ${qa([
       `The numbers come from three places in the statement, given in <code>source</code>: the table, in every statement since meeting ${PROJ.table}, the sentences of the text and the notes.`)),
     P_(L(l, 'Três observações para ler os dados:', 'Three notes for reading the data:')),
     `<ul>${[L(l, '“Inflação”, sem complemento, recebe o código <code>ipca</code>.', '“Inflação” (inflation), with nothing added, gets the code <code>ipca</code>.'),
-      L(l, 'Os cenários mudaram de nome ao longo do tempo, de <code>mercado</code> para <code>focus</code> e de <code>basico</code> para <code>referencia</code>, e os códigos não os juntam. O mesmo nome também pode ter premissas diferentes em reuniões diferentes.',
-        'The scenarios have changed names over time, from <code>mercado</code> to <code>focus</code> and from <code>basico</code> to <code>referencia</code>, and the codes do not join them. One name can also have different assumptions at different meetings.'),
+      L(l, 'Os cenários mudaram de nome ao longo do tempo, de <code>mercado</code> para <code>trajetorias_focus</code> e de <code>basico</code> para <code>referencia</code>, e os códigos não os juntam.',
+        'The scenarios have changed names over time, from <code>mercado</code> to <code>trajetorias_focus</code> and from <code>basico</code> to <code>referencia</code>, and the codes do not join them.'),
       L(l, '<code>relevant_horizon</code> só é marcado quando o comunicado diz qual é o horizonte relevante.', '<code>relevant_horizon</code> is marked only when the statement says which one the relevant horizon is.')].map(x => `<li>${x}</li>`).join('')}</ul>`,
-    P_(L(l, 'Reuniões em que cada nome de cenário aparece com números:', 'Meetings in which each scenario name appears with numbers:')),
-    `<ul>${PROJ.names.map(s => `<li><code>${s.codes[0]}</code>, ${h(s['description_' + l])}: ${PROJ.runs(s.codes[0], l)}</li>`).join('')}</ul>`,
+    P_(L(l, `Todos são cenários do Copom. <code>mercado</code> e <code>trajetorias_focus</code> usam trajetórias de juros e de câmbio esperadas pelo mercado, mas as projeções são do Copom. As expectativas do Focus citadas nos comunicados não fazem parte deste conjunto. O mesmo nome pode ter premissas diferentes em épocas diferentes, como <code>referencia</code>, em 2016 e desde 2022, e <code>alternativo</code>, na 245 e nas ${PROJ.runs('alternativo', l).replace(/^245, /, '')}. A tabela mostra só as premissas ditas com número.`,
+      `All of them are scenarios of the Copom. <code>mercado</code> and <code>trajetorias_focus</code> use the interest rate and exchange rate paths expected by the market, but the projections are the Copom’s. The Focus expectations quoted in the statements are not part of this set. The same name can have different assumptions at different times, such as <code>referencia</code>, in 2016 and since 2022, and <code>alternativo</code>, at meetings ${PROJ.runs('alternativo', l)}. The table shows only the assumptions stated with a number.`)),
+    PROJ.scenarios(l, root),
     P_(L(l, 'Os campos terminados em <code>_text</code>, <code>qualifier</code> e <code>excerpt</code> trazem as palavras do comunicado em português. O trecho da tradução oficial está em <code>excerpt_en</code>.', 'The fields ending in <code>_text</code>, <code>qualifier</code> and <code>excerpt</code> have the words of the Portuguese statement. The excerpt of the official translation is in <code>excerpt_en</code>.')
       + (PROJ.audit ? ' ' + L(l, `Cada reunião foi conferida por uma pessoa: <a href="${REPO}/blob/main/${PROJ.audit}">auditoria das projeções</a>.`, `Each meeting was checked by a person: <a href="${REPO}/blob/main/${PROJ.audit}" hreflang="pt-BR">audit of the projections</a>, in Portuguese.`) : ''))],
   [L(l, 'Versões', 'Versions'),

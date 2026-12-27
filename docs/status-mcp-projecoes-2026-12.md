@@ -98,14 +98,14 @@ O início do Worker caiu de uns 56 para 53 ms, e a primeira busca ficou uns 2 ms
 
 **Projeções**
 
-- O código do cenário repete o nome usado pelo Copom e não junta nomes: `mercado` (200 a 205) e `focus` (206 a 227) são separados, assim como `referencia` e `basico`.
+- O código do cenário repete o nome usado pelo Copom e não junta nomes: `mercado` (200 a 205) e `focus` (206 a 227, hoje `trajetorias_focus`) são separados, assim como `referencia` e `basico`.
 - "Inflação" ou "projeções", sem complemento, recebe o código `ipca`.
 - "Em torno da meta de 4,5%" (200 e 201) entra como projeção de 4,5.
 - "Nesse patamar até o fim de 2020" entra com o valor dito antes. São 10 casos.
 - Um número dito para dois cenários gera uma linha para cada um.
 - "Em torno de" fica só no trecho, e o valor numérico perde o zero final (4,0 vira 4).
 - `relevant_horizon` é `true` em 24 reuniões (248 a 251 e 264 a 283). Quando o comunicado só diz que ele "inclui" um ano, o campo fica vazio.
-- A segunda nota da 245, sobre o petróleo, não diz o cenário, e o campo ficou vazio.
+- A segunda nota da 245, sobre o petróleo, não diz o cenário, e o campo ficou vazio. Depois da auditoria, recebeu `referencia`, como exceção.
 - A bandeira tarifária ficou de fora, porque não é um número.
 - **Número novo sem regra não para o build.** Ele avisa com `CHECK PROJECTION`, para não travar a noite de 27/01. A ferramenta de auditoria para.
 
@@ -124,11 +124,11 @@ O início do Worker caiu de uns 56 para 53 ms, e a primeira busca ficou uns 2 ms
 - **MCP:** o Inspector chamou quatro operações contra o `wrangler dev`, inclusive `get_projections`.
 - **Telas:** a documentação e a página de dados não passam da borda a 390 e 1100 px. Vi as seções novas, não as outras páginas, cujo conteúdo não mudou.
 - **Não testei:** a CPU no Cloudflare, o deploy e assistentes como o Claude ou o ChatGPT.
-- **A leitura das projeções por uma pessoa** ainda não foi feita. Eu li as 611 linhas de texto e nota contra as frases, mas isso não substitui a sua.
+- **A leitura das projeções por uma pessoa** ainda não tinha sido feita quando este relatório saiu; foi concluída em 26/12/2026 (`docs/auditorias/projecoes-2026-12.csv`). Eu li as 611 linhas de texto e nota contra as frases, mas isso não substitui a sua.
 
 ## O que falta para o merge
 
-1. Fazer a auditoria e salvar o CSV. Se achar erro, me diga a reunião, e eu corrijo a regra.
+1. ~~Fazer a auditoria e salvar o CSV.~~ Feito, com os ajustes de forma aplicados.
 2. Rodar `node build.mjs`, que põe o link da auditoria na documentação, e `npm test`.
 3. Para lançar a 1.1.0: mudar a versão e a data no `CITATION.cff` e o título "Não lançado" no `CHANGELOG.md`.
 4. Fazer o merge longe de 27/01/2027. O push na `main` publica, e o deploy passa a instalar pacotes.

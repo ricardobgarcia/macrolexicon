@@ -6,4 +6,6 @@ Auditoria feita em 24 de dezembro de 2026 sobre a versão 1.0.0 dos dados (reuni
 
 ## Projeções do Copom, dezembro de 2026
 
-As regras da extração estão em [`projecoes-regras.md`](projecoes-regras.md), e os números, em [`projecoes-extracao-2026-12.md`](projecoes-extracao-2026-12.md). A leitura humana, reunião a reunião, é feita na página local `tools/audit/projections.html`, e o resultado vai para `projecoes-2026-12.csv` (reuniao, status, observacao, data). **Ainda não foi feita.**
+As regras da extração estão em [`projecoes-regras.md`](projecoes-regras.md), e os números, em [`projecoes-extracao-2026-12.md`](projecoes-extracao-2026-12.md). A leitura humana, reunião a reunião, é feita na página local `tools/audit/projections.html`, e o resultado está em [`projecoes-2026-12.csv`](projecoes-2026-12.csv) (reuniao, status, observacao, data).
+
+**Feita em 26 de dezembro de 2026, nas 84 reuniões. Nenhum valor estava errado.** Dela saíram estes ajustes de forma, que não mudam valor, reunião nem trecho: o qualificador vale para todos os valores de uma lista e fica na forma de base; o cenário do inglês segue o do português; a segunda nota da 245 recebe o cenário de referência, como exceção; e o código `focus` passou a `trajetorias_focus`. As observações do CSV se referem aos dados de antes desses ajustes.
