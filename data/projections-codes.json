@@ -1,0 +1,52 @@
+{
+ "about": "Codes of /v1/projections, read by projections.mjs (Portuguese) and projections-en.mjs (English). Each list maps the words of the statement to a code; pt and en are regular expressions, case-insensitive. scenarios: also gives the extent of the name copied to `scenario_text`; codes has more than one when the statement names several scenarios at once. A code says what the statement calls the scenario, not what it assumes: the same name had different assumptions over the years. horizons: `code` is only the period ($1 is the year) or a fixed code for a horizon with no date; `point` is which moment of it, when the words say so. points: what each moment means; a year also gets `end` when a verb of the list governs it (\"encerra 2018 em 6,25% e 2019 em 8,0%\"). qualifiers: the words that come with a value, published with the contraction undone (\"em torno da meta\" gives \"em torno de\") and carried to the values that follow only after the words of `between` and a horizon; `plain` has the words that may come before a value and qualify nothing. Anything else before a value makes the build warn. exceptions: a horizon written without a date, with the sentence that dates it (`source`), or a note that does not name its scenario, with the sentence that does and the reason.",
+ "scenarios": [
+  { "codes": ["referencia", "mercado"], "pt": ["cenários de referência e (?:de )?mercado"], "en": ["reference and market scenarios"] },
+  { "codes": ["referencia"], "pt": ["cenário de referência"], "en": ["reference scenario"], "description_pt": "cenário de referência", "description_en": "reference scenario" },
+  { "codes": ["mercado"], "pt": ["cenário de mercado"], "en": ["market scenario"], "description_pt": "cenário de mercado", "description_en": "market scenario" },
+  { "codes": ["trajetorias_focus"], "pt": ["cenário com trajetórias para as taxas de juros e câmbio extraídas da pesquisa Focus"], "en": ["scenario with interest rate and exchange rate paths extracted from the Focus survey"], "description_pt": "cenário com as trajetórias de juros e de câmbio da pesquisa Focus", "description_en": "scenario with the interest rate and exchange rate paths of the Focus survey" },
+  { "codes": ["juros_constantes"], "pt": ["cenário com (?:taxa de )?juros constantes? a [\\d,]+% a\\.a\\.(?:,| e) taxa de câmbio (?:constante a|partindo de) (?:R\\$/US\\$ ?[\\d,]+\\d|R\\$ ?[\\d,]+/US\\$)"], "en": ["scenario with (?:a )?constant interest rate"], "description_pt": "cenário com juros constantes", "description_en": "scenario with a constant interest rate" },
+  { "codes": ["hibrido"], "pt": ["cenário híbrido"], "en": ["hybrid scenario"], "description_pt": "cenário híbrido: juros da pesquisa Focus e câmbio constante", "description_en": "hybrid scenario: interest rate from the Focus survey and constant exchange rate" },
+  { "codes": ["basico"], "pt": ["cenário básico"], "en": ["baseline scenario"], "description_pt": "cenário básico", "description_en": "baseline scenario" },
+  { "codes": ["alternativo"], "pt": ["cenário alternativo"], "en": ["alternative scenario"], "description_pt": "cenário alternativo", "description_en": "alternative scenario" }
+ ],
+ "indicators": [
+  { "code": "administrados", "pt": ["^IPCA administrados$", "^inflação de preços administrados$"], "en": ["^IPCA administered prices$", "^administered prices$"], "description_pt": "inflação de preços administrados", "description_en": "administered price inflation" },
+  { "code": "livres", "pt": ["^IPCA livres$"], "en": ["^IPCA market prices$"], "description_pt": "inflação de preços livres", "description_en": "market price inflation" },
+  { "code": "ipca", "pt": ["^IPCA$", "^inflação(?: acumulada em doze meses)?$", "^projeç(?:ão|ões)(?: do Copom)?$"], "en": ["^IPCA$", "^inflation$"], "description_pt": "inflação (IPCA)", "description_en": "inflation (IPCA)" },
+  { "code": "selic", "pt": ["^(?:trajetória de |taxa de )?juros$"], "en": ["^interest rate$"], "description_pt": "taxa Selic", "description_en": "Selic rate" },
+  { "code": "cambio", "pt": ["^taxa de câmbio$"], "en": ["^exchange rate$"], "description_pt": "taxa de câmbio", "description_en": "exchange rate" },
+  { "code": "petroleo", "pt": ["^preços? do petróleo(?: \\(Brent\\))?$"], "en": ["^oil price$"], "description_pt": "preço do petróleo", "description_en": "oil price" }
+ ],
+ "horizons": [
+  { "code": "$1", "pt": ["^(?:ano de )?(20\\d\\d)$"], "en": ["^(20\\d\\d)$"] },
+  { "code": "$1Q1", "pt": ["^(?:primeiro trimestre de|1º tri) (20\\d\\d)$"], "en": ["^(?:first quarter of|1st quarter) (20\\d\\d)$", "^(20\\d\\d)Q1$"] },
+  { "code": "$1Q2", "pt": ["^(?:segundo trimestre de|2º tri) (20\\d\\d)$"], "en": ["^(?:second quarter of|2nd quarter) (20\\d\\d)$", "^(20\\d\\d)Q2$"] },
+  { "code": "$1Q3", "pt": ["^(?:terceiro trimestre de|3º tri) (20\\d\\d)$"], "en": ["^(?:third quarter of|3rd quarter) (20\\d\\d)$", "^(20\\d\\d)Q3$"] },
+  { "code": "$1Q4", "pt": ["^(?:quarto trimestre de|4º tri) (20\\d\\d)$"], "en": ["^(?:fourth quarter of|4th quarter) (20\\d\\d)$", "^(20\\d\\d)Q4$"] },
+  { "code": "$1H1", "pt": ["^primeiro semestre de (20\\d\\d)$"], "en": ["^first half of (20\\d\\d)$"] },
+  { "code": "$1", "point": "start", "pt": ["^início de (20\\d\\d)$"], "en": ["^(?:early|beginning of) (20\\d\\d)$"] },
+  { "code": "$1", "point": "end", "pt": ["^(?:final|fim) de (20\\d\\d)$"], "en": ["^end of (20\\d\\d)$"] },
+  { "code": "$1-01", "point": "from", "pt": ["^a partir de janeiro de (20\\d\\d)$"], "en": ["^January (20\\d\\d)$"] },
+  { "code": "later", "pt": ["^posteriormente$"], "en": ["^onwards$", "^then$"] },
+  { "code": "later", "point": "from", "pt": ["^a partir de então$"], "en": ["^after that$"] },
+  { "code": "undated", "point": "start", "pt": ["^part(?:e|indo) de$"], "en": ["^start(?:s|ing) at$"] },
+  { "code": "constant", "pt": ["^constantes?$"], "en": ["^constant$"] }
+ ],
+ "relative_year": { "pt": ["^(?:neste|o|final do) ano$"], "en": ["^(?:that|the|end of the) year$"] },
+ "points": {
+  "start": { "description_pt": "o valor no começo: “partindo de” ou “início de”", "description_en": "the value at the start: “partindo de” or “início de”" },
+  "from": { "description_pt": "o valor a partir dali: “a partir de”", "description_en": "the value from then on: “a partir de”" },
+  "end": { "description_pt": "o valor no fim: “encerra”, “termina” ou “final de”", "description_en": "the value at the end: “encerra”, “termina” or “final de”", "verbs_pt": ["encerra", "termina"], "verbs_en": ["ends", "ending"] }
+ },
+ "qualifiers": {
+  "pt": ["em torno d(?:e|[ao]s?)", "ao redor d(?:e|[ao]s?)", "aproximadamente", "cerca de"],
+  "between": [",", "e", "de", "para", "em", "o"],
+  "plain": ["em", "para", "e", "alcança", "atinge", "aumentar", "(?:são|parte|partindo|e) de", "(?:constantes?|eleva|20\\d\\d) a", "eleva até", "20\\d\\d,"],
+  "after": ["ou (?:mais|menos|um pouco)", "aproximadamente", "no (?:máximo|mínimo)"]
+ },
+ "exceptions": [
+  { "meeting": 248, "horizon": "horizonte de seis trimestres à frente", "horizon_en": "six-quarter-ahead horizon", "code": "2024Q1", "source": "st248-p10-s02" },
+  { "meeting": 245, "note": "an245-note-2", "scenario_text": "hipótese usual", "scenario_code": "referencia", "source": "st245-p09-s01", "reason": "A marca ** da nota está em \"sua hipótese usual para o preço do petróleo\", e o texto adota \"também\" um cenário alternativo em contraste com ela. A hipótese usual é, portanto, a do cenário de referência." }
+ ]
+}

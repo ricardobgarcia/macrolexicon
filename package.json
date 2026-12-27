@@ -1,0 +1,18 @@
+{
+  "name": "macrolexicon",
+  "private": true,
+  "description": "Dependencies of the Worker (worker/). The generators (build.mjs, pages.mjs, api.mjs, mcp.mjs) use only Node.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test worker/*.test.mjs",
+    "dev": "wrangler dev"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "wrangler": "4.177.0"
+  }
+}

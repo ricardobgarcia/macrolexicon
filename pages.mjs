@@ -2,6 +2,7 @@
 // Layout, colors and wording follow design/DESIGN.md. Every number, list and quote comes from the data passed in;
 // our own text only counts (how many, which, since when) and never interprets a change.
 import fs from 'node:fs';
+import { CODES } from './projections.mjs';
 const { diffWords, norm, units, plain } = globalThis.Timeline, Timeline = globalThis.Timeline;
 
 export const ORIGIN = 'https://macrolexicon.org';
@@ -33,7 +34,7 @@ export const PATH = {
   rss: l => L(l, 'rss/', 'en/rss/')
 };
 // Anchor of a glossary term on the glossary page: its Portuguese name, without accents.
-const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
+export const glossId = g => 'g-' + norm(g.term_pt).replace(/\s+/g, '-');
 // Header menu, in this order on every page (DESIGN.md).
 const MENU = [['meetings', 'Reuniões', 'Meetings'], ['glossary', 'Glossário', 'Glossary'], ['how', 'Como ler', 'How to read'], ['data', 'Dados e API', 'Data and API'], ['about', 'Sobre', 'About']];
 const SUBTITLE = { pt: 'A linguagem da política monetária, frase por frase', en: 'The language of Brazil’s monetary policy, sentence by sentence' };
@@ -60,6 +61,11 @@ const fullDate = (d, l) => L(l, `${+d.slice(8)} de ${month(d, l)} de ${ym(d)[0]}
 const shortDate = (d, l) => L(l, `${+d.slice(8)} ${MONTHS.pt.short[ym(d)[1]]} ${ym(d)[0]}`, `${MONTHS.en.short[ym(d)[1]]} ${+d.slice(8)}, ${ym(d)[0]}`);
 const num = (v, c, l) => L(l, v.toFixed(c).replace('.', ','), v.toFixed(c));
 const pct = (v, l) => num(v, 2, l) + '%';
+const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) > 1 ? 'percentage points' : 'percentage point')}`;
+// What a group of votes proposed: "Manter", "Reduzir 0,25 ponto". Also used by the MCP server (mcp.mjs).
+export const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
+// Said next to the IBGE indicators, on the page of a meeting and by the MCP server.
+export const INDICATORS_NOTE = { pt: 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', en: 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.' };
 // Nouns that follow a count. In "k de n frases" / "k of n sentences" the noun agrees with n; the verb, in the caller, with k.
 const sentenceWord = (n, l) => L(l, n === 1 ? 'frase' : 'frases', n === 1 ? 'sentence' : 'sentences');
 const kOfN = (k, n, l) => L(l, `${k} de ${n} ${sentenceWord(n, l)}`, `${k} of ${n} ${sentenceWord(n, l)}`);
@@ -82,7 +88,7 @@ function period(a, b, n, l) {
 // The English wordings still come from timeline_en. Where the Portuguese has the term and the aligned English sentences
 // do not (the official translation uses other words), the point keeps those sentence ids in `other`. Pages only:
 // timeline_en in the API does not change.
-function followPt(pt, en, sent) {
+export function followPt(pt, en, sent) {
   const points = []; let last = null, seen = false;
   pt.points.forEach((p, i) => {
     const e = en.points[i];
@@ -104,7 +110,7 @@ function followPt(pt, en, sent) {
 
 // ---- A term's timeline in one language, as the pages need it.
 // Statements awaiting the official English translation are skipped: they neither break nor extend a run.
-function info(tl) {
+export function info(tl) {
   const P = tl.points, N = P.length, has = i => P[i].occurrences.length > 0 || P[i].other?.length > 0;
   const idx = P.map((_, i) => i).filter(i => P[i].state !== 'pending_translation'), last = idx.at(-1);
   const segs = [];
@@ -285,7 +291,7 @@ ${scripts.map(s => `<script src="${root + s}"></script>`).join('\n')}
 }
 
 // ---- Pages.
-export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api }) {
+export function buildPages({ meetings, sentences, context, terms, changes, generated, release, annexes, notes, votes, glossary, api, projections }) {
   const ms = meetings, N = ms.length, last = N - 1;
   const byMeeting = new Map(ms.map(r => [r.meeting, []]));
   for (const s of sentences) byMeeting.get(s.meeting).push(s);
@@ -308,9 +314,6 @@ export function buildPages({ meetings, sentences, context, terms, changes, gener
   // ---- Votes (votes.csv). The score counts first those who voted with the decision, then the others. Nothing here
   // says why a member voted otherwise.
   const score = (r, l) => r.votes_for == null ? null : `${r.votes_for} ${L(l, 'a', 'to')} ${r.votes_against}`;
-  const pp = (x, l) => `${num(Math.abs(x), 2, l)} ${L(l, Math.abs(x) >= 2 ? 'pontos' : 'ponto', Math.abs(x) > 1 ? 'percentage points' : 'percentage point')}`;
-  // What a group of votes proposed: "Manter", "Reduzir 0,25 ponto".
-  const proposal = (x, l) => x === 0 ? L(l, 'Manter', 'Hold') : x < 0 ? L(l, `Reduzir ${pp(x, l)}`, `Cut by ${pp(x, l)}`) : L(l, `Elevar ${pp(x, l)}`, `Raise by ${pp(x, l)}`);
   function votesBlock(r, l) {
     const vs = votes.filter(v => v.meeting === r.meeting);
     if (!vs.length) return `<h2 id="votos">${L(l, 'Votos', 'Votes')}</h2><p class="note">${L(l, 'sem dado', 'no data')}</p>`;
@@ -611,7 +614,7 @@ ${related.length ? `<h3>${L(l, 'Verbetes relacionados', 'Related entries')}</h3>
       desc: `${head}${c ? ' ' + mapH + '.' : ''}`,
       body: root => `<div class="head wrap col"><h1>${cap(fullDate(r.date, l))}</h1><p class="meta">${head}</p>
 <dl class="ind">${ind('ipca_12m', L(l, 'IPCA em 12 meses', '12-month IPCA inflation'), x => `${pct(x.value, l)} ${L(l, 'até', 'to')} ${shortMY(x.reference_period, l)}`)}${ind('unemployment_3m', L(l, 'Desemprego', 'Unemployment'), x => `${num(x.value, 1, l)}% ${L(l, 'no trimestre até', 'in the 3 months to')} ${shortMY(x.reference_period, l)}`)}</dl>
-<p class="note">${L(l, 'Indicadores já publicados no dia da reunião. Estar lado a lado não significa que um causou o outro.', 'Indicators already published on the day of the meeting. Appearing side by side does not mean one caused the other.')}</p>
+<p class="note">${INDICATORS_NOTE[l]}</p>
 <nav class="pager" aria-label="${L(l, 'Outras reuniões', 'Other meetings')}">${prev ? `<a href="${root + PATH.meeting(l, prev.meeting)}" rel="prev">← ${shortMY(prev.date, l)}</a>` : '<span></span>'}<a href="#comunicado">${L(l, 'Comunicado completo', 'Full statement')}</a>${next ? `<a href="${root + PATH.meeting(l, next.meeting)}" rel="next">${shortMY(next.date, l)} →</a>` : '<span></span>'}</nav>
 ${!own ? `<p class="tag">Awaiting the official English translation</p><p class="meta">The Banco Central publishes the English version after the Portuguese one. This page will show it when it is out. <a href="${root + PATH.meeting('pt', r.meeting)}" hreflang="pt-BR">Portuguese page</a>.</p>` : `<h2>${mapH}</h2>${c ? `<p class="note">${L(l, 'Cada bloco é uma frase. Os preenchidos mudaram.', 'Each block is a sentence. Filled ones changed.')}</p>` : ''}
 <div class="pmap">${uparas.map(ss => { const k = ss.filter(u => flag.get(u.key)?.changed).length; return `<div class="prow"><span class="quote">${label(ss)}</span><span class="blocks" aria-hidden="true">${ss.map(u => `<span${flag.get(u.key)?.changed ? ' class="on"' : ''}></span>`).join('')}</span><span class="st">${!c ? `${ss.length} ${sentenceWord(ss.length, l)}` : k ? `${L(l, `${k} de ${ss.length}`, `${k} of ${ss.length}`)}<span class="sr"> ${sentenceWord(ss.length, l)} ${L(l, k === 1 ? 'mudou' : 'mudaram', 'changed')}</span>` : L(l, 'sem mudança', 'no change')}</span></div>`; }).join('')}</div>`}</div>
@@ -878,6 +881,44 @@ ${qa([
   const REPO = 'https://github.com/ricardobgarcia/macrolexicon';
   const TYPE = { pt: { string: ['texto', 'textos'], integer: ['inteiro', 'inteiros'], number: ['número', 'números'], boolean: ['booleano', 'booleanos'], object: ['objeto', 'objetos'], array: ['lista', 'listas'] },
     en: { string: ['string', 'strings'], integer: ['integer', 'integers'], number: ['number', 'numbers'], boolean: ['boolean', 'booleans'], object: ['object', 'objects'], array: ['list', 'lists'] } };
+  // Projections: from which meeting there is a table, in which meetings each scenario name is, and the reading by a person,
+  // linked only when every meeting is marked as checked (tools/projections-audit.mjs).
+  const PROJ = (() => {
+    const table = projections.find(p => p.source === 'table')?.meeting, names = CODES.scenarios.filter(s => s.codes.length === 1), AUDIT = 'docs/auditorias/projecoes-2026-12.csv';
+    const runs = (code, l) => {
+      const on = [...new Set(projections.filter(p => p.scenario_code === code).map(p => p.meeting))], r = [];
+      for (const n of on) { const x = r.at(-1); if (x?.[1] === n - 1) x[1] = n; else r.push([n, n]); }
+      return r.map(([a, b]) => a === b ? `${a}` : b === a + 1 ? L(l, `${a} e ${b}`, `${a} and ${b}`) : L(l, `${a} a ${b}`, `${a} to ${b}`)).join(', ');
+    };
+    const lines = fs.existsSync(AUDIT) ? fs.readFileSync(AUDIT, 'utf8').split('\n') : [], done = ms.filter(r => r.meeting <= 283).every(r => lines.some(x => x.startsWith(`${r.meeting},conferido,`)));
+    // One row per scenario, all from the rows of the file: the names as written, the meetings, and what the statement assumes for it
+    // in numbers, by indicator, with the latest excerpt.
+    const scenarios = (l, root) => {
+      const M = code => names.find(s => s.codes[0] === code), label = t => `<span class="m">${t}: </span>`, pt = s => l === 'pt' ? h(s) : `<span lang="pt-BR">${h(s)}</span>`;
+      const cols = [[L(l, 'Código', 'Code'), 20], [L(l, 'Nomes no comunicado', 'Names in the statement'), 27], [L(l, 'Reuniões', 'Meetings'), 18], [L(l, 'Premissas com número', 'Assumptions with a number'), 35]];
+      const list = [...new Set(projections.map(p => p.scenario_code).filter(M))].map(code => {
+        const rows = projections.filter(p => p.scenario_code === code), on = [...new Set(rows.map(p => p.meeting))], written = [...new Set(rows.map(p => p.scenario_text))], items = written.map(x => `<li>${pt(x)}</li>`).join('');
+        const by = Map.groupBy(rows.filter(p => p.kind === 'assumption'), p => p.indicator_code), n = on.length;
+        const assumed = [...by].map(([k, ps]) => {
+          const e = ps.at(-1), hs = [...new Set(ps.map(p => p.horizon_code + (p.horizon_point ? ` (${p.horizon_point})` : '')))].sort(), t = l === 'en' && e.excerpt_en ? `“${h(e.excerpt_en)}”` : `“${pt(e.excerpt)}”`;
+          return `<p>${h(CODES.indicators.find(x => x.code === k)['description_' + l])} (<code>${k}</code>): ${hs.map(x => `<code>${x}</code>`).join(', ')}. ${L(l, 'Exemplo', 'Example')}: ${t}, <a href="${root}${PATH.meeting(l, e.meeting)}#${e.url.split('#')[1]}">${L(l, `reunião ${e.meeting}`, `meeting ${e.meeting}`)}</a>.</p>`;
+        }).join('');
+        return `<tr><th scope="row"><code>${code.replace('_', '_<wbr>')}</code></th><td class="me">${label(cols[1][0])}${written.length > 3 ? `<details><summary>${L(l, `${written.length} nomes, que mudam com os números`, `${written.length} names, which change with the numbers`)}</summary><ul>${items}</ul></details>` : written.map(pt).join('; ')}</td><td class="me">${label(cols[2][0])}${n === 1 ? on[0] : L(l, `${on[0]} a ${on.at(-1)}`, `${on[0]} to ${on.at(-1)}`)}, ${n} ${n === 1 ? L(l, 'reunião', 'meeting') : L(l, 'reuniões', 'meetings')}${n < on.at(-1) - on[0] + 1 ? ` (${runs(code, l)})` : ''}</td><td class="me">${label(cols[3][0])}${assumed || L(l, 'nenhuma', 'none')}</td></tr>`;
+      });
+      return `<table class="fields" aria-label="${L(l, 'Cenários do Copom', 'Scenarios of the Copom')}"><thead><tr>${cols.map(([t, w]) => `<th scope="col" style="width:${w}%">${t}</th>`).join('')}</tr></thead><tbody>${list.join('')}</tbody></table>`;
+    };
+    return { table, scenarios, runs, audit: done ? AUDIT : null };
+  })();
+  // The tools of the MCP server (worker/server.mjs), in both languages: a test (worker/tools.test.mjs) checks the names.
+  const MCP_TOOLS = [
+    ['list_meetings', 'as reuniões, com data, decisão, Selic, placar, quantas frases mudaram desde a anterior, IPCA e desemprego.', 'the meetings, with date, decision, Selic rate, vote count, how many sentences changed since the previous one, inflation and unemployment.'],
+    ['get_meeting', 'o comunicado de uma reunião, frase a frase, com os identificadores, as expressões que entraram, voltaram ou saíram, o voto de cada membro, IPCA e desemprego, as projeções do Copom e a ligação para o original. Parâmetro: <code>number</code>.', 'the statement of one meeting, sentence by sentence, with the identifiers, the expressions that entered, returned or were dropped, each member’s vote, inflation and unemployment, the Copom’s projections and the link to the original. Parameter: <code>number</code>.'],
+    ['search', 'a busca do site: em quais comunicados a expressão exata está, a primeira e a última vez, e trechos, 20 por página. Parâmetros: <code>query</code> e, se quiser, <code>from</code> e <code>to</code> (números de reunião) e <code>page</code>.', 'the search of the site: which statements have the exact expression, the first and the last time, and excerpts, 20 per page. Parameters: <code>query</code> and, optionally, <code>from</code> and <code>to</code> (meeting numbers) and <code>page</code>.'],
+    ['list_terms', 'os verbetes, com o número de comunicados e a situação hoje.', 'the entries, with the number of statements and where each stands today.'],
+    ['get_term', 'a linha do tempo de um verbete: em quais reuniões aparece e com que formulação. Parâmetro: <code>slug</code>.', 'the timeline of one entry: in which meetings it appears and with what wording. Parameter: <code>slug</code>.'],
+    ['get_glossary', 'o glossário, com as definições e as fontes.', 'the glossary, with the definitions and their sources.'],
+    ['get_projections', 'as projeções do Copom e as premissas dos cenários, como publicadas. Parâmetros, todos opcionais: <code>indicator_code</code>, <code>scenario_code</code>, <code>horizon_code</code>, <code>horizon_point</code>, <code>from</code>, <code>to</code> e <code>page</code>.', 'the Copom’s projections and the assumptions of its scenarios, as published. Parameters, all optional: <code>indicator_code</code>, <code>scenario_code</code>, <code>horizon_code</code>, <code>horizon_point</code>, <code>from</code>, <code>to</code> and <code>page</code>.']
+  ];
   function docsPage(l) {
     const path = PATH.docs(l), M = api.example, id = n => norm(n).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const kind = (n, many = 0) => { const t = [...n.types].filter(x => x !== 'null'), k = t.includes('number') ? 'number' : t[0]; return TYPE[l][k][many] + (k === 'array' && n.items.types.size ? L(l, ' de ', ' of ') + kind(n.items, 1) : ''); };
@@ -920,6 +961,21 @@ ${qa([
       `When the two languages divide a paragraph into different numbers of sentences, it is kept whole in a single entry, with a single identifier (<code>unit</code> is <code>paragraph</code>). In <code>changes</code>, the sentences of that paragraph are counted separately, in the field <code>part</code>. With a suffix, <code>${inWhole.id}/1</code> is the first sentence of paragraph <code>${inWhole.id}</code>. This short form appears in the <a href="${REPO}/tree/main/docs/auditorias">audits in the repository</a>; in the API files, the identifier has no suffix.`)),
     P_(L(l, 'Um identificador publicado não muda. A exceção é a reunião que ainda espera a tradução oficial: até ela sair, os identificadores dessa reunião são provisórios, porque o inglês pode mudar a divisão das frases. Depois, ficam fixos.',
       'A published identifier does not change. The exception is a meeting still awaiting its official translation: until it is out, the identifiers of that meeting are provisional, because the English may change how sentences are divided. After that, they are fixed.'))],
+  [L(l, 'Projeções do Copom', 'Copom projections'),
+    P_(L(l, 'O arquivo <code>projections</code> traz as projeções de inflação do próprio Copom e os números em que cada cenário se baseia, as premissas: Selic, câmbio e petróleo. Cada linha é um valor, como foi publicado, com o trecho original. Nada é calculado. As expectativas de inflação da pesquisa Focus ficam de fora, porque são do mercado, não do Copom.',
+      'The file <code>projections</code> has the Copom’s own inflation projections and the numbers each scenario is based on, its assumptions: the Selic rate, the exchange rate and the oil price. Each row is one value, as published, with the original excerpt. Nothing is calculated. Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.')),
+    P_(L(l, `Os números vêm de três lugares do comunicado, indicados em <code>source</code>: a tabela, presente em todos os comunicados desde a reunião ${PROJ.table}, as frases do texto e as notas.`,
+      `The numbers come from three places in the statement, given in <code>source</code>: the table, in every statement since meeting ${PROJ.table}, the sentences of the text and the notes.`)),
+    P_(L(l, 'Três observações para ler os dados:', 'Three notes for reading the data:')),
+    `<ul>${[L(l, '“Inflação”, sem complemento, recebe o código <code>ipca</code>.', '“Inflação” (inflation), with nothing added, gets the code <code>ipca</code>.'),
+      L(l, 'Os cenários mudaram de nome ao longo do tempo, de <code>mercado</code> para <code>trajetorias_focus</code> e de <code>basico</code> para <code>referencia</code>, e os códigos não os juntam.',
+        'The scenarios have changed names over time, from <code>mercado</code> to <code>trajetorias_focus</code> and from <code>basico</code> to <code>referencia</code>, and the codes do not join them.'),
+      L(l, '<code>relevant_horizon</code> só é marcado quando o comunicado diz qual é o horizonte relevante.', '<code>relevant_horizon</code> is marked only when the statement says which one the relevant horizon is.')].map(x => `<li>${x}</li>`).join('')}</ul>`,
+    P_(L(l, `Todos são cenários do Copom. <code>mercado</code> e <code>trajetorias_focus</code> usam trajetórias de juros e de câmbio esperadas pelo mercado, mas as projeções são do Copom. As expectativas do Focus citadas nos comunicados não fazem parte deste conjunto. O mesmo nome pode ter premissas diferentes em épocas diferentes, como <code>referencia</code>, em 2016 e desde 2022, e <code>alternativo</code>, na 245 e nas ${PROJ.runs('alternativo', l).replace(/^245, /, '')}. A tabela mostra só as premissas ditas com número.`,
+      `All of them are scenarios of the Copom. <code>mercado</code> and <code>trajetorias_focus</code> use the interest rate and exchange rate paths expected by the market, but the projections are the Copom’s. The Focus expectations quoted in the statements are not part of this set. The same name can have different assumptions at different times, such as <code>referencia</code>, in 2016 and since 2022, and <code>alternativo</code>, at meetings ${PROJ.runs('alternativo', l)}. The table shows only the assumptions stated with a number.`)),
+    PROJ.scenarios(l, root),
+    P_(L(l, 'Os campos terminados em <code>_text</code>, <code>qualifier</code> e <code>excerpt</code> trazem as palavras do comunicado em português. O trecho da tradução oficial está em <code>excerpt_en</code>.', 'The fields ending in <code>_text</code>, <code>qualifier</code> and <code>excerpt</code> have the words of the Portuguese statement. The excerpt of the official translation is in <code>excerpt_en</code>.')
+      + (PROJ.audit ? ' ' + L(l, `Cada reunião foi conferida por uma pessoa: <a href="${REPO}/blob/main/${PROJ.audit}">auditoria das projeções</a>.`, `Each meeting was checked by a person: <a href="${REPO}/blob/main/${PROJ.audit}" hreflang="pt-BR">audit of the projections</a>, in Portuguese.`) : ''))],
   [L(l, 'Versões', 'Versions'),
     P_(L(l, `A versão dos dados está em <code>version</code>, no <code>meta.json</code>. A atual é a ${release.version}. O último número (<i lang="en">patch</i>) sobe a cada reunião, com dados novos e correções. O do meio (<i lang="en">minor</i>) sobe quando há funcionalidades novas.`,
       `The version of the data is in <code>version</code>, in <code>meta.json</code>. The current one is ${release.version}. The last number (patch) goes up at each meeting, with new data and corrections. The middle one (minor) goes up when there are new features.`)),
@@ -932,6 +988,17 @@ ${qa([
       'In <code>meta.json</code>, <code>awaiting_translation</code> lists the meetings awaiting the translation, and <code>generated_on</code> gives the date the files were generated.'))],
   [L(l, 'Acesso', 'Access'), P_(ACCESS[l]),
     P_(L(l, 'Não há limite de uso declarado.', 'There is no stated usage limit.'))],
+  [L(l, 'Servidor MCP', 'MCP server'),
+    P_(L(l, `Assistentes de IA que aceitam o MCP (<i lang="en">Model Context Protocol</i>) podem consultar o Macrolexicon. O acesso é só de leitura, sem cadastro nem chave. Endereço: <code>${ORIGIN}/mcp</code>`,
+      `AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key. Address: <code>${ORIGIN}/mcp</code>`)),
+    P_(L(l, 'No seu assistente, adicione um conector remoto com esta URL. O nome da opção muda de um programa para outro. Se ele perguntar pela autenticação, escolha nenhuma.',
+      'In your assistant, add a remote connector with this URL. The name of the option varies from one program to another. If it asks about authentication, choose none.')),
+    P_(L(l, 'O servidor tem sete ferramentas:', 'The server has seven tools:')),
+    `<ul>${MCP_TOOLS.map(([n, pt, en]) => `<li><code>${n}</code>: ${L(l, pt, en)}</li>`).join('')}</ul>`,
+    P_(L(l, 'Todas aceitam <code>lang</code>, com <code>pt</code> (o padrão) ou <code>en</code>. Se houver diferença entre os idiomas, vale o português.',
+      'All of them take <code>lang</code>, with <code>pt</code> (the default) or <code>en</code>. Where the languages differ, the Portuguese prevails.')),
+    P_(L(l, 'As ferramentas contam e datam, como o site, mas não dizem o que a mudança significa. O que o assistente escreve a partir delas é dele: cada resultado traz o endereço da página do site onde dá para conferir, a versão dos dados e a última reunião incluída.',
+      'The tools count and date, like the site, but do not say what a change means. What the assistant writes from them is its own: every result has the address of the page on the site where it can be checked, the version of the data and the last meeting included.'))],
   [L(l, 'Licença', 'License'), P_(LICENSE[l])],
   [L(l, 'Como citar', 'How to cite'), cite(l)]
 ])}`
@@ -940,7 +1007,7 @@ ${qa([
 
   // schema.org Dataset (JSON-LD) for dataset search engines, on the data page. Texts are the page's own; the
   // distribution lists the main files of /v1/, which the build checks exist.
-  const DIST = ['sentences', 'meetings', 'terms/index', 'context', 'votes', 'glossary', 'annexes'];
+  const DIST = ['sentences', 'meetings', 'terms/index', 'context', 'votes', 'glossary', 'annexes', 'projections'];
   function dataset(l, desc, files) {
     const type = { JSON: 'application/json', CSV: 'text/csv' };
     const distribution = files.filter(([f]) => DIST.includes(f)).flatMap(([f, fmt, t]) => fmt.map(x => {
@@ -990,7 +1057,7 @@ ${qa([
   function llms() {
     const l = 'en', html = Object.fromEntries(['home', 'meetings', 'glossary', 'how', 'data', 'docs', 'about', 'rss'].map(k => [k, fs.readFileSync(SITE + PATH[k](l) + 'index.html', 'utf8')]));
     const say = (k, ...xs) => { for (const x of xs) if (!textOf(html[k]).includes(x)) throw Error(`llms.txt: not on the page ${PATH[k](l)}: ${x}`); return xs.join(' '); };
-    const link = (name, path, text) => { if (!fs.existsSync(SITE + path + (/(^|\/)$/.test(path) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
+    const link = (name, path, text) => { const f = path.split('#')[0]; if (!fs.existsSync(SITE + f + (/(^|\/)$/.test(f) ? 'index.html' : ''))) throw Error(`llms.txt: ${path} does not exist`); return `- [${name}](${ORIGIN}/${path})${text ? ': ' + text : ''}`; };
     // A page: its name in the menu and its own description.
     const page = (k, name) => link(name, PATH[k](l), textOf(html[k].match(/<meta name="description" content="([^"]*)">/)[1]));
     const menu = k => MENU.find(m => m[0] === k)[2];
@@ -1026,6 +1093,8 @@ ${[page('home', 'Home'), ...['meetings', 'glossary', 'how', 'about'].map(k => pa
 
 ${link(menu('data'), PATH.data(l), say('data', 'The same files the site uses, open and with no sign-up.', 'Field names are in English. The /v1/ path changes only if the format does. They are static files, with no access key.'))}
 ${page('docs', say('docs', 'API documentation'))}
+${link(say('docs', 'Copom projections'), PATH.docs(l) + '#copom-projections', say('docs', 'Each row is one value, as published, with the original excerpt. Nothing is calculated.', 'Inflation expectations from the Focus survey are left out, because they are the market’s, not the Copom’s.'))}
+${link(say('docs', 'MCP server'), PATH.docs(l) + '#mcp-server', say('docs', 'AI assistants that support MCP (Model Context Protocol) can query Macrolexicon. Access is read-only, with no sign-up and no key.', `Address: ${ORIGIN}/mcp`))}
 ${link('openapi.json', 'v1/openapi.json', say('data', 'The same description, in OpenAPI 3.1'))}
 ${main.map(f => file(apiFiles(l).find(x => x[0] === f))).join('\n')}
 

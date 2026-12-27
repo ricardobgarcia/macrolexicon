@@ -59,6 +59,7 @@ A documentação completa, campo por campo, está em https://macrolexicon.org/da
 | `glossary` (.json, .csv) | term_pt, term_en, slug (verbete, ou vazio), search_pt, search_en, definition_pt, definition_en, source_title, source_url, example_sentence (`glossary.csv`: cópia de `design/glossary.csv` com `term_en`, o termo na tradução oficial do Banco Central, a busca que acha o termo que não é verbete e, quando a mais recente não serve, a frase do exemplo). Sem fonte, o build avisa |
 | `notes` (.json, .csv) | slug, from, to, note_pt, note_en: notas nossas sobre um verbete num intervalo de reuniões (`notes.csv`). Aparecem no verbete; a linha do tempo não muda |
 | `annexes` (.json, .csv) | id, meeting, date, type (table, note, translation_note, other), order (só no JSON), caption_pt, caption_en, text_pt, text_en, rows_pt, rows_en (só no JSON). O que vem depois dos votantes: tabela, notas, aviso de tradução e, em 200 e 223, aviso da ata e contato da assessoria. Fica fora da busca, das linhas do tempo e da contagem de frases. No CSV, a tabela vem em `text_*`, uma linha por linha, células separadas por " \| " |
+| `projections` (.json, .csv) | meeting, date, source, scenario_text, scenario_code, kind, indicator_text, indicator_code, horizon_text, horizon_code, horizon_point, relevant_horizon, value, unit, qualifier, inferred_from, excerpt, excerpt_en, sentence_id, url, source_url. Projeções de inflação do Copom e premissas numéricas dos cenários, uma por linha, como publicadas. `source`: table, text, note. `kind`: projection, assumption. `horizon_point`: start, from, end, só quando o texto diz. Os campos `_text`, `qualifier` e `excerpt` trazem as palavras do comunicado em português |
 
 Estados da linha do tempo: series_start, not_yet, entered, returned, same, changed, left, absent e, só em inglês, pending_translation.
 **Inglês atrasado.** O Banco Central publica a tradução depois do original. Enquanto ela não sai, a reunião entra só em português: `text_en_status` vale `pending`, `url_en` e `text_en` ficam vazios (null), e a linha do tempo em inglês marca `pending_translation`, que não conta como ausência nem quebra a sequência. **Enquanto `text_en_status` for `pending`, os identificadores de frase dessa reunião são provisórios**, em `sentences`, `changes` e `terms`. Eles seguem só a divisão do português. Quando o inglês chega, podem mudar, se as duas versões dividirem as frases de modo diferente (`unit: paragraph`) ou se o par entrar em `alignment.csv`. Não guarde nem cite um identificador dessa reunião antes da tradução. Os identificadores das reuniões com `available` são fixos.
@@ -69,7 +70,7 @@ Em inglês, uma ocorrência só conta se a frase alinhada em português também 
 
 ## Publicar
 
-A pasta `site/` é estática e já vai pronta no repositório. Cada push na `main` a publica no Worker `macrolexicon`, do Cloudflare (arquivos estáticos, sem código e sem etapa de build), configurado em `wrangler.jsonc`. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
+A pasta `site/` é estática e já vai pronta no repositório. Cada push na `main` a publica no Worker `macrolexicon`, do Cloudflare, configurado em `wrangler.jsonc`. São arquivos estáticos, mais um script que responde só em `/mcp`, o servidor MCP (`worker/`, ver `docs/mcp.md`). O Cloudflare instala as dependências de `package.json` antes do deploy; os geradores usam só o Node. O domínio principal é `macrolexicon.org` (Porkbun); `macrolexicon.com.br` (Registro.br) apenas redireciona para ele.
 O CORS (`Access-Control-Allow-Origin: *`), que deixa outros sites lerem a API pelo navegador, e o cache estão em `site/_headers`. Histórico da hospedagem e como voltar uma versão: `docs/migracao-workers.md`.
 
 ## Atualizar
@@ -87,6 +88,8 @@ Na noite da decisão, nesta ordem: `python collect.py --from 200`, `python indic
 3. `node build.mjs` gera os arquivos de `site/v1/` e as páginas HTML. Ele recusa indicador publicado depois da reunião e para se o número de parágrafos não bater entre os idiomas. Quando uma versão divide em dois um parágrafo que a outra mantém junto, registre o par em `alignment.csv` (meeting, pt, en).
 4. `node build.mjs -v` lista as formulações e as mudanças em um só idioma ainda pendentes. Revise cada uma contra o original e registre em `reviewed.csv` (term, meeting, status). As pendentes ficam ocultas na página e na API.
 
+5. `node tools/projections-audit.mjs` confere as projeções do Copom, extraídas por `projections.mjs`, contra o inglês, e refaz a página local de auditoria (`tools/audit/projections.html`). O `build.mjs` só avisa, com `CHECK PROJECTION`, quando um número não cabe em nenhuma regra ou falta um código em `data/projections-codes.json`. As regras estão em `docs/auditorias/projecoes-regras.md`.
+
 Em `tools/` há análises de apoio para escolher verbetes: `term-candidates.mjs`, `vanished-expressions.mjs` e `expression-runs.mjs`. Elas leem `site/v1/`.
 
 Duas conferências, para uma reunião ou para todas. As duas terminam com código 1 se acharem problema e com código 2 se a reunião não existir:
@@ -100,6 +103,10 @@ Duas conferências, para uma reunião ou para todas. As duas terminam com códig
 Outra conferência cobre os links internos do site gerado, com âncoras, e os do `llms.txt`. Rode depois do gerador; termina com código 1 se houver link quebrado. Não abre links externos nem confere as páginas 404:
 
     node tools/check-links.mjs
+
+O servidor MCP tem testes contra os dados gerados (na primeira vez, `npm ci`). Eles não têm números escritos à mão, por isso uma reunião nova não os quebra:
+
+    npm test
 
 Imagens tiradas do site gerado: a de compartilhamento (`site/assets/share-pt.png` e `share-en.png`, 1200 × 630, com as faixas reais do mapa, a partir de `site/share/`) e os ícones (`site/favicon.ico` e `site/assets/apple-touch-icon.png`, a partir de `site/favicon.svg`). Rode depois do gerador, quando o mapa mudar:
 

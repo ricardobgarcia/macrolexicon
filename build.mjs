@@ -4,6 +4,9 @@ import fs from 'node:fs';
 import './site/timeline.js';
 import { buildPages, ORIGIN, PATH } from './pages.mjs';
 import { documentApi } from './api.mjs';
+import { buildMcpIndex } from './mcp.mjs';
+import { buildProjections } from './projections.mjs';
+import { addEnglish } from './projections-en.mjs';
 const { TERMS, timeline, divergence, review, compare, units, SIMILARITY, SENTENCE, ABBREVIATIONS } = globalThis.Timeline;
 // CSV with quoted fields (commas, quotes and line breaks inside quotes), as written by q below.
 function parseCsv(t) {
@@ -113,6 +116,15 @@ const annexes = meetings.flatMap(r => {
   }
   return out.sort((a, b) => a.order - b.order);
 });
+// projections: the Copom's own projections and the numeric assumptions of its scenarios, read from the Portuguese tables,
+// notes and sentences (projections.mjs). A number no rule knows is a warning, not an error, so that a new wording does not
+// stop the build on the night of a decision; tools/projections-audit.mjs lists it and compares with the English.
+const { rows: projectionRows, projections, unresolved, strange } = buildProjections({ meetings, sentences, annexes, pageUrl: n => `${ORIGIN}/${PATH.meeting('pt', n)}` });
+addEnglish(projectionRows, { meetings, sentences, annexes });
+for (const x of strange) console.warn(`CHECK PROJECTION ${x.id}: "${x.text}" next to ${x.value} is not a known qualifier (data/projections-codes.json)`);
+for (const u of unresolved) console.warn(`CHECK PROJECTION ${u.id}: "${u.text}" is neither in projections nor excluded: …${u.context.slice(0, 120)}…`);
+for (const p of projections) if (!p.indicator_code || !p.horizon_code || (p.scenario_text && !p.scenario_code)) console.warn(`CHECK PROJECTION ${p.url}: no code for "${[p.scenario_text, p.indicator_text, p.horizon_text].join('", "')}" (data/projections-codes.json)`);
+for (const r of meetings) if (!projections.some(p => p.meeting === r.meeting && p.kind === 'projection')) console.warn(`CHECK PROJECTION meeting ${r.meeting}: no projection found`);
 const context = csv('context.csv').map(c => ({ ...c, meeting: +c.meeting, value: +c.value }));
 for (const c of context) { const r = meetings.find(x => x.meeting === c.meeting); if (!r || c.published_on > r.date) throw Error('Indicator published after the meeting: ' + JSON.stringify(c)); }
 // reviewed.csv: one-language changes checked by hand. Only approved ones are published.
@@ -149,6 +161,7 @@ for (const [n, l] of Object.entries({ meetings, sentences, context, reviewed, vo
 // The CSV has no rows (the table is in text, one line per row, cells split by " | "); captions are one line each.
 json('annexes.json', annexes);
 fs.writeFileSync(out + 'annexes.csv', toCsv(annexes.map(({ rows_pt, rows_en, ...x }) => ({ ...x, order: undefined, caption_pt: x.caption_pt?.join('\n'), caption_en: x.caption_en?.join('\n') })).map(({ order, ...x }) => x)));
+json('projections.json', projections); fs.writeFileSync(out + 'projections.csv', toCsv(projections));
 json('terms/index.json', TERMS.map(t => ({ slug: t.slug, name_pt: t.pt.name, name_en: t.en.name, related: t.related, file: `terms/${t.slug}.json` })));
 for (const t of TERMS) {
   const pt = timeline(meetings, sentences, t, 'pt'), en = timeline(meetings, sentences, t, 'en'), raw = divergence(pt, en), { pending: p, ...d } = review(raw, t.slug, reviewed);
@@ -204,4 +217,6 @@ const api = documentApi({ parseCsv, origin: ORIGIN, docs: PATH.docs('en'), relea
 for (const r of reviewed) if (!seen.has(r.term + ' ' + r.meeting)) console.warn(`reviewed.csv: ${r.term} ${r.meeting} is no longer a one-language change`);
 if (pending.length) console.warn(`${pending.length} one-language change(s) pending review, hidden until added to reviewed.csv: ` + pending.map(x => `${x.term} ${x.meeting} (${x.side})`).join(', '));
 console.log(meetings.length, 'meetings,', sentences.length, 'sentences');
-console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary, api }), 'pages');
+// worker/mcp-index.json: what the MCP server (worker/) counts, worked out here so that it does little per request.
+console.log(buildMcpIndex({ meetings, sentences, terms: built, changes, votes, projections, release: RELEASE }));
+console.log(buildPages({ meetings, sentences, context, terms: built, changes, generated, release: RELEASE, annexes, notes, votes, glossary, api, projections }), 'pages');

@@ -4,6 +4,11 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 
 ## Não lançado
 
+- **Projeções do Copom:** arquivo novo, `/v1/projections` (JSON e CSV), com as projeções de inflação do próprio Copom e as premissas numéricas dos cenários (Selic, câmbio e petróleo) nas reuniões 200 a 283. É um valor por linha, como publicado, com o trecho original, vindo da tabela, do texto ou das notas. Nada é calculado, e as expectativas de inflação da pesquisa Focus ficam de fora. O horizonte, o qualificador (“em torno de”) e os valores ditos por referência têm campos próprios, e o trecho da tradução oficial acompanha o português. A API `/v1/` continua compatível.
+- **Conferência das projeções:** `tools/projections-audit.mjs` compara o português com a tradução oficial, valor a valor, e verifica se todo número com unidade foi extraído ou excluído com motivo. As 84 reuniões também foram conferidas por uma pessoa. As regras e os resultados estão em `docs/auditorias/`.
+- **Servidor MCP:** assistentes de IA podem consultar o Macrolexicon em `https://macrolexicon.org/mcp`, só para leitura e sem cadastro. São sete ferramentas: reuniões, comunicado de uma reunião, busca, verbetes, linha do tempo de um verbete, glossário e projeções do Copom. O comunicado vem com o voto de cada membro, os indicadores e as projeções, e a busca aceita um intervalo de reuniões. As ferramentas contam e datam, como o site. Cada resultado traz o endereço da página para conferir, a versão dos dados e a última reunião incluída. O português prevalece.
+- **Documentação:** seções "Projeções do Copom" e "Servidor MCP" na documentação da API, nas duas línguas, e menção no `llms.txt`.
+- **Script na hospedagem:** o Worker ganha um script que responde só em `/mcp`. As páginas e a API `/v1/` continuam como arquivos estáticos, com os mesmos endereços e cabeçalhos.
 - **DOI:** `meta.json` ganha o campo `doi`, com o DOI geral no Zenodo (10.5281/zenodo.25508467), que aponta sempre para a versão mais recente. É um campo novo: a API `/v1/` continua compatível.
 - **Como citar:** a referência, no site e no README, usa o DOI geral, com link para a lista de versões no Zenodo.
 - **Página de dados:** metadados de conjunto de dados (schema.org `Dataset`, em JSON-LD), nas duas línguas, para buscadores de dados.
