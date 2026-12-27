@@ -4,6 +4,8 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 
 ## Não lançado
 
+- **DOI da versão 1.1.0:** 10.5281/zenodo.25674245, no `CITATION.cff`.
+
 ## 1.1.0 — 27 de dezembro de 2026
 
 - **Projeções do Copom:** arquivo novo, `/v1/projections` (JSON e CSV), com as projeções de inflação do próprio Copom e as premissas numéricas dos cenários (Selic, câmbio e petróleo) nas reuniões 200 a 283. É um valor por linha, como publicado, com o trecho original, vindo da tabela, do texto ou das notas. Nada é calculado, e as expectativas de inflação da pesquisa Focus ficam de fora. O horizonte, o qualificador (“em torno de”) e os valores ditos por referência têm campos próprios, e o trecho da tradução oficial acompanha o português. A API `/v1/` continua compatível.

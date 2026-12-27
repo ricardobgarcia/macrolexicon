@@ -16,13 +16,17 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25508468
     description: "Versão 1.0.0"
+  - type: doi
+    value: 10.5281/zenodo.25674245
+    description: "Versão 1.1.0"
 abstract: >-
   Macrolexicon is a sentence-by-sentence timeline of the expressions used in the
   statements of the Copom, the monetary policy committee of the Banco Central do
   Brasil, from July 2016 onward, in Portuguese and English. It contains the
   statement texts, a sentence-by-sentence comparison of each statement with the
   previous one, the members' votes, IPCA inflation and unemployment as first
-  published at the time, and a static API.
+  published at the time, the Copom's inflation projections and scenario
+  assumptions as published, a static API and a read-only MCP server.
 authors:
   - family-names: "Garcia"
     given-names: "Ricardo Basso"
