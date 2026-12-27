@@ -5,6 +5,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 ## Não lançado
 
 - **DOI da versão 1.1.0:** 10.5281/zenodo.25674245, no `CITATION.cff`.
+- **Descrição do conjunto:** o `CITATION.cff` e o `.zenodo.json` passam a citar as projeções do Copom e o servidor MCP.
 
 ## 1.1.0 — 27 de dezembro de 2026
 
