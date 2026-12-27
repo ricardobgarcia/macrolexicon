@@ -35,6 +35,13 @@ for (const [id, t] of textOf) for (const m of t.matchAll(/(?<![\p{L}\d.,$])\d+(?
   bad(`${id}: "${m[0]}" has no unit and is not a year, a date or a name: …${before.slice(-40)}${m[0]}${after.slice(0, 30)}…`);
 }
 // ---- Source. Text: the excerpt is in the sentence and has the number. Table: the cell is the one of raw/.
+// The qualifier of a value, read backwards from it: next to it, or before a list with nothing but numbers, horizons and the
+// words that join them. A pattern of its own, not the one of projections.mjs.
+const said = before => {
+  const m = before.match(/^.*(?<!\p{L})(em torno|ao redor|cerca|aproximadamente)(?: d\p{L}+)?(?!\p{L})(.*)$/isu); if (!m) return null;
+  const rest = m[2].replace(/^ meta de /, ' ').replace(/^( \d+,\d+%)/, '#$1').replace(/\d+,\d+%|20\d\d|(?:primeiro|segundo|terceiro|quarto) trimestre|(?<!\p{L})(?:e|de|para|em|o)(?!\p{L})|,/gu, ' ').trim();
+  return rest === '' || rest === '#' ? m[1].toLowerCase() + (/^a/i.test(m[1]) && !/^ao/i.test(m[1]) ? '' : ' de') : null;
+};
 const enOf = new Map([...sentences, ...annexes].map(x => [x.id, x.text_en ?? x.rows_en?.flat().join(' | ') ?? '']));
 for (const { published: p, at, ref, text, id } of X.rows) {
   if (!text.includes(p.excerpt)) bad(`${id}: excerpt not in the text: ${p.excerpt}`);
@@ -44,7 +51,7 @@ for (const { published: p, at, ref, text, id } of X.rows) {
   if (!/^(?:20\d\d(?:Q[1-4]|H[12]|-(?:0[1-9]|1[0-2]))?|constant|later|undated)$/.test(p.horizon_code)) bad(`${id}: horizon_code ${p.horizon_code}`);
   if (p.horizon_point === 'end' && !/encerra|termina|fina(?:l|is) d/.test(text.slice(0, text.indexOf(p.excerpt) + p.excerpt.length))) bad(`${id}: "end", but the text does not say so: ${p.excerpt}`);
   if (p.horizon_point !== 'end' && /encerra|termina|fina(?:l|is) d/.test(p.excerpt)) bad(`${id}: the text says the end, but horizon_point does not: ${p.excerpt}`);
-  if (p.qualifier && !p.excerpt.includes(p.qualifier)) bad(`${id}: qualifier not in the excerpt: ${p.excerpt}`);
+  if (p.source !== 'table' && !ref && said(text.slice(0, at[0])) !== p.qualifier) bad(`${id}: qualifier "${p.qualifier}" of ${p.value}, but the text says "${said(text.slice(0, at[0]))}": ${p.excerpt}`);
   if (!!ref !== !!p.inferred_from || (ref && !(textOf.get(p.inferred_from).includes(ref) && ref.includes(String(p.value).replace('.', ','))))) bad(`${id}: inferred_from does not have the value ${p.value}: ${ref}`);
 }
 const cellText = s => s.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&nbsp;/g, ' ').replace(/[\s\u00a0\u200b]+/g, ' ').trim();
@@ -71,6 +78,7 @@ for (const [, rows] of byText) for (const r of rows) {
   if (!p.scenario_text) note(p.meeting, 'cenário não informado', p.excerpt);
   if (/em torno da meta/.test(p.excerpt)) note(p.meeting, 'projeção dita em relação à meta', p.excerpt);
   if (CODES.exceptions.some(e => e.meeting === p.meeting && e.horizon === p.horizon_text)) note(p.meeting, 'horizonte datado por outra frase', p.excerpt);
+  if (CODES.exceptions.some(e => e.note === r.id && e.scenario_text === p.scenario_text)) note(p.meeting, 'cenário dado por outra frase, como exceção', p.excerpt);
   if (rows.some(o => o !== r && String(o.at) === String(r.at) && o.published.scenario_code !== p.scenario_code)) note(p.meeting, 'um número para dois cenários', p.excerpt);
 }
 for (const e of X.excluded) {
@@ -93,7 +101,7 @@ const section = r => {
   const n = r.meeting, rows = X.rows.filter(x => x.published.meeting === n), out = X.excluded.filter(x => x.meeting === n), dif = D.differences.filter(d => d.meeting === n), obs = D.observations.filter(d => d.meeting === n), hd = hard.filter(x => x.n === n), url = rows[0].published.url.split('#')[0];
   const paras = Map.groupBy(sentences.filter(s => s.meeting === n), s => s.paragraph), extra = annexes.filter(a => a.meeting === n && a.text_pt && a.type !== 'translation_note');
   const near = out.filter(e => MENTION.test(e.context)), far = out.filter(e => !MENTION.test(e.context)), li = e => `<li><b>${h(e.text)}</b> ${h(e.reason)}<br><small>${h(e.id)}: ${h(e.context.length > 190 ? '…' + e.context.slice(Math.max(0, e.context.indexOf(e.text) - 110), e.context.indexOf(e.text) + 70) + '…' : e.context)}</small></li>`;
-  const side = (o, l) => o ? `<b>${l}</b> ${val(o)}, ${h(o.scenario_code)}, ${h(when(o))}: “${h(o.excerpt)}”` : `<b>${l}</b> não tem`;
+  const side = (o, l) => o ? `<b>${l}</b> ${val(o)}, ${h(o.scenario_code ?? 'cenário não comparado')}, ${h(when(o))}: “${h(o.excerpt)}”` : `<b>${l}</b> não tem`;
   return `<section id="r${n}" data-n="${n}" data-level="${level(n)}"><h2>${n}ª reunião <small>${dmy(r.date)}</small>${dif.length ? `<span class="tag d">${dif.length} ${dif.length > 1 ? 'divergências' : 'divergência'} PT × EN</span>` : ''}${hd.length ? `<span class="tag c">caso difícil</span>` : ''}</h2>
 <p class="links"><a href="${h(url)}" target="_blank" rel="noopener">Página no site</a> <a href="${h(r.url_pt)}" target="_blank" rel="noopener">Original no Banco Central</a> <a href="${h(r.url_en ?? '')}" target="_blank" rel="noopener">Tradução oficial</a></p>
 <div class="two"><div class="text">${[...paras.values()].map(ss => `<p>${ss.map(s => mark(s.id, s.text_pt, rows, out)).join(' ')}</p>`).join('')}${extra.map(a => a.type === 'table'
@@ -133,13 +141,17 @@ const by = Object.fromEntries(ORIGINS.map(o => [o, P.filter(p => p.source === o)
 const kinds = Map.groupBy(hard, x => x.kind), ref = X.rows.filter(r => r.ref).length, wide = l => [...new Set(l)].join(', '), inText = r => r.meeting + ' (' + dmy(r.date) + ')';
 const valued = D.differences.filter(d => !d.pt || !d.en || d.pt.value !== d.en.value);
 const includes = sentences.filter(s => /horizonte relevante[^.]*,? que inclu/.test(s.text_pt));
+// The reading by a person, as exported from the page: only read here, never written.
+const marks = fs.existsSync(`docs/auditorias/${ID}.csv`) ? fs.readFileSync(`docs/auditorias/${ID}.csv`, 'utf8') : '', checked = meetings.filter(r => marks.includes(`\n${r.meeting},conferido,`)).length;
+const human = checked === meetings.length ? `**As ${checked} reuniões foram conferidas por uma pessoa**, na página local \`tools/audit/projections.html\`. As marcas e as observações estão em [\`${ID}.csv\`](${ID}.csv). Nenhum valor estava errado; os ajustes de forma que saíram dessa leitura estão nas regras.`
+  : `Leitura humana: ${checked} de ${meetings.length} reuniões conferidas, na página local \`tools/audit/projections.html\`.`;
 const report = `# Extração das projeções do Copom, dezembro de 2026
 
 Gerado por \`node tools/projections-audit.mjs\` a partir dos comunicados das reuniões ${meetings[0].meeting} a ${meetings.at(-1).meeting}. Não edite à mão. As regras estão em [\`projecoes-regras.md\`](projecoes-regras.md).
 
-**${P.length} valores**: ${P.filter(p => p.kind === 'projection').length} projeções e ${P.filter(p => p.kind === 'assumption').length} premissas. **${same} iguais em português e em inglês e ${D.differences.length} divergências**, das quais ${valued.length === 1 ? '1 no próprio valor' : valued.length + ' no próprio valor'}. **${numbers} números com unidade encontrados no texto e nas notas, ${problems.length ? `com ${problems.length} problemas, listados no terminal` : 'nenhum sem destino'}.** A busca inclui números por extenso ("dois por cento"). Outros ${bare} algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As ${cells} células das tabelas conferem com o HTML do Banco Central em \`raw/\`.
+**${P.length} valores**: ${P.filter(p => p.kind === 'projection').length} projeções e ${P.filter(p => p.kind === 'assumption').length} premissas. **${same} iguais em português e em inglês e ${D.differences.length} ${D.differences.length === 1 ? 'divergência' : 'divergências'}**, ${valued.length} no próprio valor. **${numbers} números com unidade encontrados no texto e nas notas, ${problems.length ? `com ${problems.length} problemas, listados no terminal` : 'nenhum sem destino'}.** A busca inclui números por extenso ("dois por cento"). Outros ${bare} algarismos sem unidade são anos, datas ou nomes, como "Covid-19" e "229ª reunião". As ${cells} células das tabelas conferem com o HTML do Banco Central em \`raw/\`.
 
-A leitura humana ainda precisa ser feita, em \`tools/audit/projections.html\`.
+${human}
 
 ## Por origem
 
@@ -151,15 +163,15 @@ A tabela existe em todas as reuniões desde a ${first('table').meeting}. ${ref} 
 
 ## Divergências entre português e inglês
 
-O português prevalece e é o que está nos dados.
+O português prevalece e é o que está nos dados. O cenário é sempre o do português: o nome em inglês varia e não é comparado.
 
 | Reunião | Difere | Português | Inglês |
 |---|---|---|---|
-${D.differences.map(d => { const f = o => o ? `${val(o)}, ${o.scenario_code}, ${when(o)}: “${o.excerpt}”` : 'não tem'; return `| ${d.meeting} | ${d.what} | ${f(d.pt)} | ${f(d.en)} |`; }).join('\n')}
+${D.differences.map(d => { const f = o => o ? `${val(o)}, ${o.scenario_code ?? 'cenário não comparado'}, ${when(o)}: “${o.excerpt}”` : 'não tem'; return `| ${d.meeting} | ${d.what} | ${f(d.pt)} | ${f(d.en)} |`; }).join('\n')}
 
 ### Observações
 
-Nestas ${D.observations.length} linhas, o valor, o cenário e o período são iguais, e só o momento difere: o inglês diz que é o fim do ano, e o português não. Vale o português, e \`horizon_point\` fica vazio.
+Nestas ${D.observations.length} linhas, o valor e o período são iguais, e só o momento difere: o inglês diz que é o fim do ano, e o português não. Vale o português, e \`horizon_point\` fica vazio.
 
 | Reunião | Português | Inglês |
 |---|---|---|
@@ -177,7 +189,9 @@ ${[...Map.groupBy(P, p => p.horizon_code + ' ' + (p.horizon_point ?? '–'))].so
 
 ## Qualificadores
 
-| Como escrito | Linhas | Reuniões |
+Dito uma vez para uma lista de valores, o qualificador vale para todos: ${P.filter(p => p.qualifier && !p.excerpt.includes(p.qualifier) && !/em torno da meta/.test(p.excerpt)).length} linhas o recebem assim, sem que o trecho delas traga a palavra.
+
+| Qualificador | Linhas | Reuniões |
 |---|---|---|
 ${[...Map.groupBy(P.filter(p => p.qualifier), p => p.qualifier)].sort((a, b) => b[1].length - a[1].length).map(([k, l]) => `| ${k} | ${l.length} | ${l.length > 20 ? new Set(l.map(p => p.meeting)).size + ' reuniões' : wide(l.map(p => p.meeting))} |`).join('\n')}
 

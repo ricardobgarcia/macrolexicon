@@ -2,6 +2,9 @@
 // Portuguese text or its result: a mistake in one of the two extractions shows up as a difference. The only thing they share is
 // the table of codes, data/projections-codes.json. build.mjs uses it for `excerpt_en`, only where both languages agree;
 // tools/projections-audit.mjs lists what differs.
+// The English names of the scenarios only say how many there are and which value is next to which: they never give a code,
+// since the translation is not constant ("baseline scenario" is "cenário de referência" at meeting 200 and "cenário básico" from
+// 234 to 243). An English row takes the scenario_code of the Portuguese row it matches.
 import { indicatorCode, horizonCode, scenariosIn, saysEnd } from './projections.mjs';
 const PCT = String.raw`-?\d+(?:\.\d+)?%(?: p\.a\.)?`, FX = String.raw`(?:R\$\/US\$ ?\d\.\d+|R\$ ?\d\.\d+ ?\/US\$|USD\/BRL ?\d\.\d+)`, VAL = `(?:${PCT}|${FX})`;
 const YEAR = String.raw`20\d\d`, WHEN = String.raw`(?:the )?(?:(?:first|second|third|fourth) quarter of |year )?${YEAR}`, AND = '(?:, and | and |, )';
@@ -19,7 +22,7 @@ function sentence(t, ctx) {
   const push = (kind, ind, when, s, unit, a, b, p, { end = false, codes = now, again = null } = {}) => {
     const lead = t.slice(0, a).match(/(?:(?:at )?(?:around|approximately|about)|ends|ending(?: both)?) $/); if (lead) a -= lead[0].length;
     const hz = horizonCode(when, { lang: 'en', meeting: ctx.meeting, year: yearBefore(a), end: end && saysEnd(t.slice(0, b), 'en') });
-    for (const c of codes.length ? codes : [null]) rows.push({ kind, scenario_code: c, indicator_code: indicatorCode(ind, 'en'), horizon_text: when, horizon_code: hz.code, horizon_point: hz.point, value: again ?? num(s), unit, excerpt: t.slice(a, b) });
+    for (const _ of codes.length ? codes : [null]) rows.push({ kind, indicator_code: indicatorCode(ind, 'en'), horizon_text: when, horizon_code: hz.code, horizon_point: hz.point, value: again ?? num(s), unit, excerpt: t.slice(a, b) });
     if (again === null) used.push([p, p + s.length]);
   };
   const market = /Focus survey/.test(t) && /[Ee]xpectations/.test(t) || (ctx.market && !names.length && !/Copom's|Copom’s/.test(t));
@@ -98,30 +101,29 @@ export function extractEnglish({ meetings, sentences, annexes }) {
     for (const x of annexes) if (x.meeting === r.meeting && x.text_en != null) {
       ctx.market = false;
       if (x.type === 'table') {
-        const code = scenariosIn(x.caption_en.join(' '), 'en')[0].codes[0], unit = /\(%\)/.test(x.caption_en.join(' ')) ? '%' : null, [head, ...body] = x.rows_en;
-        for (const [name, ...cells] of body) cells.forEach((c, j) => { const hz = horizonCode(head[j + 1], { lang: 'en', meeting: r.meeting }); rows.push({ meeting: r.meeting, source: 'table', id: x.id, kind: 'projection', scenario_code: code, indicator_code: indicatorCode(name, 'en'), horizon_text: head[j + 1], horizon_code: hz.code, horizon_point: hz.point, value: num(c), unit, excerpt: c }); });
+        const unit = /\(%\)/.test(x.caption_en.join(' ')) ? '%' : null, [head, ...body] = x.rows_en;
+        for (const [name, ...cells] of body) cells.forEach((c, j) => { const hz = horizonCode(head[j + 1], { lang: 'en', meeting: r.meeting }); rows.push({ meeting: r.meeting, source: 'table', id: x.id, kind: 'projection', indicator_code: indicatorCode(name, 'en'), horizon_text: head[j + 1], horizon_code: hz.code, horizon_point: hz.point, value: num(c), unit, excerpt: c }); });
       } else if (x.type === 'note') { const keep = [ctx.last, ctx.before]; if (!scenariosIn(x.text_en, 'en').length) ctx.last = []; read(x.text_en, 'note', x.id); if (!ctx.last.length) [ctx.last, ctx.before] = keep; }
     }
   }
   return { rows, left };
 }
 
-// Portuguese against English, one meeting and one source at a time. Two values agree when scenario, indicator, period and value
-// are the same. If only the moment of the period differs ("em 2021" and "ends 2021 at"), it is an observation. What does not
+// Portuguese against English, one meeting and one source at a time. Two values agree when sentence, indicator, period and value
+// are the same; the scenario is the one of the Portuguese. If only the moment of the period differs ("em 2021" and "ends 2021 at"), it is an observation. What does not
 // agree is paired by what differs, from the smallest difference to the largest.
 export function compareLanguages(pt, en) {
   const differences = [], observations = [], matches = [];
   const eq = (...fields) => (a, b) => fields.every(f => a[f] === b[f]), WHO = ['kind', 'indicator_code'], VALUE = ['value', 'unit'];
   const passes = [
-    [matches, eq('id', ...WHO, 'scenario_code', 'horizon_code', 'horizon_point', ...VALUE)],
-    [observations, eq('id', ...WHO, 'scenario_code', 'horizon_code', ...VALUE)],
-    [differences, eq('id', ...WHO, 'horizon_code', ...VALUE), 'nome do cenário'],
-    [differences, eq('id', ...WHO, 'scenario_code', 'horizon_code'), 'valor'],
-    [differences, eq('id', ...WHO, 'scenario_code', ...VALUE), 'horizonte']];
+    [matches, eq('id', ...WHO, 'horizon_code', 'horizon_point', ...VALUE)],
+    [observations, eq('id', ...WHO, 'horizon_code', ...VALUE)],
+    [differences, eq('id', ...WHO, 'horizon_code'), 'valor'],
+    [differences, eq('id', ...WHO, ...VALUE), 'horizonte']];
   const key = r => r.meeting + ' ' + r.source, P = Map.groupBy(pt, key), E = Map.groupBy(en, key);
   for (const k of new Set([...P.keys(), ...E.keys()])) {
     let a = P.get(k) ?? []; const b = [...(E.get(k) ?? [])], where = x => ({ meeting: x.meeting, source: x.source });
-    for (const [to, same, what] of passes) a = a.filter(x => { const i = b.findIndex(y => same(x, y)); if (i < 0) return true; to.push({ ...where(x), ...(what ? { what } : {}), pt: x, en: b.splice(i, 1)[0] }); return false; });
+    for (const [to, same, what] of passes) a = a.filter(x => { const i = b.findIndex(y => same(x, y)); if (i < 0) return true; to.push({ ...where(x), ...(what ? { what } : {}), pt: x, en: { ...b.splice(i, 1)[0], scenario_code: x.scenario_code } }); return false; });
     for (const x of a) differences.push({ ...where(x), what: 'só em português', pt: x, en: null });
     for (const y of b) differences.push({ ...where(y), what: 'só em inglês', pt: null, en: y });
   }

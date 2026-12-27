@@ -734,8 +734,8 @@
      }
     },
     "scenario_text": {
-     "pt": "Nome do cenário, como escrito no comunicado. Se a frase diz “esse cenário”, é o nome dado antes. Vazio se o comunicado não diz de qual cenário fala.",
-     "en": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
+     "pt": "Nome do cenário, como escrito no comunicado. Se a frase diz “esse cenário”, é o nome dado antes. Na segunda nota da 245, sobre o petróleo, é “hipótese usual”, que o próprio comunicado contrasta com o cenário alternativo.",
+     "en": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. In the second note of meeting 245, on the oil price, it is “hipótese usual” (usual assumption), which the statement itself contrasts with the alternative scenario."
     },
     "scenario_code": {
      "pt": "Código do cenário. Repete o nome usado pelo Copom: o mesmo nome pode ter premissas diferentes em reuniões diferentes.",
@@ -749,7 +749,7 @@
        "pt": "cenário de mercado",
        "en": "market scenario"
       },
-      "focus": {
+      "trajetorias_focus": {
        "pt": "cenário com as trajetórias de juros e de câmbio da pesquisa Focus",
        "en": "scenario with the interest rate and exchange rate paths of the Focus survey"
       },
@@ -858,8 +858,8 @@
      "en": "Unit of the value. `% a.a.` is the Selic rate per year; `% ao ano`, the yearly change in the oil price."
     },
     "qualifier": {
-     "pt": "Palavra que acompanha o valor, como escrita: “em torno de”, “aproximadamente”. Só nas linhas cujo trecho a traz.",
-     "en": "Words that come with the value, as written in Portuguese: “em torno de” (around), “aproximadamente” (approximately). Only in rows whose excerpt has them."
+     "pt": "Palavra que acompanha o valor: “em torno de”, “ao redor de”, “aproximadamente” ou “cerca de”. Dita uma vez para vários valores em lista, vale para todos, e o trecho dos seguintes não a repete. “Em torno da meta” fica “em torno de”.",
+     "en": "Words that come with the value, in Portuguese: “em torno de”, “ao redor de” (around), “aproximadamente” (approximately) or “cerca de” (about). Said once for a list of values, they apply to all of them, and the excerpts of the later ones do not repeat them. “Em torno da meta” (around the target) becomes “em torno de”."
     },
     "inferred_from": {
      "pt": "Quando o comunicado repete um valor sem escrevê-lo (“nesse patamar”), identificador da frase ou nota em que ele está escrito. Vazio nos outros casos.",

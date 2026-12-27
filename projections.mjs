@@ -31,9 +31,17 @@ export function horizonCode(s, { lang = 'pt', meeting, year, end = false } = {})
   return { code, point: point ?? (end && /^\d{4}$/.test(code) ? 'end' : null) };
 }
 export const saysEnd = (before, lang = 'pt') => new RegExp(`(?<!\\p{L})(?:${CODES.points.end['verbs_' + lang].join('|')})`, 'iu').test(before);
-// The words that qualify a value ("em torno de"), as written: the last ones between the start of the excerpt and the value.
+// The words that qualify a value: the last ones between the start of the excerpt and the value, with the contraction undone
+// ("em torno da meta de 4,5%" gives "em torno de").
 const Q_WORDS = CODES.qualifiers.pt.join('|');
-const qualifierIn = s => [...s.matchAll(new RegExp(`(?<!\\p{L})(?:${Q_WORDS})(?!\\p{L})`, 'giu'))].at(-1)?.[0] ?? null;
+const qualifierIn = s => [...s.matchAll(new RegExp(`(?<!\\p{L})(?:${Q_WORDS})(?!\\p{L})`, 'giu'))].at(-1)?.[0].replace(/ d[ao]s?$/i, ' de') ?? null;
+// "em torno de 3,3% para 2017, 4,3% para 2018 e 4,2% para 2019": said once, it is about every value of the list. Between one
+// value and the next there can only be a horizon and the words of `between`; anything else (a verb, a semicolon) ends it.
+const LIST = new RegExp(`^(?:${Q}|${CODES.qualifiers.between.join('|')}|\\s)*$`, 'u');
+function carryQualifier(rows, t) {
+  const values = [...Map.groupBy(rows.filter(r => !r.ref), r => r.at[0])].sort((a, b) => a[0] - b[0]).map(([, l]) => l);
+  values.forEach((l, i) => { const p = values[i - 1]?.[0]; if (p?.qualifier && !l[0].qualifier && l[0].kind === p.kind && LIST.test(t.slice(p.at[1], l[0].at[0]))) for (const r of l) r.qualifier = p.qualifier; });
+}
 // What stands next to a value and is neither a known qualifier nor one of the plain words.
 function strangeWords(before, after) {
   if (new RegExp(`(?:^|\\P{L})(?:${Q_WORDS}|(?:em torno da )?meta de|${CODES.qualifiers.plain.join('|')}) $`, 'iu').test(before)) return after.match(new RegExp(`^[, ]*(?:${CODES.qualifiers.after.join('|')})(?!\\p{L})`, 'iu'))?.[0].trim() ?? null;
@@ -124,6 +132,7 @@ function readSentence(t, ctx) {
       else if (!respectively && vs.length === hs.length && vs.every((v, i) => hs[i].a < v.a && (i === 0 || hs[i].a > vs[i - 1].b))) vs.forEach((v, i) => put(v, hs[i]));
     }
   }
+  carryQualifier(rows, t);
   // What is left: excluded, with the reason.
   for (const m of t.matchAll(NUMBER)) {
     const a = m.index, b = a + m[0].length, before = t.slice(0, a); if (taken(a, b)) continue;
@@ -175,10 +184,11 @@ export function buildProjections({ meetings, sentences, annexes, pageUrl }) {
       }
       if (x.type !== 'note') { for (const m of x.text_pt.matchAll(NUMBER)) unresolved.push({ meeting: r.meeting, source: 'note', id: x.id, text: m[0], at: [m.index, m.index + m[0].length], reason: null, context: x.text_pt }); continue; }
       // "** Valores em torno da média dos preços do petróleo": this note does not say which scenario it is about.
-      const before = ctx.scenarios; if (!scenariosIn(x.text_pt).length) ctx.scenarios = [];
+      // For the one of meeting 245, the scenario is an exception of data/projections-codes.json.
+      const before = ctx.scenarios, given = CODES.exceptions.filter(e => e.note === x.id).map(e => ({ name: e.scenario_text, codes: [e.scenario_code] })); if (!scenariosIn(x.text_pt).length) ctx.scenarios = given;
       ctx.oil = /petróleo/.test(x.text_pt);
       let from = 0; for (const t of x.text_pt.split(SENTENCE)) { const at = x.text_pt.indexOf(t, from); from = at + t.length; read(t, 'note', x.id, at, x.text_pt); }
-      ctx.oil = false; ctx.scenarios = [...before, ...ctx.scenarios.filter(s => !before.includes(s))];
+      ctx.oil = false; ctx.scenarios = [...before, ...ctx.scenarios.filter(s => !before.includes(s) && !given.includes(s))];
     }
     const now = relevantHorizons([...own.map(s => ({ id: s.id, text: s.text_pt })), ...extra.filter(x => x.type === 'note').map(x => ({ id: x.id, text: x.text_pt }))], r.meeting);
     if (now.size) relevant[r.meeting] = Object.fromEntries(now);

@@ -1543,28 +1543,21 @@
       "description": "Where the number is in the statement. `table`: table; `text`: sentence of the text; `note`: note."
      },
      "scenario_text": {
-      "type": [
-       "string",
-       "null"
-      ],
-      "description": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. Empty if the statement does not say which scenario it is."
+      "type": "string",
+      "description": "Name of the scenario, as written in the Portuguese statement. If the sentence says “this scenario”, it is the name given before. In the second note of meeting 245, on the oil price, it is “hipótese usual” (usual assumption), which the statement itself contrasts with the alternative scenario."
      },
      "scenario_code": {
-      "type": [
-       "string",
-       "null"
-      ],
+      "type": "string",
       "enum": [
        "referencia",
        "mercado",
-       "focus",
+       "trajetorias_focus",
        "juros_constantes",
        "hibrido",
        "basico",
-       "alternativo",
-       null
+       "alternativo"
       ],
-      "description": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings. `referencia`: reference scenario; `mercado`: market scenario; `focus`: scenario with the interest rate and exchange rate paths of the Focus survey; `juros_constantes`: scenario with a constant interest rate; `hibrido`: hybrid scenario: interest rate from the Focus survey and constant exchange rate; `basico`: baseline scenario; `alternativo`: alternative scenario."
+      "description": "Code of the scenario. It repeats the name the Copom used: the same name can have different assumptions at different meetings. `referencia`: reference scenario; `mercado`: market scenario; `trajetorias_focus`: scenario with the interest rate and exchange rate paths of the Focus survey; `juros_constantes`: scenario with a constant interest rate; `hibrido`: hybrid scenario: interest rate from the Focus survey and constant exchange rate; `basico`: baseline scenario; `alternativo`: alternative scenario."
      },
      "kind": {
       "type": "string",
@@ -1631,7 +1624,7 @@
        "string",
        "null"
       ],
-      "description": "Words that come with the value, as written in Portuguese: “em torno de” (around), “aproximadamente” (approximately). Only in rows whose excerpt has them."
+      "description": "Words that come with the value, in Portuguese: “em torno de”, “ao redor de” (around), “aproximadamente” (approximately) or “cerca de” (about). Said once for a list of values, they apply to all of them, and the excerpts of the later ones do not repeat them. “Em torno da meta” (around the target) becomes “em torno de”."
      },
      "inferred_from": {
       "type": [
