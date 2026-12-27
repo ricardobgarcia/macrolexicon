@@ -4,6 +4,8 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 
 ## Não lançado
 
+## 1.1.0 — 27 de dezembro de 2026
+
 - **Projeções do Copom:** arquivo novo, `/v1/projections` (JSON e CSV), com as projeções de inflação do próprio Copom e as premissas numéricas dos cenários (Selic, câmbio e petróleo) nas reuniões 200 a 283. É um valor por linha, como publicado, com o trecho original, vindo da tabela, do texto ou das notas. Nada é calculado, e as expectativas de inflação da pesquisa Focus ficam de fora. O horizonte, o qualificador (“em torno de”) e os valores ditos por referência têm campos próprios, e o trecho da tradução oficial acompanha o português. A API `/v1/` continua compatível.
 - **Conferência das projeções:** `tools/projections-audit.mjs` compara o português com a tradução oficial, valor a valor, e verifica se todo número com unidade foi extraído ou excluído com motivo. As 84 reuniões também foram conferidas por uma pessoa. As regras e os resultados estão em `docs/auditorias/`.
 - **Servidor MCP:** assistentes de IA podem consultar o Macrolexicon em `https://macrolexicon.org/mcp`, só para leitura e sem cadastro. São sete ferramentas: reuniões, comunicado de uma reunião, busca, verbetes, linha do tempo de um verbete, glossário e projeções do Copom. O comunicado vem com o voto de cada membro, os indicadores e as projeções, e a busca aceita um intervalo de reuniões. As ferramentas contam e datam, como o site. Cada resultado traz o endereço da página para conferir, a versão dos dados e a última reunião incluída. O português prevalece.
@@ -36,7 +38,7 @@ As mudanças de cada versão do Macrolexicon ficam registradas aqui, da mais rec
 - **Telas de 320 px:** o link do DOI não passa mais da borda nas páginas Sobre e Dados.
 - **Revisão do inglês:** inglês americano em todo o site e frases mais naturais em "How to read". Uma expressão que sai do texto agora é "dropped", não "left". As contagens dos títulos ficaram paralelas: "6 of 18 sentences changed" e "12 of 18 sentences new or changed". Os textos do Banco Central não mudaram.
 - **Fontes do glossário em inglês:** o título do documento continua em português, e a data e o tipo aparecem em inglês, como em "minutes of the 200th meeting".
-- **Glossary:** wording corrections in definitions and source dates; no change to fields. As definições corrigidas valem no site e em `/v1/glossary`. As datas em inglês aparecem na página em inglês; na API, `source_title` continua em português.
+- **Glossário:** correções de redação nas definições e nas datas das fontes, no site e em `/v1/glossary`, sem mudança de campos. As datas em inglês aparecem na página em inglês; na API, `source_title` continua em português.
 - **Contagens e unidades:** nas duas línguas, uma expressão presente em todos os comunicados aparece como "Em todos os 84 comunicados", a Selic traz "% ao ano" no título e a tolerância da meta está em pontos percentuais.
 - **OpenAPI:** `/v1/openapi.json` descreve todos os arquivos da API em OpenAPI 3.1. É um arquivo novo: a API `/v1/` continua compatível.
 - **Dicionário de campos:** `docs/api-fields.json` diz o que cada campo significa. O build para se ele e os dados não tiverem os mesmos campos.

@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "Macrolexicon API",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "Static files with the statements of the Copom, sentence by sentence.",
   "description": "Independent project, not affiliated with the Banco Central do Brasil. The files are static, with no access key. The path /v1/ is the version of the format; the version above is that of the data.",
   "contact": {
@@ -848,10 +848,10 @@
          "$ref": "#/components/schemas/Meta"
         },
         "example": {
-         "version": "1.0.0",
+         "version": "1.1.0",
          "status": "stable",
          "doi": "10.5281/zenodo.25508467",
-         "generated_on": "2026-12-26",
+         "generated_on": "2026-12-27",
          "documents": 84,
          "awaiting_translation": [],
          "sentences": 1952,
